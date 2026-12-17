@@ -1,0 +1,247 @@
+\section{The horizontal construction}\label{horizontal}
+
+We return to Theorem~\ref{exists}, working in $\ZFC$ through Section~\ref{schedule}. Two
+operations suffice. A \emph{merger} puts finitely many diagrams in one diagram with
+specified overlaps. A \emph{probe} inserts one copy with the intersections prescribed by
+an ideal. For the latter operation the difficulty is that a new copy may itself introduce
+new divisors of an earlier arrow. We will need the intersection requirement to hold for
+those divisors as well.
+
+We first give the two operations on parent positions, following
+\cite[Section~2]{diagram}. Sections~\ref{lifts}--\ref{joins} lift them to child
+positions. Section~\ref{persistence} proves that later operations preserve the required
+intersections. Only then do we specify the order of the operations.
+
+\subsection{Heights and cofinal chains}
+
+An extension is \emph{conservative} if comparisons of old elements and their right
+factors are unchanged, old joins remain joins, and elements without a common right
+multiple still have none. Maintain a rational height $0<\rho(x)<1$ and a rational cost
+$0<\epsilon_x\le1$ for each element. For every $x<y$ we require a rational bound $b\ge0$
+such that
+\begin{equation}\label{margin}
+ \rho(x)+b<\rho(y),\qquad
+ \epsilon_u\le b\quad(u\le y,\ u\not\le x).
+\end{equation}
+Thus whenever $y$ acquires a divisor $u$ absent from $x$, its height exceeds the height
+of $x$ by more than $\epsilon_u$. The condition is transitive. For $x<z<y$ a divisor of
+$y$ missed by $x$ either divides $z$ or is missed by $z$, so the maximum of the two
+bounds works. Each extension preserves the old functions and every bound on missed costs
+for each old comparison. This also takes care of unions.
+
+Start with the free monoid on $e$, using $\rho(e^n)=1-2^{-n-1}$ and
+$\epsilon_{e^n}=2^{-n-3}$. At any stage, including the union, we get property~\ref{h1} as
+follows. For each $n$ take a maximizer of $\lfloor n\rho(x)\rfloor$ on the ideal. A
+maximum exists since the possible values are integers between $0$ and $n$. Once
+$n\epsilon_u>1$, any maximizer must dominate $u$ in the ideal, since otherwise its join
+with $u$ raises the integer by~\eqref{margin}. Taking successive finite joins of the
+maximizers gives the required sequence. This argument applies to arbitrary new ideals
+after forcing with $\R$, as all the rational inequalities on the ground monoid are
+unchanged.
+
+\subsection{The finite merger}\label{mergeH}
+
+Write $T$ temporarily for the current monoid. For finitely many copies of $T$, prescribe
+pairwise disjointness or identifications $(i,a_{ij}x)\sim(j,a_{ji}x)$ for all $x\in T$.
+Assume the prescription is valid as in Section~\ref{interface}. The quotient $K$ of the
+copies is a right $T$-set, written $K=\bigcup_i l_i T$. Each map $x\mapsto l_i x$ is
+injective. For fixed $z\in K$ the map $x\mapsto zx$ is injective by using any one
+representation of $z$. Thus right multiplication defines the prefix order and unique
+right quotients on $K$.
+
+There are conditional joins in $K$. Within one copy compute the old join, since every
+continuation has a representation in that copy. For two different copies, a common
+continuation must be in their prescribed overlap. In each copy join the given point with
+the start of the overlap. Divide the results by the overlap starts to obtain two points
+in $T$, then join these two points and map back into the overlap. Every common
+continuation has to pass through these three joins, so a missing join precludes any
+solution. This also handles an empty overlap.
+
+Adjoin the $l_i$ with the relations $l_i a_{ij}=l_j a_{ji}$. The elements of the
+resulting monoid have unique expressions
+\begin{equation}\label{layerform}
+                  x z_1\cdots z_n,\qquad x\in T,\quad z_i\in K .
+\end{equation}
+Indeed each defining relation changes only one new generator with its following old
+coefficient, exactly by equality in $K$. Multiplication applies the leading old
+coefficient of the second word to the final entry of the first, then appends the
+remaining entries. This proves left cancellation and conicality. A new word cannot divide
+an old element.
+
+For equal positive lengths, a common continuation requires equal entries before the last,
+and the join uses the join of the last entries. For unequal lengths the shorter must
+divide the longer, since all entries of the latter before its last are fixed under
+continuation. For two old elements the old join and nonjoin tests apply to the leading
+coefficient. This proves conservativity.
+
+Give the copies positive rational weights $c_i$ with $\sum_i c_i\le1$. For $z\in K$ take
+the weighted sum of its old heights, using height zero in a copy where it has no
+representation. Give $z$ positive cost at most $c_i\min\{\epsilon_x,\rho(1)/2\}$ for
+every representation $z=l_i x$. For $u<v$ in $K$ each coordinate height is nondecreasing.
+Consider a copy $i$ representing $v$. If it represents $u$ too, the old bound there,
+scaled by $c_i$, bounds the costs of the missed divisors represented in copy $i$.
+Otherwise use $c_i\rho(1)/2$, since the height gain in that coordinate is at least
+$c_i\rho(1)$. The maximum of these finitely many bounds works, as a copy representing a
+divisor of $v$ also represents $v$. Denote these functions by $\rho_K,\epsilon^K$. For a
+word $w$ and a new last entry $z$ in \eqref{layerform} set
+\[
+ \rho(wz)=\rho(w)+(1-\rho(w))\frac{1+\rho_K(z)}{3},
+ \qquad
+ \epsilon_{wz}=(1-\rho(w))\min\{1/6,\epsilon_z^K/3\}.
+\]
+For equal lengths use the scaled last-entry margin. For $w<wz$ all missed divisors have
+the new length and preceding word $w$, giving the bound by $1/6$ times the remaining
+height. All other comparisons factor through these and old comparisons. All old bounds on
+missed costs are preserved.
+
+\subsection{Inserting a probe}\label{probeH}
+
+Take old $h,b$ with $b\ne1$ and a nondecreasing path $1=n_0\le n_1\le\cdots\le h$. Put
+$d_i=n_i\divi n_{i+1}$, $c_i=n_i\divi h$. Adjoin $u_i$ with
+\begin{equation}\label{presentation}
+                    u_i=d_i u_{i+1},\qquad u_i b=c_i e .
+\end{equation}
+Write $m=u_0$, so $n_i u_i=m$ and $mb=he$.
+
+We want $m$ to have precisely the old prefixes that occur along the path.
+Equations~\eqref{presentation} force $n_i\le m$, but the relation $mb=he$ also makes $m$
+a factor of an old word. To show that no unwanted prefix is introduced, we describe the
+resulting normal forms.
+
+\prose{Normal forms}
+Let $S$ be the direct limit of copies of the set $T$ with transition $x\mapsto x d_i$.
+Its elements $s=[x,i]$ are the new letters, representing $x u_i$. Equality is equality at
+a common finite stage. Although the transitions can fail to be injective, left
+multiplication by an old element is injective on $S$ by cancellation at that common
+stage. Put $k_s=x c_i$ and $\lambda_s=k_s e$. These are well defined since $d_i
+c_{i+1}=c_i$, and both commute with the old left action.
+
+After the first relations in \eqref{presentation}, a word is a string of letters in $S$
+followed by a terminal old element. The old coefficient of one word acts on the next
+letter in a concatenation. The remaining rule is
+\[
+                         s(bZ)\longrightarrow \lambda_s Z,
+\]
+where $bZ$ is one symbol, either a letter or the terminal old entry divisible by $b$.
+Each step removes a letter. The only overlap is $s(bt)(bZ)$, where $t$ is a letter.
+Reducing either pair first gives $\lambda_s\lambda_t Z$ after the other reduction, since
+$\lambda_{bt}=b\lambda_t$. Disjoint reductions commute. The rule respects left old
+actions and acts on a terminal $bZ$ in the same way if more symbols are appended.
+Induction on length therefore gives unique irreducible words for the presentation. All
+entries after the first new letter in an irreducible word are free of the prefix $b$.
+
+The old divisors of a letter $s$ are exactly $P_s=\{x\in T:s\in xS\}$. Indeed an old left
+multiplier acts on the first letter without changing the rest. This set is contained in
+$\dw k_s$, so $\lambda_s\notin P_s$. At a common stage of the direct limit, two old
+prefixes of a letter divide one old representative. Their old join divides the same
+representative and hence the letter. This proves preservation of old joins and nonjoins.
+Old comparisons and quotients are unchanged.
+
+Multiplication on the left by $s$ either prepends $s$ or sends $bW$ to $\lambda_s W$. The
+first output starts with $s$ and the second cannot, since $\lambda_s\notin P_s$. Both
+operations are injective, so the monoid is left cancellative. The product of a new letter
+with any word cannot be $1$ in either case. This proves conicality.
+
+\prose{Leaving a first letter}
+Let $C_s$ be the set of irreducible words starting with $s$. The old divisors of every
+word in $C_s$ are exactly $P_s$. For $w=sY\in C_s$, all right multiples outside $C_s$
+form either the empty set or a single cone with old root $g(w)$. We give the recursion
+because the right factor will be needed for the countability argument in
+Section~\ref{schedule}.
+
+To leave $C_s$ one must continue $Y$ to a multiple of $b$. If $Y$ is old, its cone meets
+that of $b$ first at their old join, if any. If $Y$ starts with $t$, then $b\notin P_t$
+by irreducibility. By induction on the number of letters one must therefore first reach
+$g(Y)$ and then take its old join with $b$. If either step is impossible no exit exists.
+Otherwise the result is $z=bv$ with $v$ old, and $g(w)=\lambda_s v$. The right factor
+carrying $w$ to $g(w)$ is $Y\divi z$ for $Y$ old. For $Y$ new it is the factor carrying
+$Y$ to $g(Y)$ followed by $g(Y)\divi z$. All these factors are old. No multiple of $g(w)$
+starts with $s$. Hence $g(w)$ is the least old multiple of $w$. It follows that
+\begin{equation}\label{oldgate}
+                      xy\text{ old}\quad\Longrightarrow\quad y\text{ old}.
+\end{equation}
+For $x$ old this follows from conservativity. Otherwise $g(x)=xa$ for an old $a$, and
+$xy=g(x)c$ for an old $c$. Cancel $x$ to obtain $y=ac$.
+
+Two words with the same head have their intersection computed by cancelling that head and
+recursing on the suffixes. For an old element and a new word, either the old one divides
+its head or every common multiple goes through the exit. For two distinct heads, if a
+common multiple stays in one of the two sets $C_s$, the other word must leave its own set
+through an old divisor of $s$. It therefore divides the first word. In the remaining case
+compute the old join of the two exits. These rules prove existence of all conditional
+joins, including the stated failures of intersection.
+
+\begin{lemma}[Horizontal profile]\label{hprofile}
+In the probe extension, and at every later stage of either operation,
+\[
+  m\not\le h,\qquad
+  \dw m\cap\dw h=\bigcup_i\dw n_i,\qquad
+  x\vee m=he\quad(x\le h,\ x\not\le m).
+\]
+At the insertion stage the old divisors of $m$ are exactly the old downward closure of
+the path. For letters $s,t\in S$ with $t\not\le s$, every common multiple of $s,t$ is a
+multiple of $\lambda_s$. The same statement holds for old $t$ with $t\not\le s$.
+\end{lemma}
+
+\begin{proof}
+The old divisors of $m=[1,0]$ are precisely the divisors of the representatives $n_i$ at
+later stages of the direct limit. The exit of $m$ is $he$, which does not divide $h$.
+Thus $m\not\le h$. For $t\not\le s$ a common multiple staying in $C_s$ would put $t$
+below $s$, either directly if $t$ is old or via the old exit $\lambda_t$. This proves the
+last assertion.
+
+For $x\le h$ old the profile follows immediately by testing membership in $P_m$. If $x\le
+h$ is new, it cannot start with $m$, since $m\not\le h$. Its exit $g(x)$ divides $h$. A
+multiple of $x$ in $C_m$ must be reached through that exit, so one exists exactly when
+$g(x)\le m$. In this case $g(x)$ divides some $n_i$, whence $x\le n_i$. Otherwise every
+common multiple of $x,m$ leaves $C_m$ through $he$. Hence $x\vee m=he$.
+
+For persistence, mergers introduce no new divisors of $h$. In a later probe extension,
+any new $x\le h$ has old exit $g(x)\le h$. If $x\le m$ then $g(x)\le m$. If $x\not\le m$,
+the old element $m$ cannot divide the head of $x$, since it does not divide $h$. Compute
+the intersection through $g(x)$ and use the earlier profile. At a union all tested
+elements occur at some stage and their comparisons persist.
+\end{proof}
+
+\prose{Margins for a probe}
+Recall that $P_s\subseteq\dw k_s$ and $k_s<\lambda_s$. We need rational numbers
+$a_s,u_s,\delta_s,c_s$ such that
+\begin{equation}\label{interval}
+ \begin{gathered}
+ \rho(x)\le a_s\quad(x\in P_s),\qquad
+ \epsilon_d\le c_s\quad(d\le\lambda_s,\ d\notin P_s),\\
+ a_s+\delta_s<u_s,\qquad u_s+\delta_s+c_s<\rho(\lambda_s),
+ \qquad\delta_s>0 .
+ \end{gathered}
+\end{equation}
+Choose a bound $b$ in~\eqref{margin} for $k_s<\lambda_s$ and put
+$\delta_s=(\rho(\lambda_s)-\rho(k_s)-b)/5$. Choose $x_0\in P_s$ with every height in
+$P_s$ less than $\rho(x_0)+\delta_s$, by maximizing the integer height at any precision
+$n$ with $n\delta_s>1$. Set
+\[
+ a_s=\rho(x_0)+\delta_s,\qquad u_s=\rho(x_0)+3\delta_s,\qquad
+ c_s=\max\{b,\rho(k_s)-\rho(x_0)\}.
+\]
+For $d\le k_s$ outside $P_s$, one has $d\not\le x_0$. The margin for $x_0<k_s$ therefore
+bounds its cost by $\rho(k_s)-\rho(x_0)$. The other missed costs are bounded by $b$.
+Finally $\rho(x_0)+c_s\le\rho(k_s)+b$, proving~\eqref{interval}.
+
+Define $\rho(sY)=u_s+\delta_s\rho(Y)$ on irreducibles. Choose a positive
+$\epsilon_{sY}\le\delta_s\epsilon_Y$, also at most $\epsilon_{g(sY)}$ when the exit
+exists. Consider the comparisons in \eqref{margin}.
+\begin{itemize}
+\item Within $C_s$ every divisor from outside $C_s$ divides all of $C_s$, using its old
+exit if necessary. For the remaining divisors cancel $s$ and apply induction to the
+suffixes, scaling by $\delta_s$.
+\item For $x<sY$ with $x$ old, a missed divisor outside $C_s$ has cost bounded by that of
+an old $d\in P_s$ missed by $x$. The old join $x\vee d$ lies in $P_s$, bounding the cost
+by $a_s-\rho(x)$. Costs inside $C_s$ are at most $\delta_s$. Both bounds are strictly
+below the height increase.
+\item For $sY<y$ with $y$ old, $\lambda_s\le y$. Replace a new missed divisor $q$ by its
+exit $g(q)\le y$. This can only increase its cost, and $g(q)\notin P_s$ since otherwise
+$q\le g(q)\le sY$. For the old missed divisors below $\lambda_s$ use $c_s$
+from~\eqref{interval}. Any others are bounded by the old margin for $\lambda_s<y$.
+\item A comparison between different new heads passes through an old exit, so use
+transitivity. For an old comparison every new missed divisor has an old missed exit of at
+least its cost. Thus every old cost bound is preserved.
+\end{itemize}

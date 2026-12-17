@@ -1,0 +1,175 @@
+\section{Local quotient classes}\label{localclasses}
+
+Fix a name for $X\subseteq B$ and an equivalence relation $\mathcal E$ on $X$. Below a
+condition asserting these hypotheses take a full $p$ covering both supports and the
+support of the initial Cohen condition $d_0$. We use names for predicates, classes and
+ordered pairs given by their defining formulas, so they retain the indicated supports. In
+particular a class at $j$ has a normalized name for the set of labels in $X$ related to
+$A_j$. Its support is contained in $J_p\cup\{j\}$.
+
+Choose full $q$ with $q[E]=p$. Work in $V[F]$ for $d_0\in F$. The following three cases
+concern assertions about the displayed sets and their elements.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \label{inside} $X\subseteq B(p)$.
+\item \label{over} $X\not\subseteq B(p)$ and $\del[X]\subseteq H(p)$.
+\item \label{away} $\del[X]\not\subseteq H(p)$.
+\end{enumerate}
+They are absolute between the symmetric model and the ordinary extension. By
+Lemma~\ref{decision}, $p$ decides them once $F$ is fixed. Strengthen $d_0$ to force a
+particular decision at $p$, and restrict the result to $J_p$ by the same lemma. We keep
+the notation $d_0$. This reduction only involves the displayed membership assertions.
+
+\subsection{Representatives on a diagram}
+
+For $r\le q$ let $\mathcal N_r$ be the ground set of normalized subset names fixed by
+$\Fix(J_r)$. In $V[F]$ put
+\[
+ \begin{aligned}
+  \mathcal Y_F(r)&=
+  \{\tau\in\mathcal N_r:
+       r\forces_\D \tau[F]\text{ is an }\mathcal E\text{-class on }X\}
+       \big/{\equiv_r},\\
+  \tau\equiv_r\sigma&\quad\Longleftrightarrow\quad
+       r\forces_\D \tau[F]=\sigma[F].
+ \end{aligned}
+\]
+We use sections for the parameters $\mathcal E,X$ throughout. Retaining the name gives
+injections $\mathcal Y_F(s)\to\mathcal Y_F(r)$ for $r\le s\le q$. Indeed $s$ decides
+equality of names supported there. Likewise $r$ forces distinct local classes at $r$ to
+be unequal.
+
+\begin{lemma}[Local bound]\label{localcount}
+In $V[F]$, $|\mathcal Y_F(r)|\le\mu$.
+\end{lemma}
+
+\begin{proof}
+For each local class take a representative $\tau$ and a full $t\le r$ deciding a witness
+$A_j\in X$ whose class is $\tau[F]$, with $j\in J_t$. This is possible by deciding an
+index in the ground set $I_B$ and covering it. Write $r=t[f]$ and take $d\in F$ supported
+by $J_t$ witnessing the assertion about $t$. Record the arrow $f$, the position in $t$
+naming $j$, and $d$ written in positions of the two sorts of $D_1$. There are at most
+$\mu$ possible ground records, since the last entry is countable and $\mu^{\aleph_0}=\mu$
+in $V$.
+
+Two occurrences of the same record give a permutation matching the two placements and the
+two Cohen conditions, fixing $J_r$ pointwise because their arrows $f$ agree. Product
+symmetry carries the first assertion to the second placement and fixes the first $\tau$.
+The second Cohen witness belongs to $F$, so the second placement forces both names equal
+to the same class. Decision at $r$ gives equality at $r$. Thus the records separate the
+local classes.
+
+For a code of the local class take the \emph{least} record in a fixed ground
+wellordering, allowing every representative of the local class and every witness as
+above. This is unchanged under simultaneous translation of $F$, $r$ and the class by
+$\pi\in\Fix(J_q)$. Indeed, translating a witness preserves its arrow, its position and
+the bits written in positions. The inverse translation gives the other inclusion between
+the sets of possible records.
+\end{proof}
+
+We also use local sets consisting of the label indices in $J_r$ of a specified sort, or
+tuples of such indices, possibly with a finite tag. If membership in a specified subset
+of labels is required, keep exactly those indices for which $r$ forces membership. All
+these predicates are supported by $J_q$. The local sets include into one another under
+strengthening by Lemma~\ref{decision}. Code a label by its position, a tuple by its tuple
+of positions, and a tagged element by retaining the tag. Again these codes are injective
+on each local set and unchanged under simultaneous translation. The alphabets for all our
+local codes admit fixed ground injections into $\mu$. The code of an element can change
+under restriction of the placement. In a name for a graph, an index will denote the
+corresponding label.
+
+\subsection{The ideal of supports}
+
+Write $q=r[\alpha]$ with $r$ of type $D_a$ and put $h=t_\alpha$. Denote any of the
+preceding local sets by $S_F(r)$, including the case $S_F(r)=\mathcal Y_F(r)$. To $y\in
+S_F(r)$ associate
+\[
+ U_r(y)=\{f\le\alpha:y\in\operatorname{im}
+                     (S_F(r[f])\longrightarrow S_F(r))\}.
+\]
+For labels this is the test that the index lies in $J_{r[f]}$. For tuples it applies to
+every entry. For a class the test is the existence of an equivalent representative name
+supported there, whether or not the diagram contains a member of the class.
+
+\begin{lemma}\label{ideal}
+The set $U_r(y)$ is a ground ideal of $\dw\alpha$. A parent label always has a horizontal
+ideal. A child label has a horizontal ideal exactly when its parent is in $H(q)$. If
+$\del[X]\subseteq H(p)$, every local class has a horizontal ideal.
+\end{lemma}
+
+\begin{proof}
+The identity is in the set, and inclusions give downward closure. For $f,g$ in the set
+the placements $r[f],r[g]$ meet exactly in $r[f\vee g]$. This gives join closure for
+labels. For classes apply Lemma~\ref{descent} to the two representative names using $r$
+as the common extension, and normalize the descended name. Decision at $r[f\vee g]$
+confirms that it is a class there. By Lemma~\ref{cofinal} the ideal is generated by a
+countable sequence of ground arrows. Countable closure of $\R$ puts the sequence and
+hence the ideal in $V$.
+
+The diagram $r[v_{a,h}]$ retains all parents of $r$ and precisely its children over
+$H(q)$. This proves the assertions for labels. For the last claim take a representative
+$\tau$ on $r$, and strengthen to a full $t$ as in Lemma~\ref{localcount}, with $r=t[f]$.
+Then $q=t[f\alpha]$. Let $s=t[v_{1,t_fh}]$. This placement contains $q$ and all the
+children of $t$ over $H(q)$, in particular the chosen witness label since $H(p)\subseteq
+H(q)$. Its canonical class name is supported by $J_s$. The intersection of $s$ with $r$
+is exactly $r[v_{a,h}]$. Indeed the parent part of $r$ is retained, and a child at
+position $g$ of $r$ is retained precisely when $t_f z_g\in t_fhT$, or $h\le z_g$. Both
+embeddings of this intersection into $t$ agree by vertical factorization. Apply descent
+to $\tau$ and the class name using $t$ as common extension. The resulting normalized
+representative witnesses $v_{a,h}\in U_r(y)$.
+\end{proof}
+
+For an ideal $U$ we call
+\[
+        S_F(r,U)=\{y\in S_F(r):U_r(y)=U\}
+\]
+the \emph{exact fibre} of $S_F(r)$ at $U$. We shall use the target
+\[
+                   B^+_q=\{b\in B:\del b\notin H(q)\}.
+\]
+It is supported by $J_q$. By Lemma~\ref{ideal}, it selects precisely the nonhorizontal
+child labels at each $r\le q$.
+
+\begin{lemma}[Supply of labels]\label{supply}
+Let $r\le q$ and let $U$ be an ideal in $\dw\alpha$. In $V[F]$, the exact fibre at $U$
+has cardinality $\mu$ for each of the indicated local sets.
+\[
+\begin{array}{lccc}
+\toprule
+  &\text{Without restriction}&\text{In case \ref{over}}&\text{In case \ref{away}}\\
+\midrule
+ U\text{ horizontal}    & H       & X & \text{---}\\
+ U\text{ nonhorizontal} & B^+_q   & \text{---} & X\\
+\bottomrule
+\end{array}
+\]
+A dash imposes no condition.
+\end{lemma}
+
+\begin{proof}
+Consider first the claim about $X$ in case~\ref{over}. Decide a child of $X\setminus
+B(p)$ at a full $t$ with $p=t[\gamma]$ containing its index $j$. Then $b=t_\gamma$ is
+different from $1$, since $t$ properly extends $p$. The child is still present in
+$s=t[v_{1,b}]$, since its parent lies in $H(p)$. We have $p=s[\beta]$ for
+$\gamma=v_{1,b}\beta$, with $\beta:D_1\to D_b$ and $t_\beta=b$. By decision at $s$,
+membership in $X$ holds there with a Cohen witness supported by $J_s$.
+
+Apply the horizontal case of Definition~\ref{req} to $\alpha,\beta,U$. The placements
+$r[M]$ are copies of $s$ over $p$, since $r[M][\beta]=r[\alpha E]=p$. They meet pairwise
+exactly in $p$. Lemma~\ref{activation} gives $\mu$ distinct indices in $X$ at $r$. They
+are present at $r[f]$ for all $f\in U$. For any omitted $f\le\alpha$, both coordinates of
+$f\vee M$ are $he$. Since the join divides $\alpha E$, it equals $\alpha E$. Thus $r[f]$
+meets the copy exactly in $p$, excluding each new index. This proves exactness. For the
+assertion about parent labels, take any new parent of the full placement $q$ over $p$,
+use $q$ in place of $t$, and apply the same restriction and copying argument without a
+membership test.
+
+In case~\ref{away} decide in a full $t$ a member of $X$ whose parent is outside $H(p)$,
+including both indices in $t$. Write $p=t[\beta]$. Here $\beta:D_1\to D_1$ is proper. Use
+the nonhorizontal case of Definition~\ref{req} to copy $t$ itself, with a Cohen witness
+for membership. For $f$ omitted, \eqref{copy-out} puts all children in the intersection
+over $H(p)$. The copies fix $J_p$, so the new child's parent stays outside $H(p)$ and the
+child is absent from $r[f]$. Equation~\eqref{copy-in} gives presence everywhere required,
+and Lemma~\ref{activation} gives the size. For $B^+_q$ run this case with $X=B$, which
+always has a child over a parent outside $H(p)$. The exact ideal itself ensures the
+resulting labels belong to $B^+_q$.
+\end{proof}

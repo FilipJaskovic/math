@@ -1,0 +1,16 @@
+{
+  "challenge_module": "ComparatorChallenges.PartitionPrinciple.Separation",
+  "solution_module": "FJ.SetTheory.PartitionPrinciple.Main",
+  "theorem_names": [
+    "ChoiceProofs.separationWithWitness",
+    "ChoiceProofs.strict",
+    "ChoiceProofs.productFailure",
+    "ChoiceProofs.productsWithoutChoice"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

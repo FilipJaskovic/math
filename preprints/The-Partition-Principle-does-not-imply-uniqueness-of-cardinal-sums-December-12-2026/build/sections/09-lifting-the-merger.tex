@@ -1,0 +1,194 @@
+\section{Lifting the merger to the second sort}\label{lifts}
+
+The horizontal construction specifies where subdiagrams send the parents. We next specify
+the extra data needed to embed the children. It is useful to separate the horizontal
+position $u$ of an embedding from the active root $d$ of the parents that can have
+children in its image.
+
+\subsection{Lifts on intervals}
+
+For each $d\in T$ call the elements of $\dw d$ its \emph{cuts}. We construct a category
+$L_d$ on these cuts, with arrows only in the increasing direction, and only identities at
+equal cuts. Write $L(u,d)$ for the set of lifts $1\to u$ in $L_d$. We allow this set to
+be empty. For any cut $s$, the interval from $s$ to $d$ is identified with $L_{s\divi d}$
+by left division. In particular the arrows from $s$ to $t$ are
+\[
+                             L(s\divi t,s\divi d).
+\]
+These identifications respect nested intervals. Within a category of cuts we write
+products in traversal order. Following $F:1\to s$ by $G:s\to t$ gives $FG:1\to t$.
+
+When $d\le d'$ there is a restriction functor $L_d\to L_{d'}$ fixing cuts. Restrictions
+compose strictly and respect the interval identifications. Restriction can identify
+different lifts. We impose three conditions.
+\begin{enumerate}[label=\textup{(L\arabic*)}]
+\item \label{cancel} Products of lifts cancel on the left.
+\item \label{fixed} At any fixed root $d$, if two lifts from $1$ have a common
+continuation, they have a least one in prefix order. Its endpoint is the horizontal join
+of their endpoints.
+\item \label{future} Given two lifts from $1$ at $d$, the set of roots $d'\ge d$ where
+their restrictions have a common continuation is empty or a principal upper cone.
+\end{enumerate}
+The same rules hold from other starting cuts by translation. In particular, compatible
+lifts to the same cut agree, since the remaining arrow after their join must be an
+identity.
+
+\begin{lemma}\label{fromlifts}
+These data give the vertical restrictions and the conditional joins \eqref{project}. An
+arrow $D_b\to D_a$ is specified by
+\[
+           u\in T,\qquad d=ub\ge a,\qquad F\in L(u,d).
+\]
+\end{lemma}
+
+\begin{proof}
+For $f:D_b\to D_a$ and $g:D_c\to D_b$ restrict the first lift to $t_f z_g$ and append the
+second one. The root after division by $t_f$ is $z_g$, as required. Associativity follows
+from functoriality and interval translation. Left cancellation follows first in the
+horizontal coordinates and active roots, then by~\ref{cancel} at the resulting common
+root. The vertical arrow uses the unique lift at $1$. Its image consists of all positions
+with the specified parent constraint, since composing on the left with this identity lift
+leaves the remaining lift unchanged.
+
+It is convenient to view every position at any $D_a$ as a position at $D_1$ by the
+vertical embedding. In this common order a position is a triple $(u,d,F)$ as above. For
+$f,g$ we have
+\begin{equation}\label{divposition}
+ f\le g
+ \quad\Longleftrightarrow\quad
+ z_f\le z_g\ \text{ and the lift of }f\text{ at }z_g
+                   \text{ is a prefix of the lift of }g .
+\end{equation}
+The suffix gives exactly the required right factor, because its root $t_f\divi z_g$
+extends the source parameter $t_f\divi z_f$.
+
+If a common continuation exists, restrict both positions first to the join of their
+active roots. By~\ref{future} there is an earliest compatible root. Use~\ref{fixed}
+there. Its join stays least on further restriction, since the later least lift divides
+the restricted one and ends at the same cut. This gives a least common position with the
+stated horizontal coordinate. Conversely a join of positions with that coordinate
+supplies both~\ref{fixed} and~\ref{future} by restricting to any later common root. The
+same calculation works in any $D_a$ since all future roots extend $a$.
+\end{proof}
+
+Start over the free monoid with one lift for each interval. In particular take $E:D_1\to
+D_1$ to have $t_E=z_E=e$ and this unique lift. At a successor we retain all old arrows
+and their products. Conservativity for positions means that old joins, nonjoins,
+comparisons and quotients persist. It allows new positions at old horizontal coordinates.
+We now give the two successor constructions.
+
+\subsection{One layer of a merger}
+
+For a valid finite prescription involving $D_{a_i}$, do the merger of
+Section~\ref{mergeH} on the horizontal positions. First take a single element $z\in K$.
+Before the cuts $u\le z$ in $K$ add a starting point $*$. In the interval above any $u\in
+K$ the old rules apply, since $v\mapsto u\divi v$ identifies that interval with the cuts
+of the old element $u\divi z$. An arrow $*\to u$ is represented by
+\begin{equation}\label{represent}
+       (i,F),\qquad u=l_i x,\quad z=l_i y,\quad a_i\le y,
+                          \quad F\in L(x,y).
+\end{equation}
+Thus it is a child position in copy $i$, with both cut and root specified. Identify
+representatives exactly as prescribed for child positions. These identifications respect
+the cut and root since each prescribed embedding respects both coordinates. They form an
+equivalence relation and preserve distinct positions within each copy.
+
+For $z\le z'$ in $K$, the representation $z=l_i y$ gives $z'=l_i y'$ with $y\le y'$ by
+the common right action. Restrict $F$ to $y'$. To continue inside the layer append the
+indicated old lift. Both operations respect the equivalence relation. Indeed, a common
+position is a right multiple of the two overlap embeddings by the same position in the
+overlap. Restriction is right multiplication by a vertical arrow, and continuation
+appends the same right factor on both sides. The old rules give the category and
+restriction laws. For cancellation fix a representative of the initial arrow and compute
+both continuations in that one copy, which is injective.
+
+\begin{lemma}\label{layerjoin}
+This layer satisfies \ref{fixed} and \ref{future} with starting point $*$.
+\end{lemma}
+
+\begin{proof}
+Use total positions \eqref{represent} with varying root in $K$, ordered as in
+\eqref{divposition}. Within a fixed copy the order on them is the old diagram order.
+Every continuation of a represented position still has a representative extending that
+position in the same copy, by the rules just given. Thus two positions in one copy use
+their old diagram join.
+
+Suppose positions $P_i,P_j$ are represented in distinct copies. If they have a common
+continuation it belongs to their prescribed overlap, say with embeddings $u_i,u_j$ from
+$D_c$. In their respective old diagrams form $V_i=P_i\vee u_i$ and $V_j=P_j\vee u_j$.
+Write $V_i=u_i W_i$ and $V_j=u_j W_j$. A position in the overlap has representatives
+$u_iR,u_jR$ for a single position $R$ of $D_c$. In copy $i$ we have
+\[
+      P_i\le u_iR\quad\Longleftrightarrow\quad V_i\le u_iR
+                   \quad\Longleftrightarrow\quad W_i\le R .
+\]
+The first equivalence uses $u_i\le u_iR$ and the second uses left cancellation.
+The same argument in copy $j$ gives $W_j\le R$. Thus the least solution is represented
+by $u_i W,u_j W$ for $W=W_i\vee W_j$ in $D_c$. If any of the three joins fails to
+exist there is no solution. By \eqref{project} for the old diagrams the horizontal
+computation is exactly the three-join calculation in $K$. The root of the solution is its
+least possible active root. Restricting the solution to a larger root gives the least
+continuation there, as in Lemma~\ref{fromlifts}.
+\end{proof}
+
+\subsection{Concatenating layers}
+
+For a root $xz_1\cdots z_n$ as in \eqref{layerform}, the cuts form the old cuts up to $x$
+followed successively by the cuts of $z_i$ in $K$. Indeed a shorter prefix fixes every
+entry before its last, and its last entry divides the corresponding entry of the root.
+Every cut in an earlier part lies below every cut in a later part.
+
+Take the category $L_x$ followed by the one-layer categories of $z_1,\ldots,z_n$,
+identifying the last object of each part with the start of the next. An arrow crossing
+parts consists of the tuple of arrows between its endpoints and the intervening
+boundaries. Products concatenate and compose at the meeting cut. This gives associativity
+and cancellation component by component. Removing an initial horizontal prefix changes
+only the first remaining part to the interval above the initial cut. In a $K$-part that
+interval is precisely the old category at the right quotient. Thus all interval
+identifications hold.
+
+Restriction can enlarge the last part by an old right factor and append more parts. It
+uses the restriction there and leaves completed parts unchanged. This prescription is
+functorial, since a part ceases to change as soon as another part is appended.
+
+Suppose a lift ends in part $j$ of a root $d=xz_1\cdots z_n$, where part zero denotes the
+old part. Its component in part $j$ is taken at the \emph{entire} root of this part, even
+for $j<n$. In word notation the root used through that part is
+\[
+     d_j=xz_1\cdots z_j
+      =\max\{u\le d:\text{the number of new letters in }u
+                                  \text{ is at most } j\}.
+\]
+The last component can end strictly before $d_j$. For example, at $d=xz_1z_2$ a lift
+ending at $xu$ with $u\le z_1$ in $K$ consists of a lift to $x$ followed by an arrow
+$*\to u$ in the layer at $z_1$. We can discard $z_2$ without changing either component.
+We must retain all of $z_1$, since the second arrow is specified at that root and
+need not come from an arrow at $u$.
+
+To compute a join, first discard the unused parts $z_{j+1},\ldots,z_n$ of the root,
+leaving a position with root $d_j$. Order these truncated positions by comparing the
+complete earlier components for equality, then comparing in the final part of the shorter
+position. For a common continuation this comparison is valid even when that continuation
+reaches a later part, since the earlier components have then been fixed. If the two
+positions end in different parts and have a common continuation, the shorter one in this
+order divides the longer one. If they end in the same part, the preceding components must
+agree and their join uses just the join in that part. In either case its endpoint is the
+horizontal join.
+
+For the original positions first use this computation to get a truncated join $J$.
+Enlarge its root to the join of $z_J$ and the two original roots, keeping its endpoint
+fixed. All three roots are bounded by the root of any common continuation. The resulting
+position is least. The truncated part of any common continuation extends $J$, and its
+entire root extends the enlarged root. The final component of $J$ therefore restricts
+into that continuation, by the maximality property of $d_j$ and vertical restriction in
+that component. This proves \ref{fixed} and~\ref{future} by Lemma~\ref{fromlifts}. Old
+comparisons and joins persist, and no new position divides an old one.
+
+The embedding of $D_{a_i}$ starts at $l_i$ with root $l_i a_i$ and the identity lift from
+copy $i$ in \eqref{represent}. At one layer the identifications are exactly those
+prescribed. In particular the two composites with the overlap embeddings are their least
+common position, since in the three-join calculation both $W_i,W_j$ are identities. If no
+overlap was prescribed there is no common continuation. For further layers a common
+continuation must already agree in the first layer and pass through that same position.
+Its suffix is uniquely the same on both sides by cancellation. Hence the merger realizes
+exactly the prescribed intersections for all positions.

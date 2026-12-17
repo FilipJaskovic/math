@@ -1,0 +1,181 @@
+\section{Lifting the probe}\label{probeL}
+
+Fix $\alpha,\beta,U$ as in Definition~\ref{req}, with a cofinal sequence $(f_i)$ in $U$
+starting at the identity of $D_a$. In the construction we will in fact schedule sequences
+directly, and read $U$ as their downward closure. Put $A=\alpha E$, $h=t_\alpha$ and
+$b=t_\beta$. In both cases the underlying lift of $\beta$ is an element $B_0\in L(b,b)$.
+The object into which $\beta$ maps matters when we specify the new embedding.
+
+Set $x_i=t_{f_i}$ and $y_i=z_{f_i}$. There are two constructions, named after the type of
+letter that will represent $M$. They use the following paths in Section~\ref{probeH},
+with $1$ prepended when necessary.
+\[
+\begin{array}{lccc}
+\toprule
+ \text{Construction} & \text{Path} & \text{Source of }M & z_M\\
+\midrule
+ \text{Closed} & (x_i)_{i<\omega} & D_b & he\\
+ \text{Open}   & (y_i)_{i<\omega} & D_1 & m\\
+\bottomrule
+\end{array}
+\]
+Write $T$ for the old monoid and $T'$ for its extension. Thus $mb=he$. For a horizontal
+ideal we use the closed construction. For a nonhorizontal ideal we use the open
+construction, in which case $y_i\ne h$ for every $i$, since $y_i=h$ would force
+$v_{a,h}\le f_i$. The extra full copies in Definition~\ref{req} also use the open
+construction, with constant identity path.
+
+For a letter $s\in S$ we call $\lambda_s=sb$ its boundary. For $s\le d$ there are two
+possibilities. If $\lambda_s\not\le d$, $d$ lies in $C_s$ and has exactly the old
+divisors of $s$. If $\lambda_s\le d$, the quotient $s\divi d$ equals $b(\lambda_s\divi
+d)$. In particular when $d$ is old we are always in the second case and this quotient is
+old.
+
+The lifted analogue of $sb=\lambda_s$ will identify the composite of a new letter with
+$B_0$ once the root reaches $\lambda_s$. Before that root the letter must remember which
+old lifts preceded it along the path. We construct these two kinds of letters separately
+and specify the restriction that takes one to the other.
+
+\subsection{Old lifts at new roots}
+
+For $x\in T$, $x\le d\in T'$, let $O(x,d)$ be the direct limit of $L(x,c)$ over old $c$
+with $x\le c\le d$, along the old restrictions. The indexing set is directed by
+conservation of old joins. Equality means agreement at one old stage $\le d$. At an old
+$d$ this is just $L(x,d)$. We call the elements of $O$ old lifts even at a new root. All
+definitions in this section are made from cut $1$. At any starting cut $u$ we apply them
+after dividing the endpoint and the root by $u$.
+
+Composition of old lifts is computed at a common old stage. For example, a representative
+at old stage $c$ in the interval after an old $x$ can be moved to the ambient calculation
+by taking the old stage $xc$. Independence of the stage, associativity and cancellation
+follow by moving finite calculations to a common stage. The same holds for old prefixes
+and joins, for now among old lifts only.
+
+\begin{lemma}\label{oldstage}
+Take two old lifts at $d$ represented at one old stage $c\le d$. Regard them as old
+positions with active root $c$. If those positions have no join, there is no common old
+continuation even after further restriction. Otherwise let their old join have root $w$.
+At $d'\ge d$ a common old continuation exists precisely for $w\le d'$. The earliest such
+$d'$ is $d\vee w$ when it exists, and the least common old lift there has the horizontal
+join as endpoint.
+\end{lemma}
+
+\begin{proof}
+A witness among old lifts, including the two factorizations of the common continuation,
+descends to some common old stage $\le d'$ by the direct limit definition. The old join
+must divide that continuation. Conversely $w$ itself is an available old stage as soon as
+$w\le d'$, and its join restricts to the required least lift.
+\end{proof}
+
+\subsection{The letters above a horizontal letter}
+
+For a letter $s\in S$ and a root $d\ge s$ define its lifted letters as follows. An old
+lift $G$ used as a left prefix acts on the lifted letters of the interval after its
+endpoint $x$.
+
+\prose{At or beyond the boundary}
+For $\lambda_s\le d$ use a \emph{closed letter} $Q(s,C)$ for each $C\in O(\lambda_s,d)$.
+An old prefix acts by $GQ(s,C)=Q(xs,GC)$. The defining equation will be
+\begin{equation}\label{liftedrule}
+                          Q(s,C)B_0=C ,
+\end{equation}
+with $B_0$ restricted to $s\divi d$. The right side is called the coefficient of this
+letter.
+
+\prose{Before the boundary}
+For $s\le d$ with $\lambda_s\not\le d$ we use \emph{open letters}. In the closed
+construction take the set of open letters to be empty. In the open construction put
+$p_i=x_i\divi m$. This is a letter in $S$, since $x_i\le y_i$ and $y_i\divi m$ is a
+generator of the horizontal presentation. Use the old factorizations
+\[
+                    f_j=f_i F_{ij}\quad(i\le j),
+                    \qquad A=f_i A_i .
+\]
+In particular $F_{ij}A_j=A_i$, $t_{F_{ij}}p_j=p_i$, and $z_{F_{ij}}=x_i\divi y_j\le p_i$.
+
+For each $i$ use pairs $(x,G)$ with $x\in T$, $xp_i=s$ and $G\in O(x,s)$. The transition
+to stage $j\ge i$ sends these to
+\[
+                  (x t_{F_{ij}},G F_{ij}) .
+\]
+We use $F_{ij}$ at the interval root $p_i$, which is permitted by the active-root
+inequality above. The transitions compose by uniqueness of right factors. The open
+letters are the elements of this direct limit. Write them as $[G,i]$ with $x$ understood
+from the endpoint of $G$. The restriction from $s$ to $d$ changes none of this data
+because the old divisors stay fixed. An old prefix acts by multiplying $G$ on the left.
+The formula respects the transitions.
+
+\prose{Restriction}
+Before reaching the boundary keep the same direct-limit class. At the boundary restrict
+by
+\begin{equation}\label{openclose}
+                       [G,i]\longmapsto Q(s,G A_i).
+\end{equation}
+Indeed $p_i b=x_i\divi(he)=t_{A_i}$ and $x t_{A_i}=\lambda_s$, so this product exists at
+$\lambda_s$. The equality $F_{ij}A_j=A_i$ makes the formula independent of the
+representative. Further restriction of $Q(s,C)$ restricts $C$. Thus restriction is
+functorial on the symbols.
+
+The old action is unital and associative. For fixed old prefix it is injective on
+letters, by cancellation of horizontal positions and of coefficients, or by cancellation
+at a common later stage in the open direct limit. The action commutes with restriction
+since $\lambda_{xs}=x\lambda_s$ for old $x$. In particular a prefix cannot change which
+of the two definitions applies in the corresponding interval.
+
+\subsection{A category of normal words}\label{wordcalc}
+
+At fixed $d$ take paths of composable symbols relative to successive cuts. A word
+consists of lifted letters followed by a single old lift, possibly an identity. Every old
+prefix $G$ acts by an operator $P_G$ on words, by multiplication on the first symbol
+alone. This action cancels and preserves the number of letters. Define the operator $P_L$
+of a lifted letter by
+\[
+ P_L(W)=
+ \begin{cases}
+      P_C(Z),& L=Q(s,C),\quad W=P_{B_0}(Z),\\
+      LW,&\text{otherwise},
+ \end{cases}
+\]
+where $LW$ means literal prepending. Each occurrence of $B_0$ is restricted to the root
+of the relevant interval, and its quotient $Z$ is unique. The first case is called a
+crossing. The ranges of the two cases are disjoint. In the first case the output is old
+or has first horizontal letter divisible by $\lambda_s$, whereas $\lambda_s\not\le s$.
+Hence $P_L$ is injective. It prepends $L$ to the identity since $b\ne1$.
+
+For example, take closed letters $Q(s,C)$ and $Q(t,D)$ with composable coefficients
+$C,D$. In the interval after $s$, the old prefix $B_0$ takes $Q(t,D)$ to
+$Q(bt,B_0D)$. Applying the operators from the right gives two successive crossings
+\[
+      Q(s,C)\,Q(bt,B_0D)\,B_0
+          \ \longmapsto\ Q(s,C)\,(B_0D)
+          \ \longmapsto\ CD .
+\]
+The first crossing exposes the prefix $B_0$ needed for the second.
+
+For $U=L_1\cdots L_n G$ set $P_U=P_{L_1}\cdots P_{L_n}P_G$, with the rightmost operator
+acting first. An old prefix satisfies $P_{P_G(U)}=P_G P_U$. Indeed old multiplication
+respects the type of the head and multiplies its coefficient by $G$ in the crossing case.
+For a letter $L$ one likewise has $P_{P_L(U)}=P_L P_U$. The only case to check is
+$U=P_{B_0}(Z)$ and $L=Q(s,C)$, when both sides are $P_C P_Z$ by \eqref{liftedrule}, which
+holds for the operators by definition. Induction now gives
+\begin{equation}\label{run}
+                             P_{P_U(V)}=P_U P_V .
+\end{equation}
+
+Normalize a word by applying its operator to the terminal identity. The result has the
+same operator by \eqref{run} and is unchanged by further normalization. Two words have
+the same normal form exactly when their operators agree. A normal word is either old or
+has the form $LW$ with $W$ normal and no crossing at $L$. Indeed a crossing could not
+return a word with that same head, and literal prepending retains the entire suffix. Use
+normal words as arrows, with product $P_U(V)$. Equation~\eqref{run} and injectivity prove
+the category rules and left cancellation. Projection of each rule to the horizontal
+monoid preserves the endpoint. A nonempty string of proper horizontal steps cannot return
+to the initial cut.
+
+For a later root restrict the individual symbols and normalize. Existing crossings
+persist because \eqref{liftedrule} restricts to the same equation. More explicitly, this
+word map commutes with $P_G$ by compatibility of the old actions and with $P_L$ by the
+crossing formula, since a previously uncrossed head is normalized in the target. Thus it
+preserves products and composes under successive restrictions. The number of letters
+never increases. Applying the construction on an interval gives exactly the same rules
+after division by the initial cut. This proves all the category laws and~\ref{cancel}.

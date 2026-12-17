@@ -1,0 +1,104 @@
+\needspace{13\baselineskip}
+\section{The formal models}\label{formal}
+
+The Lean formalization is available at
+\href{https://github.com/FilipJaskovic/math}{\texttt{github.com/FilipJaskovic/math}}.
+It uses the hierarchy of type universes in Lean~4 to construct two countable models
+whose membership relations are externally well-founded.
+
+\begin{theorem}\label{formalmodel}
+In Lean's classical type theory there are well-founded relations $E_0,E_1$ on
+$\mathbb N$ such that
+\[
+ \begin{aligned}
+  (\mathbb N,E_0)&\models\ZF+\PP+\ACwo+\neg\FB,\\
+  (\mathbb N,E_1)&\models\ZF+\PP+\ACwo+\FB+\neg\AC.
+ \end{aligned}
+\]
+In the first structure put $B=\Pow(\omega_1)$. A single $H\subseteq B$ witnesses
+the conclusions of Theorems~\ref{main} and~\ref{classification}. The same $B$ and
+$H$ give the interval of possible sums in Theorem~\ref{prescribed}.
+\end{theorem}
+
+\prose{The statements}
+All set variables range over the structure in question. In particular $\omega_1$ is
+its first uncountable ordinal and $\Pow(\omega_1)$ is its full power set of that
+ordinal. A function is represented by an element of the structure whose members are
+Kuratowski pairs. For each $y\in H$ the graph of a bijection of $\del^{-1}\{y\}$ with
+$H$ must belong to the structure. External countability supplies none of these graphs.
+The two axiom schemas range over all formulas in the membership language with
+equality and all finite lists of parameters.
+
+In the namespace \texttt{ChoiceProofs}, the theorem \texttt{mainTheorems} gives the
+partition and the classification in a single model. Enumerating this model gives
+the relation $E_0$ on $\mathbb N$ in \texttt{Logic.Paper.realizesMain}. The theorem
+\texttt{strict} gives $E_1$. For the separation alone, \texttt{separationWithWitness}
+gives the partition and the obstruction to injections $B\to\eta\times H$ for all
+wellorderable $\eta$, leaving the cardinality of $B$ unspecified.
+
+\prose{Construction}
+The size bounds come from Lean's universe hierarchy. Call a type small if it embeds in a
+type in the lowest data universe. In the next universe wellorder the disjoint union
+$\sum_{X:\,\mathtt{Type}\,0}X$ of all types in the lowest data universe. Take the initial
+segment consisting of points with small predecessor sets. This segment cannot itself be
+small. Otherwise the first omitted point would have small predecessor set, or the whole
+union would be small, contrary to Cantor's theorem. Every small family of its points is
+bounded, since a small union of small types is small.
+
+The construction uses this wellorder to meet the requirements on the binary array and
+then chooses a countable directed family of placements. The first closure retains the
+parameters needed for the binary tests. It also includes the tests required by any
+parameter that can occur in the second closure. After the array is fixed, the second
+closure adds witnesses for the truth conditions on names and for the local comparison
+maps. It has only countably many requirements. This order of the two closures makes it
+possible to use one interpretation both for reversing all internal surjections and for
+ruling out every proposed injection of $B$ into $H^2$.
+
+\prose{The common width}
+The proof of \texttt{mainTheorems} uses no hypothesis on ground cardinal arithmetic.
+It keeps the row length $\omega_1$ and takes diagrams of size
+$\nu=(2^{\mathfrak c})^+$ in the ground. The name count in
+Proposition~\ref{oldpower} at $\lambda=\omega_1$ now uses
+$\nu^{\mathfrak c}=\nu$. Indeed every map from $\mathfrak c$ to $\nu$ has bounded
+range, and each proper initial segment of $\nu$ has size at most $2^{\mathfrak c}$.
+This gives the upper bound $\nu$ for the width of $\Pow(\omega_1)$, matching the
+lower bound from a full diagram. With the original parameters the theorem
+\texttt{theoremsAB} gives the additional equation $w(H)=w(B)=\omega_2$ under the two
+ground hypotheses of Corollary~\ref{fullpower}. Lean takes these as parameters.
+The proof in Section~\ref{interpretation} obtains them in the constructible universe.
+
+Preservation at the original threshold $\mu=\mathfrak c^+$ needs neither arithmetic
+hypothesis. In \texttt{paperPreservation} one may prescribe two ground sets before
+the countable construction. For all retained ground sets $A,D$ with $|A|\ge\mu$
+in the ground, their interpretations satisfy $A\ssub D$ exactly when the same
+comparison holds in the ground.
+
+\prose{Consistency}
+Write $T$ for \texttt{mainTheory} in the namespace \texttt{ChoiceProofs.Logic.Paper}.
+This first-order theory includes $\ZF+\PP$, the failures of $\FB$ and of the product formula, the
+conclusions about wellorderable summands, and a single sentence giving the partition,
+classification and power laws with common witnesses. Consistency means that no
+sentence and its negation both have finite derivations in classical natural deduction
+with equality.
+
+In the same namespace, \texttt{mainBelow} gives, for each sentence derivable from
+$T$ and each starting condition, a strengthening witnessing the sentence in the
+forcing interpretation. The theorem \texttt{mainConsistent} proves $\Con(T)$
+directly. Consequently the forward implication of \texttt{equiconsistent},
+\[
+                         \Con(\ZF)\ \longleftrightarrow\ \Con(T),
+\]
+does not use its premise. The converse follows by inclusion of the axioms.
+These are results in Lean's metatheory. Section~\ref{interpretation} gives the
+separate reduction by translation of proofs into the ground theory and passage to
+the constructible universe. The formalization does not carry out that reduction
+inside a weak base theory.
+
+In Lean's metatheory the first-order proofs for the two models yield
+\[
+             \ZF+\PP\nvdash\FB,\qquad \ZF+\FB\nvdash\AC .
+\]
+Both statements remain true when $\FB$ is replaced by the product formula of
+Section~\ref{introduction}. The forward implications lie outside the formalization.
+Section~\ref{introduction} proves $\AC\Rightarrow\FB$ and cites Higasikawa for
+$\FB\Rightarrow\PP$.

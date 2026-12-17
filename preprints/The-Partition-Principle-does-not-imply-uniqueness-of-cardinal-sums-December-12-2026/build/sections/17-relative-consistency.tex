@@ -1,0 +1,50 @@
+\section{Relative consistency}\label{interpretation}
+
+We have used generic notation to separate the calculations in $V$, $V[F]$ and $W$. The
+consistency argument uses the forcing interpretation for each fixed formula. In
+particular, it requires no countable transitive ground model.
+
+\begin{proof}[Proof of Theorems~\ref{main} and~\ref{classification}]
+Work first in $\ZFC$ with $2^{\aleph_0}=\aleph_1$ and $2^{\aleph_1}=\aleph_2$.
+Theorem~\ref{exists} constructs the diagrams by recursion along a set ordinal. Use the
+poset, group and normal filter of Section~\ref{forcing}. In the symmetric interpretation,
+Corollary~\ref{pp} gives $\PP$ and Proposition~\ref{rowwise} gives choice from
+wellorderable sets. By Corollaries~\ref{ordinalcodes} and~\ref{fullpower} we have
+$\kappa=\omega_1$ and a bijection $j:\Pow(\omega_1)\to B$. Then
+\[
+   \Pow(\omega_1)\xrightarrow{\ j\ } B
+                         \xrightarrow{\ \del\ } H\subseteq\Pow(\omega_1)
+\]
+has every fibre equipotent to $H$ by Proposition~\ref{localpp}. The bound on injections
+follows from Proposition~\ref{gap}, and $H^\omega\simeq H$ by
+Proposition~\ref{sequences}. Replacing $B$ by an equipotent set leaves $w_B$ unchanged,
+so Proposition~\ref{triple} and Theorem~\ref{pairtest} give the classification.
+The interval in Theorem~\ref{prescribed} is likewise unchanged up to bijection.
+
+We spell out why the argument gives a relative consistency result. For each formula the
+symmetric forcing relation is defined by recursion, using ordinary atomic forcing and
+restricting quantifiers over names to $\HS$ \cite[Lemma~15.51]{Jech}. For example,
+forcing an existential assertion requires a dense set of refinements admitting a
+hereditarily symmetric witness. Every axiom instance of $\ZF$ holds in this
+interpretation. For Replacement, the name ranks of possible witnesses can be bounded by
+taking the least such rank for each possible member name and condition admitting a
+witness. Ground Replacement bounds this set of ranks, and the hereditarily symmetric
+names up to the bound form an invariant set.
+
+The use of ordinary forcing in Sections~\ref{localclasses} and~\ref{equivariance} is
+compatible with this interpretation. For an equivalence relation on $X$ belonging to $W$,
+the class of $x\in X$ is defined by Separation from $X$ with parameter $x$ and the
+relation. Thus the class is the same in the two interpretations. In particular the test
+for totality of a specified graph on $X/\mathcal E$ may run over $x\in X$ and its class.
+The analogous tests for functionality and injectivity quantify only over the given sets.
+Proposition~\ref{comparison} constructs hereditarily symmetric names for the graphs
+themselves. The choices and comparisons are obtained below a strengthening of every
+initial condition, as required for existential forcing.
+
+Consequently any finite derivation of a contradiction from $\ZF$ and the asserted
+sentences would translate into a derivation in the ground theory that the greatest
+condition forces a contradiction. The forcing laws exclude this. Finally the
+constructible universe satisfies $\ZFC+\mathsf{GCH}$ under the usual interpretation in
+$\ZF$ \cite[Chapter~13]{Jech}. Composing the two interpretations gives the claimed upper
+bound on consistency strength. The reverse bound follows by inclusion of $\ZF$.
+\end{proof}

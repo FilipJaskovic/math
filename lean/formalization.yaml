@@ -1,0 +1,143 @@
+formalizations:
+  - title: The Partition Principle does not imply uniqueness of cardinal sums
+    authors: ["Filip Jaškovič"]
+    paper: ../preprints/The-Partition-Principle-does-not-imply-uniqueness-of-cardinal-sums-December-12-2026/partition-principle-and-cardinal-sums.pdf
+    project: FJ.SetTheory.PartitionPrinciple
+    entry: FJ/SetTheory/PartitionPrinciple/Main.lean
+    comparator:
+      - ComparatorChallenges/PartitionPrinciple/Separation.json
+      - ComparatorChallenges/PartitionPrinciple/Classification.json
+      - ComparatorChallenges/PartitionPrinciple/Consistency.json
+    scope: >-
+      The main model and first-order consistency results have no ground
+      arithmetic assumptions. The forward implication of equiconsistent
+      uses mainConsistent directly in Lean. The weak-base proof translation
+      and constructibility argument of Section 17 are outside this result.
+    results:
+      - reference: Theorems A and B together on the full power set of the first uncountable ordinal
+        declaration: ChoiceProofs.mainTheorems
+        file: FJ/SetTheory/PartitionPrinciple/Models/Consequences/Unconditional.lean
+      - reference: Theorems A and B in a well-founded first-order membership structure on the naturals
+        declaration: ChoiceProofs.Logic.Paper.realizesMain
+        file: FJ/SetTheory/PartitionPrinciple/Logic/Paper/MainTheorems.lean
+      - reference: Consistency of the joint first-order theory in Lean
+        declaration: ChoiceProofs.Logic.Paper.mainConsistent
+        file: FJ/SetTheory/PartitionPrinciple/Logic/Paper/MainTheorems.lean
+      - reference: Equiconsistency with ZF in Lean's metatheory
+        declaration: ChoiceProofs.Logic.Paper.equiconsistent
+        file: FJ/SetTheory/PartitionPrinciple/Logic/Paper/MainTheorems.lean
+      - reference: Appendix A, partition and obstruction for every wellordered multiplier
+        declaration: ChoiceProofs.separationWithWitness
+        file: FJ/SetTheory/PartitionPrinciple/Models/Separation.lean
+      - reference: Corollary 2.3, model of uniqueness without choice in Lean's universes
+        declaration: ChoiceProofs.strict
+        file: FJ/SetTheory/PartitionPrinciple/Models/SumsWithoutChoice.lean
+      - reference: Corollary 2.3, first-order model of ZF and FB without AC
+        declaration: ChoiceProofs.Logic.strictModel
+        file: FJ/SetTheory/PartitionPrinciple/Logic/Strict.lean
+      - reference: Consistency of ZF and FB without AC in Lean
+        declaration: ChoiceProofs.Logic.sumsConsistent
+        file: FJ/SetTheory/PartitionPrinciple/Logic/Strict.lean
+      - reference: Introduction, partition reversal without the product formula
+        declaration: ChoiceProofs.productFailure
+        file: FJ/SetTheory/PartitionPrinciple/Models/ProductFormula.lean
+      - reference: Introduction, the product formula without choice
+        declaration: ChoiceProofs.productsWithoutChoice
+        file: FJ/SetTheory/PartitionPrinciple/Models/ProductFormula.lean
+      - reference: Appendix A, nonderivability in ZF with the Partition Principle
+        declaration: ChoiceProofs.Logic.noProof
+        file: FJ/SetTheory/PartitionPrinciple/Logic/Nonimplication.lean
+      - reference: Appendix A, nonderivability of the implication in ZF
+        declaration: ChoiceProofs.Logic.noImplication
+        file: FJ/SetTheory/PartitionPrinciple/Logic/Nonimplication.lean
+      - reference: Nonderivability of choice from uniqueness in ZF
+        declaration: ChoiceProofs.Logic.noChoiceProof
+        file: FJ/SetTheory/PartitionPrinciple/Logic/Strict.lean
+      - reference: Nonderivability of the implication from uniqueness to choice in ZF
+        declaration: ChoiceProofs.Logic.noChoiceImplication
+        file: FJ/SetTheory/PartitionPrinciple/Logic/Strict.lean
+      - reference: Introduction, the Partition Principle does not imply the product formula
+        declaration: ChoiceProofs.Logic.noProductsFromPP
+        file: FJ/SetTheory/PartitionPrinciple/Logic/Products.lean
+      - reference: Introduction, the product formula does not imply choice
+        declaration: ChoiceProofs.Logic.noChoiceFromProducts
+        file: FJ/SetTheory/PartitionPrinciple/Logic/Products.lean
+      - reference: Lemma 2.1, reduction to local quotients
+        declaration: Material.Cardinals.localQuotients
+        file: FJ/SetTheory/PartitionPrinciple/Cardinals/Seed.lean
+      - reference: Proposition 2.2, uniqueness from the single-set hypothesis
+        declaration: Material.Cardinals.oneSort
+        file: FJ/SetTheory/PartitionPrinciple/Cardinals/SingleSums.lean
+      - reference: Corollary 4.3, ordinal codes and preservation at the successor of the ground continuum
+        declaration: ChoiceProofs.paperPreservation
+        file: FJ/SetTheory/PartitionPrinciple/Models/Consequences/PaperPreservation.lean
+      - reference: Section 4, exclusion of collapses from arbitrary smaller domains
+        declaration: DiagramForcing.Bits.Functional.misses
+        file: FJ/SetTheory/PartitionPrinciple/Forcing/Ground/CardinalBound.lean
+      - reference: Corollary 4.3, retained ground initial ordinals above the chain bound
+        declaration: DiagramStage.Construction.Setup.Suborder.Frame.Old.initialPreserved
+        file: FJ/SetTheory/PartitionPrinciple/Models/Consequences/InitialCardinals.lean
+      - reference: Corollary 4.3, binary codes for ordinal graphs
+        declaration: DiagramStage.Construction.Setup.Suborder.Frame.Old.ordinalCodes
+        file: FJ/SetTheory/PartitionPrinciple/Models/Consequences/OrdinalCodes.lean
+      - reference: Corollary 4.3, countable ordinal sequences have ground codes
+        declaration: DiagramStage.Construction.Setup.Suborder.Frame.Old.ordinalStreams
+        file: FJ/SetTheory/PartitionPrinciple/Models/Consequences/OrdinalCodes.lean
+      - reference: Sections 14 and 15 and Proposition 16.1 in the selected model
+        declaration: ChoiceProofs.cardinalSums
+        file: FJ/SetTheory/PartitionPrinciple/Models/Consequences/CardinalSums.lean
+      - reference: Proposition 15.1, existence of the three cardinal coordinates
+        declaration: Material.Cardinals.Basis.profile
+        file: FJ/SetTheory/PartitionPrinciple/Cardinals/NormalForm.lean
+      - reference: Proposition 15.1, coordinatewise comparison
+        declaration: Material.Cardinals.Profile.compare
+        file: FJ/SetTheory/PartitionPrinciple/Cardinals/NormalForm.lean
+      - reference: Theorem 15.2, criterion for paired sums
+        declaration: Material.Cardinals.pairTest
+        file: FJ/SetTheory/PartitionPrinciple/Cardinals/Paired.lean
+      - reference: Corollary 15.3, increasing chains of sums
+        declaration: Material.Cardinals.longChains
+        file: FJ/SetTheory/PartitionPrinciple/Cardinals/Chains.lean
+      - reference: Theorem 15.4, spectrum of a prescription
+        declaration: Material.Cardinals.Prescription.spectrum
+        file: FJ/SetTheory/PartitionPrinciple/Cardinals/Prescriptions.lean
+      - reference: Theorem 15.4, interval and uniqueness criterion
+        declaration: Material.Cardinals.Spectrum.sumInterval
+        file: FJ/SetTheory/PartitionPrinciple/Cardinals/Classification.lean
+      - reference: Proposition 16.2, long powers at preserved ground cardinals
+        declaration: ChoiceProofs.paperGroundPowers
+        file: FJ/SetTheory/PartitionPrinciple/Models/Consequences/PaperPreservation.lean
+        ground_assumptions: [GroundCH]
+      - reference: Theorem A, alternative construction under ground CH
+        declaration: ChoiceProofs.powerPartition
+        file: FJ/SetTheory/PartitionPrinciple/Models/Consequences/PowerPartition.lean
+        ground_assumptions: [GroundCH]
+      - reference: Corollary 16.3, transport of the label model to the full power set with width ω₂
+        declaration: ChoiceProofs.powerClassification
+        file: FJ/SetTheory/PartitionPrinciple/Models/Consequences/Paper.lean
+        ground_assumptions: [GroundCH, GroundCH.next]
+      - reference: Theorems A and B with the additional width equation W = ω₂
+        declaration: ChoiceProofs.theoremsAB
+        file: FJ/SetTheory/PartitionPrinciple/Models/Consequences/Paper.lean
+        ground_assumptions: [GroundCH, GroundCH.next]
+      - reference: First-order model with W = ω₂
+        declaration: ChoiceProofs.Logic.Paper.realizesTheory
+        file: FJ/SetTheory/PartitionPrinciple/Logic/Paper/Consistency.lean
+        ground_assumptions: [GroundCH, GroundCH.next]
+      - reference: Consistency in Lean with the additional width equation
+        declaration: ChoiceProofs.Logic.Paper.consistent
+        file: FJ/SetTheory/PartitionPrinciple/Logic/Paper/Consistency.lean
+        ground_assumptions: [GroundCH, GroundCH.next]
+      - reference: Section 17, criterion for transport to the full power set
+        declaration: Material.Cardinals.transportCriterion
+        file: FJ/SetTheory/PartitionPrinciple/Cardinals/Transport.lean
+      - reference: Section 17, dense interpretation of derivations for the joint theory in Lean
+        declaration: ChoiceProofs.Logic.Paper.mainBelow
+        file: FJ/SetTheory/PartitionPrinciple/Logic/Paper/MainTheorems.lean
+      - reference: Section 17, dense interpretation of derivations for the width refinement
+        declaration: ChoiceProofs.Logic.Paper.below
+        file: FJ/SetTheory/PartitionPrinciple/Logic/Paper/Consistency.lean
+        ground_assumptions: [GroundCH, GroundCH.next]
+      - reference: Dense interpretation of derivations for the one-sort model
+        declaration: ChoiceProofs.Logic.plainBelow
+        file: FJ/SetTheory/PartitionPrinciple/Logic/Strict.lean

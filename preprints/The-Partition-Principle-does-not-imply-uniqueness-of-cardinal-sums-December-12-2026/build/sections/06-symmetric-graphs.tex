@@ -1,0 +1,239 @@
+\section{From local injections to one symmetric graph}\label{equivariance}
+
+Our local sets so far have been defined using the ground placements and ordinary forcing
+in $V[F]$. We must combine their comparisons coherently. The bound on residual symmetries
+in~\ref{h2} will make this possible.
+
+\begin{proposition}[Comparison]\label{comparison}
+Let $S$ and $L$ be sets given by the local constructions above, with $L$ consisting of
+labels, tuples or finite tagged sums of these. Suppose that for every $F$ containing
+$d_0$, every $r\le q$ and every ideal $U$,
+\begin{equation}\label{criterion}
+ S_F(r,U)\ne\varnothing
+ \quad\Longrightarrow\quad
+ |S_F(r,U)|\le\mu=|L_F(r,U)| ,
+\end{equation}
+with cardinalities computed in $V[F]$. Then below $(d_0,q)$ there is a hereditarily
+symmetric name for an injection $S\to L$.
+\end{proposition}
+
+The bound \eqref{criterion} gives an injection at each $(r,U)$ separately. Two such
+injections must agree when a class has names on two different placements. We first
+identify the exact fibres along restrictions of placements. We then bound the residual
+symmetries of each component and use the binary labels to choose a cofinal chain up to
+eventual equality. Reading the local codes along this chain gives a single assignment
+on the component. Finally we form a name for the graph. Compared with
+\cite[Sections~5--6]{diagram}, we must control multiple arrows with the same horizontal
+coordinate, and both local sets may now vary with $F$.
+
+\subsection{Identifying exact fibres}
+
+A vertex is a pair $(r,U)$ with $q=r[\alpha]$ and $U$ an ideal in $\dw\alpha$. For $f\in
+U$ the contraction at $f$ is
+\[
+            (r,U)\longrightarrow(r[f],U_f),\qquad
+            U_f=\{u\le f\divi\alpha:fu\in U\}.
+\]
+Here $f\divi\alpha$ denotes the unique right factor. A contraction preserves the
+horizontal test by Lemma~\ref{contractflag}. There is at most one contraction between
+given vertices, and contractions compose. They identify both exact fibres bijectively. To
+see this, let $J$ be the ideal of an element at $r$ coming from $r[f]$. It contains $f$.
+For any $g\le\alpha$,
+\[
+                g\in J\quad\Longleftrightarrow\quad
+                f\divi(f\vee g)\in J_f .
+\]
+Thus $J_f$ determines $J$, and the restricted ideal is exactly the ideal computed at
+$r[f]$ by composition and injectivity of inclusion. Conversely each element with ideal
+$U$ comes from $r[f]$ by definition. The identifications commute under composition since
+they retain the same names or indices.
+
+Any finite set of vertices in a connected component of the underlying undirected graph
+has a common successor by contractions. Two contractions out of one vertex contract
+further at their join. Induction along a finite path now gives the assertion. Write $C$
+for such a component. The graph, its components and all contractions are in the ground,
+by Lemma~\ref{ideal}. We use the graph for all ideals, including those with empty exact
+fibres.
+
+Choose in the ground a vertex $(r,U)$ in the component, and a nondecreasing cofinal
+sequence $f_i\in U$ starting with the identity. The contractions $v_i$ there form a
+cofinal chain for the entire component. Indeed any vertex contracts to a common successor
+with $(r,U)$, and that contraction of $(r,U)$ lies before some $v_i$. Write $r_i=r[f_i]$.
+Then $J_{r_i}$ decrease.
+
+\subsection{Residual symmetries}
+
+Let $\Gamma_q=\Fix(J_q)$ and let $\Gamma_C$ be the stabilizer of $C$ inside $\Gamma_q$.
+Define
+\[
+                           K_C=\bigcup_i\Fix(J_{r_i}).
+\]
+Each fixer fixes its vertex, so $K_C$ is an increasing union of subgroups of $\Gamma_C$.
+It is normal there since every translated cofinal chain is cofinal and its fixers
+therefore belong to this union.
+
+\begin{lemma}\label{countable}
+The group $\Gamma_C/K_C$ is countable in $V$.
+\end{lemma}
+
+\begin{proof}
+Put $n_i=t_{f_i}$ and take $T_0$ from~\ref{h2}. For $\pi\in\Gamma_C$ form the set of
+pairs
+\[
+      \mathcal A_\pi=\{(l,t_g): g\in U,\ \pi v_l
+                       \text{ is the contraction at }g\text{ of }(r,U)\}.
+\]
+This set is nonempty since the translated chain is cofinal. Every $g$ in the display
+divides some $f_j$. Given an alignment at $l,g$ and a number $N$, take $k\ge l$ such that
+$\pi v_k$ is a successor of $v_N$. Its arrow out of the original vertex is $g(f_l\divi
+f_k)$, by applying $\pi$ to the later contraction. This arrow extends $f_N$. Its
+horizontal coordinate is $t_g(n_l\divi n_k)$, as required in~\ref{h2}. Hence some pair
+has second coordinate in $T_0$.
+
+Suppose $\pi,\sigma$ give the same such pair through $g,g'$ respectively. The source
+objects are the same since both placements are translates of $r_l$. By \eqref{project}
+their join has that same horizontal coordinate. Both right factors are therefore the same
+vertical arrow $v$, so $g v=g'v$. It follows that $\pi$ and $\sigma$ agree pointwise on
+the indices of $r_l[v]$. Since $g\vee g'\in U$, the contraction after $\pi v_l$ at $v$ is
+allowed. Translating back, we see that $r_l[v]$ occurs at a contraction of $v_l$. By
+cofinality its indices contain $J_{r_i}$ for some $i$. Thus $\pi^{-1}\sigma\in K_C$. Each
+coset can be assigned the first pair realized by one of its members in a fixed
+enumeration of $\omega\times T_0$. No two cosets receive the same pair.
+\end{proof}
+
+\subsection{Choosing a chain up to eventual equality}
+
+The code of a label at $r$ depends on its position in $r$. To eliminate this dependence
+we read the codes along a cofinal chain and discard a finite initial segment. It suffices
+to choose the chain equivariantly up to eventual equality.
+
+\prose{Selecting a coset}
+In the ground take a sequence $(\gamma_m)_{m<\omega}$ in $\Gamma_C$ meeting every coset
+modulo $K_C$, allowing repetitions. For each $m,i<\omega$ choose an index $s_{m,i}\in
+J_{r_i}$ moved by $\gamma_m$ if $\gamma_m\notin K_C$. Such an index exists at every $i$
+by the definition of $K_C$. For $\gamma_m\in K_C$ take any index there.
+
+At $\xi<\kappa$ assign to $\pi K_C$ the pattern
+\[
+ P_F^\xi(\pi K_C)=
+ \left(\left[\left(A^F_{\pi(s_{m,i})}\res(\xi+1)\right)_{i<\omega}
+                  \right]_{\rm ev}\right)_{m<\omega},
+\]
+using characteristic functions, with brackets denoting eventual equality of sequences.
+These are ground objects by countable closure, since $\xi$ is countable. Replacing $\pi$
+by $\pi k$ for $k\in K_C$ changes only finitely many entries of each sequence.
+
+For distinct cosets $\pi K_C,\pi' K_C$ write $\pi^{-1}\pi'=\gamma_m k$ with $k\in K_C$.
+Then $\gamma_m\notin K_C$. For all sufficiently large $i$, $k$ fixes $s_{m,i}$ and
+$\gamma_m$ moves it. Thus $\pi(s_{m,i})$ and $\pi'(s_{m,i})$ are distinct for all those
+$i$. For each pair of distinct indices some bit separates the rows. There are countably
+many cosets, so for one representative per coset there are only countably many
+comparisons of bits to make. Regularity of $\kappa$ in $V[F]$ bounds them all by one
+$\xi<\kappa$. At the least $\xi$ distinguishing all cosets, choose the coset $c(F)$ of
+least pattern in a fixed ground wellorder of the patterns. Since $A^{\sigma F}_{\sigma
+i}=A^F_i$, the patterns satisfy $P_{\sigma F}^\xi(\sigma\pi K_C)=P_F^\xi(\pi K_C)$. Thus
+$c(\sigma F)=\sigma c(F)$ for $\sigma\in\Gamma_C$.
+
+\prose{Transporting the chain}
+In each $\Gamma_q$-orbit of components choose one base component $C$ with the chain
+$(v_i)$ used above. For each $C'$ in this orbit fix $\tau_{C'}\in\Gamma_q$ with
+$\tau_{C'} C=C'$. All these choices are made in $V$. Write $s(F)$ for the first
+representative of $c(F)$ in a ground wellorder of $\Gamma_C$. For every vertex $v$ of
+$C'$ use the sequence
+\[
+      w_i(v,F)=\tau_{C'}s(\tau_{C'}^{-1}F)v_i.
+\]
+It is a cofinal chain of $C'$. In particular, all its sufficiently late terms are
+contractions of $v$. For every $\pi\in\Gamma_q$,
+\begin{equation}\label{chaincoved}
+              w_i(\pi v,\pi F)=\pi w_i(v,F)
+              \qquad\text{for all sufficiently large }i.
+\end{equation}
+Indeed $\sigma=\tau_{\pi C'}^{-1}\pi\tau_{C'}$ belongs to $\Gamma_C$. By the selector
+identity,
+\[
+ s(\tau_{\pi C'}^{-1}\pi F)=
+          \sigma s(\tau_{C'}^{-1}F)k
+         \qquad\text{for some }k\in K_C.
+\]
+The element $k$ fixes every sufficiently late $v_i$. This proves \eqref{chaincoved}. No
+equivariant choice of individual permutations is needed.
+
+\prose{Coding an element}
+For $x$ in either exact fibre at $v$, read its local code at $w_i(v,F)$ using the unique
+preimage there whenever $w_i(v,F)$ is a contraction of $v$. At the other indices write a
+dummy symbol $*$. This gives a sequence in $(\mu\sqcup\{*\})^\omega$. It belongs to $V$
+by countable closure of $\R$. Code its eventual-equality class by an ordinal below $\mu$,
+using one fixed injection in $V$, possible since $\mu^{\aleph_0}=\mu$ there. Write
+$a_v(x)$ for the resulting code on the source and $b_v(x)$ for that on the target,
+suppressing $F$. They have three properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Each code is injective within its exact fibre. If two sequences agree eventually,
+take even one common late contraction. Its local code separates the preimages, and
+inclusion carries them back.
+\item Codes persist under the identification along a contraction. The two vertices use
+the same chain and on its common tail the preimages coincide.
+\item Codes are unchanged under simultaneous translation of the array, placement and
+element. This follows from \eqref{chaincoved}, product symmetry for the preimages and the
+translation property of the local codes.
+\end{enumerate}
+
+For a vertex with nonempty source take the set of occupied target codes
+\[
+                         D_v=\{b_v(y):y\in L_F(r,U)\}.
+\]
+It is a subset of $\mu$ of cardinality $\mu$ by \eqref{criterion}. Hence it has order
+type $\mu$, since $\mu$ is still an initial ordinal in $V[F]$. Send $x$ to the unique $y$
+whose code is entry $a_v(x)$ of the increasing enumeration of $D_v$, numbering from zero.
+This is injective. The set $D_v$ itself is unchanged under contraction or translation,
+since the identifications are bijective. Thus the assignment respects both operations.
+This last enumeration may be new in $V[F]$ and uses only the ordinal order.
+
+\subsection{The graph in the symmetric model}
+
+\begin{proof}[Proof of Proposition~\ref{comparison}]
+We now turn the coherent local maps into a name. For labels and tuples use the ground
+indices and tags as representatives. For a local quotient class use \emph{all} its
+normalized names supported by the placement. Let $\widehat u$ be the product name
+specified by a representative $u$, so that $\pi\widehat u=\widehat{\pi u}$.
+
+Let $\Phi(F,r,u,v)$ say that $u$ and $v$ represent elements of the source and target at
+$r$ and that the local injection sends the first element to the second. This is a formula
+in $V[F]$ with parameters in $V$. The sets of normalized names, the wellorders of
+possible records and patterns, and the choices of permutations and chains are all ground
+sets. Decisions use ordinary forcing over the ground poset $\D$. The only enumeration of
+a possibly new set required at the last step is its increasing enumeration as a subset of
+an ordinal. The preceding calculation gives, for every $\pi\in\Gamma_q$,
+\[
+ \Phi(F,r,u,v)\quad\Longleftrightarrow\quad
+ \Phi(\pi F,\pi r,\pi u,\pi v).
+\]
+Form the ground set
+\[
+  R=\{(d,r,u,v):d\le d_0,\ r\le q,\ d\forces_\R\Phi(\dot F,r,u,v)\}.
+\]
+We take the graph name
+\[
+ \left\{\bigl(\langle\pi\widehat u,\pi\widehat v\rangle^\bullet,
+                    (\pi d,\pi r)\bigr):
+           (d,r,u,v)\in R,\ \pi\in\Gamma_q\right\},
+\]
+where the bullet denotes the canonical ordered pair of names. The union over the group
+gives literal invariance under $\Gamma_q$. The names of the entries are hereditarily
+symmetric, so the graph name is too.
+
+Suppose a translated entry is active. Then $d\in\pi^{-1}F$, where $\pi^{-1}F$ still
+contains $d_0$ and gives the same Cohen extension as $F$. Thus $\Phi(\pi^{-1}F,r,u,v)$
+holds. By covariance we have $\Phi(F,\pi r,\pi u,\pi v)$. Conversely, for every $r\in G$
+below $q$ the Cohen truth lemma supplies every local assignment at $r$, already with
+$\pi$ the identity.
+
+If $t\le r$ and $r=t[f]$, the ideal at $t$ of any included input contains $f$.
+Contraction at $f$ recovers its ideal at $r$ and identifies the assigned outputs. Hence
+any two active entries can be compared at a common stronger placement in $G$. There
+distinct local elements have distinct evaluations by Lemma~\ref{decision}, and injections
+for different ideals have disjoint ranges. This proves functionality and injectivity.
+Finally every actual input occurs locally. For a tuple cover its indices. For a quotient
+class cover the index of any one member and use its canonical class name. This last
+argument is pointwise and needs no simultaneous choice of members.
+\end{proof}

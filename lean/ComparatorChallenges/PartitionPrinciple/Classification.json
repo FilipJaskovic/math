@@ -1,0 +1,14 @@
+{
+  "challenge_module": "ComparatorChallenges.PartitionPrinciple.Classification",
+  "solution_module": "FJ.SetTheory.PartitionPrinciple.Main",
+  "theorem_names": [
+    "ChoiceProofs.mainTheorems",
+    "ChoiceProofs.theoremsAB"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

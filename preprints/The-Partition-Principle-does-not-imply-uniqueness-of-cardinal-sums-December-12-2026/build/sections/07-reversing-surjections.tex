@@ -1,0 +1,66 @@
+\section{Reversing surjections}\label{reversal}
+
+\begin{proposition}\label{localpp}
+In $W$ every quotient of every subset of $B$ embeds into that subset. Every subset of $B$
+is wellorderable, equipotent to $H$, or equipotent to $B$. Every fibre of $\del$ is
+equipotent to $H$, and $H^2\simeq H$, $B^2\simeq B$.
+\end{proposition}
+
+\begin{proof}
+First compare pairs of parent labels with single parent labels. Every pair has horizontal
+ideal, since both indices occur at the vertical restriction from Lemma~\ref{ideal}. The
+pair fibres have size at most $\mu$. The supply in Lemma~\ref{supply} and
+Proposition~\ref{comparison} give $H^2\ssub H$. The diagonal gives the reverse injection.
+
+Fix $X,\mathcal E$ as in Section~\ref{localclasses}. In case~\ref{inside} the
+wellordering of $B(p)$ selects the least representative of every class. In
+case~\ref{over} all classes have horizontal ideals. The local bound and the two
+horizontal supply assertions give, in succession,
+\[
+                         X/\mathcal E\ssub H\ssub X .
+\]
+The same argument with equality on $X$ gives $X\simeq H$ in this case. In particular, fix
+one $y\in H$. Include its index in a full $p$ and take $X=\del^{-1}\{y\}$. We can verify
+case~\ref{over} directly. Every full $t\le p$ can be extended to $w[E]=t$. If the
+position of $y$ in $t$ is $x'$, then $v_{1,ex'}$ in $w$ lies over $y$ and outside $B(t)$,
+hence outside $B(p)$. This works over any given binary strengthening, since the parent
+assignment depends only on the placement. No member of $X$ can have a different parent.
+Thus $X\simeq H$. This argument chooses no maps simultaneously for different $y$.
+
+In case~\ref{away}, use the target $H\sqcup B^+_q$ for the quotient classes. For every
+ideal its exact fibre has size $\mu$, using the first summand for horizontal ideals and
+the second for all others. The source $2\times B^+_q$ has only nonhorizontal ideals, each
+with at most $\mu$ elements. The nonhorizontal supply for $X$ therefore gives
+\[
+                X/\mathcal E\ssub H\sqcup B^+_q,
+                \qquad 2\times B^+_q\ssub X.
+\]
+To combine the injections we need just one copy of $H$ in $B^+_q$. Extend to $q_1[E]=q$
+and pick one parent position in $q_1$ outside the image of $E$. The corresponding $y$ is
+outside $H(q)$, so its whole fibre is contained in $B^+_q$. Apply the preceding argument
+with $q_1$ as support, passing to $q_2[E]=q_1$ for the comparison. The original two
+injections still hold below this strengthening. Use the injection from $H$ into that
+fibre on the first summand and the identity on the second, tagging them differently. This
+gives the required composition through $2\times B^+_q$.
+
+In this last case use $B$ and $B^2$ as additional sources in the comparison with $H\sqcup
+B^+_q$. Both are covered by the local construction for labels and tuples. Their exact
+fibres have size at most $\mu$, so both embed into $X$. Thus $X\simeq B$. Taking $X=B$
+gives $B^2\simeq B$ since $B$ itself is in case~\ref{away}.
+
+The constructions apply below a strengthening of every condition asserting the relevant
+hypotheses. This proves the claims in the symmetric model without choosing a single
+support for injections for different $X$.
+\end{proof}
+
+\needspace{7\baselineskip}
+\begin{corollary}\label{pp}
+The symmetric model satisfies $\PP+\neg\FB$.
+\end{corollary}
+
+\begin{proof}
+Lemma~\ref{seed} and Propositions~\ref{acwo} and~\ref{localpp} give the hypotheses of
+Lemma~\ref{global} with $S=B$. Thus $\PP$ holds. On the other hand, the fibres of
+$\del:B\to H$ and the constant family with value $H$ have sums of sizes $B$ and
+$H^2\simeq H$. By Proposition~\ref{gap} the first sum does not embed into the second.
+\end{proof}

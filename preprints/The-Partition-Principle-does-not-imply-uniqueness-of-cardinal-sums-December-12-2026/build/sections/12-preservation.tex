@@ -1,0 +1,92 @@
+\section{Preservation of the intersections}\label{persistence}
+
+Recall $A=\alpha E$, $x_i=t_{f_i}$ and $y_i=z_{f_i}$. When an old position is used as a
+lift at a later root we always mean its restriction.
+
+\subsection{Horizontal ideals}
+
+In the horizontal case define $M:D_b\to D_a$ with horizontal coordinate $m$, active root
+$mb=he$ and lift $Q(m,A)$. This is legitimate since the coefficient has endpoint $he$.
+Equation~\eqref{liftedrule} gives $M\beta=A$. Each $f_i$ divides it by the closed-letter
+prefix calculation, since $x_i\le m$ and $f_i\le A$.
+
+In this and every later stage, for $f\le\alpha$,
+\begin{equation}\label{horizontaltest}
+            (\exists i)\ f\le f_i
+                  \quad\Longleftrightarrow\quad
+            (\exists i)\ t_f\le x_i .
+\end{equation}
+For the reverse implication increase $i$ so $v_{a,h}\le f_i$, giving $y_i=h$. The join of
+$f$ and $f_i$ divides $\alpha$ and has the same horizontal coordinate and active root as
+$f_i$. It is therefore $f_i$ itself by vertical uniqueness. For $f$ omitted from the
+downward closure, Lemma~\ref{hprofile} gives $t_{f\vee M}=he$. The join divides $A$, and
+its root extends its endpoint, so $z_{f\vee M}=he$ as well.
+
+\subsection{Nonhorizontal ideals}
+
+Here $\beta$ is a proper endomorphism of $D_1$. Take $M:D_1\to D_a$ over $m$ with
+active root $m$ and open letter $[\id,0]$. Indeed $a=y_0\le m$, $x_0=1$, and
+$\lambda_m=he$ strictly extends $m$. The letter has a representative $[f_i,i]$ at every
+stage, using the lift of $f_i$ at $m$. Thus $f_i\le M$, with quotient given by the class
+of the identity at level $i$ over $p_i$. At $he$ the letter becomes $Q(m,A)$ by
+\eqref{openclose}, so $M\beta=A$.
+
+We prove that for every divisor $f$ of $\alpha$ we have
+\begin{equation}\label{persistencegoal}
+             z_{f\vee M}\ne he
+                       \quad\Longrightarrow\quad
+             (\exists i)\ f\le f_i .
+\end{equation}
+Write $d=z_{f\vee M}$. The premise gives $m\le d<he$. Since $z_f\le h$ and $z_f\le d$,
+the horizontal profile for the path $(y_i)$ gives $z_f\le y_i$ for some $i$. Otherwise
+$z_f\vee m=he$. Consequently $t_f\le m$. The join has endpoint $m$ and must be the
+restriction of $M$ to $d$. These facts continue to hold at all later stages by
+Lemma~\ref{hprofile}.
+
+\prose{Old divisors at insertion}
+First suppose $f$ belongs to the base before this probe. Its old lift divides the single
+open letter of $M$ at $d$. This is a division by the old action. Indeed an old prefix of
+a single normal letter divides that symbol, as in Lemma~\ref{oldprefix}. Since $d$ is
+before the boundary, we can compute at $m$. Write the quotient letter using a
+direct-limit representative. At a sufficiently late common level $j$, equality of the two
+representatives says that the lift of $f$ divides the lift of $f_j$ among old lifts at
+$m$.
+
+The latter statement has an old witness stage $c\le m$, taken also to extend $z_f$ and
+$y_j$ by directedness. The old divisors of $m$ lie below some $y_k$ by
+Lemma~\ref{hprofile}. Increase $k$ so that $k\ge j$ and $c\le y_k$. At $y_k$ the
+restricted $f$ divides the restricted $f_j$, which is a prefix of $f_k$. By
+\eqref{divposition}, $f\le f_k$.
+
+\prose{New divisors at insertion}
+For arbitrary $f$ in this extension, take $i$ with $z_f\le y_i$ as above. The position
+$P$ obtained by restricting $f$ to this old root $y_i$ still divides $\alpha$. It also
+divides $M$ restricted to $d$, since $y_i\le m\le d$. At $d$ that restriction is the
+single open letter over $m$, and $m\not\le h$. Apply both assertions of
+Lemma~\ref{oldmultiple} with $A'=\alpha$. We obtain an old $R$ extending $P$ and dividing
+both $\alpha$ and the restriction of $M$ to $d$. Its join with $M$ has active root at
+most $d$, so the old-divisor case gives $R\le f_k$ for some $k$. Since $f\le P\le R$,
+this proves \eqref{persistencegoal} at insertion.
+
+\prose{Later divisors}
+A merger adds no divisors of $\alpha$. At any later probe, treat $\alpha$ and $M$ as old.
+For a new divisor $f$ again restrict to $y_i$ and use Lemma~\ref{oldmultiple}. This time
+the continuations to $\alpha$ and to $M$ restricted to $d$ are both old lifts, the second
+possibly at a new root. We get an old position $R$ as before. By conservativity its join
+with $M$ is the pre-existing join and has root at most $d<he$. The inductive assertion
+applies to $R$. At a limit each $f$ occurs at some earlier stage. This proves
+persistence.
+
+For the extra full copies over $E$ in Definition~\ref{req}, use the open construction
+with $a=h=1$, $\alpha$ the identity and the constant identity path. The construction of
+the symbols and $M\beta=E$ uses only the path equations. No divisor is omitted, so there
+is no appeal to $m\not\le h$ for the additional comparison.
+
+\subsection{Different insertions over the same data}
+
+When another copy is inserted, the earlier horizontal probe $m'$ is old but does not
+divide $h$. It cannot be an old divisor of the new $m$, since every such divisor lies
+below $h$. Any common horizontal multiple must therefore leave $C_m$ through $he$. Both
+copies contain $A$. Their join has endpoint $he$, and its root lies between $he$ and
+$z_A=he$. By vertical uniqueness this join equals $A$. Both the horizontal and the arrow
+joins persist. Thus the intersection is exactly the prescribed copy on both sorts.

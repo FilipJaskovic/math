@@ -1,0 +1,94 @@
+\section{Powers of the label sets}\label{powers}
+
+The size of the larger total can be specified without referring to the diagrams. We first
+record why countable sequences do not increase either of the two cardinalities in the
+example.
+
+\begin{proposition}\label{sequences}
+In $W$,
+\[
+                 H^\omega\simeq H,\qquad B^\omega\simeq B.
+\]
+\end{proposition}
+
+\begin{proof}
+Let $C$ be $H$ or $B$, and $I_C$ its ground index set. A sequence of elements of $C$ in
+$W$ can be coded by a subset of $\omega\times\kappa$. By Corollary~\ref{ordinalcodes}
+this code belongs to $V[F]$. In $V[F]$ the labels are distinct and the whole array is
+available. Hence there is a sequence of indices in $I_C$ giving the sequence of labels.
+Countable closure puts this index sequence in $V$. Conversely the label sequence of any
+ground sequence of indices has a hereditarily symmetric name supported by its range. Thus
+it suffices to handle the \emph{ground} sequences of indices.
+
+Apply Proposition~\ref{comparison} to the names of these sequences. At $r$ include the
+ground sequences with range in $J_r$. Membership at an intersection is tested coordinate
+by coordinate, so Lemma~\ref{ideal} still applies. The sequence of positions has a ground
+code below $\mu$ since $\mu^{\aleph_0}=\mu$ in $V$. Each sequence of indices is covered
+densely by a single placement, and equality of the evaluated sequences is equality of
+their indices. Thus the local maps assemble as in Section~\ref{equivariance}. Their
+domain in $W$ is all of $C^\omega$ by the preceding paragraph.
+
+For $C=H$ the vertical restriction retains every entry, so the target $H$ suffices. For
+$C=B$ take the target $H\sqcup B_q^+$ as in Proposition~\ref{localpp}. This injects into
+$B$ since $H\ssub B$ and $B^2\simeq B$. Constant sequences give the reverse bounds.
+\end{proof}
+
+\begin{proposition}\label{oldpower}
+Suppose the ground satisfies the continuum hypothesis. For a ground wellordered cardinal
+$\lambda\ge\kappa$, put $\theta=(2^\lambda)^V$. Then in $W$,
+\[
+           H^\lambda\simeq B^\lambda\simeq\Pow(\lambda)
+                     \simeq\theta\times B .
+\]
+\end{proposition}
+
+\begin{proof}
+Here $\mu=\aleph_2^V$ and $\theta\ge\mu$. We claim that $w(\Pow(\lambda))\le\theta$. Take
+an injection from an ordinal $\xi$ into $\Pow(\lambda)$ in $W$. Choose a name $\dot f$
+for it, and in the product generic a condition $(d_0,p)$ asserting this, with $p$ full
+and $J_p$ covering both the support of the name and that of $d_0$.
+
+Let $F_p$ be the restriction of the binary generic to $J_p$. For $\alpha<\xi$ and
+$\nu<\lambda$,
+\[
+ \nu\in f(\alpha)
+ \quad\Longleftrightarrow\quad
+ (\exists d\in F_p)\ (d,p)\forces_{\Q}
+                       \check\nu\in\dot f(\check\alpha).
+\]
+Indeed, in $V[F]$ the placement $p$ decides the membership. Lemma~\ref{decision}
+restricts a binary witness to $J_p$. The reverse implication is soundness. This formula,
+using a ground set of forcing values, puts the whole injection in $V[F_p]$.
+
+The forcing for $F_p$ has size at most $\mu$. By the antichain bound of
+Section~\ref{forcing} and the continuum hypothesis, each antichain has size at most
+$\aleph_1^V$. Every name for a subset of $\lambda$ can be replaced by a list of
+$\lambda$ such antichains recording affirmative membership decisions. In $V$ there
+are at most $\mu^{\lambda\cdot\aleph_1}\le(2^\lambda)^\lambda=\theta$ such lists.
+Thus $|\xi|\le\theta$ in $V[F_p]$. The ground cardinal $(\theta^+)^V$ remains a
+cardinal there, so $\xi<(\theta^+)^V$. A ground injection of $\xi$ into $\theta$
+therefore works in $W$, where $\theta$ remains a cardinal by
+Corollary~\ref{ordinalcodes}.
+
+By Lemma~\ref{seed} and $\PP$ embed $\Pow(\lambda)$ into an ordinal multiple of $B$. The
+occupied ordinal coordinates are an image of $\Pow(\lambda)$ and so embed back into it by
+$\PP$. There are therefore at most $\theta$ of them. Conversely, encode one ground subset
+of $\lambda$ and one member of $B\subseteq\Pow(\kappa)$ on disjoint parts of $\lambda$.
+This gives $\theta\times B\ssub\Pow(\lambda)$. Finally, both $H$ and $B$ contain two
+points and consist of subsets of $\kappa$. Coding on $\lambda\times\kappa$ gives the
+first two equivalences.
+\end{proof}
+
+\begin{corollary}\label{fullpower}
+If $2^{\aleph_0}=\aleph_1$ and $2^{\aleph_1}=\aleph_2$ in $V$, then
+$B\simeq\Pow(\omega_1)$ in $W$.
+\end{corollary}
+
+\begin{proof}
+Take $\lambda=\kappa$ in Proposition~\ref{oldpower}. Then $\theta=\mu$. By
+Proposition~\ref{triple}, $w(B)=\mu$ and $\mu\times B\simeq B$.
+\end{proof}
+
+The two ground equations let us obtain the common width $\omega_2$. For the
+equivalence $B\simeq\Pow(\omega_1)$ alone we can instead enlarge the diagrams to
+size $(2^{\mathfrak c})^+$, as in Appendix~\ref{formal}.

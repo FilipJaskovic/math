@@ -1,0 +1,177 @@
+\section{Intersections of lifted probes}\label{joins}
+
+We check \ref{fixed} and \ref{future} together. The difficulty is that a letter can
+disappear after restriction, so tests on the two displayed initial words at a single root
+need not detect every later intersection.
+
+\subsection{One-letter tests}
+
+\begin{lemma}\label{oldprefix}
+If two old lifts are prefixes of one normal word, they have a common old continuation
+that is a prefix of that word. In particular Lemma~\ref{oldstage} computes their least
+continuation and earliest compatible root even when arbitrary lifted words are allowed.
+\end{lemma}
+
+\begin{proof}
+An old prefix divides a normal word precisely when it divides its first symbol by the old
+action. This follows directly from the formula for $P_G$. The quotient is normal since
+$P_G$ commutes with normalization and cancels. For an old terminal symbol the conclusion
+follows at once. For a letter $[G,i]$ before its boundary, express both divisions at one
+sufficiently late stage of the direct limit. Both prefixes divide the old lift $G'$ in
+that representative. This $G'$ is itself a prefix of the letter, using the class of the
+identity at that stage in the interval after $G'$.
+
+For a letter $Q(s,C)$ an old $Y$ ending at $y$ divides the letter exactly when $y\le s$
+and $Y$ divides $C$. The forward implication uses the old action. Conversely $y\divi s$
+is a letter by the old divisor test for $S$, its boundary is $y\divi\lambda_s$, and the
+quotient of $C$ gives the coefficient of the required quotient letter. Thus two old
+prefixes have an old join inside $C$ by Lemma~\ref{oldstage}. Its endpoint divides $s$
+since both old endpoints do. The join is the required old prefix.
+\end{proof}
+
+\needspace{6\baselineskip}
+\begin{lemma}\label{lettertest}
+Consider letters over a fixed $s$ at $d\ge s$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Two such letters with a common continuation at $d$ are equal there.
+\item An old lift $Y$ ending at $y\le s$ has a common continuation with such a letter
+exactly when it divides the letter.
+\end{enumerate}
+In both cases, if the test succeeds at any later root, it succeeds at a least one above
+$d$. When $d$ is old that least root is old.
+\end{lemma}
+
+\begin{proof}
+In (a), a common normal output from two heads either retains both or crosses both, since
+a crossed head cannot produce a word beginning over $s$. Retention gives equality
+directly. In a crossing, the coefficients are old prefixes of the common output. By
+Lemma~\ref{oldprefix} they are compatible old lifts with the same endpoint and hence
+equal. For (b), if the letter stays, use the first-symbol test. If it crosses, $Y$ and
+the coefficient $C$ are prefixes of the output. Their old join has endpoint $\lambda_s$
+because $y\le s\le\lambda_s$. Thus $Y$ divides $C$, as required.
+
+Before the boundary, the symbol data and all the old divisors used in these tests are
+unchanged. This includes the test for division by $Y$ because the old stages over $y$ and
+the quotient-letter data are constant until the same boundary. If the test has not
+already succeeded before the boundary, any success must be at a root extending both $d$
+and $\lambda_s$. Hence we may begin the old test at $d\vee\lambda_s$, which exists
+whenever there is such a root. The tests are now equality of old coefficients or division
+of a coefficient by $Y$. By comparability of the endpoints these are old compatibility
+tests, so Lemma~\ref{oldstage} gives the first root. An old starting root is already past
+the boundary, and the old join then has old root.
+\end{proof}
+
+\begin{lemma}[Forced crossing]\label{cross}
+Consider a product with a displayed initial letter $L$ over $s$ and another product whose
+first horizontal step $t$ does not divide $s$. For an old second product use its whole
+endpoint as $t$. At any root where both products are defined we are at or beyond
+$\lambda_s$. In any common continuation the first product must cross $L$.
+\end{lemma}
+
+\begin{proof}
+The assertion on the root follows from Lemma~\ref{hprofile}. If the output retained $L$,
+an old second product would have endpoint dividing $s$ by the first-symbol test. A second
+letter over $t$ could not stay, since $t\ne s$. If it crossed, its coefficient would make
+$t\le\lambda_t\le s$, again impossible. This argument also applies when the suffixes have
+already been extended or renormalized.
+\end{proof}
+
+\needspace{6\baselineskip}
+\subsection{The induction on two words}
+
+\begin{proposition}\label{wordjoin}
+Two positions with a common continuation have a least such position, with the horizontal
+join as endpoint. If their active roots are old, the least position has old active root.
+If one of the words is old, the length of the join is at most the length of the other
+word.
+\end{proposition}
+
+\begin{proof}
+Here length counts lifted letters, so an old lift has length zero. We prove all three
+assertions together by strong induction on the sum of the two lengths, allowing all
+starting roots. The length bound in the case of one old word will justify the second
+use of induction in the crossing case.
+
+With a common continuation as witness, first restrict to the horizontal join of the
+active roots. This is a necessary restriction for every solution.
+It preserves old roots when both were old and does not increase lengths. If a length
+drops, apply induction immediately. We can thus start with normal words at one root $d$.
+We keep the initial decompositions as products when testing extensions, even if
+restriction would permit further reduction.
+
+For two old lifts use Lemma~\ref{oldprefix}. If the two words start over the same letter
+$s$, first restrict to the earliest agreement of these heads by Lemma~\ref{lettertest}.
+Cancel the common head and apply induction to the restricted suffixes in the interval
+after $s$. All solutions were forced to pass this test. Left composition with the common
+head translates the least solution back, since it identifies the suffix order with the
+cone following the head. Horizontally the join is translated by $s$ for the same reason.
+If $d$ was old, the agreement root $d'$ is old, so $s\divi d'$ is old and divisible by
+$b$. A later old interval root $c$ extending $s\divi d'$ translates back to the old root
+$sc=\lambda_s(b\divi c)$. This proves the root assertion in this case.
+
+If one word is old with endpoint $y$ and the other has head over $s$ with $y\le s$,
+Lemma~\ref{lettertest} gives the first root where that old lift divides the head. It is
+necessary for a common continuation and sufficient for the whole word. The restricted
+word is the join and its length has not increased.
+
+In the remaining cases choose a word $LW$ with head over $s$ such that the first step $t$
+of the other word $V$ does not divide $s$. For distinct letters there is at least one
+such orientation by antisymmetry. We need only this one crossing. Lemma~\ref{cross} gives
+$L=Q(s,C)$. Every common continuation uses a suffix after $L$ that is a multiple of both
+$W$ and $B_0$, by the operator formula and cancellation. Work in the interval after $s$
+and apply induction to these two. Indeed, $B_0$ is old, so the sum of lengths in
+this interval is $\wt(W)<1+\wt(W)+\wt(V)$. The root $s\divi d$ already extends $b$.
+At the first possible interval root write the least solution as
+\[
+                              W\vee B_0=B_0 Z .
+\]
+The old prefix $B_0$ preserves length, so $\wt(Z)\le\wt(W)$. Translate this root back by
+$s$, restrict all data there, and replace $LW$ by $CZ$. This replacement is exactly the
+product $L(B_0 Z)$ by \eqref{liftedrule}. It extends $LW$ and divides every common
+continuation of $LW,V$, since those suffixes had to extend $B_0 Z$. Consequently the
+common continuations of the new pair are precisely the old solutions.
+
+Write $V'$ for the restriction of $V$ to the translated root. Since $C$ is old and
+restriction never increases length, the new pair satisfies
+\[
+    \wt(CZ)+\wt(V')\le\wt(W)+\wt(V)<\wt(LW)+\wt(V).
+\]
+Apply induction again, to $CZ,V'$ at the translated root. The horizontal endpoint of
+$CZ$ is the join of the endpoint of $LW$ with $\lambda_s$, by the suffix calculation.
+Every horizontal common multiple of the endpoints of $LW$ and $V$ already contains
+$\lambda_s$ by Lemma~\ref{hprofile}.
+Thus the horizontal join is unchanged. For an old starting root the suffix test starts
+and ends at an old root and translates back to an old root as above. If $V$ was old it
+remains old and the two length bounds give the asserted bound. This completes all cases.
+\end{proof}
+
+This proves \ref{fixed} and \ref{future} by Lemma~\ref{fromlifts}. For two old positions
+the test took place entirely in the old category. Old evaluations, right factors, joins
+and nonjoins are therefore preserved.
+
+\needspace{8\baselineskip}
+\subsection{A common old continuation}
+
+A later operation can add new divisors of an old arrow. The following lemma lets us
+replace such a divisor by an old one when verifying \eqref{copy-out}.
+
+\begin{lemma}\label{oldmultiple}
+Let a position $P$ at an old root divide some old lift at some later, possibly new root.
+There is an old position $R$ extending $P$ which divides every such old-lift
+continuation. Moreover, suppose $P$ divides both an old position $A'$ and a single letter
+$M'$ whose horizontal coordinate does not divide $t_{A'}$. The same $R$ divides $M'$.
+\end{lemma}
+
+\begin{proof}
+If $P$ has an old word take $R=P$. Otherwise its first letter is closed because the root
+is old. Every continuation to an old lift must consume that letter. For the displayed
+first letter $Q(s,C)$ and suffix $W$, use $W\vee B_0=B_0 Z$ from the proof of
+Proposition~\ref{wordjoin}. The new position with word $CZ$ has old root and shorter
+length, extends $P$, and divides all the indicated old-lift continuations. Iterate.
+
+For the additional assertion, every intermediate position still divides $A'$. Thus its
+first letter has horizontal coordinate dividing $t_{A'}$ and cannot have the head of
+$M'$. A continuation to the single letter $M'$ has to consume that first letter as well.
+If a restriction has already consumed it, the same crossing equation applies. The
+replacement therefore continues to divide $M'$ at every step.
+\end{proof}

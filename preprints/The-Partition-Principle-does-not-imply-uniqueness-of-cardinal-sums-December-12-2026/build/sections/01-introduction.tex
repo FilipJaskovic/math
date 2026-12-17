@@ -1,0 +1,126 @@
+\section{Introduction}\label{introduction}
+
+Let $p:X\twoheadrightarrow I$ be a surjection. If each fibre of $p$ is equipotent to a
+fixed set $A$, must $X$ be equipotent to $I\times A$? A simultaneous choice of bijections
+$p^{-1}\{i\}\to A$ gives such a bijection immediately. The question asks for less. A
+bijection $X\to I\times A$ may send elements of a single fibre to many different rows.
+
+Write $X\ssub Y$ if $X$ injects into $Y$, and $X\simeq Y$ if the sets are equipotent. The
+\emph{Partition Principle} $\PP$ asserts that $I\ssub X$ whenever there is a surjection
+$X\twoheadrightarrow I$. The injection need not be a section. The \emph{uniqueness of
+cardinal sums} $\FB$ asserts that for any two families of sets indexed by the same set
+$I$,
+\[
+   (\forall i\in I)\ X_i\simeq Y_i
+   \quad\Longrightarrow\quad
+   \coprod_{i\in I}X_i\simeq\coprod_{i\in I}Y_i .
+\]
+Here $\coprod_{i\in I}X_i=\{(i,x):i\in I,\ x\in X_i\}$. The notation follows Higasikawa
+\cite{Hig}. In the terminology of Howard and Rubin \cite{HR}, $\PP$ and $\FB$ are Forms
+101 and 20, respectively.
+
+Taking $Y_i=A$ for every $i$ in $\FB$ gives the assertion that \emph{cardinal sums of
+equipotent sets are products},
+\[
+   (\forall i\in I)\ X_i\simeq A
+   \quad\Longrightarrow\quad
+   \coprod_{i\in I}X_i\simeq I\times A .
+\]
+For $X_i=p^{-1}\{i\}$, forgetting the tags identifies the sum with $X$.
+
+The axiom of choice $\AC$ implies $\FB$ by choosing a bijection for each $i$. Higasikawa
+\cite[Theorem~3.2]{Hig} proved in $\ZF$ that $\FB$ implies $\PP$. Assuming that $\ZF$
+is consistent, Theorem~\ref{main} shows that $\PP$ does not imply even the product formula.
+By Corollary~\ref{strict}, $\FB$ can hold without $\AC$, so the product formula does not
+imply $\AC$ either.
+
+\begin{mainthm}\label{main}
+If $\ZF$ is consistent, so is $\ZF+\PP$ together with the following assertion. There are
+a set $H\subseteq\Pow(\omega_1)$ and a surjection $\del:\Pow(\omega_1)\twoheadrightarrow
+H$ such that
+\[
+ H^\omega\simeq H,\qquad
+ \del^{-1}\{y\}\simeq H\quad(y\in H),\qquad
+ \Pow(\omega_1)\npreceq\eta\times H\quad(\eta\in\Ord).
+\]
+In the same model every family of nonempty wellorderable sets admits a choice function.
+\end{mainthm}
+
+Take $X_y=\del^{-1}\{y\}$ and $Y_y=H$ for $y\in H$. Forgetting the tag identifies the
+first sum with $\Pow(\omega_1)$. The second sum is $H^2\simeq H$. Thus there is no
+injection of the first sum into the second. In this model the failure requires
+nonwellorderable summands, since wellorderable summands can be wellordered
+simultaneously.
+
+There is an exact description of the possible discrepancy. For sets $A\ne \varnothing$
+and $Z$, write $w_A(Z)$ for the largest wellordered cardinal $\theta$ such that
+$\theta\times A\ssub Z$, when it exists. Write $w(Z)=w_1(Z)$, where $1$ denotes a
+singleton. Thus $w(Z)$ measures the size of the largest wellorderable subset of $Z$.
+
+\begin{mainthm}\label{classification}
+The model in Theorem~\ref{main} can be chosen to have the following additional property.
+Put $B=\Pow(\omega_1)$. For every set $Z$ the three cardinals $w(Z),w_H(Z),w_B(Z)$ exist
+and
+\[
+ Z\simeq w(Z)\ \sqcup\ \bigl(w_H(Z)\times H\bigr)\
+                  \sqcup\ \bigl(w_B(Z)\times B\bigr).
+\]
+Two sets $X,Y$ can occur, up to bijection, as the sums of families with equipotent
+corresponding terms if and only if
+\[
+                w(X)=w(Y)\quad\text{and}\quad w_H(X)=w_H(Y).
+\]
+\end{mainthm}
+
+Comparison by injection is coordinatewise. The first equality holds because a
+wellorderable subset meets only a wellorderable set of rows, on which one can choose
+the row bijections. The second requires control of rows with large wellorderable
+subsets. The third coordinate can increase strictly along a chain of any ordinal length,
+even with a common index set and every term equipotent to $H$ (Corollary~\ref{chains}).
+For a fixed index set and a prescribed cardinality at each index, Theorem~\ref{prescribed}
+computes the least and greatest possible sums and shows that every cardinality between
+them occurs.
+
+\subsection{The role of the two sorts}
+In a symmetric extension one can often rule out a choice function by moving one member of
+a fibre while fixing its index. To rule out an arbitrary injection into $H^2$, one must
+also fix \emph{both} coordinates of its proposed value, even if neither is the index of
+the fibre. We arrange this by using two sets of labels. The elements of $H$ are called
+parents and those of a second set $B$ are called children. A diagram specifies the parent
+of each of its children. For a suitable set of parents we can restrict the diagram so as
+to retain every parent and exactly the children of that set. Two copies of the diagram
+can agree on precisely this restriction. They agree on every possible output in the
+diagram and disagree on the child under consideration.
+
+The same restriction makes it possible to prove $\PP$. For an equivalence relation on a
+set of children, a diagram may support a name for a class without containing a single
+member of that class. A whole fibre of the parent map, for instance, can be named from
+its parent alone. We record all subdiagrams on which a class has a name. If the
+restriction retaining every parent belongs to this collection, we can code the class by a
+parent. Otherwise we use a child. The main issue is to make these assignments agree when
+the supporting diagram changes.
+
+Our starting point is OpenAI's symmetric model of $\PP+\neg\AC$ \cite{diagram}. It has
+just one sort of labels. Every nonwellorderable image of the set of labels has the size
+of the entire set of labels. In Section~\ref{reduction} we show that the hypotheses used
+in that construction to prove $\PP$ already imply $\FB$. Combined with
+Theorem~\ref{main}, this shows that both implications
+\[
+                      \AC\ \Longrightarrow\ \FB\ \Longrightarrow\ \PP
+\]
+are strict over $\ZF$, assuming its consistency.
+
+\subsection{Organization of the proof}
+Section~\ref{interface} states the properties of diagrams used in the forcing argument.
+Sections~\ref{forcing}--\ref{reversal} construct the symmetric model from these
+properties and establish the separation with $B$ a set of labels. We adapt the method of
+support intersection and equivariant assignment of \cite[Sections~3--6]{diagram}.
+
+Sections~\ref{horizontal}--\ref{schedule} construct the diagrams in $\ZFC$. We include
+the proofs for the horizontal operations of \cite[Section~2]{diagram} because later
+operations on children can introduce new subdiagrams of old diagrams.
+Sections~\ref{wellordered}--\ref{powers} treat choice from wellorderable sets and
+cardinal arithmetic in the extension. Over a constructible ground we obtain
+$B\simeq\Pow(\omega_1)$, so the partition transfers to the full power set.
+Section~\ref{interpretation} completes the relative-consistency argument.
+Appendix~\ref{formal} describes the two well-founded models constructed in Lean.

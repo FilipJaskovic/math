@@ -1,0 +1,69 @@
+\section{Choice from wellorderable sets}\label{wellordered}
+
+Proposition~\ref{acwo} concerns families with a wellorderable index set. We now consider
+an arbitrary index set and require each member of the family to be wellorderable, as in
+\cite{HowardRubin}. The key observation is that a diagram which contains an index must
+already contain every label in the corresponding wellorderable set.
+
+\begin{proposition}\label{rowwise}
+In $W$ every family of nonempty wellorderable sets has a choice function. Every family of
+wellorderable sets admits a simultaneous choice of wellorderings. In particular $\FB$
+holds for wellorderable summands.
+\end{proposition}
+
+\begin{proof}
+We first treat a family $(D_x)_{x\in R}$ of nonempty wellorderable subsets of $B$, where
+$R\subseteq B$. Work below $(d_0,q)$ symmetrically forcing these hypotheses, with $J_q$
+covering the supports of the family, its index set and $d_0$. We may take $q$ full. Fix
+$F$ containing $d_0$. For $r\le q$ and $i\in I_B\cap J_r$ with $r\forces_\D A_i\in R$ we
+claim
+\begin{equation}\label{enclosed}
+                        r\forces_\D D_{A_i}\subseteq B(r).
+\end{equation}
+
+Indeed, otherwise take $t\le r$ and $j\in I_B\cap(J_t\setminus J_r)$ with $t\forces_\D
+A_j\in D_{A_i}$, covering the index by strengthening. Choose a Cohen witness $d\in F$
+below $d_0$ for this assertion, strengthening also below a witness supported by $J_r$ for
+$r\forces_\D A_i\in R$. Below $(d\res J_r,r)$ take a condition $(c,s)$ and a hereditarily
+symmetric name for an enumeration of $D_{A_i}$ by an ordinal. This uses wellorderability
+\emph{inside the symmetric model}. Enlarge $s$ to cover $c$ and the support of the
+enumeration. Move $(d,t)$ freshly over $r$ away from $(c,s)$. The new condition gives a
+member with index outside $J_s$, and is compatible with $(c,s)$ by Lemma~\ref{amalg}.
+Decide one ordinal mapping to that member at a common strengthening covering its index. A
+fresh copy of this last decision over $s$ is compatible with it and gives a different
+value of the same enumeration at the same ordinal. This proves \eqref{enclosed}.
+
+For such $i,r$ put
+\[
+       D_i(r,F)=\{j\in I_B\cap J_r:r\forces_\D A_j\in D_{A_i}\}.
+\]
+This set is nonempty and lists all possible members at $r$, since $r$ decides each
+membership by Lemma~\ref{decision} and \eqref{enclosed} excludes all other indices. If
+$r$ is strengthened, the list stays exactly the same. In particular, along any
+contraction of an exact fibre of the index set $R$, both the index $i$ and this nonempty
+list are identified literally. Thus on a component $C$ the list for each such $i$ lies in
+$\bigcap_{(r,U)\in C}J_r$.
+
+Use the chain $w_n(v,F)$ of Section~\ref{equivariance} at the vertex $v=(r,U_r(A_i))$.
+For each $j$ on the list, take the sequence of its positions in these placements. Code it
+up to eventual equality just as in that section. Two distinct indices have distinct
+codes, since the position distinguishes them at every term. Select the index of least
+code in the list. This selection is unchanged along contractions and is transported under
+permutations by \eqref{chaincoved}. The graph construction of Section~\ref{equivariance}
+therefore gives a hereditarily symmetric choice function. Here only functionality and
+agreement along contractions are required. Distinct inputs may receive the same output.
+
+For a general family work in $W$. By Lemma~\ref{seed} and $\PP$, embed the index set and
+the union of the family each into an ordinal times $B$. Represent each member of the
+family by the nonempty subset of $B$ obtained at its least occupied ordinal coordinate.
+This is wellorderable as it embeds into that member. For each ordinal slice of the index
+set the subset case supplies a choice function. Use $\ACwo$ to take these functions
+together and invert the given embedding at the recorded least coordinates.
+
+Finally, apply this result to all nonempty wellorderable subsets of the union of two
+families of wellorderable summands. On each summand repeatedly take the chosen point of
+its remainder until exhaustion, which occurs before the Hartogs ordinal of the union.
+This wellorders the summands simultaneously. By $\ACwo$ take bijections between all pairs
+of equipotent order types occurring in corresponding rows. The row bijections give the
+result, including the empty rows.
+\end{proof}

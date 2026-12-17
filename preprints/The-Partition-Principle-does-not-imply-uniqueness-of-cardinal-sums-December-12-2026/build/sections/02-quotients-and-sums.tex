@@ -1,0 +1,112 @@
+\section{Quotients and sums over a single set}\label{reduction}
+
+We first isolate the point at which the two comparison principles diverge. Work in $\ZF$
+and write $\ACwo$ for choice for families of nonempty sets indexed by an ordinal. The
+implication $\PP\Rightarrow\ACwo$ is due to Pincus \cite[proof of Proposition~3.17]{RS}.
+In our model we prove $\ACwo$ first. Under $\ACwo$ a wellordered union of wellorderable
+sets is wellorderable. Choose a wellordering of each set, concatenate these wellorders
+and retain only the first occurrence of each element.
+
+For a nonempty set $S$, the assertion $\SVC(S)$ of Blass \cite{Blass} says that every
+nonempty set is a surjective image of $\eta\times S$ for some ordinal $\eta$. We use a
+form of Ryan-Smith's reduction \cite[Propositions~3.17 and~3.20]{RS}, with the
+decomposition of the range from \cite[Lemma~7.1]{diagram}.
+
+\begin{lemma}\label{global}
+Assume $\ACwo$ and $\SVC(S)$. Then $\PP$ holds if and only if every quotient of every
+subset $D\subseteq S$ embeds into $D$.
+\end{lemma}
+
+\begin{proof}
+Necessity follows by applying $\PP$ to the quotient map. For sufficiency, let
+$f:Z\twoheadrightarrow Y$ have nonempty domain, and fix a surjection $u:\eta\times
+S\twoheadrightarrow Z$. For $i<\eta$ put
+\[
+   R_i=u[\{i\}\times S],\qquad
+   Y_i=f[R_i]\setminus\bigcup_{j<i}f[R_j],\qquad
+   Z_i=R_i\cap f^{-1}[Y_i].
+\]
+The $Y_i$ partition $Y$ and the $Z_i$ are pairwise disjoint. Fix $i$. The map
+$u(i,\cdot)$ exhibits $Z_i$ as an image of a subset of $S$. Applying the hypothesis to
+its kernel gives an embedding of $Z_i$ into $S$. Via that embedding, the kernel of $f\res
+Z_i$ is an equivalence relation on a subset of $S$. A second application gives an
+injection $Y_i\to Z_i$. By $\ACwo$ we may choose these injections for all $i$ and take
+their union. The empty domain requires only the empty map.
+\end{proof}
+
+Under $\ACwo$ the cardinal $w(Z)$ exists for every set $Z$. Indeed, the wellordered
+cardinals that inject into $Z$ are bounded by its Hartogs ordinal. Choose one injection
+for each such cardinal. The union of their ranges is a wellorderable subset of $Z$ whose
+cardinality dominates them all.
+
+\begin{proposition}\label{onesort}
+Assume $\ACwo$ and $\SVC(S)$. If every nonwellorderable surjective image of $S$ is
+equipotent to $S$, then $\FB$ holds.
+\end{proposition}
+
+\begin{proof}
+If $S$ is wellorderable, so is every set. Otherwise put $\lambda=w(S)$. This is infinite
+by countable choice. Every set $Z$, including the empty set, admits a presentation
+\begin{equation}\label{oneform}
+                 Z\simeq(\gamma\times S)\sqcup\delta
+\end{equation}
+for wellordered cardinals $\gamma,\delta$. To see this, present $Z$ as an image of
+$\eta\times S$ and assign each element to the least slice in which it occurs. Each
+nonempty piece is still an image of $S$, by redirecting unwanted values to one element of
+the piece. Apply the hypothesis to each piece and use $\ACwo$ to combine the resulting
+presentations.
+
+We claim that $\lambda\times S\simeq S$. Cover $S^2$ by a wellordered family of images
+$R_j$ of $S$. For each $s\in S$, some $R_j$ meets $\{s\}\times S$ in a nonwellorderable
+set. Hence for some $j$ the set $U$ of all $s$ for which this happens is
+nonwellorderable. Both assertions use closure under wellordered unions. As a nonempty
+subset of $S$, the set $U$ is an image of $S$. By the image hypothesis $U\simeq S$,
+so we can take $\lambda$ distinct elements of $U$. The corresponding intersections
+and $R_j$ itself are nonwellorderable images of $S$. By $\ACwo$ the disjoint
+intersections give $\lambda\times S\ssub R_j\simeq S$.
+
+Now let $Z=\coprod_{i\in S} X_i$ where each $X_i$ is nonempty and $w(X_i)=\tau$ is
+constant. We show that
+\begin{equation}\label{one-sum}
+                        Z\simeq\max\{\lambda,\tau\}\times S .
+\end{equation}
+The projection onto $S$ makes $Z$ nonwellorderable. Thus $\gamma>0$ in \eqref{oneform}. A
+wellorderable subset of $Z$ meets at most $\lambda$ rows in at most $\tau$ points each.
+Applying $\ACwo$ on these rows gives the upper bound $w(Z)\le\max\{\lambda,\tau\}$. A
+copy of $S$ in $Z$ and a single summand give the reverse inequality. In particular,
+$\gamma$ and $\delta$ are at most this maximum. If $\tau\le\lambda$, the claim follows
+from $\lambda\times S\simeq S$.
+
+If $\tau>\lambda$, the part corresponding to $\delta$ in \eqref{oneform} meets only a
+wellorderable set of rows. An entire remaining row embeds in $\gamma\times S$. Its
+wellorderable subset of size $\tau$ projects to at most $\lambda$ elements of $S$, whence
+$\tau\le\max\{\lambda,\gamma\}$. Thus $\gamma=\tau$, and one copy of the infinite
+cardinal $\tau$ absorbs $\delta$. This proves \eqref{one-sum}.
+
+Finally, discard empty summands on both sides of an instance of $\FB$. Partition the
+index set as in \eqref{oneform} and subdivide each piece by the common value of
+$w(X_i)=w(Y_i)$. There are wellorderably many resulting pieces. Each is wellorderable or
+equipotent to $S$, since every nonempty subset of $S$ is a surjective image of $S$. On
+the former use $\ACwo$, and on the latter use \eqref{one-sum}. A final application of
+$\ACwo$ combines the bijections of the corresponding subsums.
+\end{proof}
+
+\begin{corollary}\label{strict}
+If $\ZF$ is consistent, then so is $\ZF+\FB+\neg\AC$.
+\end{corollary}
+
+\begin{proof}
+Let $S$ be the set of labels in the one-sorted model of \cite{diagram}. Propositions~3.6,
+3.7 and~3.8 there give $\SVC(S)$, $\ACwo$ and the nonwellorderability of $S$,
+respectively. By \cite[Theorem~6.3]{diagram}, every nonwellorderable surjective image
+of $S$ is equipotent to $S$. Thus Proposition~\ref{onesort} gives $\FB$ in this model.
+The consistency interpretation of \cite[Section~8]{diagram} gives the corollary.
+\end{proof}
+
+Appendix~\ref{formal} describes a separate construction of a model of
+$\ZF+\FB+\neg\AC$ in Lean, formalized as \texttt{ChoiceProofs.strict}.
+
+For the other separation we will use Lemma~\ref{global} with $S=B$. The quotient of $B$
+by having the same parent will be a nonwellorderable image $H$ of $B$ with
+$B\npreceq\eta\times H$ for every ordinal $\eta$. The rest of the construction is
+independent of the consistency conclusion of \cite{diagram}.

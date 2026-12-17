@@ -1,0 +1,250 @@
+\section{Cardinal sums in the symmetric model}\label{spectrum}
+
+Work in $W$. Each set embeds in an ordinal multiple of $B$, and we have classified the
+subsets of $B$. To compare two arbitrary sets we need to count how many copies of each of
+the three possible types they contain. Recall that for $A\ne\varnothing$ we put
+\[
+ w_A(Z)=\max\{\theta:\theta\text{ is a wellordered cardinal and }
+                               \theta\times A\ssub Z\}
+\]
+when the maximum exists, and $w(Z)=w_1(Z)$.
+
+\begin{proposition}\label{triple}
+For $A=1,H,B$ the maxima always exist. Every set $Z$ satisfies
+\begin{equation}\label{normalform}
+ Z\simeq w(Z)\ \sqcup\ (w_H(Z)\times H)\ \sqcup\ (w_B(Z)\times B).
+\end{equation}
+In particular, comparison by injection is exactly coordinatewise comparison of the three
+displayed cardinals. Up to mutual injection into ordinal multiples there are precisely
+three nonempty types, represented by $1,H,B$.
+\end{proposition}
+
+\begin{proof}
+First $w(H)=w(B)=\mu$. Full diagrams give the lower bounds. For the upper bounds, take a
+name for an injection from an ordinal into either set and a supporting placement covering
+the initial Cohen condition. Any value outside this placement can be decided and moved by
+the fresh-copy argument of Proposition~\ref{gap}, giving a contradiction. Thus the range
+lies in a wellorderable set of size $\mu$. This uses the preservation of $\mu$ in
+Section~\ref{forcing}.
+
+By Lemma~\ref{seed} and $\PP$, every $Z$ embeds in an ordinal times $B$. Classify each
+ordinal slice by Proposition~\ref{localpp}. Use $\ACwo$ to choose bijections for the two
+nonwellorderable types and wellorderings for the wellorderable slices. Combining the
+slices gives
+\[
+             Z\simeq a\ \sqcup\ (b\times H)\ \sqcup\ (c\times B)
+\]
+for wellordered cardinals $a,b,c$. The choice of wellorderings here is over a set of
+slices, and the sum of the chosen wellorders is a wellorder.
+
+Set $m(0)=0$ and $m(\xi)=\max(\mu,\xi)$ for $\xi>0$. We claim
+\[
+ \begin{aligned}
+ w_B(Z)&=m(c),\\
+ w_H(Z)&=\max\{m(b),m(c)\},\\
+ w(Z)&=\max\{a,m(b),m(c)\}.
+ \end{aligned}
+\]
+For the last line, project wellorderable subsets onto the factors of each product and use
+the arithmetic of wellordered cardinals. When $b=c=0$ the only contribution is $a$. For
+the lower bounds in the first two lines, $H\ssub B$ and each of $H,B$ absorbs $\mu$
+copies of itself since it absorbs its square. For the upper bound on $w_B$, every $B$-row
+of an injection $\theta\times B\to Z$ must meet the last summand. Otherwise $B$ embeds in
+an ordinal multiple of $H$, contrary to Proposition~\ref{gap}. Choosing one point per row
+by $\ACwo$ bounds $\theta$ by the width of that summand. The analogous argument for $H$
+uses the last two summands together since $H$ is nonwellorderable.
+
+These computations give \eqref{normalform}. Indeed each displayed term embeds into $Z$,
+and if $Z$ is nonwellorderable it absorbs three copies of itself by the preceding
+presentation and square absorption of the two types. Finite wellorderable summands are
+absorbed by any one infinite row. For wellorderable $Z$ the last two terms vanish.
+Monotonicity now gives the comparison assertion. The three representatives are distinct
+even up to ordinal multiples by Proposition~\ref{gap}.
+\end{proof}
+
+\begin{theorem}\label{pairtest}
+Two sets $X,Y$ in $W$ can occur, up to bijection, as totals of families with equipotent
+corresponding rows if and only if
+\[
+                  w(X)=w(Y) \qquad\text{and}\qquad w_H(X)=w_H(Y).
+\]
+Thus $w_B$ is exactly the coordinate that can change.
+\end{theorem}
+
+\begin{proof}
+Suppose paired families are given. Remove the empty rows and write $I$ for the common
+remaining index. A wellorderable subset of either total meets only a wellorderable set of
+rows. Use $\ACwo$ on these rows to move the subset to the other total. This gives
+equality of $w$. If either total is wellorderable, so is $I$, and $\ACwo$ gives equality
+of the totals. Assume both totals are nonwellorderable.
+
+Write $\lambda=w_H(Y)\ge\mu$. Since $I\ssub Y$ by $\PP$, the normal form of $I$ splits it
+into a wellorderable part $I_0$ and a part $I_1$ of width at most $\lambda$. Indeed
+$w_B(I)\le w_H(I)\le\lambda$. Put
+\[
+                       J=\{i\in I_1:w(Y_i)>\lambda\}.
+\]
+We claim $J$ is wellorderable. Fix a single embedding of $Y$ into an ordinal times $B$.
+In each $Y_i$ for $i\in J$ more than $\lambda$ different ordinal coordinates occur.
+Otherwise $Y_i\ssub\lambda\times B$, which has width $\lambda$. Rank these occupied
+coordinates in increasing order within the row. Sending a point to its row and its rank,
+on points with rank below $\lambda^+$, gives one surjection of a subset of $Y$ onto
+$J\times\lambda^+$. If $J$ were nonwellorderable it would contain a copy of $H$ by
+\eqref{normalform}. Then $\PP$ would give $\lambda^+\times H\ssub Y$, a contradiction.
+
+On $I_0\cup J$ the subtotals are equipotent by $\ACwo$. The remaining subtotal of $X$ has
+width at most $\lambda$. Indeed a wellorderable subset there meets at most $\lambda$
+rows, each in at most $\lambda$ points by the row bijections. Wellordered choice supplies
+the requisite simultaneous bounds on those intersections. The formulas of
+Proposition~\ref{triple} show that $w_H$ of a binary disjoint union is the maximum of its
+two values. Thus $w_H(X)\le\lambda$, and symmetry gives equality.
+
+Conversely, let the common first two coordinates be $a,b$. If the third coordinates are
+equal, use one row. Otherwise interchange $X,Y$ if needed to write $c=w_B(X)<w_B(Y)=d$.
+Then $\mu\le d\le b$. Take $d$ copies of the comparison between the constant family with
+value $H$ on $H$ and the fibres of $\del$ from Proposition~\ref{localpp}. Add the same
+extra row
+\[
+                  a\ \sqcup\ (b\times H)\ \sqcup\ (c\times B)
+\]
+on both sides. On the first side $b$ copies of $H$ absorb $d$ more by $H^2\simeq H$. On
+the other side the $d$ copies of $B$ absorb the $c$ copies. Equation~\eqref{normalform}
+gives precisely $X$ and $Y$ up to bijection.
+\end{proof}
+
+\begin{corollary}\label{chains}
+In $W$, for every ordinal $\alpha$ there are an index set $I$ and sets
+$X_{\xi,i}\simeq H$ for $\xi<\alpha$ and $i\in I$ such that the sums
+$\coprod_{i\in I}X_{\xi,i}$ form a strictly increasing chain under injection as $\xi$
+ranges over $\alpha$.
+\end{corollary}
+
+\begin{proof}
+Fix a wellordered cardinal $\theta\ge\mu$ and put $I=\theta\times H$. If $Z$ is the sum
+of an $I$-indexed family of sets equipotent to $H$, compare it with the constant family
+of value $H$. Since $I\times H\simeq\theta\times H$, Theorem~\ref{pairtest} gives
+$w(Z)=w_H(Z)=\theta$. By Proposition~\ref{triple}, the remaining coordinate
+$\rho=w_B(Z)$ satisfies $\rho=0$ or $\mu\le\rho\le\theta$.
+
+Every such wellordered cardinal $\rho$ occurs. At $(\beta,y)\in I$ take
+$\del^{-1}\{y\}$ if $\beta<\rho$ and $H$ otherwise. Each term is equipotent to $H$ by
+Proposition~\ref{localpp}. Summing over $y$ gives $B$ in the first case and $H^2\simeq H$
+in the second. Thus the total $Z_\rho$ satisfies
+\[
+             Z_\rho\simeq(\rho\times B)\sqcup((\theta\setminus\rho)\times H).
+\]
+Proposition~\ref{triple} gives $w_B(Z_\rho)=\rho$. Thus the three coordinates of
+$Z_\rho$ are $(\theta,\theta,\rho)$.
+
+Define $(\rho_\xi)_{\xi\le\alpha}$ by $\rho_0=\mu$ and $\rho_{\xi+1}=\rho_\xi^+$,
+taking suprema at limit stages. Set $\theta=\rho_\alpha$. By coordinatewise comparison
+the sums $Z_{\rho_\xi}$ for $\xi<\alpha$ form the required strictly increasing chain.
+\end{proof}
+
+Theorem~\ref{pairtest} allows the index set and the summand cardinalities to vary.
+We now fix both. By Proposition~\ref{triple} we may prescribe the cardinality at each
+$i\in I$ by its triple. Let $T$ be the set of triples that occur and $I_t$ the set of
+indices assigned $t$. For $t=(a,b,c)\in T$ use the representative
+\[
+                    A_t=a\sqcup(b\times H)\sqcup(c\times B).
+\]
+Since $t$ occurs as the triple of some set, \eqref{normalform} makes $A_t$ equipotent
+to that set. In particular $w_H(A_t)=b$ even when copies of $H$ also occur in the
+last summand.
+
+Put
+\[
+    C=\coprod_{t\in T}(I_t\times A_t),\qquad
+    M=\coprod_{t\in T}\bigl(w_H(I_t)\times w_H(A_t)\bigr),\qquad
+    \tau=|M|.
+\]
+Thus $C$ is the sum obtained by taking $A_t$ at every index in $I_t$. The set $M$
+is wellorderable since $T$ is wellordered lexicographically.
+
+\begin{theorem}[Sums with prescribed cardinalities]\label{prescribed}
+In $W$, the sums of families $(X_i)_{i\in I}$ with $X_i\simeq A_t$ for $i\in I_t$
+form, up to bijection, the entire interval from $C$ to $C\sqcup(\tau\times B)$ under
+injection. In increasing order these are $C$ followed by the sets
+\[
+            C\sqcup(\rho\times B)
+            \qquad\bigl(\mu\le\rho\le\tau,\quad w_B(C)<\rho\bigr)
+\]
+as $\rho$ ranges over wellordered cardinals. In particular the sum is unique if and
+only if $\tau\le w_B(C)$.
+\end{theorem}
+
+\begin{proof}
+Use \eqref{normalform} and $\ACwo$ over $T$ to partition each $I_t$ into $w(I_t)$
+singletons, $w_H(I_t)$ copies of $H$ and $w_B(I_t)$ copies of $B$. The blocks thus
+obtained form a wellorderable family. Each element of $M$ specifies a block of type $H$
+and one of the $b$ copies of $H$ in the middle summand of $A_t$ on that block. In
+particular $\tau\times H\ssub C$.
+
+\prose{Bounds on a block}
+Fix a block, identify it with $K\in\{1,H,B\}$, and write $A=A_t$. Let $Y$ be the sum
+on this block, identifying its rows with their tagged copies in $Y$. If $K=1$ or $A$
+is wellorderable, then $Y\simeq K\times A$, using Proposition~\ref{rowwise} in the
+second case. Otherwise put
+\[
+              d=w(A),\qquad e=w_H(A),\qquad f=w_B(A),\qquad s=w_B(Y).
+\]
+We have $d\ge e\ge\mu$ and $e\ge f$. By Theorem~\ref{pairtest}, $Y$ and $K\times A$
+have the same first two coordinates.
+
+Suppose $K=B$. Then $B\times A\simeq d\times B$ by \eqref{normalform} and
+$B^2\simeq B$, so $s\le w(Y)=d$. If $s<d$, the part of $Y$ corresponding to
+$s\times B$ in \eqref{normalform} has width $s<d$ and cannot contain a whole row.
+Its complement therefore projects onto $B$. By $\PP$, $B$ embeds into this complement
+and hence into an ordinal multiple of $H$, contrary to Proposition~\ref{gap}.
+Thus $s=d$ and $Y\simeq B\times A$.
+
+Suppose $K=H$. We have
+\[
+                   H\times A\simeq(d\times H)\sqcup(f\times B)
+\]
+since $H^2\simeq H$ and $H\times B\simeq B$. One row gives $s\ge f$. To prove
+$s\le e$, take disjoint copies $D_\xi$ of $B$ in $Y$ for $\xi<s$. Each $D_\xi$ meets
+some row in a nonwellorderable set. Otherwise all its row intersections would be
+wellorderable of cardinality at most $w(B)=\mu$. Comparing them with their respective
+initial ordinals by Proposition~\ref{rowwise} would give
+$B\simeq D_\xi\ssub H\times\mu\simeq H$, a contradiction.
+
+Every nonwellorderable set contains a copy of $H$ by \eqref{normalform}. Thus by
+$\ACwo$ we may choose for each $\xi<s$ a row $y_\xi\in H$ and an injection of $H$
+into $D_\xi\cap X_{y_\xi}$. The range of $\xi\mapsto y_\xi$ is wellorderable and
+has size at most $\mu$. For each $y$ in this range the chosen copies in $X_y$ are
+disjoint, so at most $w_H(X_y)=e$ indices map to $y$. Using $\ACwo$ over the range
+gives $s\le\mu\cdot e=e$. Hence Proposition~\ref{triple} gives
+\[
+           H\times A\ssub Y\ssub (H\times A)\sqcup(e\times B).
+\]
+
+\prose{Combining the bounds}
+By $\ACwo$ the block comparisons give, for the whole sum $Z$,
+\[
+                         C\ssub Z\ssub C\sqcup(\tau\times B).
+\]
+Since $\tau\times H\ssub C$, the endpoints agree in their first two coordinates.
+Also $\tau=0$ or $\tau\ge\mu$, so the third coordinate of the upper endpoint is
+$\max\{w_B(C),\tau\}$. Thus only $w_B(Z)$ varies in the interval. If it equals
+$w_B(C)$ then $Z\simeq C$. Otherwise $\rho=w_B(Z)$ satisfies $\mu\le\rho\le\tau$
+and $Z\simeq C\sqcup(\rho\times B)$.
+
+\prose{Realizing the sums}
+Fix $S\subseteq M$ of cardinality $\rho\le\tau$. Start with $A_t$ at every index of
+$I_t$. On the copy of $H$ numbered $\beta<w_H(I_t)$ put
+\[
+        S_{t,\beta}=\{\gamma<w_H(A_t):(t,\beta,\gamma)\in S\}.
+\]
+At $y\in H$ in that block use the row
+\[
+                     A_t\sqcup\bigl(S_{t,\beta}\times\del^{-1}\{y\}\bigr).
+\]
+If $S_{t,\beta}$ is nonempty, then $b=w_H(A_t)\ge\mu$ and $S_{t,\beta}\subseteq b$.
+Since $\del^{-1}\{y\}\simeq H$ by Proposition~\ref{localpp}, the summand $b\times H$
+absorbs the added set. This comparison is made one row at a time. In the
+sum, forgetting $y$ identifies the added terms with $S\times B$, since each child
+determines its parent. Thus the sum is equipotent to $C\sqcup(\rho\times B)$.
+For each $\rho$ in the statement the third coordinate of this sum is exactly $\rho$.
+The endpoints coincide up to bijection precisely when $\tau\le w_B(C)$.
+\end{proof}

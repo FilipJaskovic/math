@@ -1,0 +1,121 @@
+\documentclass[11pt,reqno,a4paper]{amsart}
+
+\usepackage{amssymb,amscd,booktabs,enumitem,microtype,needspace}
+\usepackage{xcolor}
+\definecolor{linkblue}{RGB}{8,166,241}
+\usepackage[colorlinks,allcolors=linkblue,bookmarksnumbered,unicode]{hyperref}
+
+\setlength{\textwidth}{407pt}
+\setlength{\textheight}{646pt}
+\calclayout
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\setlist{leftmargin=*,topsep=4pt,itemsep=3pt,parsep=0pt}
+
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ZF}{\mathsf{ZF}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\PP}{\mathsf{PP}}
+\newcommand{\FB}{\mathsf{FB}}
+\newcommand{\AC}{\mathsf{AC}}
+\newcommand{\ACwo}{\mathsf{AC}_{\mathrm{WO}}}
+\newcommand{\SVC}{\mathsf{SVC}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\Ord}{\mathrm{Ord}}
+\DeclareMathOperator{\Con}{Con}
+\DeclareMathOperator{\Fix}{Fix}
+\DeclareMathOperator{\dom}{dom}
+\DeclareMathOperator{\cod}{cod}
+\DeclareMathOperator{\ran}{ran}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\wt}{len}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\D}{\mathbb D}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\forces}{\Vdash}
+\newcommand{\ssub}{\preceq}
+\newcommand{\del}{\partial}
+\newcommand{\res}{\mathbin{\upharpoonright}}
+\newcommand{\divi}{\mathbin{\backslash}}
+\newcommand{\dw}{\mathord{\downarrow}}
+\newcommand{\prose}[1]{\par\needspace{3\baselineskip}\smallskip\noindent\textit{#1.}\enspace\ignorespaces}
+
+\title[The Partition Principle and cardinal sums]
+  {The Partition Principle does not imply\\ uniqueness of cardinal sums}
+\author{Filip Jaškovič}
+\date{12 December 2026}
+\subjclass[2020]{Primary 03E25, 03E35. Secondary 03E10, 03E40}
+\keywords{Partition Principle, cardinal sums, symmetric extensions}
+\thanks{\textit{Lean formalization and further information.}\enspace
+  \href{https://github.com/FilipJaskovic/math}{\texttt{github.com/FilipJaskovic/math}}}
+\hypersetup{
+  pdftitle={The Partition Principle does not imply uniqueness of cardinal sums},
+  pdfauthor={Filip Jaškovič},
+  pdfsubject={Set theory without the axiom of choice},
+  pdfkeywords={Partition Principle, cardinal sums, symmetric extensions, weak forms of choice}
+}
+
+\begin{document}
+\begin{abstract}
+We construct a symmetric model of $\ZF$ in which every surjection admits an injection
+in the reverse direction, yet uniqueness of cardinal sums fails. For some
+$H\subseteq\Pow(\omega_1)$ with $H^\omega\simeq H$, the set $\Pow(\omega_1)$ has a
+partition indexed by $H$ into sets equipotent to $H$, yet admits no injection into
+$\eta\times H$ for any ordinal $\eta$.
+In this model we characterize the pairs of sums that arise from families with
+equipotent corresponding terms. For any fixed assignment of summand cardinalities we
+compute the endpoints of the wellordered interval of possible sums under injection.
+For every ordinal $\alpha$ there is an index set $I$ for which the sums of $I$-indexed
+families of sets equipotent to $H$ include a strictly increasing chain of length $\alpha$.
+We also show that OpenAI's one-sorted model of the Partition Principle without choice
+satisfies uniqueness of cardinal sums. Thus, relative to the consistency of $\ZF$,
+uniqueness of cardinal sums lies strictly between the axiom of choice and the Partition
+Principle.
+\end{abstract}
+\maketitle
+\vspace{-\baselineskip}
+
+\input{sections/01-introduction.tex}
+\input{sections/02-quotients-and-sums.tex}
+\input{sections/03-two-sorted-diagrams.tex}
+\input{sections/04-forcing.tex}
+\input{sections/05-local-quotient-classes.tex}
+\input{sections/06-symmetric-graphs.tex}
+\input{sections/07-reversing-surjections.tex}
+\input{sections/08-horizontal-construction.tex}
+\input{sections/09-lifting-the-merger.tex}
+\input{sections/10-lifting-the-probe.tex}
+\input{sections/11-intersections.tex}
+\input{sections/12-preservation.tex}
+\input{sections/13-completion.tex}
+\input{sections/14-wellorderable-sets.tex}
+\input{sections/15-cardinal-sums.tex}
+\input{sections/16-label-sets.tex}
+\input{sections/17-relative-consistency.tex}
+
+\appendix
+\input{sections/a-formal-countermodel.tex}%
+
+\section*{Acknowledgment}
+OpenAI Codex was used to develop most of the mathematical arguments, formalize the proofs
+in Lean and prepare the manuscript.
+
+% Keep the bracketed labels from amsart.
+{\bibliographystyle{amsplain}}
+\bibliography{references}
+
+\end{document}

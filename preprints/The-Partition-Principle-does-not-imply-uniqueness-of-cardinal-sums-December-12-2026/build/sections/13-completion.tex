@@ -1,0 +1,159 @@
+\section{Completion of the diagram construction}\label{schedule}
+
+\subsection{Realizing all prescriptions}
+
+Use stages $\xi\le\mu$, beginning with the powers of $e$. At every $\xi<\mu$, give
+distinct codes below $\mu$ to the following requests from that stage.
+\begin{enumerate}
+\item All finite tables of proposed overlaps, including the objects and the two starts of
+each proposed overlap. A table is a list of parameters, before any validity test.
+\item The probe parameters and nondecreasing countable paths below $\alpha$ starting at
+the identity. Include an open insertion for each path, and a closed one if some path
+entry has active root $h$. The extra full copies over $E$ use the open insertion on the
+identity path.
+\end{enumerate}
+Fix an injection $s:\mu^3\to\mu$ with $s(\xi,c,i)\ge\xi$. To get one, start with any
+injection of $\mu^4$ into $\mu$. For each triple take the least fourth argument giving a
+value at least $\xi$. Such an argument exists because $\mu$ is an initial ordinal.
+
+At time $\gamma=s(\xi,c,i)$ use the request with code $c$ at stage $\xi$, transported to
+stage $\gamma$. For a valid table perform the merger. For a probe insert one copy. This
+gives stage $\gamma+1$. The parameter $i$ supplies $\mu$ separate insertions for each
+request. When no request is due or the table fails the validity test at $\gamma$, insert
+another full copy over $E$ with $\beta=E$. All equations and comparisons in a probe
+request persist. The open construction uses only the path hypotheses, even if the path
+happens to reach $h$.
+
+The following one-way validity check suffices. If an overlap table is valid in the final
+system, it was valid when tested. Indeed the relations on the earlier positions are the
+restrictions of the final relations. For example, suppose old positions $p,q$ are related
+at the end by $p=lu$ and $q=ru$ with the specified old starts $l,r$. The comparison $l\le
+p$ is reflected to the old stage, where it gives a right factor. Cancellation identifies
+that factor with $u$. The converse is immediate from preservation of products. The same
+argument works for horizontal positions. Restricting the two equivalence relations
+preserves transitivity and the absence of identifications inside each copy. A table
+realized at any stage stays realized, since the two joins with their prescribed
+quotients, or the absence of a common multiple, persist.
+
+At a limit take unions, identifying each stage with its image. Any finite tuple of
+elements is present at one stage, so the equations and the existence of right factors can
+be checked there. If two old elements have a common multiple in the union, they have one
+at a stage, and hence already at the earlier stage. Their old join divides every such
+multiple. For a probe already inserted, membership of any particular later divisor in the
+downward closure of its path can be tested as soon as the divisor is present. Thus the
+comparison tests also persist at limits.
+
+At every stage the total size is at most $\mu$. Indeed, individual operations take
+quotients of sets of old data and form finite words. At a limit the union involves at
+most $\mu$ stages. Thus the required coding is possible since $\mu^{\aleph_0}=\mu$. These
+choices take place over sets. For instance, present each stage on subsets of two fixed
+copies of $\mu$ and retain the transition maps. Wellorder the possible presentations,
+maps, weights and code assignments in advance. Taking direct limits of these
+presentations gives the same construction as identifying earlier stages with their
+images.
+
+For the reverse bound take the extra copies over $E$ with $\beta=E$. Their horizontal
+positions $m$ satisfy $me=e$ and lie outside $eT$, since $m=ex$ would imply $xe=1$.
+Distinct copies have horizontal join $e$, so their horizontal positions are distinct.
+This supplies $\mu$ omitted positions, as required.
+
+Property~\ref{h1} follows from the final margins. By Lemma~\ref{cofinal} any final ideal
+has a cofinal sequence beginning with the identity. The sequence and its parameters occur
+together at some stage below $\mu$ since $\mu$ has uncountable cofinality in the choice
+ground. Its downward closure there uses the same horizontal test. The copies produced for
+that path meet the full final requirement by Section~\ref{persistence}. Every final
+finite merger is likewise handled. It remains to prove~\ref{h2} for the horizontal monoid
+of this schedule.
+
+\subsection{Cancelling into a submonoid}\label{suffixes}
+
+To prove~\ref{h2} we must control the horizontal coordinates of the symmetries of a
+chain. The idea is to retain just the countably many generators needed to express the
+chain and its quotients. To justify cancellation in this smaller monoid we keep the
+original order of the operations. For submonoids $C\subseteq D$ of the current monoid,
+consider the condition
+\begin{equation}\label{suffix}
+             x\in D,\quad xy\in C\quad\Longrightarrow\quad y\in C .
+\end{equation}
+Here $y$ ranges over the ambient monoid. It suffices to test $x$ on any generating set
+for $D$, cancelling one generator at a time.
+
+Immediately after either operation, \eqref{suffix} holds for the old monoid inside the
+whole new monoid. For a merger use the number of new letters. For a probe use
+\eqref{oldgate}. Also, a pair satisfying \eqref{suffix} continues to do so in any
+conservative extension since the right quotient of the old elements $x$ and $xy$ is
+unchanged.
+
+\begin{lemma}\label{enlarge}
+Suppose \eqref{suffix} holds and the following parameters belong to $C$. For a merger
+take the starts of the prescribed overlaps. For a probe take $b,e$ and all $d_i,c_i$ in
+\eqref{presentation}. Adjoin the new generators to both $C$ and $D$ inside the actual
+extension. The enlarged pair $C'\subseteq D'$ satisfies \eqref{suffix}.
+\end{lemma}
+
+\begin{proof}
+For a merger, a word in \eqref{layerform} belongs to $C'$ exactly when its initial
+coefficient lies in $C$ and each entry in $K$ has the form $l_i a$ with $a\in C$. The
+criterion is closed under products and these expressions are products of the indicated
+generators. To see independence of the representative, suppose $l_i a=l_j b$ with $a\in
+C$. For distinct copies $a=a_{ij}v$ and $b=a_{ji}v$. By \eqref{suffix}, $v\in C$, hence
+$b\in C$. Cancelling an old $x\in D$ tests the initial coefficient by \eqref{suffix}.
+Cancelling $l_i$ tests the first $K$-entry using the representative in copy $i$. Both
+tests leave a word of the required kind.
+
+For a probe call a letter selected if it has some representative $[a,i]$ with $a\in C$.
+For $x\in D$ we have
+\[
+                     xs\text{ selected}\quad\Longrightarrow\quad
+                     s\text{ selected}.
+\]
+Indeed if $s=[a,i]$ and $xs=[u,j]$ with $u\in C$, pass to a common level $k$. Then $xa
+d_{ik}=u d_{jk}$, with $d_{ik}=n_i\divi n_k$ a product of transition factors. Hence $a
+d_{ik}\in C$ by \eqref{suffix}. It represents $s$ at level $k$. Left multiplication by
+$x\in C$ clearly preserves selection as well.
+
+Test an irreducible word by requiring all its letters selected and its terminal
+coefficient in $C$. By the preceding paragraph, the test passes from $xY$ to $Y$ for
+$x\in D$, and in both directions for $x\in C$. This includes a word with no new letters.
+The test also passes in both directions between $Y$ and $u_iY$. If $b\not\le Y$ we merely
+prepend the selected letter $[1,i]$. Otherwise write $Y=bZ$. Then $u_iY=c_i e Z$, and
+both tests reduce to the test for $Z$ because $b,c_i e\in C$. It follows by
+multiplication on the left that every word in $C'$ passes. Conversely every word passing
+the test belongs to $C'$ by using the selected representatives. Thus the cancellation
+tests cover all generators of $D'$.
+\end{proof}
+
+\subsection{A countable set for every alignment}
+
+Index the operations by $\gamma<\mu$. For each operation record finite words for its
+parameters in Lemma~\ref{enlarge} in terms of the initial generator $e$ and generators of
+strictly earlier operations. Such words exist by the normal forms and by taking unions at
+limits.
+
+Given $(n_i)$ as in~\ref{h2}, choose words for the $n_i$ and for all $n_l\divi n_k$ with
+$l\le k$. Take the countable set of operations used in these words and close it under the
+indices of the recorded parameter words. Iterating this rule through $\omega$ stages
+still gives a countable set $J$. For $\beta\le\mu$, let $C_\beta$ be the submonoid of $T$
+generated by $e$ and the generators of operations with index in $J\cup\beta$. Thus $C_0$
+is countable, $C_\mu=T$, and at a limit we have a union since every word is finite.
+
+For each $\beta<\mu$, the pair $C_\beta\subseteq C_{\beta+1}$ satisfies \eqref{suffix}.
+To see this, build the two submonoids using only the indicated generators available so
+far at each stage. Just after operation $\beta$, the larger is the whole current monoid.
+The smaller is either the whole monoid or the preceding one, so \eqref{suffix} holds. At
+a later operation outside $J$ leave both unchanged and use conservativity. At a later
+operation in $J$ enlarge both by its generators. Its parameters are in the smaller
+submonoid by the closure of $J$, so Lemma~\ref{enlarge} applies. At a limit the witnesses
+to both memberships in \eqref{suffix} occur together at one earlier stage. This proves
+the assertion.
+
+Set $T_0=C_0$ in~\ref{h2}. In the given $\mathcal A$ pick $(l,x)$ minimizing the least
+$\alpha$ with $x\in C_\alpha$. If $\alpha>0$ it equals $\beta+1$. Take $N$ with $x\le
+n_N$, then take $k\ge l$ as in the replacement condition. Write $d=n_l\divi n_k$. We have
+\[
+                n_N=xv,\qquad xd=n_N w,\qquad d=vw .
+\]
+Both $n_N$ and $d$ are in $C_0$. Twice applying \eqref{suffix} to $C_\beta\subseteq
+C_{\beta+1}$ gives first $v\in C_\beta$ and then $w\in C_\beta$. Consequently $xd=n_Nw\in
+C_\beta$, contradicting minimality since $(k,xd)\in\mathcal A$. This proves~\ref{h2} and
+completes the proof of Theorem~\ref{exists}.

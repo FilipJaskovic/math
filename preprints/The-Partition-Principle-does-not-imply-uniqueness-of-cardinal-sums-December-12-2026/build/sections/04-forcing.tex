@@ -1,0 +1,314 @@
+\section{Forcing with labelled diagrams}\label{forcing}
+
+Assume Theorem~\ref{exists} and work over a ground $V$ satisfying $\ZFC$. The first of
+the two forcings adds distinct subsets of $\omega_1$ as labels. The second arranges the
+labels in diagrams. Fixing the first generic will allow us to decide, on a given diagram,
+every assertion whose name parameters are supported there. All diagrams and permutations
+used as conditions or symmetries belong to $V$.
+
+\subsection{The product forcing}
+
+Take disjoint ground sets $I_H,I_B$ of cardinal $\mu^+$ and write $I=I_H\sqcup I_B$. Put
+$\kappa=\omega_1^V$. The first forcing $\R$ consists of countable partial maps
+$I\times\kappa\to 2$ ordered by extension. Write $\operatorname{supp}(d)$ for the
+projection of the domain of $d$ to $I$, and $d\res J$ for its restriction to
+$J\times\kappa$.
+
+The forcing $\R$ is countably closed, by taking unions. In particular it adds no
+countable sequences of ground elements.
+
+It also satisfies the $\mu$-chain condition. Let $A$ be an antichain. For $\xi<\omega_1$
+let $J_\xi$ be the union of all supports retained at earlier stages, starting with
+$J_0=\varnothing$. At stage $\xi$ retain the support of one member of $A$ for each
+distinct restriction $d\res J_\xi$ realized by $d\in A$. Each $J_\xi$ and
+$J=\bigcup_{\xi<\omega_1}J_\xi$ have size at most $\mathfrak c=2^{\aleph_0}$. Indeed, for
+a set of size at most $\mathfrak c$ there are at most $\mathfrak c^{\aleph_0}=\mathfrak
+c$ restrictions, each using only countably many coordinates. For $d\in A$, choose $\xi$
+large enough that $\operatorname{supp}(d)\cap J\subseteq J_\xi$. The representative
+chosen at that stage for $d\res J_\xi$ has support in $J$ and agrees with $d$ wherever
+both are defined. Hence it is $d$ itself. This proves $|A|\le\mathfrak c$.
+
+It follows that $\R$ preserves every ground cardinal $\lambda\ge\mu$. Indeed, let
+$\xi<\lambda$ and suppose a condition forces $\dot f:\xi\to\lambda$. At each input,
+conditions deciding distinct values are incompatible. The union of the sets of possible
+values therefore has ground cardinality at most $|\xi|\cdot\mathfrak c<\lambda$.
+Thus $\dot f$ cannot be onto. This argument applies also when $\lambda$ or $|\xi|$
+is singular.
+
+A \emph{placement} $r$ of type $D_a$ consists of injections into $I_H$ and $I_B$ of the
+two sets of positions, with $a$ included in the data. Let $J_r$ be the union of their
+ranges. For $f:D_b\to D_a$, restriction along $f$ gives a placement $r[f]$ of type $D_b$.
+In the second forcing $\D$ we set $r\le p$ if $p=r[f]$ for some $f$. The arrow is
+uniquely recovered from the index assigned to the identity of $D_b$, since that position
+maps to $f$. Consequently this defines a partial order. We use only \emph{ground}
+placements, including in the extension by $\R$.
+
+A placement of $D_1$ is called \emph{full}. Each placement of $D_a$ extends to a full one
+along $v_{1,a}$ by filling unused indices injectively. For a full $p$ and any ground
+$J\subseteq I$ of size at most $\mu$, one can take a full $r$ with $r[E]=p$ and
+$J\subseteq J_r$. There are $\mu$ unused positions of each sort along $E$. Thus full
+placements covering given supports are dense.
+
+\begin{lemma}[Amalgamation of placements]\label{amalg}
+A finite family of placements has a common extension whenever each pair has disjoint
+ranges or intersects exactly in a common subplacement. A prescribed bijection between
+sets of indices of size at most $\mu$ that respects the sorts extends to a ground
+permutation preserving the sorts.
+\end{lemma}
+
+\begin{proof}
+Equality of indices gives a valid prescription. Realize it in $D_1$, put the given
+indices on the images, and fill the remainder injectively. For the second assertion the
+unused domain and range in each sort both have size $\mu^+$. This also permits placing
+all unspecified indices of finitely many diagrams and Cohen conditions outside any
+prescribed ground set of size at most $\mu$.
+\end{proof}
+
+\subsection{The symmetric model}
+
+Let $\Q=\R\times\D$, adjoining a maximum if necessary. The ground group
+$\Gamma=\operatorname{Sym}(I_H)\times\operatorname{Sym}(I_B)$ acts on both factors by
+permuting the indices. For $J\subseteq I$, let $\Fix(J)$ be its pointwise stabilizer. A
+set $J$ of size at most $\mu$ supports a name if $\Fix(J)$ fixes the name. These
+subgroups generate a normal filter, since $\Fix(J)\cap\Fix(K)=\Fix(J\cup K)$ and
+$\pi\Fix(J)\pi^{-1}=\Fix(\pi J)$. A name is hereditarily symmetric if it has a support
+and every name occurring in it is hereditarily symmetric. Denote the class of these names
+by $\HS$.
+
+Let $W$ consist of the interpretations of names in $\HS$. By the symmetric model theorem
+\cite[Lemma~15.51]{Jech}, $W$ satisfies $\ZF$ and is an inner model of the product
+extension containing $V$. We use generic notation for the forcing interpretation of each
+fixed formula, as in Section~\ref{interpretation}.
+
+Write $(F,G)$ for a product generic. The binary row at $i\in I$ gives a label
+$A_i\subseteq\kappa$. The labels are pairwise distinct by density, since an unused bit
+can separate any two rows. Their names have singleton supports and $\pi\dot A_i=\dot
+A_{\pi i}$. Let $H,B$ be the sets of labels of their respective sorts, and $H(r),B(r)$
+the labels with indices in $J_r$. Here $B$ denotes the set of child labels. We transfer
+the results to the full power set in Theorem~\ref{classification} by the bijection of
+Corollary~\ref{fullpower}.
+
+Both local sets admit wellorderings in $W$, using a ground listing of indices and
+support $J_r$. Write $r_H,r_B$ for the two injections of a placement $r$. For each
+$r\in G$ of type $D_a$ and each $g$ with $\cod(g)=D_a$, put
+\[
+               \del(A_{r_B(g)})=A_{r_H(z_g)} .
+\]
+Entering these pairs at the respective conditions $r$ gives an invariant name for the
+graph of $\del:B\to H$. The map is a total function because every index is covered
+densely and extensions preserve parents. It is onto since in a full diagram the child
+$v_{1,x}$ lies over $x$.
+
+\subsection{Local decision and intersection of supports}
+
+In $V[F]$, let $\tau[F]$ be the ordinary $\D$-name obtained by taking the section of a
+product name $\tau$ at $F$. The relation $\forces_\D$ below denotes \emph{ordinary}
+forcing in $V[F]$. If a formula is forced at $s$ with sections of a specified list of
+product names, a witness in $F$ means a Cohen condition forcing that assertion about
+$\D$-forcing. We will move such witnesses by product symmetry. The moved condition need
+not belong to $F$.
+
+Explicitly, for a fixed formula we use
+\[
+ (c,r)\forces_\Q \varphi(\tau)
+ \quad\Longleftrightarrow\quad
+ c\forces_\R
+    \bigl(\check r\forces_{\check\D}\varphi(\tau[\dot F])\bigr).
+\]
+This is the product forcing theorem. The iteration with constant second poset has a dense
+suborder of pairs whose second coordinate is a check name, obtained by deciding that
+coordinate. It is the product, and induction on names identifies its two successive
+evaluations with product evaluation. In passing to sections we always keep the original
+ground names as parameters of the definition.
+
+\begin{lemma}[Decision]\label{decision}
+If all the product names in a formula are supported by $J_s$, then $s$ decides it in $\D$
+after $F$ is fixed. If $d$ is a Cohen witness that $s$ forces the formula, $d\res J_s$ is
+also a witness.
+\end{lemma}
+
+\begin{proof}
+Suppose $u,v\le s$ give opposite answers with Cohen witnesses $c,d\in F$. Move $v,d$ by a
+permutation fixing $J_s$, placing all other indices away from those of $u,c$. The two
+diagrams now meet exactly in $s$ and the two Cohen conditions agree on the root.
+Lemma~\ref{amalg} gives compatible product conditions forcing opposite answers for the
+same parameters.
+
+For the second assertion, if some $c\le d\res J_s$ forces the negation of the assertion
+about $s$, move $d$ off $c$ outside $J_s$. This fixes $s$ and the parameter names. The
+moved $d$ and $c$ are compatible, a contradiction.
+\end{proof}
+
+\begin{corollary}\label{ordinalcodes}
+Every ordinal-indexed sequence of ordinals in $W$ belongs to $V[F]$. In particular
+$\omega_1^W=\kappa$ and every cardinal of $V$ at least $\mu$ remains a cardinal in $W$.
+\end{corollary}
+
+\begin{proof} Given a name for such a sequence, choose a supporting diagram
+in the generic below a condition asserting its type and deciding its domain. After $F$ is
+fixed each entry can be decided at a strengthening, so the supporting diagram already
+decides it. Replacement in $V[F]$ gives the sequence. In the countable case closure of
+$\R$ puts it in $V$ itself. The cardinal assertions follow from preservation by $\R$.
+\end{proof}
+
+\begin{lemma}[Descent]\label{descent}
+Suppose $s_0,s_1\le p$ and $J_{s_0}\cap J_{s_1}=J_p$. Let $\sigma_i$ be hereditarily
+symmetric names supported by $J_{s_i}$. If in $V[F]$ some $v\le s_0,s_1$ forces equality
+of their sections, then there is a hereditarily symmetric name $\sigma$ supported by
+$J_p$ such that each $s_i$ forces $\sigma[F]=\sigma_i[F]$.
+\end{lemma}
+
+\begin{proof}
+Take $d\in F$ witnessing equality at $v$ with support in $J_v$, and set $c=d\res
+J_{s_0}$. In a variable product generic, include the value of $\pi\sigma_0$ whenever
+$\pi(c,s_0)$ belongs to that generic, for $\pi\in\Fix(J_p)$. We show that all values so
+included agree.
+
+First suppose the two translated placements $\bar s,\bar s'$ of $s_0$ meet exactly in
+$p$. Suppose a common strengthening $(a,t)$ of their two triggers forces unequal values.
+Place a copy $u$ of $s_1$ over $p$, fresh outside $p$ relative to $t,a$. Place two copies
+$v',v''$ of $v$, carrying $(s_0,s_1)$ to $(\bar s,u)$ and $(\bar s',u)$, respectively,
+using the same placement on $s_1$. Use fresh disjoint indices for the rest. Then
+\[
+ J_{v'}\cap J_t=J_{\bar s},\qquad
+ J_{v''}\cap J_t=J_{\bar s'},\qquad J_{v'}\cap J_{v''}=J_u .
+\]
+All three intersections are common subplacements. The copies of $d$ agree on $J_u$ and
+agree with $a$ on their respective intersections with $J_t$ by the triggers. Outside
+these diagrams we chose fresh indices. Thus all three product conditions have a common
+extension. The two translates of $\sigma_1$ are literally equal because their placing
+permutations agree on its support. The two translates of $\sigma_0$ coincide there with
+the two originally triggered names for the same reason. Transporting the equality at
+$(d,v)$ now contradicts the forced inequality.
+
+For arbitrary overlap, place a third copy of the trigger over $p$, fresh off $p$ relative
+to the proposed counterexample. It is compatible with the counterexample by
+Lemma~\ref{amalg}. Comparing each initial copy with the third by the first case rules out
+inequality.
+
+Form $\sigma$ by including $(\pi\eta,w)$ for every $(\eta,u)\in\sigma_0$,
+$\pi\in\Fix(J_p)$, and every $w$ extending both $\pi u$ and $\pi(c,s_0)$. Its value is
+the union of the sets included by active triggers, by directedness of the generic. It is
+supported by $J_p$ and has hereditarily symmetric member names. For the given $F$, the
+condition $c\in F$ activates the identity copy whenever $s_0$ is present. Hence the
+asserted equality holds at $s_0$, then at $v$ for the other name, and finally at $s_1$ by
+Lemma~\ref{decision}.
+\end{proof}
+
+For a subset of $B$ we may always use a normalized name. Given $\tau$, take all pairs
+$(\dot A_i,w)$ with $i\in I_B$ and $w\forces_\Q\dot A_i\in\tau$. This names the
+intersection with $B$ and preserves every support of $\tau$. In particular all normalized
+subset names form a ground set.
+
+\subsection{A seed for all sets and choice along ordinals}
+
+\begin{lemma}\label{seed}
+The symmetric model satisfies $\SVC(B)$.
+\end{lemma}
+
+\begin{proof}
+Suppose a full placement $p$ supports a hereditarily symmetric name $\sigma$. Call
+$j=p_B(\id_{D_1})$ the centre of $p$. Form a graph name by entering $(\dot A_{\pi
+j},\pi\sigma)$ at $(1_\R,\pi p)$ for every $\pi\in\Gamma$, using canonical names of
+ordered pairs. It is invariant. If two inputs coincide, the translated placements in a
+common extension have identical centres. The identity position recovers the embedding
+arrow, so their placing permutations agree on $J_p$. Their names for the output are
+equal. This gives a partial function on $B$.
+
+For a name of a nonempty set $X$, enumerate in $V$ all pairs of member names and full
+placements supporting them. This is a set. The sequence of invariant graph names is
+hereditarily symmetric. Their ranges cover $X$ because an actual member arises from a
+member name, and some supporting full placement lies in the generic by density. Complete
+the partial maps by sending missing inputs and outputs outside $X$ to one fixed element
+of $X$.
+\end{proof}
+
+\begin{lemma}[Using independent copies]\label{activation}
+Fix a full $p$. Suppose $t[\beta]=p$, $j\in J_t\setminus J_p$, and $d\in F$ with support
+in $J_t$ witnesses at $t$ a formula about $A_j$ with other parameters supported by $J_p$.
+Suppose a ground family of $\mu$ copies of $t$ over $p$ is given with pairwise
+intersections exactly $p$. Then $\mu$ of the copied indices satisfy the same assertion at
+their respective copies in $V[F]$.
+\end{lemma}
+
+\begin{proof}
+Choose ground permutations fixing $J_p$ and realizing the copies. The images of $d$ agree
+on $J_p$ and have pairwise disjoint supports outside it. Split the family into $\mu$
+groups of size $\mu$ in $V$. For each group it is dense in $\R$ either to be incompatible
+with $d\res J_p$ or to extend a copy of $d$ from the group. Indeed a countable condition
+meets only countably many of the disjoint supports. Since $d\res J_p\in F$, every group
+contributes a witness. The images of $j$ are distinct, and product symmetry gives the
+required assertions. All data for each such dense set are ground objects, even if the
+individual $t,d,j$ were found after fixing $F$.
+\end{proof}
+
+\begin{proposition}\label{acwo}
+The symmetric model satisfies $\ACwo$.
+\end{proposition}
+
+\begin{proof}
+First consider an ordinal-indexed family of nonempty subsets of $B$. Below a condition
+asserting this, take a full $p$ covering the support of the family and the initial Cohen
+condition $d_0$. Choose a full $q$ with $q[E]=p$. We show that $(d_0,q)$ forces $B(q)$ to
+meet every set of the family.
+
+Fix an ordinal in the index set. Below any extension of $(d_0,q)$, strengthen to $(d,t)$
+forcing $A_j$ into the indicated member of the family, with $t$ full and $J_t$ covering
+$j$ and $\operatorname{supp}(d)$. If $j\in J_p$ we are done. Otherwise $p=t[\beta]$ for a
+proper endomorphism $\beta$ of $D_1$. The last clause of Definition~\ref{req} places
+$\mu$ copies of $t$ inside $q$ over $p$, meeting pairwise exactly in $p$. Realize them by
+permutations fixing $J_p$ pointwise. Since $d$ is countable, some such $\pi$ has $(J_{\pi
+t}\setminus J_p)\cap\operatorname{supp}(d)=\varnothing$. Thus $d$ and $\pi d$ agree on
+their common domain. The condition $(d\cup\pi d,t)$ extends both $(d,t)$ and $(\pi d,\pi
+t)$, since $\pi t$ is a restriction of $q$, hence also of $t$. It forces membership for
+$A_{\pi j}$, whose index lies in $J_q$.
+
+This proves density for each ordinal with the \emph{same} $q$. Any purported failure
+could be strengthened to decide the offending ordinal. The first label meeting each set,
+in a fixed wellordering of $B(q)$ available in $W$, therefore gives a choice function.
+For an arbitrary family apply Lemma~\ref{seed} to its union. For each member take the
+least ordinal slice meeting it and the nonempty subset of $B$ mapping into it at that
+slice. The subset case finishes the proof. An empty family has its empty choice function.
+\end{proof}
+
+\subsection{The obstruction to a single injection}
+
+\begin{proposition}\label{gap}
+In $W$ the set $H$ and every fibre of $\del$ are nonwellorderable. For any ordinal $\eta$
+and any partial function $u:\eta\times H\to B$, the set $\del[\ran u]$ is wellorderable.
+In particular $B\npreceq\eta\times H$ for every ordinal $\eta$.
+\end{proposition}
+
+\begin{proof}
+A proposed enumeration of $H$ by an ordinal has a full supporting $p$ covering the
+initial Cohen condition. Extend to $t[E]=p$ and take a parent in $H(t)$ outside $H(p)$.
+For a proposed enumeration of the children of a given parent, first include that parent
+in $p$ at position $x$. In $t[E]=p$ the position $v_{1,ex}$ is a child of this parent
+outside $B(p)$, since its horizontal coordinate is $1$. In either argument, strengthen to
+decide an ordinal for the new label, taking a full deciding placement containing the
+indices of that decision. Move the deciding placement and its binary condition to fresh
+indices outside $p$, fixing $J_p$ pointwise. The product conditions are compatible by
+Lemma~\ref{amalg} and give distinct values at the same ordinal, a contradiction.
+
+More generally, consider any partial function $u:\eta\times H\to B$ with a name supported
+by such a $p$. We claim that every child in its range has parent in $H(p)$. If this
+fails, decide an input and an output child with parent outside $H(p)$. Take a full
+placement $r$ below the decision containing all the indices involved. Write $p=r[\beta]$
+and $b=t_\beta$. The restriction $s=r[v_{1,b}]$ contains $p$ and \emph{every} parent in
+$H(r)$. Its children are exactly those of $r$ over $H(p)$. Copy the deciding condition
+and $r$ freshly over $s$. The copy fixes the function name, the input ordinal and the
+input parent. It moves the output child. The two conditions again have a common
+extension, contrary to functionality. In particular, the inverse on the range of a
+proposed injection $B\to\eta\times H$ would give $u$ with $\del[\ran u]=H$, impossible
+since $H(p)$ is wellorderable.
+\end{proof}
+
+\begin{corollary}\label{thin}
+For $R\subseteq H$ the family $(\del^{-1}\{y\})_{y\in R}$ has a choice function in $W$ if
+and only if $R$ is wellorderable in $W$.
+\end{corollary}
+
+\begin{proof}
+For a section on $R$, the parent image of its range is $R$. Apply Proposition~\ref{gap}
+with $\eta=1$. The converse follows from Proposition~\ref{acwo}.
+\end{proof}

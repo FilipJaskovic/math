@@ -1,0 +1,25 @@
+{
+  "challenge_module": "ComparatorChallenges.PartitionPrinciple.Consistency",
+  "solution_module": "FJ.SetTheory.PartitionPrinciple.Main",
+  "theorem_names": [
+    "ChoiceProofs.Logic.Paper.realizesMain",
+    "ChoiceProofs.Logic.Paper.mainConsistent",
+    "ChoiceProofs.Logic.Paper.equiconsistent",
+    "ChoiceProofs.Logic.Paper.realizesTheory",
+    "ChoiceProofs.Logic.Paper.consistent",
+    "ChoiceProofs.Logic.strictModel",
+    "ChoiceProofs.Logic.sumsConsistent",
+    "ChoiceProofs.Logic.noProof",
+    "ChoiceProofs.Logic.noImplication",
+    "ChoiceProofs.Logic.noChoiceProof",
+    "ChoiceProofs.Logic.noChoiceImplication",
+    "ChoiceProofs.Logic.noProductsFromPP",
+    "ChoiceProofs.Logic.noChoiceFromProducts"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

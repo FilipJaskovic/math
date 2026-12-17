@@ -1,0 +1,182 @@
+\section{Two-sorted diagrams}\label{interface}
+
+A diagram has parent positions and child positions, with a map from children to parents.
+Its embeddings preserve that map. There are two ways to reduce a diagram. One can pass to
+a smaller set of parents and move the child positions along with them, or keep all the
+parents and restrict the set of children. We describe the algebra of these embeddings
+before putting labels on the positions.
+
+Work in $\ZFC$ and set $\mathfrak c=2^{\aleph_0}$ and $\mu=\mathfrak c^+$. We use the
+equality $\mu^{\aleph_0}=\mu$ repeatedly. A countable sequence in $\mu$ is bounded, and
+each proper initial segment has cardinality at most $\mathfrak c$.
+
+\subsection{Horizontal positions}
+
+Parent positions form a left-cancellative monoid $T$ of size $\mu$ with identity $1$. We
+require $T$ to be conical, so $xy=1$ implies $x=y=1$. Write $x\le y$ if $y=xu$ and put
+$x\divi y=u$ in this case. Left cancellation makes the quotient unique and conicality
+makes $\le$ a partial order. Two elements with a common upper bound must have a join, or
+equivalently
+\[
+                     xT\cap yT=(x\vee y)T
+                 \quad\text{if } xT\cap yT\ne\varnothing .
+\]
+An ideal in $\dw h=\{x:x\le h\}$ is a nonempty downward closed set closed under binary
+joins. We impose two countability conditions. The first supplies a chain of successively
+smaller supports. The second bounds the symmetries that can act on such a chain.
+\begin{enumerate}[label=\textup{(H\arabic*)}]
+\item \label{h1} Every ideal in $\dw h$ has a nondecreasing cofinal sequence of length
+$\omega$, possibly with repetitions. This must still hold in the Cohen extension used in
+Section~\ref{forcing}.
+\item \label{h2} For each nondecreasing sequence $(n_i)_{i<\omega}$ in $T$ there is a
+countable $T_0\subseteq T$ with the following property. Let $\mathcal A$ be any nonempty
+subset of $\omega\times T$ satisfying both conditions below.
+\begin{itemize}
+\item Each $(l,u)\in\mathcal A$ has $u\le n_j$ for some $j$.
+\item For every $(l,u)\in\mathcal A$ and $N<\omega$ there is $k\ge l$ with $(k,u(n_l\divi
+n_k))\in\mathcal A$ and $n_N\le u(n_l\divi n_k)$.
+\end{itemize}
+Then some $(l,u)\in\mathcal A$ has $u\in T_0$. The set $T_0$ is fixed before $\mathcal A$
+is given.
+\end{enumerate}
+The quantifier order in~\ref{h2} matters. For a given chain, one countable set must work
+for all the alignments $\mathcal A$ of that chain. We prove \ref{h1} in
+Section~\ref{horizontal} and \ref{h2} in Section~\ref{schedule}.
+
+\subsection{Two sorts and the parent map}
+
+Consider a left-cancellative category with objects $D_a$ indexed by $a\in T$ and at most
+$\mu$ arrows in all. Write $fg=f\circ g$. To each arrow $f:D_b\to D_a$ assign a
+\emph{horizontal coordinate} $t_f\in T$, with $t_{fg}=t_f t_g$ and $t_{\id}=1$. Its
+\emph{active root} is $z_f=t_f b$. We require $a\le z_f$. Each arrow specifies an
+embedding of diagrams by the following rule.
+\[
+\begin{array}{ccl}
+\toprule
+  \text{Sort} & \text{Positions of }D_a & \text{Embedding along }f:D_b\to D_a\\
+\midrule
+ H & T & x\longmapsto t_f x\\
+ B & \{g:\cod(g)=D_a\} & g\longmapsto fg\\
+\bottomrule
+\end{array}
+\]
+Thus the children of $D_a$ are the arrows into $D_a$. The parent of $g$ is $z_g$.
+Embeddings preserve parenthood since $z_{fg}=t_fz_g$. For arrows into a fixed object,
+write $f\le g$ if $g=fu$, and $f\divi g=u$. The coordinates $t_f,z_f$ both increase
+weakly in this order. The image of an arrow decreases as the arrow increases.
+
+\prose{Vertical restrictions}
+For $a\le b$ require exactly one arrow $v_{a,b}:D_b\to D_a$ with $t=1$. Its $B$-image
+must consist of \emph{all} the positions with parent in $bT$. Its $H$-image is all of
+$T$. The coordinate rule precludes any other arrows with $t=1$. Thus $v_{a,a}=\id$. In
+particular the parents in $D_a$ that have children are exactly those in $aT$. Indeed, for
+$a\le b$ the child $v_{a,b}$ has parent $b$. In the image of $f$ these parents form
+$z_fT$, while the entire parent image is $t_fT$. Factorization in both directions forces
+equal horizontal coordinates and then inverse vertical restrictions, so the arrow order
+is antisymmetric. When $f\le g$ and $t_f=t_g$, the right factor is the unique vertical
+restriction between the indicated objects.
+
+We call an endomorphism $\beta$ of $D_1$ \emph{proper} if $t_\beta\ne1$. By uniqueness
+of $v_{1,1}$ this is equivalent to $\beta\ne\id$.
+
+\prose{Intersections}
+Two arrows into a fixed object with a common right multiple must have a join satisfying
+\begin{equation}\label{project}
+                       t_{f\vee g}=t_f\vee t_g .
+\end{equation}
+When they have a common right multiple, the images of $f,g$ intersect in the image of
+$f\vee g$ on \emph{both} sorts. The active root of the join can be strictly greater than
+the join of the active roots.
+
+\prose{Finite amalgamation}
+In a finite list of objects, prescribe for each pair either disjointness on both sorts or
+the identifications given by two arrows from one common object. A prescription is valid
+if the specified pair relations, with equality, already give equivalence relations on
+both sorts and have no collapse inside a copy. Require embeddings of the list into $D_1$
+realizing exactly those identifications. In particular, the common part of a pair must
+remain exactly the specified one even in the presence of the other diagrams.
+
+\subsection{Copies with specified intersections}\label{copydata}
+
+Fix an arrow $E:D_1\to D_1$ with $e=t_E\ne1$ and $|T\setminus eT|=\mu$. Its image omits
+$\mu$ child positions too, since it misses all $v_{1,x}$.
+
+Let $\alpha:D_1\to D_a$, put $h=t_\alpha=z_\alpha$, and fix an ideal $U$ in $\dw\alpha$
+in the arrow order. The vertical arrow $v_{a,h}$ divides $\alpha$. Call $U$
+\emph{horizontal} if it contains $v_{a,h}$. Given a second arrow $\beta:D_1\to D_c$, we
+seek many solutions $M$ to the commutative square
+\[
+\begin{CD}
+  D_1 @>{E}>> D_1\\
+  @V{\beta}VV @VV{\alpha}V\\
+  D_c @>>{M}> D_a .
+\end{CD}
+\]
+The copies $M[D_c]$ will have common part $\alpha E[D_1]$. The ideal prescribes how each
+of them meets the larger subdiagrams indexed by $f\le\alpha$.
+
+\begin{definition}[Copy requirement]\label{req}
+Write $b=t_\beta$ and assume $b\ne1$. Take $c=b$ when $U$ is horizontal and $c=1$
+otherwise. For every such $\alpha,U,\beta$ require $\mu$ arrows $M:D_c\to D_a$ satisfying
+\begin{align}
+ M\beta&=\alpha E,\qquad f\le M\quad(f\in U),\label{copy-in}\\
+ z_{f\vee M}&=he\quad(f\le\alpha,\ f\notin U).\label{copy-out}
+\end{align}
+When $U$ is horizontal also require $t_{f\vee M}=he$ in \eqref{copy-out}. Any two of the
+copies must intersect in precisely the image of $\alpha E$ on both sorts.
+
+For $\alpha=\id_{D_1}$ require the same conclusion also for $c=1$ and every proper
+endomorphism $\beta$ of $D_1$. In this instance $U$ consists of the identity and there
+are no omitted divisors.
+\end{definition}
+
+The two sorts account for the different conclusions in \eqref{copy-out}. If $v_{a,h}$
+itself is omitted, it still contains all horizontal positions. It can exclude a new child
+by excluding its parent from the active set. The requirement $z_{f\vee M}=he$ makes every
+child in the intersection lie over a parent of the common copy $\alpha E$.
+
+\begin{example}
+Take $a=1$, $\alpha=\beta=E$ and $U=\{\id\}$. The omitted divisor $v_{1,e}\le E$ retains
+all parents and all children over $eT$. We need a copy $M$ with $ME=E^2$ whose
+intersection with $v_{1,e}$ contains every parent of $M$ and no child over $eT\setminus
+e^2T$. We achieve this with $t_M=z_M=m$, where $me=e^2$ and $mT\cap eT=e^2T$.
+\end{example}
+
+\begin{theorem}[Existence of diagrams]\label{exists}
+In $\ZFC$ there exist a monoid $T$, a category of diagrams $(D_a)_{a\in T}$ and an arrow
+$E$ satisfying all the requirements of this section.
+\end{theorem}
+
+The proof occupies Sections~\ref{horizontal}--\ref{schedule}. We record two consequences
+needed in the forcing argument.
+
+\begin{lemma}[Cofinal chains]\label{cofinal}
+Every ideal $U$ in $\dw\alpha$ has a nondecreasing cofinal sequence of length $\omega$.
+This also holds in the Cohen extension.
+\end{lemma}
+
+\begin{proof}
+The downward closures of the two coordinate images of $U$ are ideals in $\dw h$. For
+either coordinate, the image of $f\vee g$ bounds both images. By~\ref{h1} choose cofinal
+sequences in the two ideals, lift their bounds to members of $U$, and take finite joins
+to get a sequence $(f_i)$ cofinal in both coordinates. For $g\in U$ choose $i$ with
+$t_g\le t_{f_i}$. By \eqref{project}, $f_i\vee g$ is a vertical restriction of $f_i$.
+Choose $j\ge i$ with $z_{f_i\vee g}\le z_{f_j}$. The factor of $f_j$ after $f_i$ has its
+parent in the active set of that restriction, so $f_i\vee g\le f_j$.
+\end{proof}
+
+\begin{lemma}[Restriction of ideals]\label{contractflag}
+If $f:D_c\to D_a$ belongs to $U$, write $\alpha=f\alpha'$ and let $U'=\{u\le\alpha':fu\in
+U\}$. Then $U'$ is an ideal and is horizontal exactly when $U$ is.
+\end{lemma}
+
+\begin{proof}
+Left multiplication identifies an upper cone with the arrow order in the source object
+and preserves joins. The vertical restriction of $f$ to parents in $hT$ is
+\[
+                       f v_{c,t_{\alpha'}}=f\vee v_{a,h}.
+\]
+Indeed, $c\le t_{\alpha'}$ by factorization of $\alpha$ through $f$. A factor after $f$
+has parent $x$ with $t_f x\in hT$ precisely when $t_{\alpha'}\le x$. Since $f\in U$, the
+displayed join belongs to $U$ exactly when $v_{a,h}\in U$.
+\end{proof}

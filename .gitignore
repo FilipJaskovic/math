@@ -1,0 +1,15 @@
+.DS_Store
+/lean/.lake/
+*.olean
+*.olean.*
+*.ilean
+/preprints/*/build/*.aux
+/preprints/*/build/*.fdb_latexmk
+/preprints/*/build/*.fls
+/preprints/*/build/*.log
+/preprints/*/build/*.out
+/preprints/*/build/*.pdf
+/preprints/*/build/*.synctex.gz
+/preprints/*/build/*.toc
+/preprints/*/build/*.bbl
+/preprints/*/build/*.blg
