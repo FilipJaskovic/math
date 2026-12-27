@@ -1,0 +1,119 @@
+\documentclass[11pt,reqno,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\ifdefined\pdfglyphtounicode
+  \InputIfFileExists{glyphtounicode-cmex.tex}{}{}
+  % In these T1 fonts the capital in Đoković uses the Eth glyph.
+  \pdfglyphtounicode{Eth}{0110}
+\fi
+\usepackage{amssymb,booktabs,microtype,needspace,fancyvrb}
+\DeclareMicrotypeSet[expansion]{latintext}{encoding={T1,TS1},family={rm*,sf*}}
+\UseMicrotypeSet[expansion]{latintext}
+\usepackage{xcolor}
+\definecolor{linkblue}{RGB}{8,166,241}
+\usepackage[colorlinks,allcolors=linkblue,bookmarksnumbered,unicode]{hyperref}
+\hypersetup{
+  pdftitle={Hadamard orders and amicable pairs in an iterated logarithm of doublings},
+  pdfauthor={Filip Jaškovič},
+  pdfsubject={Combinatorics and additive number theory}
+}
+\setlength{\textwidth}{407pt}
+\setlength{\textheight}{646pt}
+\calclayout
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\tr}{^{\mathsf T}}
+\newcommand{\ac}[2]{\{#1,#2\}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\e}{\mathrm e}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ps}{\sideset{}{^*}\sum}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\cost}{\mathcal S}
+\newcommand{\SeedTable}[2][0.95\linewidth]{%
+  \par\smallskip
+  \begingroup\centering
+  \begin{minipage}{#1}
+  \VerbatimInput[fontsize=\small]{sections/#2.txt}
+  \end{minipage}\par
+  \endgroup\medskip}
+
+\title[Hadamard orders and amicable pairs]{Hadamard orders and amicable pairs\\
+  in an iterated logarithm of doublings}
+\author{Filip Jaškovič}
+\date{26 December 2026}
+\subjclass[2020]{Primary 05B20. Secondary 11P55, 11N36}
+\keywords{Hadamard matrix, skew Hadamard matrix, amicable pair,
+  complementary sequences, circle method, large sieve}
+
+\begin{document}
+\begin{abstract}
+Let $\ell(m)$ be the number of base-two logarithms needed to reach at most
+two. Every positive integer $m$ becomes a Hadamard order after at most
+$2\ell(m)+O(1)$ doublings, even with symmetry imposed. For every odd $v>0$,
+at most $8\ell(v)+O(1)$ doublings give an amicable pair consisting of a skew
+and a symmetric Hadamard matrix. We first construct polynomial matrices
+called packets. At exact length $n$ we obtain log-width $3\ell(n)+O(1)$
+in general and $2\ell(n)+O(1)$ outside a power-saving exceptional set.
+To avoid this set at a prescribed odd part, we vary five or seven lengths
+simultaneously and combine their supports by a graph decomposition.
+For almost all $n$ the least cost of deriving length $n$ is
+$2\ell(n)+O(1)$ under the paired packet rules and $4\ell(n)+O(1)$
+under Kolpakov's original rules.
+\end{abstract}
+\maketitle
+
+\input{sections/introduction}
+\input{sections/packets}
+\input{sections/laws}
+\input{sections/sieve}
+\input{sections/recursion}
+\input{sections/centering}
+\input{sections/digits}
+\input{sections/circle}
+\input{sections/characters}
+\input{sections/principal}
+\input{sections/recovery}
+\input{sections/counting}
+\input{sections/symmetric}
+\input{sections/bands}
+\input{sections/windows}
+\input{sections/designs}
+\input{sections/diagonal}
+\input{sections/amicable}
+\input{sections/transfer}
+\input{sections/triangular}
+\input{sections/opposite}
+\input{sections/quartic}
+\input{sections/seven}
+\input{sections/names}
+\input{sections/verification}
+
+\clearpage
+\appendix
+\input{sections/minimum}
+\clearpage
+\input{sections/growth-minimum}
+
+\clearpage
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}

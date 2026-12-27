@@ -1,0 +1,235 @@
+\section{A polynomial on pairs of shortest lifts}\label{sec:pairs}
+
+Suppose $a,b$ are external for $w$, as in Theorem~\ref{thm:two}.
+Write $D=w^2$, $r=u(w)$, $\sigma=\sigma(w)=D-2r$, $X=X_w$ and
+$U=U_w$. We take $D>0$.
+
+In the last polynomial of Section~\ref{sec:descent} the exponent
+$(x-y)^2/4$ ranges from $0$ to $D$. We shall subtract one for each
+disagreement among $\sigma$ selected signs. This will bring the degree
+down to $D-\sigma=2r$. There are two difficulties. Negative powers
+may appear, and the constant term will include pairs with $x\ne y$.
+Both questions can be settled by grouping pairs with a fixed half
+difference.
+
+\subsection{Selecting the signs}
+By~\eqref{eq:isometry} the restrictions to $U$ of the points in
+$\Aset_a(w)$ span the linear forms on $U$. Expand a homogeneous polynomial
+detecting the ordinary signs in degree $\sigma$ in these forms. Some
+monomial has nonzero signed sum. Choose representatives
+$p_1,\ldots,p_\sigma\in\Aset_a(w)$ for its factors. By
+Lemma~\ref{lem:layer} the projected forms take only sign values on $X$.
+Thus for this choice
+\begin{equation}\label{eq:choose}
+ \begin{gathered}
+   f_i=\operatorname{proj}_U p_i,\qquad s_i(x)=f_i\cdot x\in\{\pm1\}\quad(x\in X),\\
+   \sum_{x\in X}\epsilon(x)\prod_i s_i(x)\ne0 .
+ \end{gathered}
+\end{equation}
+Each $p_i$ has a match $q_i\in\Aset_b(w)$ by Section~\ref{sec:matching}, and the
+projection of $q_i$ to $U$ is also $f_i$.
+
+Set $\epsilon'(x)=\epsilon(x)\prod_i s_i(x)$. For every prescribed
+sign pattern $\alpha\in\{\pm1\}^\sigma$ we have
+\begin{equation}\label{eq:uniform}
+     \sum_{x:\,s(x)=\alpha}\epsilon'(x)
+             =2^{-\sigma}\sum_{x\in X}\epsilon'(x)=:A\ne0 ,
+             \qquad s(x)=(s_i(x))_i.
+\end{equation}
+Expand the indicator $2^{-\sigma}\prod_i(1+\alpha_i s_i(x))$.
+For a subset $J$ of the indices, the corresponding sum, apart from
+its scalar coefficient, is
+\[
+  \sum_{x\in X}\epsilon'(x)\prod_{i\in J}s_i(x)
+    =\sum_{x\in X}\epsilon(x)\prod_{i\notin J}s_i(x).
+\]
+It vanishes for $J\ne\varnothing$ by minimality of $\sigma$. Thus
+every pattern occurs, with the same nonzero \emph{signed} mass.
+When $\sigma=0$ we use the empty product.
+
+\subsection{Half differences}
+For $x,y\in X$ put $z=(x-y)/2$ and $j=z^2$. The vector $h$ with entries
+\[
+                  h_i=f_i\cdot z=(s_i(x)-s_i(y))/2
+\]
+lies in $\{-1,0,1\}^\sigma$. Write $I=\supp h$, so $|I|$ is the Hamming distance between
+the sign patterns. At fixed $z$ the pairs are $(x,x-2z)$ with $x$ on the face $x\cdot z=j$
+of $X$. This face is $z+X_d$ for the class $d=[w]-[z]$ in $L/2L$. Indeed $x-z$ is a
+shortest lift of $d$, and every shortest lift of $d$ can replace it. On this face
+$s_i(x)=h_i$ for $i\in I$. Define
+\[
+                 A_z=\sum_{x\in z+X_d}\epsilon'(x).
+\]
+
+\begin{lemma}\label{lem:pure}
+If $j<|I|$, then $A_z=0$. If $j=|I|$ and $A_z\ne0$, then
+\begin{equation}\label{eq:pure}
+                            z=\sum_i h_i f_i .
+\end{equation}
+\end{lemma}
+\begin{proof}
+On the face the ordinary signs agree up to a common sign with the ordinary signs of the
+complementary class, since half differences are unchanged by translation. After fixing
+$|I|$ factors, the remaining product has degree $\sigma-|I|$. If $A_z\ne0$, the resulting
+polynomial detects the ordinary signs of $d$. On the other hand, selecting the face costs
+at most $j$ degrees by the proof of Lemma~\ref{lem:order}. Together these give
+\[
+             \sigma-j\le\sigma(d)\le\sigma-|I|,
+\]
+so $j\ge|I|$. If $j=|I|$, both inequalities are equalities and
+\[
+       2u(d)=(D-j)-(\sigma-j)=2r .
+\]
+
+Thus when $j=|I|>0$ and $A_z\ne0$, the complement $c=x_0-z$ in any point
+$x_0$ of the face is external for $z$. Substituting $x_0$ for $w$ in
+$a+b+w$ puts $a,b,c,z$ in one partition. The original external parts
+$a,b$ are external for $z$ by monotonicity.
+
+This third family lets us use the coloring lemma. First we must
+orient the forms so that they take value $1$ at $x_0$. Take
+\[
+            p_i^*=
+              \begin{cases}
+                 p_i &\text{if }s_i(x_0)=1,\\
+                 a-p_i &\text{if }s_i(x_0)=-1 .
+              \end{cases}
+\]
+Indeed $p_i^2-a\cdot p_i=1$ is unchanged by $p_i\mapsto a-p_i$,
+while $p_i\cdot x_0$ changes sign. Thus $p_i^*\cdot x_0=1$ and
+$(p_i^*)^2=p_i^*\cdot(a+x_0)$, so $p_i^*\in\Aset_a(x_0)$.
+For $i\in I$ its projection to $U$ is $h_i f_i$, and
+$p_i^*\cdot z=1$. Thus $p_i^*\cdot c=0$ and $p_i^*\in\Aset_a(z)$.
+These $j$ points have distinct colors in the three families at $z$.
+Indeed points of one color agree on $U$ by the observation at the
+end of Section~\ref{sec:matching}, whereas~\eqref{eq:uniform}
+precludes $f_i=\pm f_l$ for distinct indices. This accounts for
+all $j$ colors.
+
+Project~\eqref{eq:layer} for $\Aset_a(z)$ onto $U$, which is
+perpendicular to $U_a$. Each color has total weight one and all its
+members have the same projection. It follows that
+\[
+          z=\sum_{p\in\Aset_a(z)}\lambda_p\operatorname{proj}_U p
+             =\sum_{i\in I}h_i f_i .
+\]
+The case $j=0$ is immediate.
+\end{proof}
+
+\subsection{Which pairs contribute to the constant term?}
+Write $F(h)=\sum_i h_i f_i$. A surviving half difference at exponent zero
+must satisfy two conditions. By~\eqref{eq:pure}, $F(h)=z$ belongs to $L$.
+Moreover the products with $F(h)$ must recover the coefficients $h_i$
+used to form it. This second condition would be automatic for orthonormal
+forms. We therefore use the relation group $H$ and labels $g_i$ given by
+\begin{equation}\label{eq:group}
+ \begin{gathered}
+ H=\{h\in\Z^\sigma:F(h)\in L,\ f_i\cdot F(h)=h_i\text{ for every }i\},\\
+                       G=\Z^\sigma/H,\qquad g_i=[e_i]\in G ,
+ \end{gathered}
+\end{equation}
+where $e_i$ are the standard basis vectors. For $h\in H$ we have
+$F(h)^2=\sum_i h_i^2$. Each $g_i$ is nonzero. Indeed $e_i\in H$
+would give $f_i\in L$ and $f_i^2=1=f_i\cdot w$, a unit part of $w$.
+
+The half differences with $j=|I|$ and $A_z\ne0$ are in bijection
+with $h\in H\cap\{-1,0,1\}^\sigma$. One direction follows from
+Lemma~\ref{lem:pure}. Conversely, take such a $h$ and put $z=F(h)$.
+Then $z\in L$ and
+\[
+     x\cdot z=\sum_{i\in I} h_i s_i(x)\le |I|=z^2,
+\]
+with equality precisely when $s_i(x)=h_i$ for $i\in I$. These
+prescriptions give $x-2z\in X$. There are $2^{\sigma-|I|}$ possible
+choices of the other signs, each of mass $A$ by~\eqref{eq:uniform}.
+Consequently
+\begin{equation}\label{eq:mass}
+                             A_z=2^{\sigma-|I|}A .
+\end{equation}
+
+\subsection{Vanishing at two points}
+The constant term will involve the twist only through the values $\xi(F(h))$
+on relations. Factoring these values over the positions will let us detect a
+nonzero constant term by a product of linear factors.
+For a sign character $\xi$ of $L$, extend $h\mapsto\xi(F(h))$ on $H$
+to a circle character $h\mapsto\lambda^h=\prod_i\lambda_i^{h_i}$
+of $\Z^\sigma$. One can extend a circle character one generator at a
+time. To adjoin $e$, take the least $m>0$ with $me$ already in the
+subgroup and choose for $e$ any $m$th root of the prescribed value
+at $me$. This ensures consistency on every relation. If no such $m$
+exists the value is free. This proof works in any finitely generated
+abelian group.
+
+\begin{proposition}\label{prop:support}
+For every circle character $\chi_0$ of $G$,
+\begin{equation}\label{eq:support}
+              R_\xi(w)\ge r+|\{i:\lambda_i\chi_0(g_i)\ne1\}| .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For a subset $T$ of the positions we show that $R_\xi(w)\ge r+|T|$
+provided the polynomial $P_T$ below is nonzero.
+Retaining only the sign factors outside $T$ costs $\sigma-|T|$ degrees.
+Accordingly set
+\[
+               \mu(x)=\epsilon'(x)\xi((w-x)/2)\prod_{i\in T}s_i(x).
+\]
+The order of $\mu$ is at least $t=\rho_\xi(w)-\sigma+|T|$ because it is the twisted sign
+assignment multiplied by the product on the complement of $T$. Use the exponent
+\[
+ \Delta(x,y)=\frac{(x-y)^2}{4}-|\{i:s_i(x)\ne s_i(y)\}|=j-|I|.
+\]
+It is affine in either variable with the other fixed, since
+$2\Delta=D-\sigma-x\cdot y+\sum_i s_i(x)s_i(y)$. Its parity gives
+$(-1)^\Delta=\epsilon'(x)\epsilon'(y)$.
+
+Consider the Laurent polynomial
+\begin{equation}\label{eq:laurent}
+       P_T(Z)=\sum_{x,y\in X}\epsilon'(x)\mu(x)\mu(y) Z^{\Delta(x,y)} .
+\end{equation}
+At $Z=1$ its order is at least $t$ by summing over $y$, since each
+derivative inserts a falling factorial of $\Delta$. At $Z=-1$ the
+parity factor moves $\epsilon'$ from $x$ to $y$, giving the same
+order bound by summing over $x$.
+
+These order estimates hold even for Laurent polynomials. To bound their
+sum by $2r$, we must now exclude negative powers and powers above $2r$,
+then show that $P_T$ is nonzero for the required $T$. For a fixed half
+difference $z$ the weight in~\eqref{eq:laurent} equals
+\[
+             \epsilon'(x)(-1)^\Delta \xi(z)(-1)^{|I\cap T|}.
+\]
+All but the first factor are constant on the face, so summing over it replaces
+$\epsilon'(x)$ by $A_z$. Thus every negative power cancels by Lemma~\ref{lem:pure}.
+Replacing $y$ by $-y$ changes $\Delta$ to $2r-\Delta$, while
+$\mu(-y)=(-1)^{D+\sigma+|T|}\xi(w)\mu(y)$. All powers above $2r$ therefore cancel too.
+
+The constant term, by~\eqref{eq:mass}, is
+\[
+  P_T(0)=A\sum_{h\in H\cap\{-1,0,1\}^\sigma}
+         2^{\sigma-|\supp h|}\xi(F(h))(-1)^{|\supp h\cap T|}.
+\]
+The multiplicity $2^{\sigma-|\supp h|}$ counts pairs of vertices of
+$\{0,1\}^\sigma$ with difference $h$. The condition $h\in H$ says that the
+vertices have the same class in $G$. Set $z_i=\lambda_i\chi_0(g_i)$ and
+$z^x=\prod_i z_i^{x_i}$. On such a pair $x,y$ the phase is
+$z^x\overline{z^y}=z^h=\xi(F(h))$, independent of $\chi_0$. Thus grouping
+the vertices by their classes gives
+\begin{equation}\label{eq:positive}
+     P_T(0)/A=\sum_{g\in G}\left|
+      \sum_{\substack{x\in\{0,1\}^\sigma\\{}[x]=g}}
+                 (-1)^{\sum_{i\in T}x_i}z^x\right|^2 .
+\end{equation}
+Only finitely many classes occur, even if $G$ is infinite.
+
+Take $T=\{i:z_i\ne1\}$. The inner sums in~\eqref{eq:positive} add to
+$\prod_{i\notin T}(1+z_i)\prod_{i\in T}(1-z_i)\ne0$.
+At least one square is positive. Since $A\ne0$, the polynomial is
+nonzero. Its orders at $1$ and $-1$ now give
+\[
+ 2(\rho_\xi(w)-\sigma+|T|)=2t\le\deg P_T\le2r .
+\]
+Substituting $\sigma=D-2r$ gives $D-\rho_\xi(w)\ge r+|T|$,
+as required.
+\end{proof}

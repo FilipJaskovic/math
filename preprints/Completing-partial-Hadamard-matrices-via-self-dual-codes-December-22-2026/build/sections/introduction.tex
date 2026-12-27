@@ -1,0 +1,410 @@
+\section{How many rows can a change of code recover?}\label{sec:introduction}
+
+Suppose we have five mutually orthogonal sign rows of length $28$,
+one of them all ones. We also know a self-dual code over $\F_7$
+containing them. By changing one dimension of the code we may be
+able to acquire several new rows at once. If we keep every row we
+find, should we always take the largest possible gain?
+
+The code $\cx$ of \Sec{paley} supplies exactly five rows. From this same
+start, a shortest route to a complete matrix and the greedy rule
+give the following row counts.
+\[
+ \begin{aligned}
+   \text{A shortest completion}\qquad
+       &5\longrightarrow 7\longrightarrow14\longrightarrow28,\\
+   \text{Greedy choices}\qquad
+       &5\longrightarrow 8\longrightarrow\cdots\longrightarrow t,
+                   \qquad t\in\{13,14,16,20\}.
+ \end{aligned}
+\]
+Each of the four terminal counts occurs, depending on how ties are
+resolved. No further sign row is perpendicular to the rows at any
+of these endpoints. Thus $14$ rows can be either halfway to a
+Hadamard matrix or already maximal. Even if we abandon the greedy
+rule after reaching eight in the first move, we need at least four
+moves in all.
+
+At width $20$ the same rule works for every choice of ties from
+the two-row code $\cy$ of \Sec{classes}. There are $27$ best first moves,
+each with $16$ positive continuations, and every one gives
+\[
+                        2\longrightarrow8\longrightarrow20 .
+\]
+Consider the span of the new rows modulo the starting code. At
+either width, if we gain rows at every move, its dimension increases
+by one at each step. At width $28$ all $23$ missing rows can fit in
+three dimensions. If the first move gains three rows, every completion
+retaining them needs at least four.
+
+A lattice shadow bounds the number of rows a fixed code can lack.
+An intersection index measures the change of code needed to gain
+new rows. An orthogonal sum carries both measurements to larger orders.
+
+\subsection{Rows and deficit}
+A sign is a vector with entries in $\{\pm1\}$. A partial Hadamard matrix
+consists of mutually orthogonal signs of the same length. At width $n$ it
+is \emph{complete} if it has $n$ rows and \emph{maximal} if no further
+orthogonal sign exists. We identify the two signs on a line and disregard
+row order. Columns remain labelled.
+
+Put $n=4m$, $m\ge2$. A \emph{code} here is a submodule
+\[
+             \One\in E=E^\perp\subseteq(\Z/m\Z)^n
+\]
+for the standard dot product. Write $\Lambda_E$ for its inverse
+image in $\Z^n$ and $x^2=x\cdot x$. For even $m$ we require type~II,
+that is, $2m\mid x^2$ for every $x\in\Lambda_E$.
+
+Count the line of $\One$ and the lines of balanced signs $x$
+(those with sum zero) whose incidence vectors $c_x=(\One+x)/2$
+lie in $\Lambda_E$. Write $\lin E$ for the set of counted lines and put
+\[
+                    t(E)=|\lin E|,\qquad r(E)=n-t(E).
+\]
+Since $c_{-x}=\One-c_x$, either orientation gives the same test.
+For two counted balanced signs $x,y$, the product
+$x\cdot y=4c_x\cdot c_y-4m$ is divisible by $n$, hence zero on
+distinct lines. We use row and column representatives interchangeably.
+
+To measure the missing rows without enumerating signs put
+\[
+  \mu(E)=\min\{a^2:a\in\Lambda_E,\ \One^\top a\equiv m\bmod 2m\},
+                \qquad d(E)=\frac{m^2-\mu(E)}{2m}.
+\]
+All sums in $\Lambda_E$ are divisible by $m$. For odd $m$ we simply
+test $x\in\Lambda_E$ to count a balanced sign, and $\mu(E)$ is
+the minimum odd norm. For either parity the norms in the minimum
+are congruent to $m^2$ modulo $2m$, and $me_1$ qualifies. The
+\emph{deficit} $d(E)$ is therefore a nonnegative integer.
+The bounds of \cite[Appendix~A]{sharp} are
+\begin{equation}\label{eq:bounds}
+                           8d(E)\le r(E)\le23d(E).
+\end{equation}
+The lower bound follows directly from Bessel's inequality. For the
+upper bound, \Sec{lattices} constructs a unimodular lattice $L(E)$
+whose unit lines are exactly the counted lines. Its shadow has
+minimum $n/4-2d(E)$. The sharp rank theorem then bounds the dimension
+left after the unit lines are removed, which is exactly $r(E)$.
+We use the upper bound to compare optima and to turn a decrease in
+deficit into a necessary gain of rows. The exact gains, path lengths,
+greedy behavior and examples of equality have independent proofs.
+
+\subsection{The cost of a change}
+For two codes at the same width put
+\[
+                 \ind(E,F)=[E:E\cap F]=[F:E\cap F].
+\]
+Duality gives the equality. Over $\F_p$, $\log_p\ind(E,F)$ is the
+codimension of $E\cap F$ in $E$. Write $v_p(u)$ for the exponent
+of $p$ in a positive integer $u$.
+
+The \emph{gain} of the change $E\to F$ is $t(F)-t(E)$. The change
+\emph{retains} the rows if $\lin E\subseteq\lin F$. We use three
+conventions throughout.
+\begin{itemize}
+\item A \emph{move} has prime index and retains every current row.
+Its gain may be zero.
+\item A \emph{path} is a succession of moves. It is \emph{positive} if
+every gain is positive and \emph{complete} if it reaches $n$ rows.
+\item A \emph{greedy path} takes a move of largest positive gain,
+with ties arbitrary, until no positive move is available.
+\end{itemize}
+Thus a path must keep even the rows acquired along the way. When
+we compare only two codes we specify whether all initial rows must
+be retained. A gain in this comparison is always a net gain.
+
+\subsection{Two families}
+The two codes in the opening example will serve as local building
+blocks. Each comes with a specified completion. At local width
+$h=4p$ write $C_h$ for the starting code and $\widehat C_h$ for this
+complete code. In both cases $d(C_h)=1$. For $q=h-1$ put
+\[
+           \ell=r(C_h),\qquad p^c=\ind(C_h,\widehat C_h).
+\]
+The last column gives the multipliers used in both families.
+\begin{equation}\label{eq:parameters}
+\begin{array}{c|cc|ccc|c}
+ h&p&q&t(C_h)&\ell&c&\text{allowed }a\\ \hline
+ 20&5&19&2&18&2&1,3,5,7,9\\
+ 28&7&27&5&23&3&1,3,5,7,9
+\end{array}
+\end{equation}
+Level $s=0$ is the local problem, with $a=b=N=1$ and $n=h$.
+At level $s\ge1$ the width is $n=haq^s$ and the modulus is $m=pb$, where
+\[
+                         b=n/h=aq^s,\qquad N=n/q .
+\]
+Thus $N=hu$ and $b=qu$ for $u=a q^{s-1}$. Each of the $N$ positions
+contributes $q$ dimensions. We use $C_h$ at the positions of a subset $D$
+and $\widehat C_h$ elsewhere. Throughout a family we keep the
+outer matrices of Sections~\ref{sec:products} and~\ref{sec:designs}
+and the column normalization fixed.
+
+Here $m$ is odd. At the lower end of~\eqref{eq:bounds} this
+parity rules out even a single further row. At the upper end we
+can select many subsets of one complete matrix.
+
+\Needspace{10\baselineskip}
+\begin{mainthm}\label{thm:endpoints}
+For odd $m$, $r(E)=8d(E)$ holds precisely when a nonempty even
+subset of the counted rows has constant coordinatewise product.
+Such a subset consists of all the rows and is maximal among signs.
+Every positive deficit occurs in this way.
+
+For each choice in~\eqref{eq:parameters} and each level there is a
+family of codes $E_D$, indexed by all subsets of the $N$ positions,
+with
+\begin{equation}\label{eq:cube}
+     d(E_D)=|D|,\qquad r(E_D)=\ell |D|,\qquad
+     \ind(E_D,E_T)=p^{c|D\triangle T|}.
+\end{equation}
+Their counted line sets are distinct and all extend to the same
+Hadamard matrix, supplied by $E_\varnothing$.
+\end{mainthm}
+
+For $h=28$ every positive deficit occurs at the upper bound at
+infinitely many widths. There are at least $\binom Nd$ labelled
+examples for $0\le d\le N$, although $\min_E d(E)=0$ at each
+of these widths. The construction in \Sec{designs} also works for
+any odd $a$ admitting a Baumert--Hall array, including $2^j+1$
+for every $j\ge1$.
+
+\subsection{Maximum gains at bounded index}
+To bound the gain we must also control signs outside the common
+completion of Theorem~\ref{thm:endpoints}. A set $D$ \emph{separates} if every
+sign perpendicular to the counted rows of $E_D$ comes from a single
+position, as made precise in \Sec{recovery}. This is automatic at
+level zero. At level one we can use half the positions. At
+$s\ge2$ we can use any subset of a specified $11N/19$ or $17N/27$
+positions, respectively. Thus more than half of all rows can be
+missing at either width, by~\eqref{eq:range} of \Sec{slices}.
+
+Theorems~\ref{thm:gain}, \ref{thm:paths} and~\ref{thm:greedy}
+concern a separating $D$ with $d=|D|\ge1$. The new rows in distinct
+positions then contribute independently to the index of any target
+retaining the initial rows.
+
+\begin{mainthm}\label{thm:gain}
+Among codes $E'$ retaining every row of $E_D$ with
+$\ind(E_D,E')\le p^j$, the largest gain from $E_D$ is $G_h(j)$, where
+\begin{equation}\label{eq:gain}
+\begin{aligned}
+ G_{20}(2k+e)&=18k+(0,6)_e            &&(0\le e<2),\\
+ G_{28}(3k+e)&=23k+(0,3,9)_e          &&(0\le e<3).
+\end{aligned}
+\end{equation}
+Here $0\le j\le cd$ is integral and tuples start at index zero.
+The answer is unchanged if only $v_p(\ind(E_D,E'))\le j$ is required.
+Still requiring retention, for each integer $0\le f\le d$ the least
+index to gain at least $\ell f$ rows is $p^{cf}$, and it divides
+every such index. When $h=28$ the same holds for a decrease of at
+least $f$ in the deficit.
+\end{mainthm}
+
+From $\cx$ the separate maxima at index bounds $1,7,49,343$ are
+$0,3,9,23$. No path begins with gains $3,6,14$. If the first move
+gains three rows, the second gains at most five by the one-triple
+count in the proof of Proposition~\ref{prop:count}. In the unique nearest
+retained completion
+no three new rows have the same projective image modulo
+$\cx$ (Appendix~\ref{subsec:near28} and the count after
+Proposition~\ref{prop:timing}).
+
+\subsection{Allowing losses}
+We now allow losses for arbitrary $D$. As always, both codes contain
+$\One$.
+
+\begin{mainthm}\label{thm:free}
+For $h=28$, any $E_D$ of Theorem~\ref{thm:endpoints} and any code
+$E'$ at that width satisfy
+\begin{equation}\label{eq:free}
+ 2\bigl(t(E')-t(E_D)\bigr)+1+
+     2\,\mathbf1_{\{\text{some row lost}\}}\le\ind(E_D,E').
+\end{equation}
+At level zero for both $h=20$ and $h=28$, the maxima from $C_h$
+in~\eqref{eq:gain} under $\ind\le p^j$ for $0\le j\le c$ are
+unchanged when losses are allowed.
+\end{mainthm}
+
+For $h=28$ a decrease in deficit from $E_D$ requires at least
+23 more rows by~\eqref{eq:bounds}. This rules out a decrease at prime index
+for the multipliers in~\eqref{eq:parameters}, even allowing losses.
+At $h=20$ a gain of six at index five rules out~\eqref{eq:free}.
+
+\subsection{Shortest and greedy paths}
+Return to a separating $D$ and require retention at every move.
+The gains in Theorem~\ref{thm:gain} optimize one endpoint at a time.
+An optimal first endpoint need not lie on a shortest path to a
+complete matrix.
+
+\begin{mainthm}\label{thm:paths}
+A shortest complete path from a separating start has length $cd$,
+even allowing moves of zero gain. A positive path attains this length
+by successive local gains $6,12$ for $h=20$ or $2,7,14$ for $h=28$.
+
+For $h=28$ the largest first gain is three, attained by $8d$ moves.
+For $7d$ of them the shortest complete path beginning that way has
+length $3d+1$. For the other $d$ it has length $3d+2$. These lengths
+include the first move and remain the same if the deficit is required
+never to increase.
+\end{mainthm}
+
+After a best first move at width $28$ we can still complete by
+changing strategy. What happens if we keep choosing a largest gain
+at \emph{every} step?
+
+\begin{mainthm}\label{thm:greedy}
+For $h=28$ every greedy path from a separating start ends at a maximal
+incomplete matrix. The deficit stays $d$. The possible terminal numbers
+of missing rows are exactly the sums of $d$ terms from
+$\{8,12,14,15\}$, allowing repetitions.
+
+For $h=20$ there are $27d$ best first moves. Every greedy path completes
+in $2d$ moves, with nonincreasing deficit. There are $d!\,432^d$
+greedy paths and $360^d$ different final line sets.
+\end{mainthm}
+
+\smallskip
+For example, at $h=28$, $a=s=1$ and $d=2$, we start with 710 of
+756 rows. Theorem~\ref{thm:gain} gives the following maxima with all 710
+rows retained.
+\[
+ \begin{array}{c|rrrrrrr}
+       \text{index bound} &1&7&7^2&7^3&7^4&7^5&7^6\\ \hline
+       \text{gain} &0&3&9&23&26&32&46\\
+       \text{total rows}&710&713&719&733&736&742&756
+ \end{array}
+\]
+A six-move completion exists. Of the sixteen best first moves,
+fourteen require seven moves in total and two require eight.
+Following the greedy rule throughout leaves at least sixteen rows
+missing, with no way to add even one.
+
+\subsection{Beyond separation}
+Even when a new sign can use several positions, it may cost too
+much to acquire in one move. For $I=\ind(E_D,E')$ compare
+\[
+      I\mid p^j\qquad\Longrightarrow\qquad I\le p^j
+                       \qquad\Longrightarrow\qquad v_p(I)\le j .
+\]
+Retain all rows, with $d=|D|\ge1$ and $0\le j\le cd$. Proposition~\ref{prop:repeat}
+assigns the opposite cores. For the constant core $G$ of~\eqref{eq:seedcore},
+\Sec{tensors} specifies the positions.
+
+\begin{mainthm}\label{thm:linear}
+For every $D$ the maximum gain under $I\mid p^j$ is $G_h(j)$
+when $p\nmid b$. At $s\ge2$ a choice of two opposite cores gives
+the same conclusion when $p\mid b$ in~\eqref{eq:parameters}.
+
+For all parameters in~\eqref{eq:parameters} and every $D$,
+using the initial pairs of \Sec{designs}, the greedy conclusions
+of Theorem~\ref{thm:greedy} hold at $h=20$. At $h=28$ the lengths and first-move
+counts of Theorem~\ref{thm:paths} hold for positive paths, as do
+the deficit and terminal counts of Theorem~\ref{thm:greedy}.
+
+Alternatively, at $s\ge2$ use a constant final core. For each
+$a$ we can choose $\tau_h(a)q^{s-2}$ positions so that for every
+nonempty $D$ inside this set each perpendicular sign factors into
+a vector on the positions and a local sign. For these $D$ the
+maximum is $G_h(j)$ under $v_p(I)\le j$ with \emph{any one} of
+the three conditions on the right.
+\[
+ \begin{array}{c|c|ccc}
+ h&(\tau_h(a))_{a=1,3,5,7,9}
+          &\text{other prime}&\text{small }j&\text{bounded index}\\ \hline
+ 20&11\cdot(20,30,50,70,90)&v_{19}(I)\le6&j\le6&I\le5^j,\ j\le19\\
+ 28&17\cdot(28,70,70,98,196)&v_3(I)\le12&j\le10&I\le7^j,\ j\le18
+ \end{array}
+\]
+For these same $D$ at $h=28$ every greedy terminal is maximal.
+\end{mainthm}
+
+For unrestricted $D$ maximality can fail. At order 756 a greedy
+path stops at 364 rows with 9828 further sign lines available,
+of which at most twelve can be added together. At order 380 a
+positive move gains two rows and increases the deficit by two.
+The least index needed to add a sign using several positions
+also depends on the construction. From the initial code at order
+756 with all positions available this index is $21$ or $63$ for
+the two cores in \Sec{large}. At sufficiently
+large levels the value $63$ is attainable for every fixed odd
+multiplier with suitable initial matrices, by
+Proposition~\ref{prop:deep}.
+
+\subsection{Starting without a completed matrix}
+The code $\cx$ came from a Paley matrix. For the next starts
+even the initial data require no completed matrix of the target order.
+
+\begin{mainthm}\label{thm:starts}
+At width $28$ seven planes over $\F_7$ give a one-line start
+completable in nine positive moves. There are families of
+$420$ completions from this start and $324$ from the two-line code
+after the first move, pairwise disjoint outside the respective starts.
+
+At positive levels in~\eqref{eq:parameters} a one-line start for
+$h=28$ admits $9N-1=n/3-1$ positive moves to completion, with
+at least $8748\cdot3\,674\,160^{N-1}$ final line sets. For $h=20$
+an $N$-line start admits $2N$ positive moves with at least $360^N$
+final line sets.
+
+For every odd prime power $r$, at width $2(r^2+1)=4m$ a pairing
+of coordinates gives a two-line start with $\binom{r+1}{(r+1)/2}$
+completions sharing only the initial lines. To each endpoint
+there is a shortest path of $(m-1)\Omega(m)$ moves with any
+prescribed number of positive moves from $1$ to $m-1$.
+Here $\Omega$ counts prime factors with multiplicity.
+\end{mainthm}
+
+These lengths concern specified endpoints. The orders in
+Theorem~\ref{thm:starts} are classical for $a=1$ and the paired
+construction. For $a>1$ see the design substitution of \Sec{designs}.
+
+\subsection{Arbitrary orders and prescriptions}
+Theorems~\ref{thm:nine}
+and~\ref{thm:ten} give arithmetic tests at nine and ten missing
+rows. Theorem~\ref{thm:spectrum} gives all counts of completions
+through ten, and the maxima at eleven and twelve.
+Theorem~\ref{thm:allorders} realizes every subset containing the
+first row of a single $(1/2-o(1))n$-row matrix at every sufficiently
+large order $n=4m$. Each subset is the exact row set of a code,
+and every retained gain costs index greater than $(\log n)^2/3$.
+From the one-line start any code counting the maximum possible
+number $R(n)$ of orthogonal rows has index at least $m^{n/4-o(n)}$,
+or $m^{n/2-o(n)}$ for squarefree $m$.
+More generally, Proposition~\ref{prop:price} computes the largest
+possible index needed to acquire any prescribed set of rows. The
+same start comes within a factor $\exp(O(k))$ of this maximum
+for every prescription of $k$ rows after the first.
+Theorem~\ref{thm:maximum} determines the row counts at the
+largest possible deficit $\lfloor(m-1)/2\rfloor$ at every order.
+
+\subsection{Context and organization}
+Munemasa and Tamura~\cite[Lemmas 3 and 6(i) of the preprint]{mt}
+give self-duality and the dual odd-norm bound for full Hadamard
+matrices at odd $m$. Their Lemmas 5 and 7(i) treat normalized incidence
+codes at either parity. For characteristic vectors see
+Elkies~\cite{elk-char,elk-long},
+and for maximal partial matrices see~\cite{beder,bk,rahim}.
+Diakin~\cite[Theorem~1]{diakin} determines extension maxima for prescribed
+triples of signed order-12 blocks at width~36. For Verheiden~\cite{verheiden}
+and Eve~\cite{eve} see \Sec{small}.
+
+Neighbor distance is classical~\cite{nebe,guenther}.
+Mark's log~\cite[entries 45, 381 and 386--389]{mark} discusses
+acquiring signs by neighbors. At width $20$ he reports a change of
+code from eight lines to twenty retaining all eight. Our start
+at this width has two lines.
+We ask how much it costs to keep every intermediate row and how
+a largest gain affects the distance to completion.
+
+Sections~\ref{sec:moves}--\ref{sec:arithmetic} give the index and lattice
+arguments and local examples. Sections~\ref{sec:products}--\ref{sec:recovery}
+transfer gains and path counts by an orthogonal sum.
+Sections~\ref{sec:bases}--\ref{sec:tensors} give separation, factorization
+and the extension to fixed multipliers with suitable initial matrices.
+Sections~\ref{sec:small}--\ref{sec:maximum} treat general orders.
+\Sec{counts} uses Sections~\ref{sec:products} and~\ref{sec:designs}
+to repeat each odd-multiplier example at infinitely many widths.
+Several proofs use computer enumeration. \App{verification} identifies these
+steps and gives instructions for reproducing them.

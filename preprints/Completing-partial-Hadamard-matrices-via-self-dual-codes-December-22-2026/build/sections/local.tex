@@ -1,0 +1,207 @@
+\section{Gains at width 28}\label{sec:local}
+
+We prove the first assertion of Proposition~\ref{prop:28}.
+With all five original lines retained, Lemma~\ref{lem:local}
+leaves only one upper bound to sharpen. We must lower the bound
+at rank two from fifteen to nine. The substantial saving in the
+enumeration comes from grouping signs by projective point.
+Ten signs in a plane would have to repeat points in one of two
+ways. We check both, then adapt the count to allow losses.
+
+\subsection{The gain with retention}
+\begin{proposition}\label{prop:count}
+In the notation of Lemma~\ref{lem:local}, the largest $k$ at
+$\beta=0,1,2,3$ is respectively $0,3,9,23$.
+\end{proposition}
+\begin{proof}
+The original rows of $F$ give the last entry by the rank test.
+For the middle two, the following lists give witnesses. Read each
+hexadecimal number as a 28-bit mask, with bit $i$ indicating a minus
+sign in position $i$, starting at the least significant bit and
+numbering positions from zero.
+\[
+\begin{array}{c@{\qquad}lll}
+ \beta&\multicolumn{3}{l}{\text{Masks of the new rows}}\\
+ \midrule
+ 1 &\texttt{78bd44a}&\texttt{d51b706}&\texttt{cbc95d0}\\
+ \addlinespace
+ 2 &\texttt{399f740}&\texttt{b7aa234}&\texttt{d3cdc28}\\
+   &\texttt{76e51d0}&\texttt{cc4f3a4}&\texttt{5f35a06}\\
+   &\texttt{620767e}&\texttt{f03b8e2}&\texttt{3459e9c}
+\end{array}
+\]
+Dot products with $A$ and between different rows in each list are
+zero. Multiplying by $R$ modulo seven gives the indicated ranks.
+
+\smallskip\noindent\emph{The candidates.}
+It remains to exclude ten mutually orthogonal local signs whose
+images lie in a plane. We give the complete enumeration procedure.
+The script \texttt{gains.py} implements it using integer arithmetic.
+
+Choose the representative with first entry positive. Split the
+28 positions in half. For all $2^{13}$ possible first halves and
+$2^{14}$ possible second halves record the five dot products with
+the corresponding halves of $A$. Join all halves with opposite
+five-tuples. This gives exactly $133\,051$ lines. Group these by the
+projective point of $\rho(x)$, dividing by the first nonzero entry
+modulo seven. Row reduction gives a basis of the row space of $M_*$ modulo
+seven starting with the five rows of $A$ and using nine more rows.
+On $Ax=0$ the nine remaining products therefore encode $\rho(x)$
+injectively, since each row of $R$ is a combination of the fourteen
+basis rows. All candidate images are nonzero. We obtain
+\[
+\begin{array}{c|rrr}
+  \text{number of signs at a point}&1&2&3\\ \hline
+  \text{number of points}&129\,841&1\,593&8
+\end{array}
+\]
+The table accounts for $129\,841+2\cdot1\,593+3\cdot8=133\,051$ lines.
+By Lemma~\ref{lem:choices} each triple is precisely the batch
+of a move of gain three. A two-dimensional space over $\F_7$
+has eight projective points. Ten selected signs require either
+two distinct points each used at least twice or one point used
+three times. In the absence of both patterns one could select at
+most $2+7=9$ signs.
+
+\smallskip\noindent\emph{Two pairs.}
+Form all $1593+3\cdot8=1617$ unordered pairs at single points.
+Take every two such pairs at distinct points $[u],[v]$, keeping
+those with all four signs mutually orthogonal. Count these four
+and every further candidate orthogonal to them at any of the points
+\[
+                    [v],\quad [u+t v]\quad(t\in\F_7).
+\]
+These are all the points of the possible plane. The count is an
+upper bound even without checking mutual orthogonality among the
+further candidates.
+
+\smallskip\noindent\emph{One triple.}
+For each of the eight triples at $[u]$, take all candidates orthogonal
+to the three signs. With $u_i=1$ the first nonzero entry, group
+their points $[v]$ by $[v-v_i u]$. These are exactly the possible
+planes through $[u]$ with a nonempty continuation, since the map
+$v\mapsto v-v_i u$ has kernel $\F_7u$. Count the triple and all
+candidates in each group.
+
+\smallskip
+The resulting counts, with multiplicity of the initial choices,
+are as follows.
+\[
+\begin{array}{lrrrrrrr}
+ \toprule
+ \text{count}&4&5&6&7&8&9&\text{total}\\
+ \midrule
+ \text{two pairs}&37\,692&7\,116&1\,003&136&22&10&45\,979\\
+ \text{one triple}&16\,152&1\,634&178&18&1&0&17\,983\\
+ \bottomrule
+\end{array}
+\]
+Both counts are below ten, even before testing the remaining pairs.
+\end{proof}
+
+To translate back to codes, let $C$ be the span modulo seven of $A$
+and any one of the lists of new rows. With $B=\cx$ the code $E$
+of~\eqref{eq:extension} satisfies
+\[
+             \ind(\cx,E)=[C:C\cap\cx]=7^\beta
+\]
+by~\eqref{eq:adjoin}. Conversely all added signs for an index-$7^j$
+code have images in a space of dimension at most $j$. This proves
+the four maxima with retention.
+
+\input{sections/closest}
+
+\subsection{The gain allowing losses}
+By Lemma~\ref{lem:loss}, index seven allows gain at most three.
+The only remaining upper bound is nine for index $7^2$ from $\cx$.
+Suppose $E'$ loses $\ell'\ge1$ of the four balanced lines of $A$ and
+acquires $k$ new lines, with $k-\ell'\ge10$. The image $G=M_*E'$
+modulo seven is a plane. Each new sign has nonzero image. For the root bound we
+need to distinguish images even at a single projective point.
+Let $q'$ count the distinct pairs $\{v,-v\}$ of images used by
+the new signs.
+
+By the interval description in Lemma~\ref{lem:lattice}, these
+pairs are precisely the unsigned classes of the acquired lines
+modulo the old lattice. Indeed, $M_*$ has kernel $\cx$ modulo
+seven and the position in the lattice quotient corresponds to
+the sign residue up to a common factor of two. Since the old
+reduction has no roots, Lemma~\ref{lem:loss} gives
+\[
+                            q'\ge k-\ell'+1\ge11 .
+\]
+
+There are eight projective points in $G$, each with three possible
+pairs $\{v,-v\}$. At least two points must each carry two or more
+pairs, since $3+7<11$. If both carry only two, a third point must
+carry at least two, since $2+2+6<11$.
+
+\finite The computation is implemented in \texttt{unrestricted.py}.
+Take the $\binom{27}{14}=20\,058\,300$ balanced signs with initial
+entry positive. As before use a row basis of $M_*$ beginning with
+$A$. Omit the always zero first coordinate of the image, keeping
+the four products against the balanced rows of $A$ and nine further
+products. Split the positions in two as above,
+now matching only the sums. The four old lines have zero image.
+For each remaining sign record the projective point of its image and
+the first nonzero coordinate up to sign, distinguishing the three
+pairs at that point.
+
+At $19\,611$ points at least two distinct pairs occur. List all $19\,743$
+choices of two orthogonal signs at one point with different image
+pairs. Choose two such choices at different points $[u],[v]$, with
+the four signs mutually orthogonal. The union of the supports of
+$u,v$ in the first four coordinates gives exactly the lost rows,
+since $u,v$ span $G$ and $E'$ is self-dual. Indeed an old row
+remains precisely when its product with every element of $E'$
+vanishes modulo seven. This leaves $9\,339\,730$
+unordered choices with a loss.
+
+If each of the two points has only two available image pairs,
+require a third point on their projective line with at least two
+available pairs. For each of the remaining $64\,781$ choices count the
+four signs and every additional sign at a point of that line
+perpendicular to all four. This queries $264\,754$ distinct points.
+The resulting upper bounds on $k$ compare as follows with the
+number needed for net gain ten.
+\[
+ \begin{array}{c|rrrr}
+   \text{loss }\ell' & 1&2&3&4\\ \hline
+   \text{maximum count}&9&8&9&7\\
+   10+\ell'&11&12&13&14
+ \end{array}
+\]
+Thus a loss cannot improve the maximum at index $7^2$.
+
+\subsection{Recovering rows from the residues alone}
+The block $R$ in \Sec{paley} itself has rank 14 modulo seven,
+with pivot columns $0,\ldots,13$. Since its rows belong to $\cx$,
+its reduced basis $(I_{14}\mid D)$ specifies the entire code.
+The block $D$ is recorded in \file{five\_rows.py}. This input
+suffices to recover the rows without reading $H_0$.
+
+Compute the five counted lines by the pivot method of
+\Sec{arithmetic}. Among the $133\,051$ signs perpendicular to
+them, group by projective image under $(I_{14}\mid D)$.
+Use the two-pair calculation above. The ten choices with count nine
+give four distinct nine-element sets. In each, choose the least mask
+whose full first batch has size two and belongs to that set. Adjoin
+it by~\eqref{eq:one}, then adjoin the least mask in the set having
+a different original image point. Recomputing all counted lines
+at both steps gives seven and fourteen lines, with the original
+five and exactly the given nine at the second step. In particular
+the nine are mutually orthogonal, which the earlier upper bound
+did not require.
+
+For the four resulting codes the multisets of possible positive
+gains, computed by Lemma~\ref{lem:choices}, are
+\[
+           \varnothing,\qquad \{2\},\qquad \{6\},\qquad
+                   \{2,2,2,2,2,6,6,14\}.
+\]
+All four codes have fourteen lines. The first is already maximal,
+and only the last offers a single move gaining the other fourteen.
+Taking it finishes in three moves from $\cx$. Comparing afterwards,
+the recovered lines are precisely those of $H_0$.
+This procedure concerns the recovery step. The construction of
+the input $\cx$ in \Sec{paley} used a known Hadamard matrix.

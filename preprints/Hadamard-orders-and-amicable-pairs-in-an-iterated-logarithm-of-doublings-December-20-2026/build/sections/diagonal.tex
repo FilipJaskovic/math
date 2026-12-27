@@ -1,0 +1,194 @@
+\subsection{A symmetric label for the diagonal}\label{diagsec}
+
+For a label between disjoint sets the symmetric matrix with the weighing
+matrix and its transpose off the diagonal covers the label and its reverse.
+On the diagonal this operation would cover some entries twice.
+We therefore separate the two ports of a distinguished label.
+For each port we keep its band and reverse and fill the two
+diagonal squares on its row and column sets.
+
+\begin{lemma}\label{diaglabel}
+Under the hypotheses of Lemma~\ref{bandlocal}, take two disjoint sets of
+$L$ sites and a band $D_L(r)$ between them. At expansion $w=256k$ there
+is a symmetric weighing matrix of weight $wn$ covering both full diagonal
+squares, the band and its transpose.
+\end{lemma}
+
+\begin{proof}
+The off-diagonal block must intertwine the two full squares to
+cancel the mixed terms. We first arrange two band matrices which
+are interchanged by this operation. The shift reversal needed to
+do this must preserve the band and keep every active entry in
+$\{\pm1\}$.
+
+Write $H_j$ for the Walsh matrix of order $j$. We use the following
+change of basis. On three bits set
+\[
+     F_{iab,jcd}=(-1)^{ij+ac+bd+ab+ia+cd+jc}.
+\]
+It is symmetric Hadamard, being a simultaneous diagonal signing of $H_8$.
+For any four blocks $T_{il}$ of the same size, each block of
+\begin{equation}\label{signpreserve}
+              F\tr\big((T_{il})\otimes H_4\big)F/8
+\end{equation}
+is a single $\pm T_{il}$. We order the factors so that $F$ acts on
+the block bit and the two Walsh bits. In fact the restriction of column
+$jcd$ to input bit $i$ is, up to sign, the vector
+$u_{i+c,d}(a,b)=(-1)^{ab+(i+c)a+db}$. The four vectors $u_{x,y}$ are
+orthogonal of squared norm four and
+$(H_4/2)u_{x,y}=(-1)^{xy}u_{y,x}$. In the contraction at columns
+$jcd,j'c'd'$ the only contributing bits satisfy $i+c=d'$ and $l+c'=d$,
+and the scalar before division is $\pm8$.
+
+\smallskip
+\noindent\emph{The two diagonal matrices.}
+Recall $H,C,S$ from Lemma~\ref{bandlocal}. There is a symmetric Hadamard
+matrix $D$ of order $2L$ with $DS=S^{-1}D$. Indeed a linear automorphism
+$g$ of the field plane acts by a signed permutation $U_g$ on
+representatives, sending $e_u$ to $\chi(c)e_v$ if $gu=cv$.
+This action respects composition, and $U_g\tr C U_g=\chi(\det g)C$.
+Field conjugation $z\mapsto z^p$ has determinant $-1$ by its fixed
+and trace-zero lines. Its matrix $J$ is a symmetric involution with
+$JCJ=-C$. It conjugates the signed shift to its inverse, since
+$\gamma^{2p}/\gamma^{-2}$ is a square in the base field.
+Thus $D=HJ$ has the asserted properties.
+
+With $F$ acting on the two Paley indices and four new coordinates at
+each site, put
+\[
+       A=D\otimes H_4,\qquad A'=S^{1-r}F\tr A F/8.
+\]
+Both are symmetric Hadamard of order $8L$. For $A'$ use
+\eqref{signpreserve}, orthogonality and the reversal of $S$.
+In particular
+\begin{equation}\label{interband}
+             A F A'=8L S^{r-1}F.
+\end{equation}
+
+\smallskip
+\noindent\emph{The two band matrices.}
+Write $k=2q$ and $U=H_q$. On a separate factor of dimension $8q$
+put $E=F\otimes U$. If $X_{ij}$ are the two by two colour blocks
+of the packet, set
+\[
+    Y(z)=\big(X_{ij}(z)U\big)_{ij}\otimes H_4,\qquad
+    Y'(z)=E Y(z) E/(8q),
+\]
+again using the block bit and the two Walsh bits for $F$. Both have
+sign coefficients on $0,\ldots,r-1$ and Gram $8qrI$. For $Y$ this uses
+the signed permutations in each colour block. For $Y'$ apply
+\eqref{signpreserve} to select $\pm U X_{ij} U U/q=\pm U X_{ij}$
+and use the other support condition of the packet.
+
+Take $w_0=64q=32k$ and use a common site coordinate, with the other
+two factors independent. Put
+\[
+\begin{aligned}
+    D_0&=A\otimes E,& D_1&=A'\otimes E,\\
+    B_0&=F\otimes Y(S),& B_1&=D_0B_0D_1/(w_0L).
+\end{aligned}
+\]
+The two $D_i$ are symmetric Hadamard of order $w_0L$. The two $B_i$
+have weight $w_0r$ and full sign blocks on the same support $D_L(r)$.
+Indeed, moving each power of $S$ past $A$ and using
+\eqref{interband} gives
+\[
+                  B_1=S^{r-1}\big(F\otimes Y'(S^{-1})\big).
+\]
+The exponent $j$ becomes $r-1-j$. This preserves the band, though
+the signs can differ. Since $D_i^2=w_0LI$ we have
+$D_0B_i=B_{1-i}D_1$ for both $i$.
+
+\Needspace{14\baselineskip}
+\smallskip
+\noindent\emph{Combining the two choices.}
+We cancel the interchange $i\mapsto1-i$ by the same interchange
+on the masks. In the table each column lists one matrix by rows.
+\SeedTable[0.54\linewidth]{band-mask}
+Direct multiplication gives symmetric Hadamard matrices $P,Q$ and
+matrices $X_0,X_1$ with disjoint supports partitioning the square,
+satisfying
+\[
+ \begin{gathered}
+ X_0X_1\tr=X_0\tr X_1=0,\qquad
+ \sum_{i=0}^1 X_i X_i\tr=\sum_{i=0}^1 X_i\tr X_i=8I,\\
+                  P X_i=X_{1-i}Q .
+ \end{gathered}
+\]
+Consequently $B=X_0\otimes B_0+X_1\otimes B_1$ has weight $8w_0r$
+and $(P\otimes D_0)B=B(Q\otimes D_1)$. The required matrix is
+\[
+                  \begin{pmatrix}
+                    P\otimes D_0&B\\ B\tr&-Q\otimes D_1
+                  \end{pmatrix}.
+\]
+Its mixed terms cancel, its weight is $8w_0(L+r)$ and it has the desired
+mask at expansion $8w_0=256k$.
+\end{proof}
+
+\subsection{The choice of diagonal squares}\label{diagplace}
+
+We retain the bipartite graph $F$ of \eqref{atomcounts}, keeping all vertices
+distinct but now using just the three length types on the two sides.
+We count an ordinary edge in both orders and a loop once. A loop
+represents the entire square of one atom. The ordered edge counts of $F$
+are $2a\lambda w_iw_j$ by \eqref{atomcounts}. Its vertex degree vectors
+are unchanged. We can cover both orders of its edges by symmetric
+labels as described at the start of Section~\ref{diagsec}, raising the expansion
+of Lemma~\ref{bandlocal} to $256k$ by tensoring with a Walsh matrix.
+
+For each of the $p$ choices of a distinguished port in the original
+collection, modify the pairing construction of $F$ for this port
+alone. In each of the $a$ copies use Lemma~\ref{diaglabel} between
+its row and column groups. The band and its reverse remain in place.
+Instead of crossed rectangles between copies, we now have full squares
+within each of these two groups. No other label uses either side
+internally. The degrees by type remain the same by the proof of
+\eqref{atomdegree}, since every incident label still covers $n$ cells
+per site. Thus the ordered edge totals are unchanged.
+
+Let $F_*$ be the disjoint union of these $p$ graphs. Its ordered edge
+counts are $2pa\lambda w_iw_j$. Call its looped vertices roots.
+The number of roots of type $i$ is $2a\lambda w_i$, since each port
+contributes its row and column sets in $a$ copies and we can compare
+coefficients in the sum of their lengths.
+
+\begin{proof}[Proof of Theorem~\ref{ordersmain}]
+For a sufficiently large power of two $h$ put $u=h/(2a\lambda)$.
+Start with the complete graph including loops on $hw_i$ vertices of
+each type. We place $u$ copies of $F_*$ edge-disjointly to cover all
+loops. Label the vertices by $(x,v)$ with $x\in\mathbb Z/u$ and $v$
+a root, carrying the type of $v$. Place each root $v$ of copy $x$ at
+$(x,v)$. For every nonroot $y$ choose a root $r(y)$ of its type and
+an individual shift $s_y$. Place $y$ in copy $x$ at $(x+s_y,r(y))$.
+
+Use distinct powers of three as shifts, with $u$ larger than twice the
+largest one. All ordered nonzero differences among the shifts and zero
+are distinct by uniqueness of balanced ternary expansions, and the
+bound on $u$ keeps them distinct modulo $u$. A pair between
+layers determines the two shifts and the copy. A pair within a layer used
+in a copy must be between roots of that copy. Thus the placements are
+injective on each copy and edge-disjoint. Each vertex occurs in boundedly
+many copies.
+
+The remaining graph is simple and misses only boundedly many neighbours
+at each vertex. Its ordered edge counts are $(h^2-hp)w_iw_j$, an integer
+multiple of those of $F$ since $2a\lambda\mid h$. The same multiplier
+works for unordered edges, including internal edges of a type. Every
+degree vector is an integer multiple of $(w_i)_i$ after the removals,
+giving singleton divisibility as before. The decomposition theorem of
+Section~\ref{decompsec} applies. A decomposition into copies of $F$
+completes the symmetric cover.
+
+Take the box and $J$ of Lemma~\ref{atoms} and the parameters and
+packets of Lemma~\ref{fiveprime}. The graph construction has fixed $h$
+independently of these numerical choices. Use Lemma~\ref{localframes}
+with the same Walsh matrices on both sides. The resulting symmetric
+Hadamard order is
+\[
+                    256 k h^2 n=2^e m,\qquad e\le 2\ell(m)+O(1).
+\]
+For bounded $m$ increase the constant. Use a Walsh matrix if the
+odd part is one, and otherwise apply Theorem~\ref{symresult} to the
+odd part and double as needed.
+\end{proof}

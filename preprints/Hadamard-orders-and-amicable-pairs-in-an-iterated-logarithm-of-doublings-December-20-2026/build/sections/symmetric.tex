@@ -1,0 +1,143 @@
+\Needspace{12\baselineskip}
+\section{Symmetric matrices at eight times the packet width}\label{symsec}
+
+One packet gives a symmetric matrix at a cost of three doublings
+beyond its log-width. The power-of-two case of this transfer
+also appears in~\cite[vol.~VI, Theorem~A]{siora}. Our factorization
+multiplies each colour block on the left and on the right by a
+symmetric Hadamard matrix of half the packet width. The constant
+term exchanges the two expansions, so no commutation between
+blocks is needed.
+
+\begin{theorem}\label{symresult}
+Let $X$ be a packet of length $h\ge1$ and width $w=2q$.
+There is a real Laurent polynomial matrix $L$ of order $8w$ with
+sign coefficients on $[-h,h]$, zero elsewhere, such that
+\[
+               L^*=L,\qquad L^2=8w(2h+1)I_{8w}.
+\]
+Thus for $w=2^b$ there is a symmetric Hadamard matrix of order
+$2^{b+3}(2h+1)$. The polynomial assertion also holds for general $q$
+if the same packet conditions hold and a symmetric Hadamard matrix
+of order $q$ exists.
+\end{theorem}
+
+\begin{proof}
+Let $S$ be a symmetric Hadamard matrix of order $q$, for instance
+the Walsh matrix when $q$ is a power of two. For $i,j\in\{0,1\}$
+write $X_{ij}$ for the blocks in colour order. Define two matrices
+$Z^0,Z^1$ in the same block notation by
+\[
+              Z^0_{ij}=X_{ij}S,\qquad Z^1_{ij}=S X_{ij}.
+\]
+Each coefficient of $X_{ij}$ in the given interval is a signed
+permutation. Thus both expansions have full sign coefficients there.
+Using $X^*X=XX^*=2hI_w$ and $S^2=qI_q$ we get
+\begin{equation}\label{expandboth}
+ Z^t(Z^t)^*=(Z^t)^*Z^t=2hqI_w,\qquad S Z^t_{ij}=Z^{1-t}_{ij}S .
+\end{equation}
+
+\smallskip
+\noindent\emph{The masks.}
+Write the desired polynomial as a constant term $D\otimes S$ plus
+$Y+Y^*$, with $Y$ supported on the positive shifts. It will suffice
+to make $Y^2=0$, to recover the two packet Grams in $YY^*+Y^*Y$,
+and to cancel the mixed terms with $D\otimes S$. In view of
+\eqref{expandboth}, we arrange that $D$ exchanges the two choices of $t$ with
+a change of sign. The table gives disjoint supports, and a
+factorization below gives these product identities.
+
+Use sixteen coordinates indexed by four bits. At $x=(r,b,c,d)$,
+$y=(s,f,g,k)$ put
+\[
+ D_{xy}=(1-2\one_{\{(c,d)=(g,k)\}})
+ \begin{cases}
+     (-1)^r & r=s,\\
+     (-1)^{b+f}& r\ne s .
+ \end{cases}
+\]
+Define eight matrices $M_{tij}$ by specifying the unique nonzero
+entry among them at each $(x,y)$. In the table, indices and sign
+exponents are computed modulo two.
+\[
+ \begin{array}{c@{\qquad}c@{\qquad}c}
+   \toprule
+         & (t,i,j) & (M_{tij})_{xy}\\
+   \midrule
+   r=0 & (0,c,1+d+g) &(-1)^{b+s+d(1+k)}\\
+   r=1 & (1,1+k+c,g) &(-1)^{1+b+k(1+d)}\\
+   \bottomrule
+ \end{array}
+\]
+Set
+\[
+     Y=z\sum_{t,i,j}M_{tij}\otimes Z^t_{ij},\qquad
+     L=D\otimes S+Y+Y^* .
+\]
+The three terms of $L$ give the signs at zero, at $1,\ldots,h$ and
+at $-h,\ldots,-1$, respectively. Symmetry of $D$ gives $L^*=L$.
+
+\smallskip
+\noindent\emph{A factorization.}
+Write $p=(1,1)\tr/\sqrt2$, $m=(1,-1)\tr/\sqrt2$, $k_0=p$, $k_1=m$
+and $T=J_4/2-I_4$, where $J_4$ is all ones.
+With $e_0,e_1$ the coordinate columns and $e_{il}=e_i\otimes e_l$,
+we have
+\[
+ D/4=\begin{pmatrix}0&1\\1&0\end{pmatrix}\otimes mm\tr\otimes T+
+      \begin{pmatrix}1&0\\0&-1\end{pmatrix}\otimes pp\tr\otimes T .
+\]
+As $T^2=I_4$, this gives $D^2=16I$. Define $16$ by $2$ matrices
+$U_{ti},V_{ti}$ by their columns at $l=0,1$ using the formulas
+\[
+\begin{array}{ll}
+ U_{0i}e_l=e_0\otimes m\otimes e_{il},
+ &U_{1i}e_l=e_1\otimes m\otimes T e_{il},\\
+ V_{0i}e_l=m\otimes p\otimes T(e_i\otimes k_l),
+ &V_{1i}e_l=p\otimes p\otimes(e_i\otimes k_l).
+\end{array}
+\]
+The $U$ columns and the $V$ columns give orthonormal bases for
+the subspaces with second factor $m$ and $p$, respectively.
+We use these orthogonal subspaces to force $Y^2=0$. The matrix $D/4$ interchanges $U_{0i},U_{1i}$
+and $V_{0i},V_{1i}$. In fact
+\begin{equation}\label{outermasks}
+                    M_{tij}=4(-1)^t U_{ti} V_{tj}\tr .
+\end{equation}
+Indeed the $(g,k)$ entry of $T(e_j\otimes k_l)$ is
+$(\one_{\{l=0\}}-\one_{\{g=j\}}(-1)^{lk})/\sqrt2$.
+For $t=0$ the product in \eqref{outermasks} vanishes unless $r=0,i=c$,
+when its entry is
+$(-1)^{b+s}(\one_{\{d=0\}}-\one_{\{g=j\}}(-1)^{dk})$.
+For $t=1$ it vanishes unless $r=1,j=g$, when its entry is
+$(-1)^{1+b}(\one_{\{k=0\}}-\one_{\{c=i\}}(-1)^{kd})$.
+These are exactly the two rows of the table.
+
+\smallskip
+\noindent\emph{Squaring.}
+By \eqref{outermasks}, $DM_{tij}=-M_{1-t,i,j}D$. With
+\eqref{expandboth} this gives $\ac{D\otimes S}Y=0$ and hence
+$\ac{D\otimes S}{Y^*}=0$. Every product of two masks vanishes
+by orthogonality of the $V$ and $U$ columns, so $Y^2=0$. Moreover
+\begin{align*}
+ M_{tij} M_{uab}\tr &=16\,\one_{\{t=u,j=b\}}\,U_{ti} U_{ta}\tr,\\
+ M_{tij}\tr M_{uab} &=16\,\one_{\{t=u,i=a\}}\,V_{tj} V_{tb}\tr .
+\end{align*}
+Summing over the common colour in each case uses the corresponding
+Gram in \eqref{expandboth}. Thus
+\[
+ YY^*+Y^*Y
+ =32hq\sum_{t,i}\big(U_{ti}U_{ti}\tr+V_{ti}V_{ti}\tr\big)
+           \otimes I_q=32hq I_{16q}.
+\]
+Since $(D\otimes S)^2=16qI_{16q}$, this proves the formula for $L^2$.
+Substitute the cyclic shift of order $2h+1$ for $z$.
+Transposition implements the adjoint, and the exponents in $[-h,h]$
+cover the residues exactly once. This gives the matrix assertion.
+\end{proof}
+
+At $h=(v-1)/2$ this gives a symmetric matrix with three doublings
+beyond the packet cost. By Theorem~\ref{ordinarymain} the resulting
+exponent is at most $3\ell(v)+O(1)$ for all odd $v>1$ and
+$2\ell(v)+O(1)$ for almost all of them. To obtain the latter bound
+for every $v$, we next allow the input lengths to vary.

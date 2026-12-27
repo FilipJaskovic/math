@@ -1,0 +1,446 @@
+\section{How many completions can there be?}\label{sec:counts}
+
+A completion means a set of new row lines, with the original columns
+labelled. Once we know one completion, we can discard the prescribed rows
+and work in the span of the new ones. Each completion is then a
+\emph{frame} in this span, meaning an orthogonal basis of sign lines.
+The counts below are uniform in the order of the matrix.
+
+\Needspace{12\baselineskip}
+\begin{mainthm}\label{thm:spectrum}
+Let $c$ count completions with $a$ rows missing at width $n=4m$.
+Here $m$ ranges over all positive integers and the prescription may be
+empty. For $a\le10$ the first table lists each possible positive count $c$
+at the least $a$ for which it occurs.
+\[
+\begin{array}{c@{\qquad}l}
+\toprule
+ a & \textup{New positive values of }c\\
+\midrule
+ 0&1\\
+ 4&2\\
+ 6&6\\
+ 7&3,\ 30\\
+ 8&4,\ 8,\ 10,\ 24,\ 48,\ 480\\
+ 9&12,\ 22,\ 72\\
+10&5,\ 14,\ 16,\ 32,\ 36,\ 46,\ 60,\ 80,\ 104,\ 120,\ 240,\ 864,\ 1440\\
+\bottomrule
+\end{array}
+\]
+In the second table we restrict $m$ to odd integers at least three.
+\[
+\begin{array}{c@{\qquad}l}
+\toprule
+ a & \textup{New positive values of }c\\
+\midrule
+ 0&1\\
+ 6&2\\
+ 8&8\\
+ 9&6,\ 72\\
+10&3,\ 4,\ 10,\ 12,\ 48,\ 1440\\
+\bottomrule
+\end{array}
+\]
+In each table a count persists from its first occurrence through $a=10$.
+Zero first occurs at eight
+and also occurs at nine and ten, already for odd $m$. With eleven
+and twelve missing rows the largest counts over all orders are
+respectively $60\,480$ and $10\,321\,920$. Each value in either
+table occurs at infinitely many widths in its stated range.
+
+The maximum at each of $a=10,11,12$ occurs precisely for the following
+kernels, up to column signs and permutations. Divide the coordinates
+into twelve equal classes. Take all functions constant on these classes,
+subject at ten to zero sum on each of two groups of six classes, at eleven
+to zero total sum and at twelve to no further condition.
+\end{mainthm}
+
+The upper bounds without a parity restriction hold in every space
+spanned by $a$ orthogonal signs. For the odd table we need a sign
+perpendicular to the space. Indeed the four-row Walsh example of
+\Sec{moves} has two frames in its span at every odd $m$.
+The upper list comes from two finite reductions in dimension ten.
+First we determine which coefficient vectors can give a sign in
+\emph{some} frame. Then we ask which ones a \emph{single} frame
+can support together. The second test gives necessary conditions.
+We prove attainment separately. The tests of \Sec{small} require
+none of this calculation.
+
+\subsection{Which coefficients give a sign?}
+Write $X$ for a matrix of $a$ orthogonal sign rows of length $n$.
+The sign lines in its span have representatives $v^\top X$ with $v^2=1$.
+For a uniform random column $x$ of $X$ we have
+$\mathbb E xx^\top=I$. If $v^\top X$ is a sign, then for every
+$b\in\Z^a$ and positive integer $h$ with $h+\sum b_i$ odd,
+\begin{equation}\label{eq:cut}
+             2h\, b\cdot v\le b^2+h^2-1 .
+\end{equation}
+Indeed $(b-hv)\cdot x$ is odd, so its mean square is at least one.
+
+The sphere $v^2=1$ makes the linear cuts effective. Once all vertices
+of a polytope containing the possible $v$ lie in the closed unit ball,
+strict convexity forces each possible $v$ to be a vertex.
+By signed permutations take $1\ge v_1\ge\cdots\ge v_a\ge0$. At an
+exterior vertex $w$ of the current polytope, meaning $w^2>1$, choose
+$h$ and $b$ with $h+\sum b_i$ odd and $\|hw-b\|\le1$. Then
+\eqref{eq:cut} removes $w$. In fact $h\le M^a$ suffices for
+$M=\max(2,\lceil a/2\rceil)$. Two of $0,w,\ldots,M^a w$ have fractional
+parts in the same one of $M^a$ equal half-open cubes. Subtraction gives
+$hw-b$ with largest absolute entry $t<1/M$. If the parity needs
+correction, change a nearest integer in a coordinate of largest error,
+giving squared error at most $at^2+1-2t\le1$. For the uncorrected
+case $at^2<1$.
+Only finitely many inequalities with these parameter bounds can
+arise on the simplex. Thus the cutting procedure terminates.
+
+\begin{proposition}\label{prop:patterns}
+In dimensions one through ten the respective numbers of possible
+coefficient vectors, up to signed permutations and allowing arbitrary
+orthogonal sign rows,~are
+\[
+            1,\ 1,\ 1,\ 2,\ 2,\ 3,\ 4,\ 7,\ 12,\ 34.
+\]
+At dimension ten the denominators in lowest terms are exactly
+$1,\ldots,12,14,15$.
+\end{proposition}
+\begin{proof}
+\finite Start with the ordered simplex in dimension ten. The program
+\file{angles.py} takes an exterior vertex of largest squared length,
+breaking ties by the lexicographically largest primitive homogeneous
+coordinates with positive denominator. In order of increasing $h$ it
+rounds $hw$ to the nearest integers, correcting parity in a coordinate
+of largest error. Sorting the absolute coefficients can only strengthen
+the cut on this simplex. Use the first violated inequality. Retain the
+vertices on its closed side and intersect the cutting plane with every
+edge crossing it. Two vertices form an edge precisely when the
+constraints tight at both are tight at no third vertex. Indeed these
+constraints cut out their smallest common face. The calculation uses
+$47$ cuts and ends with $18\,667$ vertices, of which $37$ have norm one.
+
+To check a surviving vector $v=b/h$, orient columns so $b\cdot x=h$.
+Group coordinates with the same positive numerator. Let $u_j$ be the
+distinct positive numerators, $m_j$ their multiplicities and $z_j$
+the sign sum in group $j$. The only columns to consider have
+\[
+ z_j\in\{-m_j,-m_j+2,\ldots,m_j\},\qquad \sum_j u_j z_j=h .
+\]
+We need a distribution on these tuples with
+$\mathbb E zz^\top=\operatorname{diag}(m_j)$. This suffices as well.
+Permute signs uniformly within each group and put independent fair
+signs in the zero positions. The diagonal equations kill all pair
+moments inside a group and the others kill those between groups.
+Rational probabilities give a matrix by repetition.
+
+Row reduction gives inconsistent equations at the three vertices of
+denominators $20,24,35$ and nonnegative rational solutions at every
+other vertex. The program verifies all the moments and the list of
+$34$ numerators used below. Removing zero entries or adjoining
+independent coordinates gives the lower-dimensional counts.
+\end{proof}
+
+For a partial matrix with a prescribed row we may normalize that row
+to $\One$. Each entry of $nv$ is then the dot product of two balanced
+signs, divisible by four. Thus every denominator divides $m$. In
+particular, if $\gcd(m,2310)=1$, a nonempty prescription with at most
+ten missing rows has at most one completion. Compare the determinant criterion for uniqueness
+of the maximal extension in \cite[Volume~IV, p.~10]{eve}.
+
+\subsection{A finite group determines all lines}
+We now use $a=10$. The coefficient list for a fixed $X$ has a
+closure property. Adding coefficient vectors need not give another
+sign, but preserves an integrality and parity condition on every column.
+At norm one, an odd coordinate sum then forces a sign.
+
+Change row signs in $X$ so its first column is $\One$. Let
+$G\subseteq(\mathbb Q/\Z)^{10}$ be generated by the fractional parts
+of all coefficients $v$ giving signs. The coordinates of each
+element sum to zero modulo one by evaluation on the first column. If
+$z\bmod\Z^{10}\in G$, then
+$z\cdot x$ is integral of the same parity as $\sum z_i$ on every
+column. This holds for the generators, including the integer axes,
+and is additive. Consequently
+\begin{equation}\label{eq:lifts}
+ \sum z_i\ \text{odd}\quad\Longrightarrow\quad z^2\ge1,\qquad
+ z^2=1\ \Longrightarrow\ |z\cdot x|=1\ \text{on every column}
+\end{equation}
+where the second implication also assumes odd sum. This follows by
+averaging squares. Orienting each line to have value one at the first
+column, we recover its coefficients exactly as the unit lifts of sum one.
+
+Let $q=|G|$. Choose ten independent columns starting with $\One$, and
+replace each of the other nine by half its difference from $\One$.
+All the above lifts pair integrally with this basis by the common
+parity. Hence $G$ embeds in the dual of the lattice generated by
+the modified columns modulo $\Z^{10}$. Its order is bounded by
+their absolute determinant, and the original column lengths give
+\[
+ q\le 10^5/2^9<196,\qquad
+                 27720G=0 .
+\]
+The exponent bound is the least common multiple from
+Proposition~\ref{prop:patterns}. The determinant need not equal $q$.
+
+\smallskip\noindent\emph{Testing a group.}
+Represent its elements by integer tuples modulo $q$, scaled by $1/q$.
+For a tuple take the centered lift $r$ in $(-1/2,1/2]^{10}$. If
+$r^2>1$ there is nothing to test. At $r^2=1$ try both signs of each
+half entry. Below one, an odd sum is impossible. From an even sum the
+only odd lifts that need testing are shifts by a signed axis towards
+the other nearest representative. Such a shift in position $i$ has
+squared length $r^2+1-2|r_i|$. If a half occurs below norm one, one
+of its two choices already contradicts \eqref{eq:lifts}. Otherwise
+any change of two or more coordinates costs strictly more than a
+single change, so the single shifts suffice after rejecting short
+odd lifts. Discard a group if an odd lift of squared length at most one
+has length below one or sum other than $\pm1$.
+
+Write $V$ for the oriented unit lifts and form the remaining column set
+\[
+       \Omega=\{x\in\{\pm1\}^{10}: x_1=1,\quad
+                           |v\cdot x|=1\ \text{for every }v\in V\}.
+\]
+It contains all the original columns up to sign. Thus $I$, their
+average outer product, must be in the rational span of $xx^\top$
+for $x\in\Omega$. Moreover, \emph{every}
+linear form equal to a sign on $\Omega$ must already be in $\pm V$,
+since it gives a sign on the original columns. To check this condition,
+prescribe values on ten independent columns of $\Omega$ in all $2^9$
+ways up to overall sign, solve and test on the remaining columns.
+This last test matters. Just keeping some of the relations of a frame
+can give spurious completion counts.
+
+\subsection{Enumerating the groups}
+The search in \file{systems.py} builds groups by prime-index extensions.
+A subgroup of the true $G$ still satisfies~\eqref{eq:lifts}. Its
+column set $\Omega$ can only grow, so the span condition still holds.
+A line forced by that larger column set, however, may first appear
+in a later group. We test for such lines only when counting a candidate.
+Even then the tests need not suffice for realization.
+
+\smallskip\noindent\emph{Primes at least five.}
+For odd $p$ and a relation $a/p\bmod\Z^{10}\in G$, change signs and
+order freely before normalizing the first column. At every multiple
+$k$ let $b_i$ be the least absolute residue of $ka_i$ modulo $p$,
+and put $T=\sum b_i^2$. The centered lift has integer products of
+common parity $T\bmod2$, by reduction modulo two of the numerator.
+Averaging, and shifting a largest coordinate by a signed axis when
+the parity is even, gives
+\begin{equation}\label{eq:oddtest}
+          T\ge2p\max b_i,\qquad T\ \text{odd}\ \Longrightarrow\ T\ge p^2 .
+\end{equation}
+This holds for odd composite moduli as well. At $p=5,7,11$ the
+respective minimum supports of nonzero relations are at least
+$8,9,10$. For each smaller support the program tests all multisets
+from $1$ through $(p-1)/2$ at $k=1,\ldots,(p-1)/2$.
+
+The exponent bound makes these three primary parts vector spaces.
+The $5$-part has dimension at most two and the other two parts at
+most one. Indeed, for a linear code of distance $b$ over $\F_p$,
+removing the support of a shortest word lowers the dimension by one
+and leaves distance at least $\lceil b/p\rceil$. Adding multiples
+of that word to any independent word gives mean weight
+$b(1-1/p)$ on the removed support, proving both statements.
+Apply this twice at five and once at seven or eleven.
+
+Each primary part is generated by projections of the $34$ patterns.
+For every denominator divisible by $p$, reduce its numerator modulo
+$p$ and allow nonzero scaling. To test two such generators fix the
+first up to signs and permutations. Give the second all relative signs
+and permutations, sorting within equal entries of the first and making
+entries over its zeros nonnegative. For distinct primes take every
+mixed sum in the common denominator, up to overall sign. At equal
+primes omit dependent pairs and use the same test. The counts for
+\eqref{eq:oddtest} are
+\[
+\begin{array}{c|rrrr}
+ (p,p')&(11,7)&(11,5)&(7,5)&(5,5)\\ \hline
+ \text{pairs tested}&454110&75257&12448&2940\\
+ \text{surviving}&0&0&0&14 .
+\end{array}
+\]
+This gives all starting groups of order prime to six, including the
+trivial group. Try every coordinate sign change up to overall sign
+that makes all coordinate sums integral.
+
+\smallskip\noindent\emph{Three and two.}
+Enlarge by index three any number of times, then by index two,
+subject to the order and exponent bounds. Given the current group $B$
+of order $q$, an enlargement of index $p$ has a generator $t$ modulo
+$B$ with $pt\in B$. By subtracting an element of $B$ we may prescribe
+$pt$ to be a chosen representative $x/q$ of its class in $B/pB$.
+Try
+\[
+ t=(x+qj)/(pq),\qquad j\in\{0,\ldots,p-1\}^{10},
+                         \qquad \sum_i t_i\in\Z .
+\]
+Skip $t\in B$, sort the digits on positions equal in every member of
+$B$, and retain one copy of each group up to coordinate permutation.
+The permutation test matches the multisets of successive projections
+of the two groups, trying every possible next coordinate. This procedure
+covers every group by a chain of prime indices.
+
+\smallskip\noindent\emph{The count.}
+Join two members of $V$ when their dot product is zero. Count ten-cliques
+by adjoining vertices in increasing order and intersecting their
+remaining neighbor sets. A ten-clique is exactly a frame in
+coefficient coordinates, counted
+once with the chosen orientations. The $478$ surviving candidate
+groups give $63$ pairs $(|V|,c)$. A group can be larger than the
+subgroup generated
+by its unit lifts, so different groups can give the same set of lines.
+This gives the first upper list of Theorem~\ref{thm:spectrum}.
+
+The same search covers lower dimensions by adjoining compulsory
+axes until the dimension is ten. Replace $X$ by the
+rows $(X,X)$ and the extra row $(\One,-\One)$. If $u_j+t$ and $u_j-t$
+are signs for all $j$, either $t=0$ or $t=\pm1$ and $u=0$. Thus the
+new axis is compulsory and the count is unchanged. For dimension $a$
+keep systems with at most $a$ positions used by nonaxis vectors.
+All other axes are compulsory.
+
+\smallskip\noindent\emph{Arithmetic restrictions.}
+When at least one row is prescribed, normalize it to $\One$. For
+two of the coefficient vectors, $n\,v\cdot w$ is the product of
+balanced signs and hence divisible by four. Thus
+\[
+  \lambda(V)=\operatorname{lcm}_{v,w\in V}
+             \operatorname{den}(v\cdot w)\quad\text{divides }m .
+\]
+This test includes the individual denominators by taking $w$ to be
+an axis. Adjoining compulsory axes preserves $\lambda$. Keeping odd
+values of $\lambda$ gives the second upper list, including its
+dimension cutoffs. The same calculation gives the following necessary
+conditions for nonempty prescriptions at every $a\le10$. At least
+one integer in the left column
+must divide $m$ for a count on the right to occur. We discard any
+multiple of another entry for the same count.
+\[
+\begin{array}{c|l@{\qquad}c|l}
+ \lambda & c & \lambda & c\\ \hline
+ 2 &24,30,120 & 2,3 &4,6\\
+ 3 &72,1440 & 2,5,9 &12\\
+ 4 &5,14,22,32,36,46,80,104,240,480,864 &3,4&8,48\\
+ 6 &60 & 4,5 &10\\
+ 2,3,5,7,11 &2 &4,6 &16\\
+ 4,6,9,10 &3 &&
+\end{array}
+\]
+For instance, with odd $m$ exactly three completions require
+$9\mid m$. When $3\nmid m$ and $m$ is odd, at most twelve
+completions are possible, and at most two if also $5\nmid m$.
+
+\subsection{Realizing the counts}
+The program \file{witnesses.py} gives one complete matrix and a list
+of omissions for each positive count. The count one is immediate
+already with no omissions. It recovers the available
+signs from the \emph{retained} rows by rational elimination and counts
+orthogonal sets afresh. The matrices are Walsh matrices, the order-twelve
+Paley matrix, and doublings
+\[
+                       \begin{pmatrix}A&A\\B&-B\end{pmatrix}.
+\]
+We also use the transpose construction. In either form any two
+Hadamard matrices of the same order work.
+For this first table the largest witness has order $64$. To propagate a count to one
+further omission, double a complete matrix with itself, omitting
+$(X,X)$ and one extra row $(u,-u)$ from the lower block. Column signs
+reduce this to the preceding argument. This proves persistence at
+every larger dimension. The examples of zero are in \Sec{small}.
+
+Doubling takes us out of the odd table. To retain odd $m$ we use
+a variant of~\eqref{eq:phi} in which different block columns impose
+simultaneous tests on the same coefficients. Identical tests preserve
+the count, while different tests can remove unwanted lines.
+
+\begin{proposition}\label{prop:intersection}
+Let $h$ be a multiple of four, $q=h-1$, and take any pair $X,Y$
+as in~\eqref{eq:outer}. For each block column $j$ choose a normalized
+Hadamard matrix of order $h$ with first row and column positive.
+Let $B_j$ be its $q$ by $q$ core. The block matrix with blocks
+\[
+                         X_{ij}J-Y_{ij}B_j
+\]
+is Hadamard. Omit a subset of rows at just one position $i$. The
+coefficient vectors giving available signs are the intersection,
+over $j$ with $Y_{ij}\ne0$, of the corresponding sets for the same
+omissions in the local matrices.
+\end{proposition}
+\begin{proof}
+The row sums of $B_j$ are $-1$ and $B_j B_j^\top=hI-J$,
+independent of $j$. Thus the Gram matrix is unchanged by varying
+the local matrices. With one fixed matrix, orthogonality follows
+from~\eqref{eq:isometric}. In a block with $X_{ij}\ne0$ the linear
+combination repeats the value at the first local column up to sign.
+In a block with $Y_{ij}\ne0$ it evaluates on the remaining columns
+up to sign. Both types of block occur. This proves the intersection
+claim, and dot products of coefficient vectors still test orthogonality.
+\end{proof}
+
+For $h=12$, take $X=I$ and $Y$ the Paley skew conference matrix.
+Use the same Paley Hadamard matrix locally, with a row permutation in
+one block column. At position zero omit ten rows. Interchanging the
+first two of them in one active core reduces $200$ available lines
+to $68$ and $1440$ completions to $48$. The program \file{odd.py}
+checks this construction and lists permutations for all positive
+counts in the odd table at each dimension except $3,10,12$ at
+dimension ten. These three counts use an order-$36$ Goethals--Seidel
+array~\cite{gs} and two matrices of order $20$, respectively.
+
+For unboundedly many widths use~\eqref{eq:grow}, repeating the
+same choices of core as often as needed. This changes neither
+the intersection nor the parity of $m$, since $q$ is odd. To lift
+a single fixed example of order $h$ with at least one prescribed
+row, normalize that row to $\One$ and take identical local matrices.
+The Paley skew conference matrices work at $12$ and $20$. For $36$,
+\file{odd.py} supplies a skew Hadamard matrix. Subtract the identity
+and normalize the conference matrix by simultaneous row and column
+signs to obtain~\eqref{eq:base} and the required skew core. This
+proves the infinite assertion for the second table. For the first
+table one can simply double, keeping the omitted rows $(X,X)$ and
+retaining the entire lower block.
+
+\subsection{The largest systems}
+In dimension ten the enumeration gives at most $200$ sign lines. The
+only case above $864$ completions has $200$ lines and $1440$ completions.
+For this case the program checks that $\Omega$ consists of two mutually
+orthogonal sets of six columns, each with Gram matrix $12I-2J$ after
+sign changes, where $J$ is the all-ones matrix. The column multiplicities
+are forced. Within each set the outer products have Gram matrix
+$96I+4J$ under the trace pairing, so the twelve outer products are
+independent. Equal frequencies give $I$ on averaging and hence are
+necessary. The column Gram matrix $12I-2J$ has kernel spanned
+by $\One$. Thus the column classes impose exactly one zero-sum
+condition in each of two groups, as in the theorem.
+It occurs on deleting ten rows of an order-twelve matrix.
+
+For $a=11,12$ we count incidences of lines with frames. At $a=11$,
+if some line $y$ belongs to more than $864$ frames,
+its complement is the ten-dimensional space just described. If $y$
+varies on any of the twelve classes, the two values there of a sign
+$u+ty$ with $u\perp y$ force $t=0$ or $t=\pm1$. The latter forces
+$u=0$ by the norm. There are then only $1440$ frames. Otherwise $y$
+is constant on each of the two groups of six by orthogonality.
+Changing signs on a whole group if necessary gives the space of
+balanced functions on the twelve classes. Each of its
+$\binom{12}6/2=462$ sign lines is on $1440$ frames by symmetry.
+The count is $462\cdot1440/11=60\,480$.
+
+In the other case there are at most $768$ available lines. Indeed,
+prescribe signs on eleven independent columns. Some other column is
+parallel to none of these, since otherwise the eleven column types
+would be mutually perpendicular by the frame identity, impossible
+in odd length. Its evaluation uses at least two of the prescribed
+signs with nonzero coefficients. For fixed values of the rest at most
+three of those four sign choices work, as the four sums assume at
+least three distinct values. Dividing by two gives $768$.
+Double counting now gives at most $768\cdot864/11<60\,480$ frames.
+
+Finally in dimension twelve there are at most $2^{11}$ lines, giving
+at most $2^{11}\cdot60\,480/12$ frames. Equality forces all assignments
+on twelve independent columns to work. By the same two-coordinate
+argument every column is parallel to one of these twelve, so the
+classes have equal sizes by the frame identity. Conversely in this
+space every line leaves a copy of the balanced space of dimension
+eleven. Taking the empty prescription at order twelve realizes
+equality, and omitting all but one row realizes the eleven-dimensional
+maximum.

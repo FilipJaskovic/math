@@ -1,0 +1,204 @@
+\section{Orders with a prescribed odd part}\label{intro}
+
+The Hadamard conjecture predicts that doubling any positive odd integer
+twice gives a Hadamard order. We bound the number of doublings by an
+iterated logarithm. The main difficulty is to obtain a uniform order
+bound from a construction for which our sharpest estimate allows
+a sparse set of exceptional lengths.
+
+A Hadamard matrix of order $n$ is a real matrix $H$ with entries
+$\pm1$ such that $HH\tr=nI_n$. It is \emph{skew} if $H+H\tr=2I_n$.
+Throughout, an \emph{amicable pair} consists of a skew Hadamard
+matrix $H$ and a symmetric Hadamard matrix $S$ of the same order
+with $HS\tr=SH\tr$. Write
+\[
+  \ell(x)=\min\{j\ge0:\log_2^{(j)}x\le2\}\qquad(x>0),
+\]
+where the zeroth iterate is the identity. All additive constants in
+the main order bounds are absolute.
+
+\begin{mainthm}\label{ordersmain}
+For every positive integer $m$ there is a symmetric Hadamard matrix
+of order $2^e m$ with $e\le 2\ell(m)+O(1)$. The same bound holds
+for ordinary Hadamard orders.
+\end{mainthm}
+
+For a positive odd integer $v$ let $t_{\min}(v)$ be the least
+nonnegative integer $t$ for which there is an amicable pair of
+order $2^t v$, with value $+\infty$ if no such pair exists.
+
+\begin{mainthm}\label{amicablemain}
+For every positive odd integer $v$ we have
+$t_{\min}(v)\le 8\ell(v)+O(1)$. An amicable pair exists at
+order $2^t v$ for every integer $t\ge t_{\min}(v)$.
+\end{mainthm}
+
+\begin{corollary}\label{gaps}
+For all sufficiently large $x$ the interval $(x,x+C4^{\ell(x)}]$
+contains a symmetric Hadamard order, and $(x,x+C2^{8\ell(x)}]$
+contains the order of an amicable pair, for an absolute $C$.
+\end{corollary}
+\begin{proof}
+Take $t=\lceil A\ell(x)+B\rceil$, with $A=2$ or $8$ and $B$
+sufficiently large. Put $u=\floor{x/2^t}+1$. Its odd part is at
+most $x$. Apply the corresponding theorem to that odd part and
+double to order $2^tu$, using the symmetric Hadamard matrix of
+order two for the tensor product in the first case. Now
+$x<2^tu\le x+2^t$.
+\end{proof}
+
+\subsection{Packets and exceptional lengths}
+
+A packet of length $n$ and width $2^w$ is a square polynomial matrix
+with $n$ sparse coefficients and orthogonal columns on the unit circle
+(Section~\ref{matrixsec}). Its log-width $w$ counts doublings.
+Expansion by Walsh matrices and evaluation on the $n$-cycle give
+a Hadamard matrix of order $2^w n$. On the $(2n+1)$-cycle we
+combine two Walsh expansions with their transposes on opposite
+shifts. A constant term anticommutes with the shifted part, giving
+a symmetric Hadamard matrix at exponent $w+3$. With a common
+triangular ordering of the supports we also obtain an amicable
+pair at exponent $4w+6$. Every derivation used for the upper
+bounds admits such an ordering.
+
+\begin{mainthm}\label{ordinarymain}
+Every positive integer $n$ admits a packet of exact length $n$ and
+log-width at most $3\ell(n)+O(1)$. For all but $O(X^{1-\rho})$
+integers $1\le n\le X$, where $\rho=10^{-12}$, the log-width can
+be taken at most $2\ell(n)+O(1)$. Both assertions hold using just
+the paired rules of Section~\ref{costsec}.
+\end{mainthm}
+
+For a fixed odd part $v>1$, the length $(v-1)/2$ might be exceptional.
+We keep the weight of each local matrix fixed and vary the two
+contributions to its weight. For symmetry, write $n=L+r$ with
+$n=2^Jv$ or $2^{J+1}v$ for a fixed $J$. A prime $2L-1$ supplies
+a Paley matrix and a packet of length $r$ supplies a cyclic band.
+Together they occupy $L+r$ cells in each row of the support. We need
+five such splittings, parametrized by two integers. A theorem on linear
+forms in primes gives $\gg n^2/(\log n)^5$ choices. Prescribing one
+packet length costs a linear equation, so all exceptional lengths
+together rule out $O(n^{2-\rho})$ choices. This is where the power
+saving in Theorem~\ref{ordinarymain} enters.
+
+The remaining problem is to cover the square exactly once with the
+resulting supports. Each position then receives a single sign.
+Walsh matrices at the rows and columns cancel products between
+different local matrices. Their cost depends on how many matrices
+meet a row, so we need a uniform bound on this number.
+We rearrange the holes left by the bands into bands of other periods.
+After cutting the rows and columns into intervals, the union consists
+of whole rectangles. A graph decomposition then gives the cover with
+a bounded number of copies, independently of the odd part.
+
+For amicable pairs we use seven lengths. The cover must now omit all
+pairs of copies of the same vertex. On the other pairs we need an
+orientation. We construct two matrices whose relative sign reverses on
+interchanging the vertices and their labels. Their half-sum and
+half-difference separate the two directions.
+
+\subsection{The cost of constructing a packet}
+
+Kolpakov's product of packets of lengths $a,b$ has length $2ab$
+and costs the larger log-width. His insertion has length $2a+b$
+and costs the sum of the log-widths plus one. Pairing the indices
+within each colour lets us pass from $a$ to $4a+1$ at one extra
+doubling, retaining the pairing. Thus we can multiply many factors at
+a common cost and shift the product at bounded additional cost.
+Iterating this construction gives many lengths at cost $\ell(X)+O(1)$
+on scale $X$.
+
+A product of $r$ factors introduces $r-1$ extra powers of two. To
+absorb them when the target $m$ is odd, we first match its low
+binary digits by a small odd coefficient $b$. For the resulting
+quotient $n=(m-b)/2^R$, where $R$ digits have been matched, we seek
+\[
+  \begin{aligned}
+   \mathrm{I}\quad &n=bW+U+cV,\\
+   \mathrm{II}\quad &n=bW+cU(1+2V),
+  \end{aligned}
+\]
+where $c\in\{1,2\}$ fixes the parity and $W,U,V$ are independent
+products. In case~I the insertion rule adds the three log-widths.
+The three summands also give three factors in the circle method,
+enough to control the minor arcs for each target. In case~II the
+product rule lets
+$U$ and $1+2V$ share a log-width. There are now only two independent
+summands, and a mean-square estimate on the minor arcs gives the
+exceptional set of Theorem~\ref{ordinarymain}.
+
+Theorem~\ref{count} quantifies the difference between reaching
+many lengths and reaching almost all of them.
+Put $d=1$ for the paired rules and $d=2$ for the original rules.
+For fixed $0<\eps<1$, the number of attainable lengths up to $X$
+rises from at most $X^\eps$ to at least $X^{1-\eps}$ within bounded
+distance of $d\ell(X)$. Yet for almost all lengths $n$ the least
+cost is $2d\ell(n)+O(1)$. This lower bound concerns derivations by
+the specified rules. It gives no lower bound for arbitrary
+Hadamard constructions.
+
+\subsection{Previous and concurrent work}
+
+Seberry Wallis~\cite{wallis} proved that every odd part occurs
+among ordinary Hadamard orders. Jensen~\cite{jensen} discusses
+the quantitative bound in that proof. Logarithmic bounds were
+developed by Craigen~\cite{craigen}, Craigen, Holzmann and
+Kharaghani~\cite{chk}, Livinskyi~\cite{livinskyi} and Du and
+Jiang~\cite{du}. Mark~\cite{mark} obtained a sublogarithmic bound.
+Kolpakov~\cite[Theorem~1]{kol} introduced the packet operations used
+here and proved $e=O(3^{\ell(m)})$. Kline~\cite[Theorem~1]{kline} obtained
+$e=O(2^{\ell(m)})$ using the generalized Riemann hypothesis for Dirichlet
+$L$-functions, proved in Lean by Alp\"oge with Claude~\cite{alpoge,sutherland}.
+Volume~II of~\cite{siora} proposes a proof of the same bound without this
+input (Theorem~A).
+
+Seberry~\cite[p.~255]{seberry} asked whether every odd part occurs
+among skew Hadamard orders. This is Problem~2 in the survey of
+{\DJ}okovi\'c, Kotsireas, Kumar, \'O Cath\'ain and Seberry~\cite{survey}.
+Verma~\cite[Theorem~1.1]{verma} answered the question by constructing
+amicable pairs of order $2^t v$ for
+\begin{equation}\label{binaryformula}
+           v=2h+1,\qquad t\ge 8s_2(h)-4(h\bmod2),
+\end{equation}
+where $s_2(h)$ counts the ones in the binary expansion. We give
+a version of his construction in Section~\ref{seedsec} because its
+order-sixteen matrices enter our transfers. Problem~5 of~\cite{survey}
+asks for amicable pairs at every order divisible by four. This would
+require $t_{\min}(v)\le2$ for every odd $v$.
+
+For symmetry alone, Kolpakov~\cite[Corollary~7]{kol} gives
+$t\le2^{O(3^{\ell(v)})}$ and Verma~\cite[Theorem~1.2]{verma} gives
+$t\le2s_2(h)-(h\bmod2)+1$. For $v=2h+1>1$, the transfer in
+\cite[vol.~VI, Theorem~A and (6)]{siora} takes a packet of length $h$ and
+log-width $w$ to a symmetric Hadamard matrix of order $2^{w+3}v$.
+With Kolpakov's packets this gives $t=O(3^{\ell(v)})$, as observed there.
+Kline's exact-length bound~\cite[Section~4]{kline} gives $t=O(2^{\ell(v)})$
+by the same transfer. We factor this transfer in Section~\ref{symsec}.
+
+Two concurrent preprints also obtain bounds linear in the iterated
+logarithm. Puniru~\cite[Parts I and IV]{puniru} recursively constructs
+composite factors and obtains $O(1+\ell(n))$ for both the log-width of
+exact packets and the amicable exponent. The transfer there gives
+an amicable pair of order $16k^{11}(2h+1)$ from
+$A(z)=\sum_{j=0}^{h-1}A_jz^j$ with sign matrices $A_j$ of order
+$k=2^w$ and
+$A(z)A(z^{-1})\tr=khI_k$. See also Zhou~\cite[Section~2]{zhou}.
+Young~\cite[Theorems~1.1 and~2.1, Lemma~4.1]{young} obtains coefficient
+three for ordinary and symmetric orders and for exact packets. His proof
+also uses a paired $4a+1$ construction and a sum of three products.
+For exact packets we reach coefficient two with exceptions. The
+simultaneous choice of lengths and the assembly of their supports
+remove these exceptions for orders. For the amicable bound we exploit
+triangularity to pay four doublings per internal bit.
+
+\subsection{Organization}
+
+Sections~\ref{matrixsec}--\ref{top} prove Theorem~\ref{ordinarymain}.
+The counting argument in Section~\ref{counting} uses the recursive
+distribution and the exceptional-set estimate. The order constructions
+use only the latter for large inputs. Sections~\ref{symsec}--\ref{designsec}
+prove Theorem~\ref{ordersmain}. Sections~\ref{seedsec}--\ref{oppositesec}
+give the matrix constructions for Theorem~\ref{amicablemain} and
+Sections~\ref{sevensec} and~\ref{namessec} supply their inputs.
+Section~\ref{verifysec} describes the formal verification.
+The appendices give two local minimality results.

@@ -2,7 +2,7 @@
 
 Filip Jaškovič · 12 December 2026
 
-[PDF](partition-principle-and-cardinal-sums.pdf) · [LaTeX source](build/main.tex) · [Lean formalization](../../lean/FJ/SetTheory/PartitionPrinciple/)
+[PDF](partition-principle-and-cardinal-sums.pdf) · [LaTeX source](build/main.tex) · [Lean (main results verified)](../../lean/FJ/SetTheory/PartitionPrinciple/)
 
 Let $p:X\twoheadrightarrow I$ be a surjection. If each fibre has the same
 cardinality as a fixed set $A$, must $X$ have the same cardinality as

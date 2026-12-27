@@ -1,0 +1,102 @@
+\documentclass[11pt,reqno,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[nomath]{lmodern}
+% Keep large delimiters and summation signs searchable in the PDF.
+\ifdefined\pdfglyphtounicode
+  \InputIfFileExists{glyphtounicode-cmex.tex}{}{}
+\fi
+\usepackage{amssymb,booktabs,microtype,needspace,xcolor}
+\definecolor{linkblue}{RGB}{8,166,241}
+\usepackage[colorlinks,allcolors=linkblue,bookmarksnumbered,unicode]{hyperref}
+\setlength{\textwidth}{421pt}
+\setlength{\textheight}{699pt}
+\calclayout
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\setcounter{tocdepth}{2}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\red}{\mathrm{red}}
+\DeclareMathOperator{\wt}{wt}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\sgn}{sgn}
+\newcommand{\spn}[1]{\langle #1\rangle}
+
+\DeclareMathOperator{\len}{length}
+
+% Use one line of the AMS title margin for the second line of the title.
+\AddToHook{cmd/@settitle/before}{\global\advance\topskip by -14pt\relax}
+\title[Binary self-dual codes with long shadows]{A sharp length bound for binary self-dual codes\\
+  with long shadows}
+\author{Filip Jaškovič}
+\date{26 December 2026}
+\subjclass[2020]{Primary 94B05. Secondary 05B35, 11H71}
+\keywords{Self-orthogonal code, shadow, covering radius, shorter Golay code, linear anticode}
+\hypersetup{
+  pdftitle={A sharp length bound for binary self-dual codes with long shadows},
+  pdfauthor={Filip Jaškovič},
+  pdfsubject={A sharp length bound and covering radius for binary self-dual codes},
+  pdfkeywords={Binary self-dual code, shadow, covering radius, shorter Golay code, independent flat}
+}
+
+\begin{document}
+\begin{abstract}
+Let $C$ be a binary self-dual code of length $n$ and $k$ a nonnegative integer. If
+its shadow has minimum weight at least $(n-8k)/2$, removing the repetition pairs
+leaves at most $22k$ coordinates. Equality holds precisely when the remaining code is
+a sum of $k$ copies of the shorter binary Golay code. At length $22k-2$, with the
+same shadow condition and no repetition pairs, there is one code for $k=1$ and there
+are two for every $k\ge2$, up to coordinate permutation.
+
+More generally, if $C$ is self-orthogonal and has no words of weight two, then
+$22R(C^\perp)+3(n-2\dim C)\le7n$, where $R$ denotes covering radius. Equality
+allows one further block, the repetition code of length four. In every equality
+case there is a unique farthest coset. Shortening on a coset leader bounds the
+maximum weight of the shortened code. We estimate its length by a character sum
+that takes account of the rank of its binary Gram matrix.
+
+For linear codes of full support over any finite field, we determine all attainable
+triples of length, dimension and maximum weight, and classify the codes of largest
+dimension for each length and maximum weight.
+\end{abstract}
+\maketitle
+
+\input{sections/01-shortening}
+\input{sections/02-flats}
+\input{sections/03-characters}
+\input{sections/04-equality}
+\input{sections/04-gap}
+\input{sections/05-covering}
+\input{sections/06-lattices}
+\input{sections/08-anticodes}
+
+\appendix
+\input{sections/a-projective}
+\input{sections/b-shortening}
+\input{sections/c-models}
+\input{sections/d-frames}
+\input{sections/e-gram}
+\input{sections/f-isolation}
+\input{sections/g-qary}
+\input{sections/h-two}
+
+\section*{Acknowledgment}
+OpenAI Codex was used to develop the arguments, formalize Theorems~\ref{thm:main}
+and~\ref{thm:radius} in Lean and prepare the manuscript. The Lean proofs and
+verification scripts are available at
+\href{https://github.com/FilipJaskovic/math}{\texttt{github.com/FilipJaskovic/math}}.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}

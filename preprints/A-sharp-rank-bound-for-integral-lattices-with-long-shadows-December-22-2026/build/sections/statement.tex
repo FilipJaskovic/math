@@ -1,0 +1,347 @@
+\section{The rank and the characteristic minimum}
+
+In $\Z^n$ the shortest characteristic vectors are the $2^n$ sign
+vectors, all of squared length $n$. How many unit lines must an
+integral lattice have if its characteristic minimum is close to its rank?
+
+We work with positive definite integral lattices in their real spans
+and write $x^2=x\cdot x$ for the norm, meaning squared length. For a
+lattice $L$ of rank $n$, put
+\[
+ \begin{aligned}
+ \Char(L)&=\{w\in L^*:w\cdot v\equiv v^2\pmod 2\text{ for all }v\in L\},\\
+ s(L)&=\min\{w^2:w\in\Char(L)\}.
+ \end{aligned}
+\]
+The characteristic covectors form one coset of $2L^*$. Indeed, the
+norm modulo two is additive and its values on a basis lift to an
+integral functional. The shadow is $\tfrac12\Char(L)$, so its minimum
+is $s(L)/4$. When $L$ is unimodular, $L^*=L$ and we speak of
+characteristic vectors.
+
+Distinct unit lines are orthogonal by integrality, and projection onto each
+preserves $L$. Write $L=\Z^j\perp L_{\rm red}$ on splitting off all these lines.
+Since the characteristic minimum is additive, with $s(\Z)=1$ and $s(0)=0$,
+we have $s(L)=j+s(L_{\rm red})$. Thus the difference
+\[
+                        n-s(L)=\rk L_{\rm red}-s(L_{\rm red})
+\]
+is unchanged by reduction. Both equality criteria below refer to $L_{\rm red}$.
+
+\begin{mainthm}\label{thm:rank}
+For every positive definite integral lattice of rank $n$,
+\begin{equation}\label{eq:rank}
+                n-s(L)\le \rk L_{\rm red}\le \tfrac{23}8(n-s(L)).
+\end{equation}
+The left equality holds precisely for even $L_{\rm red}$, the
+right precisely for orthogonal sums of the shorter Leech lattice
+$O_{23}$, including the empty sum.
+
+For each integer $k\ge0$, the greatest reduced rank of a unimodular
+lattice with $s(L)\ge n-8k$ is $B(k)=23k$. At this maximum
+$L_{\rm red}\cong O_{23}^{\perp k}$.
+\end{mainthm}
+
+The left inequality is $s(L_{\rm red})\ge0$, with equality when zero is
+characteristic, equivalently when $L_{\rm red}$ is even. At the other endpoint
+$O_{23}$ has rank $23$, no units and characteristic minimum $15$
+\cite[Theorem~1 and table after (11)]{elk-long}. As Gaulter
+observed~\cite[Section~5]{gaulter98}, $k$ copies give $B(k)\ge23k$.
+We construct the model directly in Section~\ref{sec:example}.
+
+Elkies~\cite[p.~650]{elk-long} asked whether the reduced rank of a unimodular
+lattice is bounded in terms of $n-s(L)$. He settled the case $n-s(L)\le8$
+\cite{elk-char,elk-long}. Gaulter~\cite[Theorems 4.3 and 4.5]{gaulter98}
+proved boundedness for differences $16$ and $24$. For difference $16$,
+Nebe and Venkov~\cite[(U3), Corollary 3.4 and Theorem 3.5]{nv} proved the
+bound $46$ for odd unimodular lattices of minimum at least three. At rank $46$
+their formula (U3) gives $9200$ vectors of norm three, and their equality
+theorem identifies the lattice as $O_{23}\perp O_{23}$. Allowing roots,
+Gaulter~\cite[Theorem 1.1]{gaulter07} obtained $89$ after reduction.
+
+Chen~\cite[Theorems 1.1 and 3.2]{chen} proved boundedness in general,
+including for arbitrary determinant. In the unimodular case he uses a Gaussian
+second moment on the whole shadow to control a theta polynomial. Here we obtain
+the exact maximum $23k$ and determine all maximizers by measuring cancellation
+on the shortest shell. The signs in this sum retain information about how a
+shortest vector splits into orthogonal parts.
+
+Such parts also give a quantitative improvement away from equality. For any
+determinant put $k=(n-s(L))/8$ and $d=23k-\rk L_{\rm red}$. By
+Theorem~\ref{thm:stability} the reduction contains at least $k-6d$ mutually
+orthogonal vectors of norm three with primitive span over $\Z$. It also contains
+at least $k-104d/15$ orthogonal copies of the lattice of triples of integers of
+the same parity, with primitive sum. In particular, if the reduction is nonzero
+and has no vector of norm three, then
+\[
+                       \rk L_{\rm red}<(23-1/6)k .
+\]
+
+\subsection{The two bounds on one moment}
+In a unimodular lattice the characteristic vectors form a single class modulo
+$2L$. The finite estimate we need applies to \emph{every} class in an integral
+lattice once unit parts are excluded.
+
+For $\omega\in L/2L$ let $D=\ell(\omega)$ be the minimum norm of a lift and
+$X_\omega$ the set of all lifts of that norm. Give $v_0\in X_\omega$ sign one
+and $v\in X_\omega$ sign $\epsilon(v)=(-1)^{((v-v_0)/2)^2}$. The relative
+sign of $x,y$ is $(-1)^{((x-y)/2)^2}$ by additivity of the norm modulo two.
+Thus changing $v_0$ changes at most the overall sign. Put
+\[
+                 S_\omega(z)=\sum_{v\in X_\omega}\epsilon(v)\ee^{v\cdot z}.
+\]
+The order $\sigma(\omega)=\ord_0 S_\omega$ is the least degree of a
+polynomial $P$ with $\sum_{v\in X_\omega}\epsilon(v)P(v)\ne0$, by expansion
+of the exponentials. We use this description of the order for other weights as well.
+
+For example, on the characteristic class of $\Z^n$, taking $v_0$
+to be the all-ones vector gives
+\[
+                S_\omega(z)=\prod_{i=1}^n(\ee^{z_i}-\ee^{-z_i}).
+\]
+Here $\sigma(\omega)=n=D$. Each unit coordinate contributes a full degree of cancellation.
+Call a vector of norm one a \emph{unit part} of the class if it occurs in an orthogonal
+partition of some shortest lift into lattice vectors. In the absence of unit parts a fixed
+fraction of the degree must be lost. The symmetry $v\mapsto-v$ fixes the parity of the
+order, so we count this loss in pairs, writing
+\[
+                    r=u(\omega)=\frac{D-\sigma(\omega)}2 .
+\]
+
+\Needspace{10\baselineskip}
+\begin{mainthm}\label{thm:all}
+For any class with no unit part in an integral lattice,
+\[
+                    2D\le15r,\qquad\text{equivalently}\qquad
+                    15\sigma(\omega)\le11D .
+\]
+Equality holds precisely when for some $k\ge0$ there is an
+orthogonal splitting
+\[
+       L\cong O_{23}^{\perp k}\perp L'
+\]
+in which $\omega$ is the characteristic class on every copy of
+$O_{23}$ and the zero class on $L'$.
+\end{mainthm}
+
+For the characteristic class $\omega$ of a reduced unimodular lattice the
+two estimates meet at the required slope. With $s=s(L)=D$, the signed theta
+series of Section~\ref{sec:theta} and Theorem~\ref{thm:all} give
+\[
+                 \frac{3s-n}{2}\ \le\ \sigma(\omega)\ \le\ \frac{11s}{15}.
+\]
+Thus $23s\le15n$, or $8n\le23(n-s)$. At equality the two bounds on $\sigma$
+coincide, and Theorem~\ref{thm:all} identifies the summands carrying the
+characteristic class. They exhaust the rank, since each has $s=15$ in rank
+$23$. Section~\ref{sec:transfer} extends the argument to arbitrary determinant
+by gluing many copies without adding any vectors of norm at most three.
+
+If a class has odd coordinate on exactly $j$ of the unit lines, split
+them off first. Each contributes one to both the norm and the order,
+and every unit part occurs on one of these lines. Thus in general
+\[
+                       15\sigma(\omega)\le11D+4j,
+\]
+with equality precisely when the remaining class has the splitting of
+Theorem~\ref{thm:all}.
+
+\subsection{Orthogonal parts}
+We write $[x]$ for the class of $x$ modulo $2L$ and often use a shortest lift
+$w$ as argument in place of its class, writing $X_w$, $\sigma(w)$ and $u(w)$.
+Write $U_w=\Span X_w$ for the real span. For such a lift $w$, let
+\[
+             \Pset_w=\{x\in L:w\cdot x=x^2\}.
+\]
+Thus $x\in\Pset_w$ if and only if $w=x+(w-x)$ is an orthogonal
+partition. We call $x$ a \emph{part} of $w$. The identity
+\[
+              (w-2x)^2=w^2+4(x^2-w\cdot x)
+\]
+identifies $\Pset_w$ bijectively with $X_w$ by $x\mapsto w-2x$, with sign $(-1)^{x^2}$ for
+reference $w$. In particular two parts $x,y$ of $w$ have nonnegative product, since
+$(w-2x-2y)^2-w^2=8x\cdot y\ge0$.
+
+We will use the following substitution repeatedly. Every partial sum
+of an orthogonal partition of $w$ is shortest in its own class.
+Otherwise we could substitute a shorter lift with the better choice of
+sign. Moreover, we may replace such a sum by \emph{any} shortest lift
+of its class and partition it anew. The new parts remain perpendicular
+to those left out. Indeed, if $x_1,\ldots,x_t$ are all the resulting
+parts, each signed sum still represents the class of $w$, and
+\[
+  w^2\le\min_{\delta_i=\pm1}\Big(\sum_i\delta_i x_i\Big)^2
+      \le 2^{-t}\sum_{\delta\in\{\pm1\}^t}
+           \Big(\sum_i\delta_i x_i\Big)^2
+      =\sum_i x_i^2=w^2.
+\]
+Hence every signed sum has the same norm. Multiplying the squared
+norm by $\delta_i\delta_j$ and averaging gives $2x_i\cdot x_j=0$
+for $i\ne j$.
+
+Write $\omega=b\oplus d$ for classes with $\omega=b+d$ and
+$\ell(\omega)=\ell(b)+\ell(d)$. Then $X_b\perp X_d$, since all sums
+and differences have norm at least $\ell(\omega)$. This notation
+therefore records precisely which classes can occur as complementary
+parts.
+
+\begin{lemma}\label{lem:order}
+The function $u$ is nonnegative, integer valued and nondecreasing
+under inclusion of parts.
+\end{lemma}
+\begin{proof}
+Negation multiplies each sign by $(-1)^D$, so $\sigma\equiv D\bmod2$.
+For $v\in X_\omega$ the product $v\cdot v_0$ lies in
+$\{-D,-D+2,\ldots,D\}$. A polynomial vanishing at all these values
+except $D$ isolates $v_0$. Thus $S_\omega\ne0$ and $\sigma\le D$.
+
+For monotonicity take a shortest lift $w=b+d$ partitioned
+orthogonally and set $E=d^2$. Products $v\cdot d$ on $X_w$ lie
+between $-E$ and $E$ by comparison with $v\pm2d$ and are congruent
+to $E$ modulo two. Hence the polynomial
+\[
+            F_d(v)=\prod_{j=1}^E\frac{v\cdot d-E+2j}{2j}
+\]
+is the indicator of the face $v\cdot d=E$ on $X_w$. This face is
+$d+X_b$, since subtracting $d$ leaves a lift of norm $b^2$.
+With consistent references the restricted sum is
+\[
+             F_d(\partial_z)S_w(z)=\ee^{d\cdot z}S_b(z).
+\]
+An operator of degree $E$ lowers the order by at most $E$. Hence
+$\sigma(b)\ge\sigma(w)-E$, or $u(b)\le u(w)$.
+\end{proof}
+
+\subsection{The size and signs of a shortest shell}
+
+Let $g$ be the smallest odd norm of a part of any shortest lift, with $g=\infty$
+if there is none. Then
+\begin{equation}\label{eq:oddparts}
+            u(\omega)\ge\min\{\lfloor D/2\rfloor,g-1\}.
+\end{equation}
+Indeed, for $x\in X_w$ put $t=(D-x\cdot w)/2$. The sign is $(-1)^t$, and $t,D-t$ are norms
+of complementary parts. If $D\ge2g-1$, a polynomial with simple roots at the half-integers
+strictly between $g-1$ and $D-g+1$ has the required signs up to a common factor. It has
+degree $D-2g+2$ and detects the signed sum, since the sign is constant on each of the two
+outer intervals. For $D<2g-1$ all signs are positive if $D$ is even, since an odd part
+would have an odd complement. If $D$ is odd, $D/2-t$ separates the two signs. This
+proves~\eqref{eq:oddparts}. In particular a class without unit parts and with $u=1$ has
+norm two or three. Both occur on a line.
+
+\begin{proposition}\label{prop:shell}
+For every linear functional $\lambda:L/2L\to\F_2$,
+\[
+           2^{\sigma(w)}\ \Big|\ \sum_{p\in\Pset_w}(-1)^{\lambda([p])}.
+\]
+In particular $2^{\sigma(w)}$ divides $|X_w|$. Equality
+$|X_w|=2^{\sigma(w)}$ holds precisely when $X_w$ consists of all
+signed sums of a list of mutually orthogonal odd-norm lattice vectors,
+including the empty list when $w=0$.
+\end{proposition}
+
+\begin{proof}
+Lift $\lambda([p])+p^2\bmod2$ to an integral linear form on $L$.
+Add a sufficiently large even constant to make its values $l(p)$
+nonnegative on $\Pset_w$. Expand
+\[
+        (-1)^{\lambda([p])}=(-1)^{p^2}(1-2)^{l(p)} .
+\]
+For $j<\sigma(w)$ the signed sum of $\binom{l(p)}j$ vanishes by the
+order definition and the affine change $x=w-2p$. All remaining terms
+are divisible by $2^{\sigma(w)}$.
+
+The parts inject into $L/2L$, since two distinct shortest lifts
+congruent modulo $4L$ would have a shorter midpoint in the same class.
+Suppose equality holds. On the span of the part images every nontrivial
+binary character takes both signs on these images, which include zero.
+Its sum must therefore vanish by divisibility. The images fill their
+span by character orthogonality.
+
+We show that this closure under addition gives an actual orthogonal
+decomposition. Given parts $p,q$, take the unique part
+$r\equiv p+q\bmod2L$. Put $d=(p+q-r)/2$. The remaining vectors are
+\[
+                   e=p-d,\qquad f=q-d,\qquad g=w-d-e-f .
+\]
+The four lifts $w,w-2p,w-2q,w-2r$ are signed sums of $d,e,f,g$
+whose four sign patterns are pairwise orthogonal. Their average norm
+is $d^2+e^2+f^2+g^2=D$. Thus all signed sums are shortest and the
+four vectors are pairwise orthogonal, by the same averaging argument
+as for substitution.
+
+Choose a nonzero part $p$ of smallest norm. Then $d=0$ or $e=0$,
+so every part $q$ is either perpendicular to $p$ or the sum of $p$
+and a part perpendicular to it. The perpendicular parts are exactly
+$\Pset_{w-p}$, and adding $p$ to each gives the other half. They remain
+closed modulo two. Indeed in a common refinement of two parts perpendicular
+to $p$ each piece of either has nonnegative product with $p$, hence zero
+product. Induction gives an orthogonal sign cube. For each factor the
+signed sum is, up to sign, $\ee^{v\cdot z}+(-1)^{v^2}\ee^{-v\cdot z}$.
+The product has order equal to the number of odd factors. Equality
+forces every factor to be odd and conversely follows when all are odd.
+\end{proof}
+
+\subsection{The estimate with two external parts}
+In an orthogonal partition $a+w$ of a shortest lift call $a$
+\emph{external for $w$} if $u(a+w)=u(a)$. In other words, $a$ retains
+all of the loss in degree. By Lemma~\ref{lem:order}, $a$ is then
+external for every part of $w$. We call several parts external for $w$
+only if they and $w$ form an orthogonal partition of one shortest lift.
+
+The proof projects away certain coordinates of $w$. This changes the signs
+on the remaining lifts by a character, the same one on the projected classes
+of $w$ and $b+w$. For a character $\xi:L\to\{\pm1\}$ put
+\[
+             \epsilon_\xi(w-2p)=(-1)^{p^2}\xi(p)
+                       \qquad(p\in\Pset_w).
+\]
+Write $\rho_\xi(w)$ for the order of the exponential sum on $X_w$ with
+these signs and $R_\xi(w)=w^2-\rho_\xi(w)$ for its loss in degree. Thus
+$R_1(w)=2u(w)$. Changing the reference within $X_w$ still changes the signs
+by at most a common factor.
+
+\begin{mainthm}\label{thm:two}
+Suppose $a+b+w$ is an orthogonal partition of one shortest lift,
+$w$ has no unit part, and
+\[
+                   u(a+w)=u(a),\qquad u(b+w)=u(b).
+\]
+For every sign character $\xi$,
+\begin{equation}\label{eq:two}
+             2w^2\le3R_\xi(w)+R_\xi(b+w)-u(b).
+\end{equation}
+Taking the trivial character gives $2w^2\le6u(w)+u(b)$.
+\end{mainthm}
+
+To apply Theorem~\ref{thm:two} we choose a smallest part retaining the full
+loss $u$, then do the same on its complement. Section~\ref{sec:descent}
+bounds the two chosen norms. These parts are external for the remainder $w$,
+whose norm is controlled by~\eqref{eq:two}.
+
+The role of the external parts is to supply linear forms taking only the
+values $\pm1$ on $X_w$. We select $\sigma(w)$ of them by a nonzero signed
+moment. For $x,y\in X_w$ compare the two integers
+\[
+              \Big(\frac{x-y}{2}\Big)^2
+      \quad\text{and}\quad
+              \#\{\text{chosen signs on which $x,y$ differ}\}.
+\]
+The forms need not be orthogonal, so the Hamming distance may appear too
+large. In Sections~\ref{sec:matching}--\ref{sec:pairs} we use the difference
+as an exponent in a Laurent polynomial. Negative powers cancel, and the
+surviving constant term records relations among the forms. A character
+for which many phases differ from one \emph{after} the twist by $\xi$
+forces a large loss $R_\xi(w)$. Only labels of order two can defeat the
+average we need.
+They give orthogonal axes which we can project away. The second term
+$R_\xi(b+w)$ in~\eqref{eq:two} controls the cost of this projection in
+Section~\ref{sec:projection}.
+
+At equality the chosen signs occur in triples. Replacing two members of a
+triple at a time uncovers all seven positions of a binary Hamming code
+(Sections~\ref{sec:equality}--\ref{sec:hamming}). Changing the partition
+recovers two groups of eight axes from the external parts and shows that
+the $7+8+8$ coordinates support a unimodular summand
+(Section~\ref{sec:frames}). Near equality the same character bound forces
+many short relations, which yield the primitive sublattices of
+Sections~\ref{sec:gap} and~\ref{sec:stability}. Appendix~\ref{sec:signs}
+applies the rank theorem to missing rows of partial Hadamard matrices.

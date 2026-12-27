@@ -1,0 +1,220 @@
+\Needspace{13\baselineskip}
+\section{Reproducing the finite calculations}\label{sec:verification}
+
+The repository at
+\href{https://github.com/FilipJaskovic/math}{\texttt{github.com/FilipJaskovic/math}}
+contains the programs and a partial Lean formalization.
+The Lean proof of $r(E)\le23d(E)$ assumes the theta-series estimate proved
+in~\cite[Proposition~6.1]{sharp}. The project guide lists the formalized
+statements and their hypotheses.
+
+All $41$ programs use exact arithmetic and only the Python standard library.
+With Python 3.10 or later, run the following commands from the directory
+containing \file{checks/} and \file{build/}.
+\begin{verbatim}
+    (
+        export LC_ALL=C
+        for f in checks/*.py; do
+            printf "%s\n" "$f"
+            python3 -I -B "$f" || exit 1
+        done
+    )
+\end{verbatim}
+Run with assertions enabled. Keep the two \file{.dat} files beside the scripts
+and leave \file{build/} in place. Compare the output with \file{CHECKS.txt}.
+
+In a sign mask the least significant bit corresponds to coordinate
+zero. A set bit denotes $-1$. The first sign of a normalized line
+is positive.
+
+\subsection{Which results use enumeration?}
+The lattice and index identities, the paired-coordinate
+construction and the paths for the planes over $\F_r$ need no
+large enumeration. The passage
+from local estimates to a separating product in \Sec{recovery}
+is likewise a deduction from those estimates. The rank-23 substitution
+and the gain threshold $7^{3f}$ with separation use only the small
+matrix certificate in \Sec{paley} and the separation tests.
+Indeed $3k\le23\beta$ forces divisibility by $7^{3f}$ for a gain
+of $23f$ rows, and~\eqref{eq:cube} supplies equality. The separation
+tests give the specified infinite families.
+
+At width $28$ the retained rank-one maximum of three follows from
+Lemma~\ref{lem:local} and the displayed triple in \App{local}. The
+rank-two maximum of nine and the count of all eight maximizing
+first moves use the larger enumeration. The exact greedy counts
+and lengths through particular first moves also use local enumerations.
+For \App{valuation} we also need the counts in spaces of labels
+from Propositions~\ref{prop:spaces28} and~\ref{prop:spaces20},
+before requiring the full lists to be orthogonal. No
+unbounded search is used to pass from the local data to the
+families.
+
+For separating starts, Sections~\ref{sec:bases} and~\ref{sec:slices}
+supply the positions in~\eqref{eq:range}. The deficit comparison
+also uses~\eqref{eq:bounds}. For the lower endpoint the argument
+of \Sec{moves} alone suffices.
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Claim & Local input & Passage to larger widths\\
+\midrule
+\ref{thm:endpoints}, common completion
+ & Sections~\ref{sec:paley} and~\ref{sec:classes}
+ & Sections~\ref{sec:products} and~\ref{sec:designs}\\
+\ref{thm:gain}, threshold for $23f$
+ & Lemma~\ref{lem:local}
+ & \eqref{eq:gainindex}\\
+\ref{thm:gain}, intermediate gains
+ & Appendices~\ref{sec:local} and~\ref{sec:twenty}
+ & Proposition~\ref{prop:profile}\\
+\ref{thm:free}, allowing losses
+ & Appendices~\ref{sec:local} and~\ref{sec:twenty}
+ & Lemma~\ref{lem:loss} for~\eqref{eq:free}\\
+\ref{thm:paths} and~\ref{thm:greedy}, paths
+ & Appendices~\ref{sec:local}--\ref{sec:twenty}
+ & \Sec{recovery}\\
+\ref{thm:linear}, beyond separation
+ & Appendices~\ref{sec:local}--\ref{sec:twenty} and~\ref{sec:valuation}
+ & Sections~\ref{sec:recovery}--\ref{sec:tensors}\\
+\ref{thm:starts}, starting codes
+ & Sections~\ref{sec:classes} and~\ref{sec:arithmetic}
+ & \Sec{designs} for the lifts\\
+\ref{thm:nine} and~\ref{thm:ten}, tests
+ & \Sec{small}
+ & uniform in the width\\
+\ref{thm:spectrum}, counts
+ & \Sec{counts}, dimension ten
+ & products and doubling\\
+\ref{thm:allorders}, exact row sets
+ & \Sec{families}
+ & asymptotic argument\\
+\ref{thm:maximum}, largest deficit
+ & \Sec{maximum}, $m=4,6$
+ & Walsh rows for $m\ge5$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\Needspace{5\baselineskip}
+\subsection{Programs and data}
+\begin{itemize}
+\item \file{primes.py} reads the three residue words of \Sec{lattices}
+and checks the sharp one-move examples at the first two levels.
+\file{verify.py} checks the frame at width 28, its code and the first
+substitution. The short vectors and the first norm exclusion are
+checked by \file{geometry.py}.
+\item For \App{local}, \file{gains.py} treats retention and
+\file{unrestricted.py} allows losses. The latter makes two passes
+over $20\,058\,300$ balanced lines. The classification of nearest
+completions uses \file{spaces.py}, which enumerates the large
+planes and three-dimensional spaces. This is the longest check.
+\item \file{paths.py} replays \file{paths.dat} and the three-step path.
+\file{continuations.py} excludes shorter completions through the
+eight triples. \file{deficits.py} checks their odd minima and
+\file{greedy.py} follows every greedy tie using \file{greedy.dat}.
+It calls the uniform-terminal test in \file{terminal.py}. Run on its
+own, \file{terminal.py} checks the order-756 extensions of \App{terminal}.
+\item \file{twenty.py} gives the best moves in \App{twenty}.
+\file{flags.py} gives all nearest completions there and checks the
+timing formula on two positions. \file{switch.py} handles the
+two-row gain and its deficit in \App{switch}.
+\item \file{classes.py} checks the paired construction at width 20
+and sample paths through order 724. \file{affine.py} enumerates
+matchings for fields through order eleven. \file{search28.py} checks
+the one-line start and \file{orbit.py} the two families of disjoint
+completions. \file{five\_rows.py} recovers the Paley rows from
+residues alone.
+\item \file{outer.py} checks the initial designs. \file{ranks.py}
+tests the bases, the core differences and the rank recursion.
+\file{block.py} verifies the two cuts in \Sec{slices}. For the
+width-28 column equations and the repeated-prime case in
+\Sec{recovery}, use \file{columns.py}, \file{repeated.py}
+and \file{initial.py}. The last checks the moment prefixes
+and multiplicity lists at $a=p$, $s=1$.
+\item \file{mixed.py} evaluates~\eqref{eq:orderwords} and checks an
+order-$63$ sign. \file{costs.py} counts the lines of cost $21$
+and checks the switch of cost $63$. For the valuation bounds
+in \Sec{tensors} and \App{valuation} see \file{tensors.py}.
+\item \file{steps.py} gives examples and obstructions for the tests
+in \Sec{small}. In \Sec{counts}, \file{angles.py} bounds and tests
+the possible coefficients. \file{systems.py} enumerates the finite
+groups, the candidate lines and their orthogonal bases. The upper
+lists become exact by \file{witnesses.py} and \file{odd.py}, which
+verify actual matrices independently of that enumeration.
+\item \file{families.py} illustrates the incidence orders and
+extension counts of \Sec{families} on small examples.
+\file{indices.py} checks the maximum-index and subgroup formulas
+on small split modules and the Sylvester calculation through order 256.
+\file{maximum.py} checks the two exceptional certificates and
+sample indices in \Sec{maximum}.
+\end{itemize}
+
+\subsection{Cross-checks}
+Four scripts repeat key calculations using different inputs or
+algorithms. They allow comparisons within the package.
+The file \file{certificates.py} reads the matrices, masks and paths
+from the \TeX{} source. It compares the systematic generator with
+the row reduction of the printed block $R$. It also matches the
+recovered rows to the Paley rows \emph{after} recovery, checks the
+norm-35 witnesses, reads both design tables and verifies the
+two complementary-column rank certificates of \Sec{slices} by
+positive integer Gram determinants.
+
+At width 20 \file{direct.py} changes bases after each move instead of
+projecting the original sign images. Greedy paths reach 324 endpoints
+once and 36 three times. At width 100 and modulus~25
+it uses integral lattice indices to check two index-five changes.
+
+\Needspace{11\baselineskip}
+Starting only with the printed $R$, \file{projection.py} enumerates
+all balanced lines and tests the four extra orthogonality conditions
+by Hamming distance. It repeats the exclusions through the eight
+triples and the full greedy count, projecting the 23-coordinate
+images successively. Let $U$ be the span modulo seven of the added
+rows and $H=\ker A\cap U^\perp$. On $\ker A$ the map $\rho(z)=Rz$
+has kernel $\cx$, so as in \App{twenty},
+\[
+          \{z\in H:\rho(z)\in\rho(U)\}=U+(\cx\cap H).
+\]
+This is the current code by Proposition~\ref{prop:short}
+and~\eqref{eq:extension}.
+
+Finally \file{recount.py} repeats the large enumeration
+allowing losses at width 28, starting with the systematic generator
+of \App{local}. It groups images by triples of base-seven digits.
+It reproduces the $45\,979$ choices of two pairs without loss
+and $9\,339\,730$ with loss.
+
+\Needspace{15\baselineskip}
+\subsection{Examples of the lifted paths}
+These examples check the code construction and the row counts at
+particular orders. The uniform path arguments are in Sections~\ref{sec:designs}
+and~\ref{sec:recovery}.
+\begin{center}
+\begin{tabular}{@{}rrrrl@{}}
+\toprule
+Width & Initial lines & Moves & Final lines & Local input \\
+\midrule
+ 380&20&40&380&$\cy$\\
+ 756&1&251&756&$\ca,\ \cb$\\
+ 2268&1&755&2268&$\ca,\ \cb$\\
+ 5292&3038&294&5292&$\cx,\ \widehat C_{28}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first three are in \texttt{lift.py}. At order 380 the initial
+ranks are 190 modulo five and nineteen. At order 756 the initial
+rank is 378 modulo seven. On the other primary part the 378
+unit pivots modulo 27 leave a zero block, giving size
+$27^{378}=3^{1134}$. At both orders, each move increases the rank of the
+accumulated rows modulo the initial code by one at the local prime.
+
+The last example, in \texttt{five\_rows.py}, uses $a=7$ and $d=98$.
+Here $m=1323=7\cdot189$. There are $23\cdot98=2254$ missing
+rows and the path uses $3\cdot98=294$ moves. Products with lifted even representatives
+of the local basis, reduced modulo $m$ and divided by 189, give
+the expected ranks $0,1,2,3$ at one position and vanish across
+two distinct positions. The scripts check every real row pair
+at all four endpoints.

@@ -1,0 +1,188 @@
+\Needspace{16\baselineskip}
+\section{Amicable pairs from signed tournaments}\label{seedsec}
+
+To obtain an amicable pair we first fill one direction of each
+pair of opposite positions, then subtract the transpose for the
+skew part and add it for the symmetric matrix. Lemma~\ref{evaluate}
+supplies an array of signed tournaments with a common orientation.
+The following theorem allows the orientation to vary between blocks.
+
+\begin{theorem}\label{transfermain}
+Let $b,h$ be nonnegative integers, $w=2^b$ and $v=2h+1$.
+Suppose $W$ is a $w$ by $w$ array of signed tournaments of order
+$v$ with $WW\tr=whI_{wv}$. There is an amicable pair of order
+$2^{5b+4}v$. In particular this conclusion holds given a packet
+of length $h\ge1$ and log-width $b$.
+\end{theorem}
+
+The factor $2^{5b}$ comes from an operation of order $32$ applied
+once for each block bit. We begin with the scalar case and the
+order-sixteen matrices that account for the remaining factor $16$.
+
+\subsection{The scalar construction}
+
+Write $H=I+L$. The conditions on the pair $H,S$ amount to
+\begin{equation}\label{target}
+ \begin{aligned}
+ L\tr&=-L,& L^2&=(1-n)I,\\
+ S\tr&=S,& S^2&=nI,
+ \end{aligned}
+ \qquad \ac L S=0.
+\end{equation}
+We also require signs off the diagonal in $L$
+and everywhere in $S$. The two signs in the transpose operation
+suggest using matrices $C$ with $C^2=0$, since then $C-C\tr$ and
+$C+C\tr$ anticommute. We use Verma's scalar construction
+\cite[Lemma~3.2 and Theorem~3.5]{verma} with a different
+order-sixteen table. This will also give \eqref{binaryformula}.
+
+\subsection{Four matrices and their tensor products}
+
+The matrices $K,M$ supply the constant terms of $L,S$. Copies of $C$
+will carry the nonzero shifts, with $R,M$ in the other tensor slots
+to make different copies anticommute. All four matrices have order
+$16$. The matrices $C,R,M$ are full sign matrices and $K$ is
+skew-symmetric with signs off the diagonal. They satisfy
+\begin{align}
+ K^2&=-15I,& R\tr&=R,& M\tr&=M,& R^2=M^2&=16I, \label{eq:K}\\
+ C^2&=0,& \ac{C}{C\tr}&=32I,& RC&=CR,& RM&=MR, \label{eq:C}\\
+ \ac K R&=0,&\ac K M&=0,&\ac K C&=0,&\ac M C&=0 . \label{eq:anti}
+\end{align}
+The same commutation rules hold for \(C\tr\) by transposition.
+\par\Needspace{20\baselineskip}
+Equations~\eqref{eq:K}--\eqref{eq:anti} follow by integer
+multiplication from the table, with \(+\) and \(-\) denoting
+\(1\) and \(-1\).
+\SeedTable{seed}
+
+\begin{lemma}\label{lem:cliff}
+Let \(d\ge0\) and \(k=16^d\). There are a skew-symmetric matrix \(K_d\)
+with signs off the diagonal, a symmetric sign matrix \(M_d\), and
+\(d\) full sign matrices \(A_1,\ldots,A_d\), all of order \(k\), such that
+\[
+ \begin{aligned}
+  K_d^2&=-(k-1)I,& M_d^2&=kI,\\
+  A_i^2&=0,& \ac{A_i}{A_i\tr}&=2kI .
+ \end{aligned}
+\]
+Matrices from different sets in the following list anticommute.
+\[
+        \{K_d\},\quad\{M_d\},\quad
+           \{A_i,A_i\tr\}\quad(1\le i\le d) .
+\]
+\end{lemma}
+
+\begin{proof}
+Put \(K_0=(0)\). Use the empty tensor power \((1)\) and define
+\[
+ \begin{split}
+ K_j&=K_{j-1}\otimes R+I_{16^{j-1}}\otimes K,\\
+ M_d&=M^{\otimes d},\\
+ A_i&=R^{\otimes(i-1)}\otimes C\otimes M^{\otimes(d-i)} .
+ \end{split}
+\]
+In \(K_j\) the first term fills the off-diagonal blocks and the
+second fills the diagonal blocks. Both are skew-symmetric, and the two
+anticommute because \(RK=-KR\). Squaring gives
+\(K_j^2=-[16(16^{j-1}-1)+15]I\) by induction. The individual
+identities for \(M_d,A_i\) follow by multiplying in each tensor slot.
+
+For \(i<j\), passing \(A_i\) through \(A_j\) gives a single minus
+sign, in slot \(j\), where \(M\) meets \(C\). This remains true
+with either or both transposed. The product of \(M_d\) with \(A_i\)
+or its transpose picks up a single minus sign upon reversal, in slot
+\(i\). Each summand of \(K_d\) has \(I\)'s before a single \(K\)
+and \(R\)'s after it. With \(M_d,A_i\) or \(A_i\tr\), only the slot
+containing \(K\) gives a minus sign.
+\end{proof}
+
+\subsection{Filling the cyclic shifts}
+
+Write \(p^*(z)=p(z^{-1})\) for a scalar Laurent polynomial.
+For \(h\ge0\), suppose that \(p_1,\ldots,p_d\) have coefficients
+\(0,\pm1\), that their supports partition \(\{1,\ldots,h\}\), and
+that
+\begin{equation}\label{eq:complement}
+                    \sum_{i=1}^d p_i p_i^*=h .
+\end{equation}
+Empty supports are allowed. The identity is in the Laurent polynomial
+ring. In fact it suffices that it hold modulo \(z^{2h+1}-1\).
+
+\begin{theorem}\label{thm:cyc}
+Under these hypotheses there is an amicable pair of order
+\(16^d(2h+1)\).
+\end{theorem}
+
+\begin{proof}
+With the matrices of Lemma~\ref{lem:cliff}, set
+\[
+ \begin{split}
+ L(z)&=K_d+\sum_i(p_i A_i-p_i^* A_i\tr),\\
+ S(z)&=M_d+\sum_i(p_i A_i+p_i^* A_i\tr).
+ \end{split}
+\]
+Then \(L^*=-L\) and \(S^*=S\). For a fixed \(i\) let \(X=p_i A_i\)
+and \(Y=p_i^* A_i\tr\). Since \(X^2=Y^2=0\),
+\[
+ (X\pm Y)^2=\pm 2k p_i p_i^* I,\qquad
+        \ac{X-Y}{X+Y}=2(X^2-Y^2)=0.
+\]
+All other mixed terms vanish by the lemma. Thus \(\ac L S=0\)
+and, with \(n=k(2h+1)\),
+\[
+                L^2=-(n-1)I,\qquad S^2=nI.
+\]
+
+For the cyclic permutation matrix \(P\) of order \(2h+1\), replace
+every term \(Bz^j\) by \(B\otimes P^j\). This operation respects
+products and takes reverse transpose to transpose. The powers \(P^j\)
+for \(-h\le j\le h\) have disjoint supports covering the square.
+The coefficient at each nonzero exponent is a single signed \(A_i\)
+or \(A_i\tr\) in each polynomial. The constant terms are \(K_d\)
+and \(M_d\). Consequently \(L(P)\) has signs off its zero diagonal
+and \(S(P)\) has signs everywhere. The required pair is
+\(I+L(P),S(P)\).
+\end{proof}
+
+\subsection{The elementary and binary exponents}
+Take \(h=(v-1)/2\), \(d=h\), and \(p_i=z^i\) for \(1\le i\le h\).
+Equation~\eqref{eq:complement} holds term by term. The order is
+\(16^h v=2^{2(v-1)}v\). For \(v=1\) the empty family gives the
+pair \((1),(1)\).
+
+\Needspace{7\baselineskip}
+\begin{lemma}\label{double}
+An amicable pair of order $n$ gives one of order $2n$.
+\end{lemma}
+\begin{proof}
+Let
+\[
+       W=\begin{pmatrix}1&1\\1&-1\end{pmatrix},\qquad
+       J=\begin{pmatrix}0&1\\-1&0\end{pmatrix}.
+\]
+Use \(L'=L\otimes W+I\otimes J\) and \(S'=S\otimes W\).
+The two terms of \(L'\) have disjoint supports according to
+the first index being unequal or equal. The required identities
+follow from \(W^2=2I,\ J^2=-I,\ WJ=-JW\).
+\end{proof}
+
+\begin{proof}[Proof of the binary bound \eqref{binaryformula}]
+
+Start with \(u=w=1\), of length \(a=1\). At each step replace them by
+\[
+                   u+z^a w,\qquad u-z^a w .
+\]
+These are sign polynomials of length \(2a\), and their Laurent
+norms sum to \(2(uu^*+ww^*)\). Thus every interval of length
+\(2^j\), \(j\ge1\), can be filled by two disjoint polynomials satisfying
+\eqref{eq:complement} on that interval. Put the two words of
+length \(2^{j-1}\) on its first and second halves, respectively.
+Use a monomial for an interval of length one. Splitting
+\(\{1,\ldots,h\}\) into intervals for the set bits of \(h\) gives
+\[
+              t_{\min}(2h+1)\le 8s_2(h)-4(h\bmod 2),
+\]
+since the number of polynomials is $2s_2(h)-(h\bmod2)$ and
+each costs four doublings. Apply Lemma~\ref{double} for all larger
+exponents.
+\end{proof}

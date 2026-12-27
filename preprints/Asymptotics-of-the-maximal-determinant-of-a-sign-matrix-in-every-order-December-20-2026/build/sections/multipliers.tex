@@ -1,0 +1,485 @@
+\section{Choosing the orders}\label{sec:multipliers}
+
+We choose the factors for all the enlargements at once. There
+are two different demands on these factors. Before the last
+enlargement each prime must be small, since its square occurs in
+the cost of the next restriction. At the last enlargement we are
+free to use one large prime. Its role in the following lemma is
+to control the frequencies at which a smaller prime sum is large.
+
+\Needspace*{22\baselineskip}
+\begin{lemma}\label{lem:primeproduct}
+Let $V\to\infty$, $\cL=\log V$ and $\mathcal Z=\cL^{2/3}(\log\cL)^{1/3}$.
+Fix $C>0$, real $a<b$ and a finite set of primes $\mathcal P$.
+Let $Y_i\ge2$ for $1\le i\le l$, with $X=\prod_i Y_i\le V^C$.
+Make either of the following prescriptions at each index, uniformly
+in $i$.
+\begin{itemize}
+\item Prescribe a prime in a reduced residue class modulo $q_i$
+supported on $\mathcal P$, with
+$\log(q_i\cL)=o((\log Y_i)/\mathcal Z)$.
+\item Prescribe an integer in any class modulo any $q_i$,
+with $\log(q_i\cL)=o(\log Y_i)$.
+\end{itemize}
+Distinguish two different prime indices $*$ and $+$ and put
+\[
+  \kappa=\min\left\{\frac{(\log Y_*)^3}{\cL^2},
+                              \frac{\log Y_+}{\mathcal Z}\right\}.
+\]
+Suppose, with $\mathcal I$ the set of integer prescriptions, that
+\[
+   \left(l+\sum_{i\in\mathcal I}\log(q_i\cL)\right)\log\cL
+                        +\sum_{i\notin\mathcal I}\log q_i=o(\kappa).
+\]
+Let $R\to\infty$, $R\le V^C$. Among the indices other than $*$,
+suppose there are two disjoint sets each with product of scales
+at least $R\exp(-o(\kappa))$. The index $+$ may be in either set.
+Then there are $p_i\in[Y_i/2,2Y_i]$ meeting the prescriptions,
+with repetitions allowed, such that
+\[
+                  a<R\log\left(X^{-1}\prod_i p_i\right)<b .
+\]
+\end{lemma}
+
+\begin{proof}
+Choose $A\to\infty$, $A=o(\kappa)$, so that the bounds $o(\kappa)$
+in the last two hypotheses hold with $o(A)$ instead. We replace the factor at $*$ by a continuous variable.
+Unlike the discrepancy estimate in \cref{lem:widthpair}, the uniform
+error here need only be $o(1)$. This alone cannot absorb the
+$\exp(o(A))$ cost of two second moments. We will use the moments
+where the discrepancy is at most $O(\ee^{-A})$. On the remaining
+set the independent prime at $+$ will bound the integral of
+the other factors by a constant.
+
+\proofstep{The two distinguished primes}
+Take nonnegative smooth probability densities $\phi,\psi$.
+Let $\phi$ have compact support in $(1/2,2)$ and be positive on
+$[\ee^{-.2},\ee^{.2}]$. Take $\psi$ supported in
+$[\ee^{-.01},\ee^{.01}]$. Define the following two transforms, summing over
+the permitted primes at $*$.
+\begin{align*}
+ D_*(u)&=\frac{\vph(q_*)}{Y_*}
+     \sum_p(\log p)\phi(p/Y_*)(p/Y_*)^{\ii u},\\
+ D_0(u)&=\int_0^\infty \phi(y)y^{\ii u}\dd y.
+\end{align*}
+Define $D_+$ as for $D_*$ with $\psi$ and the prescription at $+$, dividing by
+its value at zero to have a probability measure. By \cref{prop:test}
+and integration by parts, uniformly for $|u|\le V^{C+1}$,
+\begin{equation}\label{eq:primetwist}
+ \begin{aligned}
+ D_*(u)-D_0(u)&=o(1),\\
+ |D_+(u)|&\ll(1+|u|)^{-2}+\exp(-c\kappa)
+ \end{aligned}
+\end{equation}
+for some $c>0$. All three transforms are bounded everywhere.
+
+\proofstep{Large values}
+We use the Halász--Montgomery argument \cite{Montgomery}. The set
+of $u$ with $|u|\le V^{C+1}$ and $|D_*(u)|>\ee^{-A}$ has measure
+at most $\exp(O(A))$. Put $Y=Y_*$ and consider the vectors
+\[
+                 z(u)=\big((n/Y)^{\ii u}\big)_{Y/2\le n\le2Y}
+\]
+over \emph{all} integers in the interval. For $|u|,|u'|\le V^{C+1}$
+with $|u-u'|\ge\ee^{4A}$ we have
+\[
+                    |\langle z(u),z(u')\rangle|\ll Y\ee^{-4A}.
+\]
+Up to $|u-u'|\le Y^{.6}$ this follows from the first derivative
+estimate in \cref{lem:derivative}. Above that use \cref{lem:logsums}
+with period one and parameter $V^{C+2}$, splitting at $Y$.
+Indeed $(\log Y)^3/\cL^2\ge\kappa\gg A$ and
+$\log Y/\mathcal Z\to\infty$.
+
+The coefficient vector for $D_*$ has squared norm at most
+$Y^{-1}\exp(o(A))$ by the hypothesis on $q_*$.
+For $r$ such large values separated by at least $\ee^{4A}$,
+multiply their vectors by phases making the values positive.
+Cauchy--Schwarz against the sum of these vectors gives
+\[
+              r^2\ee^{-2A}\ll\exp(o(A))(r+r^2\ee^{-4A}).
+\]
+Thus $r\le\ee^{3A}$ for large $V$. Intervals of radius $\ee^{4A}$
+about a maximal such collection cover the set. Let $\mathcal E$
+be the union of the large-value set and $[-\ee^A,\ee^A]$.
+Elsewhere in the range we have $|D_*(u)-D_0(u)|\ll\ee^{-A}$.
+
+\proofstep{The product distributions}
+Form three groups, the two selected sets and all remaining indices
+other than $*$. Choose the groups independently. In each group put
+aside $+$ if present, choosing its prime independently by $D_+$.
+Proceed one other index at a time, keeping the sum of $\log(p_i/Y_i)$
+over these other indices in $[-.03,.03]$. When this sum is nonpositive
+choose the next logarithm in $[.01,.03]$, and otherwise in $[-.03,-.01]$.
+For prime prescriptions use the uniform distribution on the
+permitted primes there. For integers use the uniform distribution
+on the permitted integers there with
+$\Omega_{\rm p}(p_i)\le20\log(q_i\cL)$. By \cref{lem:factorcount}
+the number excluded is $O(Y_i\cL^2(q_i\cL)^{-20\log(3/2)})
+=o(Y_i/q_i)$. Thus by \cref{prop:test} and direct counting the
+conditional masses are $O(q_i\cL/Y_i)$ in every case, including $+$.
+
+For a group of scales of product $Y'$ write $D(u)$ for the expected
+value of $(m/Y')^{\ii u}$, where $m$ is the product of the chosen
+factors. The empty group gives one. Each $m$ has probability at most
+$(Y')^{-1}\exp(o(A))$. Indeed the bound on conditional masses
+gives this estimate for each tuple. There is one prime factor
+at every prime prescription and at most $20\log(q_i\cL)$ at each
+$i\in\mathcal I$. Thus \cref{lem:factorcount} bounds the number
+of tuples giving $m$ by $\exp(o(A))$, since $l\le\cL$ for large $V$.
+As $m\asymp Y'$, the spacing in \cref{lem:moments} gives, for
+either selected group,
+\[
+   \int_{-T}^T|D(u)|^2\dd u
+      \ll (1+T/Y')\exp(o(A))\le(1+T/R)\exp(o(A)).
+\]
+
+\proofstep{The comparison}
+Let $w$ be a smooth probability density of compact support in $(a,b)$.
+By Fourier inversion the weighted count with additional weight
+$Rw(R\log(X^{-1}\prod_i p_i))$ is
+\[
+        \frac1{2\pi}\int_\R\wh w(u/R)D_*(u)D_1(u)D_2(u)D_3(u)\dd u,
+\]
+where $D_1,D_2,D_3$ refer to the three groups. Replacing $D_*$
+by $D_0$ costs $o(1)$. Indeed the tails above $V^{C+1}$ are
+$O(V^{-1})$ by rapid decay. On $\mathcal E$ use independence of
+the prime at $+$ within its group. Its transform factors out
+and the other averages have modulus at most one. Hence
+$|D_1D_2D_3|\le |D_+|$, and \eqref{eq:primetwist} gives
+\[
+         \int_{\mathcal E}|D_+|\ll 1+\exp(-c\kappa+O(A))\ll1.
+\]
+Thus the uniform $o(1)$ in \eqref{eq:primetwist} suffices on
+$\mathcal E$. Elsewhere use Cauchy--Schwarz on the first two
+groups up to $R$ and on dyadic intervals above it, now counting
+$+$ in its group. Since $\wh w(u/R)\ll (1+|u|/R)^{-2}$, the
+cost is $\exp(-A+o(A))$.
+
+With the other factors fixed, let $z$ be their product divided by
+the product of their scales. Then $|\log z|\le0.10$.
+The continuous count for this choice is
+\[
+             \int_0^\infty\phi(y)Rw(R\log(yz))\dd y\gg1
+\]
+by the substitution $s=R\log(yz)$. Taking the expectation proves
+positivity, as desired.
+\end{proof}
+
+\subsection{Scales and products}
+
+Fix the class $j\in\{1,2,3\}$ and put $\cL=\log v$. Number the stages
+$0,\ldots,J$, where $J=\lceil\log_6\mathsf h(v)\rceil$. Take $v$ large enough
+that $J\ge3$. In deriving the exponents we suppress factors $t^{o(1)}$,
+where $v=t^{2S}$. Write $t^{h_i}$ for the size of the multiplier $b_i$
+and $t^{2S_i}$ for the size of the resulting position count $P_i$.
+Thus $S_i=S_{i-1}+h_i$ and $S_J=S$.
+Our aim is an error of order $t^{-\Delta}$ in norm, hence
+$t^{-2\Delta}$ in log determinant.
+
+\proofstep{Two growth rates}
+If the binary parameter $g_i$ and the plane orders at a stage
+$i<J$ have size $t^{\gamma_i}$, the restriction can multiply the
+number of summands by $t^{2\gamma_i}$, as we check in \eqref{eq:lists}.
+Thus an entering list of size at most $t^{\gamma_i-1}$ leads to
+a list of size at most $t^{3\gamma_i-1}$. This accounts for
+$\gamma_i=3^i$. Write $M=2\gamma_{J-1}$ and $\xi=\gamma_J=3M/2$.
+
+The growth of the total order is limited instead by rounding.
+Discarding $d_i$ positions at stage $i<J$ costs $O(d_i/\sqrt{P_i})$
+in norm at the next lift (\cref{sec:border}). The analogous cost for
+$A$ extra coordinates at the final interior order $N=v-D$ is
+$O(A/\sqrt N)$. Thus we can afford a discrepancy of size
+$t^{S_i-\Delta}$. The first discrepancy
+comes from a relative excess $t^{-\rho}$ in the product of the
+multipliers, so we need $2S_0-\rho\le S_0-\Delta$. At stage $i\ge1$
+the previous rounding modulus $t^{2\gamma_{i-1}}$ is multiplied by
+$b_i^2$. The corresponding condition is
+\[
+  2h_i+2\gamma_{i-1}\le S_i-\Delta
+  \quad\Longleftrightarrow\quad
+  h_i\le S_{i-1}-\Delta-2\gamma_{i-1}.
+\]
+Take $S_0=\Delta+4M$ and $\rho=S_0+\Delta$. Using
+$2\gamma_{i-1}\le M$, we can take $h_i=S_{i-1}-\Delta-M$.
+Then $S_i-\Delta-M$ doubles at each stage.
+
+\proofstep{Sizes of the two products}
+The binary factors $g_i^2$ and the prime at $*$ remove
+$2\sum_{i=0}^J\gamma_i+M/2=5M-1$ from the exponent available to
+the two products of \cref{lem:primeproduct}. Each product needs
+exponent $\rho$. Allowing one unit to spare gives
+$S=2\rho+5M=4\Delta+13M$. Equating this with
+$\Delta+M+3\cdot2^J M$ from doubling determines $\Delta$.
+
+We now fix the scales. Write $\beta=S_{-1}$ for the exponent
+of the square root of the initial position count and set
+\begin{equation}\label{eq:choices}
+ \begin{aligned}
+   \Delta&=(2^J-4)M,\\
+   S&=4\Delta+13M,\\
+   t&=v^{1/(2S)},\\
+   \beta&=(\Delta+3M)[j\le2].
+ \end{aligned}
+\end{equation}
+The exponents for the successive multipliers are
+\[
+ h_i=\begin{cases}
+     \Delta+4M-\beta, & i=0,\\
+     3\cdot2^{i-1}M, & 1\le i\le J.
+ \end{cases}
+\]
+The cumulative exponent through stage $i$ is
+\[
+ S_i=\beta+\sum_{l=0}^i h_l=\Delta+(3\cdot2^i+1)M.
+\]
+In particular $S_J=S$. Since $S\asymp6^J\ll\mathsf h(v)$, we have
+$\log t\gg\cL^{2/3}(\log\cL)^2$.
+Use \cref{sec:lift,sec:truncation,sec:cyclic,sec:short} with $V=v$
+and take $Q$ through $v^{10}$, so $\log Q\ll(\log\cL)^3$.
+
+\proofstep{The initial position count}
+Write $m=aT_{-1}$ in \eqref{eq:seed}. We take
+\[
+ \begin{array}{c|ccc}
+       j& a &T_{-1}&D\\ \hline
+       1,2& j & 2P(P-1)-K & j(K+1)\\
+       3&28 & 1 & 3 .
+ \end{array}
+\]
+In class three use the order-$28$ core of \cref{lem:skewseed}
+and the nine summands of \cref{prop:shortsums}. In classes one
+and two take $G,K$ as in \cref{sec:short}. We shall choose
+$P=KG\nu\asymp t^\beta$ below. Tensor the matrix of \cref{prop:barba}
+with $H_a/\sqrt a$, as at the end of \cref{sec:short}. In particular
+$Q\mid K\mid T_{-1}$. In all cases $T_{-1}\asymp t^{2\beta}$
+and $N=v-D$ is divisible by four and fixed before choosing $\nu$.
+
+\proofstep{The prime factors}
+At stage $i$ choose a dyadic $g_i\asymp t^{\gamma_i}$. We seek a multiplier
+\[
+       b_i=g_i^2\prod_{l=1}^{K_i}p_{il}
+\]
+with primes $p_{il}\equiv5\bmod8$ of size $p_{il}\asymp t^{w_i}$. The number
+$K_i$ of plane factors is independent of the design parameter $K$. Only the lifts
+before the last are restricted. Accordingly take
+\[
+    (K_i,w_i)=
+     \begin{cases}
+       (h_i/\gamma_i-2,\gamma_i),&0\le i<J,\\
+       (1,h_J-2\gamma_J),&i=J.
+     \end{cases}
+\]
+These are positive integers since $h_0\ge M$ and
+$h_i/\gamma_i=2^i3^{J-i}$ for $i\ge1$.
+Thus $b_i=t^{h_i+o(1)}$ uniformly in $i$, since
+$K_i\le S$ and $S=o(\log t)$.
+With $\rho=2\Delta+4M$ as above, choose the primes and, when
+needed, $P$ so that
+\begin{equation}\label{eq:product}
+ \log\left(\sqrt{\frac{aT_{-1}}{N}}\prod_{i=0}^J b_i\right)
+                    \asymp t^{-\rho}>0.
+\end{equation}
+
+For $j=3$ use \cref{lem:primeproduct} with
+$X=\sqrt{N/a}/\prod_i g_i^2$. For $j=1,2$ use
+$X=\sqrt{2N/a}/\prod_i g_i^2$ and include the integer
+$2P-1\equiv 2KG-1\bmod 4KG$ with exponent $\beta$.
+The progression gives precisely an odd $\nu$. Its modulus is allowed
+since $\log(4KG)\ll(\log t)^{1/200}$. In both cases the desired
+interval in \cref{lem:primeproduct} is $(1,2)$ and $R=t^\rho$.
+When the integer is present, $2T_{-1}=(2P-1)^2-2K-1$. Since
+\[
+             K/P^2=t^{-2\beta+o(1)}=o(t^{-\rho}),
+\]
+replacing $2P-1$ by $\sqrt{2T_{-1}}$ changes the logarithm by $o(t^{-\rho})$.
+
+To check the two sets in \cref{lem:primeproduct}, give each prime
+weight $w_i$ and the optional integer weight $\beta$. The total is
+\[
+             S-2\sum_i\gamma_i=2\rho+M/2+1 .
+\]
+Use a prime from stage $J-1$, of weight $M/2$, for $*$, and the
+last prime, of weight $3\Delta/2+3M$, for $+$. Apart from $*$ we
+can split the weights into sums $\rho,\rho+1$. Indeed even
+without $+$ there remains more than $\rho$. Take the optional integer, if present, in the first
+set. Its weight is below $\rho$. The remaining primes before the last
+stage can make up any integer from zero to their total weight.
+They have weights $1,3,\ldots,3^{J-1}$, with at least two copies
+of every weight. This suffices by induction, since the total
+through weight $3^{i-1}$ is at least $3^i-1$.
+
+Give each factor the indicated power of $t$ as scale, then multiply
+all scales by a common factor so their product is $X$. Since the
+rounding of the $g_i$ to dyadic integers costs at most a fixed
+factor per stage, the total change in logarithms is $O(J+1)$.
+Also $l\ge J+1$, so each scale changes by a bounded ratio.
+All the prime prescriptions have modulus eight. Thus the individual
+size conditions follow from the lower bound on $\log t$. The two
+selected products are at least $R\exp(-O(J+1))$.
+
+The last prime has $\log Y_+\asymp\cL$. For the other distinguished prime,
+$2^J\ll\mathsf h(v)^{\log_6 2}$ and $\log_6 2<2/5$ give
+\[
+  \log Y_*\asymp M\log t\asymp\cL/2^J\gg\cL^{13/15}.
+\]
+Thus $(\log Y_*)^3/\cL^2\gg\cL^{3/5}$ and
+$\kappa\asymp(\cL/\log\cL)^{1/3}$.
+The number $l$ of factors is at most $S\ll\mathsf h(v)$.
+The total cost in the hypothesis of \cref{lem:primeproduct}
+is therefore
+\[
+         O\big((\mathsf h(v)+\cL^{1/200})\log\cL\big)=o(\kappa),
+\]
+including the possible integer modulus. This verifies all hypotheses.
+
+\proofstep{Uniform width bounds and restriction moduli}
+Apply \cref{prop:lift} at each stage, followed except at the last
+stage by \cref{prop:truncate}. At stage zero take $\Omega$ large
+enough for the initial sum. At each subsequent stage use the preceding
+width bound $B_0$ as $\Omega$. All choices can be made before
+selecting the prime factors, using the following uniform bounds.
+
+In \cref{sec:short} the initial packet widths are at most a fixed
+power of $Q\log v$ by \cref{lem:spot} and the construction of the
+windows there. The number of initial summands and the number of
+distinct reads are at most a fixed power of $K G Q\log v$ in classes
+one and two. Indeed the choices of types and fixed strings cost fixed powers
+of $K,G$, the comparisons use at most logarithmically many periods
+and rounds, and the sparse and exceptional corrections have polynomial
+cost in these bounds. The additional factor $H_2$ in class two
+does not increase the number of reads up to sign. In class three
+the initial sizes are bounded.
+
+By \cref{lem:spot} the next logarithmic width is always at most
+$16(\log\Omega+\log\cL)$. Since $16^{J+1}\ll\mathsf h(v)^{4\log_6 2}$
+and $\log_6 2<2/5$,
+throughout the construction
+\[
+        \log B_0+\log B_1+\log\Omega=O(\cL^{.6}).
+\]
+Taking $f$ least subject to the given size and divisibility conditions
+gives $\log f=O(\cL^{.6})$ as well. The uniform factor denoted by
+$t^{o(1)}$ in the summand and parameter bounds of \cref{prop:truncate}
+can be taken at most $\exp(O(\cL^{.6}))$ for $T'\ge P/2$.
+To see this, the number of reads up to sign after each restriction
+is at most $4B_0^2$ per summand, by the two sizes and two versions
+in \cref{lem:unequal}, or by the single packet for an exact comparison.
+The batches, choices of internal labels outside the displayed factors
+of that proposition and numbers of permutation rounds cost only fixed
+powers of $B_0,B_1,\Omega,f,\log v$ and the input read count.
+The expansion \eqref{eq:onechild} adds the costs over the $K_i$
+planes, without multiplying them. Here $K_i\le S$ and the shifts act on
+two coordinates, with fourth power the identity. Even the product of these bounds over $J+1$ stages is
+$t^{o(1)}$.
+
+At the last stage we use the widths of \cref{lem:widthpair}.
+Apply the lemma with $V=v$, $q=Q$ and both residues equal to $N$. Put
+$\eta=3\Delta+6M$ and take $B=g_J^2$, $W=t^\eta$ and $D=\sqrt t$. Choose
+\[
+                   Y=\exp\left(\frac{\log t}{(\log\cL)^{1/4}}\right).
+\]
+The ranges hold since $\log t\gg\cL^{2/3}(\log\cL)^2$ and $\eta\asymp S$. Take a value $l$ of $d$ in the support. Then $l=t^{o(1)}$
+is a multiple of $Q$. The corresponding Hadamard orders $u\asymp t^\eta$ and
+$U$ are both congruent to $N$ modulo $Q$ and satisfy
+\begin{equation}\label{eq:latewidth}
+                       \left|\frac{U}{g_J^2 l}-u\right|\ll\sqrt t.
+\end{equation}
+We will subdivide each final group into $l$ groups. For this
+purpose impose one extra divisibility on the preceding restriction.
+At each stage $i<J$ require that the restriction size be a multiple of
+\[
+    \mathfrak m_i=g_i^2 f q_* B_0\cdot
+         \begin{cases}
+           1,&i<J-1,\\
+           l^2,&i=J-1.
+         \end{cases}
+\]
+Here $f,B_0$ are the choices for that stage. We take $q_*=1$ if
+the input has one position and $q_*=Q$ otherwise. This includes the divisibility in
+\cref{prop:truncate}, and still $\mathfrak m_i=t^{2\gamma_i+o(1)}$.
+
+The number of summands entering stage $i$ satisfies
+\begin{equation}\label{eq:lists}
+                           r_i\le t^{\gamma_i-1+o(1)} .
+\end{equation}
+Indeed this holds at zero. For $i<J$ the parentheses in
+\cref{prop:truncate} are bounded by $t^{2\gamma_i+o(1)}$. Here $a\le28$, the initial
+parameter bound is $t^{o(1)}$, and subsequently $D_{\max}\le
+t^{4\gamma_{i-1}+o(1)}$ with $4\gamma_{i-1}<2\gamma_i$.
+Since $\gamma_{i+1}=3\gamma_i$, the estimate follows by induction.
+More explicitly, $r_i/t^{\gamma_i-1}$ grows by at most
+$\exp(O(\cL^{.6}))$ per step. Thus $p_{il}/r_i\to\infty$, and
+$g_i/r_i\ge t^{1-o(1)}$ exceeds the factor needed in
+\cref{lem:binary}, since $k\le S+2$, $d=1$ there and
+$\log f=O(\cL^{.6})$.
+
+\subsection{Rounding the successive orders}
+
+Stage $i$ is one application of \cref{prop:lift} with $K_i$ planes.
+We lift $T_{i-1}$ positions to $b_i^2T_{i-1}$ \emph{primary} positions
+and adjoin the $d_{i-1}$ positions discarded at the preceding restriction.
+Starting with $P_{-1}=T_{-1}$ and $d_{-1}=0$, write $P_i$ for the
+total number of positions and $X_i$ for its target. Thus
+\begin{align*}
+  P_i&=b_i^2 T_{i-1}+d_{i-1},\\
+  X_i&=\frac{N/a}{\prod_{l>i} b_l^2}.
+\end{align*}
+We have $X_i=t^{2S_i+o(1)}$ and
+$X_{i+1}=b_{i+1}^2 X_i$. For $i<J$ the next restriction must fit
+inside the primary positions alone. Writing $d_i=P_i-T_i$, this means
+\[
+     T_i\le b_i^2T_{i-1}\quad\Longleftrightarrow\quad d_i\ge d_{i-1}.
+\]
+We choose $T_i$ by looking one stage ahead. In
+\[
+ P_{i+1}=P_i+(b_{i+1}^2-1)T_i
+\]
+the exact real choice would be $(X_{i+1}-P_i)/(b_{i+1}^2-1)$.
+Round it up to a multiple of $\mathfrak m_i$ and add one such
+multiple. Only when $i=J-1$, round down instead and subtract one
+multiple. Set $A=N-aP_J$.
+
+We claim $d_i=t^{\lambda_i+o(1)}$ for $0\le i<J$ and
+$A/a=t^{\lambda_J+o(1)}$, where
+\begin{equation}\label{eq:remainders}
+ \lambda_i=\begin{cases}
+     4M,&i=0,\\
+     2h_i+2\gamma_{i-1},&1\le i\le J.
+ \end{cases}
+\end{equation}
+Indeed $P_0-X_0=t^{2S_0-\rho+o(1)}=t^{4M+o(1)}$ by \eqref{eq:product}.
+At each later stage $|P_{i+1}-X_{i+1}|$ lies between one and
+two times $(b_{i+1}^2-1)\mathfrak m_i$ and only the last difference
+is negative. For $i<J$,
+\[
+           d_i=\frac{b_{i+1}^2}{b_{i+1}^2-1}(P_i-X_i)
+                                            +O(\mathfrak m_i).
+\]
+At $i=0$ we have $4M>2\gamma_0$. For $1\le i<J$ the exponent
+\[
+          \lambda_i=3\cdot 2^i M+2\gamma_{i-1}
+\]
+likewise exceeds $2\gamma_i$, so the first term in the formula for $d_i$
+dominates $\mathfrak m_i$. The
+exponents increase strictly. They satisfy
+$\lambda_i\le S_i-\Delta$, since at zero there is equality and for
+$i\ge1$ the slack is $M-2\gamma_{i-1}\ge0$. This also verifies
+inductively that $P_i\sim X_i$, $d_i>d_{i-1}$ and
+$0<T_i<b_i^2T_{i-1}$ with $T_i\sim b_i^2T_{i-1}$ whenever $i<J$.
+
+All the $o(1)$ terms here are uniform. We have $\log b_i=h_i\log t+O(S+1)$
+and in classes one and two $\log P=\beta\log t+O(1)$. Also
+$\log\mathfrak m_i=2\gamma_i\log t+O(\cL^{.6}+\log l)$,
+where $l$ now denotes the late subdivision factor.
+The factor $l^2$ occurs only at the last restriction, and
+$J(\cL^{.6}+S)+\log l=o(\log t)$. Thus rounding and fixed factors
+in the comparisons do not affect these exponents.
+
+For $i\ge0$ each $P_i$ is a multiple of $Q$ by the choice of $g_i$
+and the restriction moduli. Thus $A\equiv N\bmod Q$, in particular $4\mid A$.
+The bounds on the exponents give, for $0\le i<J$,
+\begin{equation}\label{eq:rembounds}
+   \max\left\{\frac{d_i}{\sqrt{P_i}},\frac A{\sqrt N}\right\}
+            \le t^{-\Delta+o(1)}.
+\end{equation}

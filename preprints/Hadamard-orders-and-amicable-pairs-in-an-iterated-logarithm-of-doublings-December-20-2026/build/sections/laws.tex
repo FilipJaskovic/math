@@ -1,0 +1,134 @@
+\section{Distributions on packet lengths}\label{dist}
+
+Both representations in Section~\ref{intro} use the packet
+product to attain length $2^{r-1}\prod_{i=1}^r y_i$ at the largest
+input cost. Many factorizations can give the same integer,
+and multiplication can confine a distribution to a subgroup of the
+units modulo a small prime. We control the first loss
+by excluding small prime factors. For the second we shift each product
+before using it as a factor at the next scale. The paired construction
+makes this shift cost one doubling.
+
+\subsection{The two distributions}
+
+Write $\e(t)=\exp(2\pi i t)$, $\T=\R/\mathbb Z$ and $\E$ for
+expectation. All logarithms without subscripts are natural.
+A law is a probability distribution. Unless specified otherwise, costs
+refer to derivations by the paired rules of Section~\ref{costsec}.
+
+We fix the following exponents. In the recursion, $\kappa$ sets the
+cutoff for prime factors, $\xi$ the range of conductors and $\Delta$
+the range of divisors in the sieve. We allow a loss $\epsilon$ in the
+exponent of the largest point mass. In the final products we allow
+a larger loss $\nu$ and a character gap as small as $P^{-\beta}$.
+The major arcs in Section~\ref{top} have denominators up to $N^\delta$.
+\[
+ \begin{aligned}
+ \Delta&=10^{-3}, &\xi&=10^{-6}, &\kappa&=10^{-7}, &\epsilon&=10^{-60},\\
+ \delta&=10^{-11}, &\nu&=10^{-16}, &\beta&=10^{-56}.
+ \end{aligned}
+\]
+The following three properties are preserved from one scale to the next.
+
+\begin{proposition}\label{recursive}
+At every sufficiently large scale $X$ there is a law on integers
+$x$ in $[1,X]$ such that
+\begin{enumerate}
+\item[(i)] All prime factors of $x$ are at least $X^\kappa$.
+\item[(ii)] The largest atom is at most $X^{-1+\epsilon}$.
+\item[(iii)] For every nonprincipal primitive character $\chi$
+of odd conductor $f\le X^\xi$, one has $|\E\chi(x)|\le0.9$.
+\end{enumerate}
+Each $x$ in the support has a paired packet of length $x$ at
+cost $\ell(X)+O(1)$.
+\end{proposition}
+
+In the last multiplication we need to control both the residue class
+of the product and its size. Characters detect the former and Fourier
+inversion in the logarithm detects the latter. We can now dispense with
+the pairing, since no further recursive shift is needed. In the next
+statement an ordinary packet carries no pairing requirement.
+
+\Needspace{6\baselineskip}
+\begin{proposition}\label{center}
+At every sufficiently large scale $P$ there is a law on integers $y$
+in $[P^{1-\nu},P^{1+\nu}]$, with all prime factors at least
+$P^{\kappa/2}$ and largest atom at most $P^{-1+\nu}$.
+For $Z=\log(y/P)$ we have
+\[
+   \E Z=0,\qquad \sigma^2=\E Z^2\asymp(\log P)^2 .
+\]
+For all primitive characters $\psi$ of conductor $f\le P^{\xi/2}$,
+including the trivial one at $f=1$, and $|t|\le P^{\xi/2}$ we have
+\begin{equation}\label{gap}
+  |\E\psi(y)\exp(itZ)|
+    \le 1-\begin{cases}
+      c_0\sigma^2t^2,& f=1,\ |t|\le P^{-19\epsilon},\\
+      P^{-\beta},&\text{otherwise}
+    \end{cases}
+\end{equation}
+for an absolute $c_0>0$. Each $y$ has an ordinary packet of length
+$y$ at cost $\ell(P)+O(1)$.
+\end{proposition}
+
+We prove Proposition~\ref{recursive} in this section and obtain
+Proposition~\ref{center} in Section~\ref{lastlayer}. The distinction
+between odd and arbitrary conductors matters because a shift of the
+form $1+2^jY$ fixes the first $j$ binary digits.
+
+\subsection{The scales of the products}
+
+Let $Y=\prod_{i=1}^r y_i$ for independent draws from one law
+at scale $P$. The number of factors is chosen so that $\log P$
+is of order $K\log\log X$. In the recursion, the loss from repeated
+factorizations will be $O(1/K)$ in the exponent at each step. We let
+$K$ grow with the depth to make these losses summable. In the final
+products we keep $K$ fixed so that $r$ grows as a positive power of $P$.
+\begin{itemize}
+\item In the recursion the input $y_i$ has the properties of
+Proposition~\ref{recursive} at scale $P$. We need only odd conductors
+and frequency zero. We take
+\begin{equation}\label{scale}
+ \begin{aligned}
+ K&=10^{100}(1+\ell(X))^2,\\
+ r&=\left\lfloor\frac{\log X}{K\log\log X}\right\rfloor,\\
+ P&=(X/64)^{1/r}/2 .
+ \end{aligned}
+\end{equation}
+We also use this setting with $P$ adjusted by a prescribed power
+of two as specified in Section~\ref{lastlayer}.
+\item In the top setting, used for the residue calculation and the
+circle method, the factors of the final products satisfy
+Proposition~\ref{center}. Use the same formula for $r$ with $K=10^{40}$
+and put $P=X^{1/r}$.
+\end{itemize}
+In both settings
+\begin{equation}\label{scalerange}
+ \begin{gathered}
+    (\log X)^{K/2}\le P\le(\log X)^{2K},\\
+    \log P=o(\sqrt r),\qquad P^r\le X .
+ \end{gathered}
+\end{equation}
+In fact $r\sim \log X/(K\log\log X)$, and $(K\log\log X)^3=o(\log X)$.
+In the second setting $r\ge P^{10^{-42}}$ for large $X$, which
+amplifies the weak saving $P^{-\beta}$ in \eqref{gap}.
+For every such final product $Y$ there is a packet of length $2^{r-1}Y$ with
+\begin{equation}\label{free}
+  X^{1-\nu}\le Y\le X^{1+\nu},\qquad \text{cost}\le\ell(X)+O(1).
+\end{equation}
+In particular its excess $r-1$ is $o(\log X)$.
+
+\par\smallskip\noindent\emph{Mass of a product.}
+For $1\le j\le r$ each product of $j$ draws has maximum mass
+\begin{equation}\label{atom}
+    \le j^{4j/\kappa}P^{-j(1-\nu)}
+         \le P^{-j(1-2\nu)}.
+\end{equation}
+To bound the mass at a fixed product, assign
+each prime factor, counted with multiplicity, to one of the draws.
+There are at most $4j/\kappa$ prime factors with multiplicity,
+by the upper bound $P^{j(1+\nu)}$ on the product and the lower bound
+$P^{\kappa/2}$ on each prime. The mass of any one assignment is at
+most $P^{-j(1-\nu)}$. Now use $\log r\le(2/K)\log P$. In the recursive setting, if the input
+has exponent loss $\omega\le\epsilon$, the bound improves to
+$P^{-j(1-\omega-8/(\kappa K))}$.

@@ -1,0 +1,396 @@
+\Needspace{7\baselineskip}
+\section{A proof by character sums}\label{sec:characters}
+
+For an arbitrary self-orthogonal code the shortening $D$ in Lemma~\ref{lem:short} has
+radical of codimension $q$. Counting distinct columns as in Section~\ref{sec:flats} loses
+this information. We keep the multiplicities $a(u)$ of the nonzero columns $u\in V=\F^r$
+of a generator matrix of $D$. If $v_\lambda$ is the word obtained by evaluating a linear
+form $\lambda$ on the columns, then
+\[
+           \sum_u a(u)(-1)^{\lambda(u)}=\ell-2\wt(v_\lambda).
+\]
+Thus a bound on the maximum weight bounds the sum from below. Prescribing one sign
+combines the remaining terms in pairs, as in Algorithm~H of Crowston, Gutin, Jones, Kim
+and Ruzsa~\cite[Lemma~2]{crowston}. The new coefficients can have either sign. Modulo two
+the same operation projects the Gram matrix, so we can follow its rank through the
+restrictions.
+
+\subsection{Restriction to a prescribed sign}
+Fixing one sign may lower the rank of the support by more than one, since whole
+pairs of terms can cancel. Prescribe the sign opposite to that of the pivot
+coefficient and choose the pivot to minimize the resulting rank drop. A drop of
+$d$ dimensions then removes at least $2^d-1$ support points. We write $E$ for
+the \emph{negative minimum}, so the least value of the character sum is $-E$.
+\Needspace{12\baselineskip}
+\begin{lemma}\label{lem:excess}
+Let $V$ be a binary space of dimension $r$ and let $a:V\to\Z$ vanish at zero. Suppose
+$A=\supp(a)$ spans $V$. Put
+\[
+       E=-\min_{\lambda\in V^*}\sum_{u\in V}a(u)(-1)^{\lambda(u)}.
+\]
+There are positive integers $d_1,\ldots,d_j$ with
+\[
+     j\le E,\qquad \sum_i d_i=r,\qquad \sum_i(2^{d_i}-1)\le |A|.
+\]
+For $E>0$ this gives
+\[
+ |A|\ge F(r,E):=(E+b)2^t-E,\qquad r=tE+b,\quad 0\le b<E.
+\]
+\end{lemma}
+
+\begin{proof}
+For rank zero take the empty list. Otherwise fix $\sigma_v=\sgn a(v)$ for every $v\in A$.
+Prescribing $(-1)^{\lambda(v)}=-\sigma_v$ makes the term at $v$ equal to $-|a(v)|$. In
+each remaining pair the coefficient at a representative $u$ becomes $a(u)-\sigma_v
+a(u+v)$. Accordingly set
+\[
+       D_v f(u)=f(u)-\sigma_v f(u+v),\qquad H_v=\spn{\supp(D_v a)} .
+\]
+Since $D_v a(v)=a(v)$ and $D_v a(u+v)=-\sigma_vD_v a(u)$, the remaining labels span
+$H_v/\spn v$. The rank drop is $1+\operatorname{codim}_V H_v$. Choose a pivot $v$
+maximizing $\dim H_v$, and write $H=H_v$ and $d=1+\operatorname{codim}_V H$.
+
+\smallskip\noindent\emph{The cost outside $H$.}
+Every occupied coset outside $H$ disappears. To show that \emph{all} such cosets are
+occupied we compare the pivot with any $w\in A\setminus H$. For $u\in\supp(D_v a)$ we
+have $u+w\notin H$. Since the signs were fixed before applying either operator,
+\[
+           D_vD_w a(u)=D_wD_v a(u)=D_v a(u)\ne0.
+\]
+Thus $u$ or $u+v$ lies in $\supp(D_w a)$. Taking spans and using $w\in H_w$ gives
+\[
+                        H+\spn w\subseteq H_w+\spn v .
+\]
+The left side has dimension $\dim H+1$, the largest possible on the right by maximality.
+Thus the spaces coincide, $\dim H_w=\dim H$, and $v\notin H_w$.
+
+If $x\in A$ lies in a different nonzero coset of $H$ from $w$, then $x\notin H+\spn w$,
+hence $x\notin H_w$. Consequently $a(x)=\sigma_w a(x+w)$ and $x+w\in A$. The occupied
+cosets together with zero are closed under addition. They span $V/H$, so every nonzero
+coset is occupied. Outside $H$, the equation $D_v a=0$ pairs each support point with its
+translate by $v$. Hence
+\[
+                      |A\setminus H|\ge2(2^{d-1}-1).
+\]
+
+\smallskip\noindent\emph{The restricted sum.}
+Choose a complement $U_0$ to $\spn v$ in $V$. With $(-1)^{\lambda(v)}=-\sigma_v$ the
+pairing gives
+\[
+ \sum_{u\in V}a(u)(-1)^{\lambda(u)}
+      =-|a(v)|+\sum_{u\in U_0\setminus\{0\}}D_v a(u)(-1)^{\lambda(u)} .
+\]
+Let $A'$ be the support of the new, nonconstant terms. We have $H=\spn v\oplus\spn{A'}$,
+and each surviving pair uses at least one original support point in $H\setminus\{0,v\}$.
+Thus
+\[
+      \dim\spn{A'}=r-d,\qquad
+      |A'|\le |A|-1-2(2^{d-1}-1)=|A|-(2^d-1).
+\]
+Every functional on $\spn{A'}$ extends to $U_0$. If $-E'$ is the new minimum, then
+$-E\le-|a(v)|-E'$, so $E'\le E-1$. The first inequality compares the global minimum with
+the minimum on the prescribed slice. Apply induction on the new span and prepend $d$ to
+the list. Pad the list with zeros to length $E$ and balance as in~\eqref{eq:nn}. This
+gives $F(r,E)$.
+\end{proof}
+
+The numerical bound also follows by prescribing signs opposite to those of the
+coefficients on a largest independent flat. Averaging the other terms gives $E\ge t$ for
+a flat of size $t$, and~\eqref{eq:nn} applies. To control the Gram rank we need to know
+which points can disappear together.
+
+Write $U^\times=U\setminus\{0\}$. Represent the quotient $H/\spn v$ by a complement $H_0$
+to $\spn v$ in $H$. The \emph{restriction} $b$ on $H_0$ is $D_v a$ off zero, with
+$b(0)=0$. Changing the complement multiplies $b$ by a character under the quotient
+identification. Indeed the representatives change by $t\mapsto t+f(t)v$ for a linear form
+$f$, giving the factor $(-\sigma_v)^{f(t)}$. We shall choose the complement to describe
+the coefficients on all translates of a single $d$-space.
+
+\begin{lemma}\label{lem:split}
+For $d\ge2$ there is a splitting $V=U\oplus H_0$, $\dim U=d$, and there are a character
+$\rho$ on $U$ and a function $\varepsilon$ on $H_0$ with values in $\{0,\pm1\}$ and
+$\varepsilon(0)=1$, such that for $u+t\ne0$, $u\in U$, $t\in H_0$,
+\begin{equation}\label{eq:pivot}
+ a(u+t)=\one_{u=0}b(t)+|a(v)|\rho(u)\varepsilon(t).
+\end{equation}
+Each nonzero coset of $H$ contains $2|T|$ support points, where $T=\supp\varepsilon$. For
+$d\ge3$ the set $T$ is a subspace. In particular, if $T=\{0\}$, the step splits off a
+character on $U^\times$ multiplied by $|a(v)|$.
+\end{lemma}
+
+\begin{proof}
+Choose $w\in A\setminus H$. By the dimension comparison above, $H\cap H_w$ has
+codimension one in $H$ and does not contain $v$. Thus we can take $H_0=H\cap H_w$. Lift a
+basis of $V/H$ in $A$, using $w$ as one lift. These lifts together with $v$ span a
+complement $U$ of $H_0$.
+
+By the addition rule across distinct nonzero cosets, sums of nonempty subsets of the
+lifts lie in $A$ and their signs multiply. Translation by $v$ gives the other half. For
+any $y\in A\setminus H$ the equations $D_y a(v)=D_v a(y)=0$ give $|a(y)|=|a(v)|$ and
+$\sigma_{v+y}=\sigma_v\sigma_y$. Thus $U^\times\subseteq A$ with signs given by a
+character $\rho$.
+
+For $t\in H_0$, put $\varepsilon(t)=a(v+t)/a(v)$. Since $v+t\notin H_w$ and $w+t\notin
+H$, we have
+\[
+     a(v+t)=\sigma_w a(v+w+t)=\sigma_w\sigma_v a(w+t).
+\]
+In particular $\varepsilon(t)\in\{0,\pm1\}$, since any nonzero coefficient at $w+t$ has
+magnitude $|a(v)|$. This gives the claimed values on $\spn{v,w}^\times+t$. For any other
+$u\in U^\times$ the images of $w$ and $u+w$ modulo $H$ are distinct and nonzero. Since
+$H_{u+w}\subseteq H+\spn{u+w}$, we have $w+t\notin H_{u+w}$. Now $D_{u+w}a(w+t)=0$ gives
+the value at $u+t$. At $u=0$ use the definition of $b$. This proves~\eqref{eq:pivot} and
+the count. If $d\ge3$, add two points with arbitrary offsets in $T$ in distinct nonzero
+cosets. Their sum is present, so its offset is in $T$.
+\end{proof}
+
+\Needspace{12\baselineskip}
+\subsection{All cases of equality in the support bound}
+Here a direct sum of sets means their union in complementary subspaces.
+
+\begin{proposition}\label{prop:balanced}
+For nonempty $A$ the bound $|A|\ge F(r,E)$ is sharp. Its equality cases are as follows.
+\begin{itemize}
+\item If $r\le E$, the support is a basis with $\sum|a(u)|=E$.
+\item If $E\le r\le2E$, the coefficients are signs on a direct sum of singletons and
+$r-E$ circuits. On each circuit $Z$ they satisfy $\prod_{u\in Z}a(u)=(-1)^{|Z|+1}$.
+\item If $r\ge2E$, the support is a direct sum of $E$ sets $U_i^\times$, with the
+dimensions of the $U_i$ differing by at most one. The coefficients are the restriction of
+one character on $V$.
+\end{itemize}
+\end{proposition}
+
+\begin{proof}
+A nonempty support has $E>0$ since the sum has mean zero and nonzero second moment. When
+$r\le E$, $F(r,E)=r$ and all signs on a basis can be chosen independently.
+
+For $r\ge E$, equality forces $j=E$, all pivot magnitudes one, and $|A|-|A'|=2^d-1$ at
+every step. Indeed any zero part could be paired with a part of size at least two to
+lower the cost. The inequalities $E'\le E-|a(v)|$ and the support losses must then be
+tight. For $d=1$ no nonpivot pair contains two support points, so the remaining
+magnitudes are unchanged. For $d\ge2$ every nonzero coset of $H$ contains exactly two
+support points. Hence $T=\{0\}$ in Lemma~\ref{lem:split}, which splits off a punctured
+space with character signs. Induction now gives unit magnitudes throughout. If $r\ge2E$
+all parts have size at least two. The splittings then give the last assertion, since
+characters on complementary spaces glue.
+
+In the middle range $|A|=2r-E$. At most $(|A|+E)/2=r$ prescriptions
+$(-1)^{\lambda(u)}=-a(u)$ can hold at once. Satisfy those of any basis. All the others
+fail. Flipping one basis value shows that at most one nonbasis point uses that basis
+element, since otherwise the number satisfied would increase. Thus the fundamental
+circuits have disjoint basis supports. On each circuit the prescriptions have
+inconsistent product, giving precisely the stated sign condition.
+
+Conversely, at least one prescription must fail on each such circuit, and exactly
+one failure per circuit is attainable. On a punctured space with character signs the minimum is $-1$. These
+computations give all converses and exhibit equality for every feasible $r,E$.
+\end{proof}
+
+There is a real-coefficient version. Suppose the nonzero coefficients are real of
+absolute value at least $\mu>0$, and put $e=\lfloor E/\mu\rfloor$. Then $|A|\ge F(r,e)$
+for nonempty $A$. At equality the same support descriptions hold with $e$ in place of
+$E$. In the circuit case the product condition holds for the signs, and on the punctured
+spaces the signs come from one character. No upper bound on the magnitudes is required
+for the inequality.
+
+Indeed the independent-flat argument gives $t\le e$, since every prescribed term
+contributes at least $\mu$ in absolute value. If $e\ge r$ the bound is just $|A|\ge r$.
+Otherwise equality forces $t=e$ by strict balancing. Thus the equality analysis by
+projection in Section~\ref{sec:flats} gives the stated supports. On each circuit of rank
+$d$ one can prescribe $d$ favorable signs, leaving at worst the smallest magnitude
+unfavorable. Thus the negative minimum there is at least $(d-1)\mu$. Consistency of all
+prescriptions would raise this to at least $(d+1)\mu$, impossible since $E<(e+1)\mu$. On
+a punctured space a failure of character signs gives a triangle on which all three
+favorable prescriptions are consistent. Averaging over extensions gives at least $3\mu$
+instead of $\mu$, again impossible.
+
+There is also a sharp pointwise bound at equality when $e\le r$. Every label lies on a
+size-$e$ independent flat $J$ in the classified support. Averaging over extensions gives
+$\sum_{u\in J}|a(u)|\le E$, so
+\[
+                  \mu\le|a(u)|\le\mu+(E-e\mu)<2\mu .
+\]
+For sharpness increase one magnitude by $E-e\mu$ in a signed optimum of constant
+magnitude $\mu$. A minimizing assignment can make the chosen term negative, so the
+negative minimum increases by that amount.
+
+\Needspace{5\baselineskip}
+We return to integer coefficients.
+\begin{corollary}\label{cor:isolation}
+If $t=\lfloor r/E\rfloor\ge2$ then either $|A|=F(r,E)$ or $|A|\ge F(r,E)+2^{t-1}$. The
+gap is attained whenever the balanced list contains at least two parts of size $t$.
+\end{corollary}
+
+\begin{proof}
+The last balancing move on any unbalanced list saves at least $2^{t-1}$, since both
+resulting parts are at least $t$. If the list is balanced but some step fails to split,
+Lemma~\ref{lem:split} gives at least four points per nonzero coset, costing an extra
+$2(2^{d-1}-1)\ge2^{t-1}$. Otherwise the support has the minimum size. For sharpness
+replace two parts $t,t$ by $t-1,t+1$ on independent spaces.
+\end{proof}
+
+Appendix~\ref{app:isolation} gives the exact next size even when there is only one short
+part, for point sets as well as signed arrays. It also distinguishes support size from
+length for anticodes.
+
+\subsection{The cost of the Gram rank}
+For a generator matrix $G$ of $D$ the Gram matrix $GG^{\mathsf T}$ records the
+codimension of the radical by its rank. For signed coefficients the same matrix is
+defined over $\F$ by
+\[
+       M(a)=\sum_{u\in A}(a(u)\bmod2)\,uu^{\mathsf T}.
+\]
+It represents a map $V^*\to V$. Write $R_a=\operatorname{im}M(a)$ and $g=\dim R_a$.
+For pivots maximizing $\dim H_v$, the Gram rank $g$ can decrease only when
+the support rank drops by $d=1$ or $2$. These are exactly the values of $d$
+for which the line $8d-17$ of Section~\ref{sec:flats} lies strictly below $2^d-1$
+in the range $1\le d\le4$.
+
+\begin{theorem}\label{thm:gram}
+Write $g=2m+\delta$, $\delta\in\{0,1\}$. Then $m+\delta\le E$ and
+\begin{equation}\label{eq:gram}
+                   8r+2g+8\delta\le |A|+17E.
+\end{equation}
+More generally, for any integer $s\ge3$ and $c_s=(s-1)2^s+1$,
+\begin{equation}\label{eq:lines}
+ |A|+c_s E\ge 2^s r+\big((s-3)2^s+4\big)m
+                        +\big((s-2)2^s+2\big)\delta .
+\end{equation}
+Equality holds exactly on a direct sum of $m$ punctured planes, $\delta$ singletons and
+$E-m-\delta$ punctured spaces of dimensions $s$ or $s+1$, with coefficients given by one
+character.
+\end{theorem}
+
+\begin{proof}
+Let $P$ denote projection along $v$ onto a complement. On this complement we have
+$M(b)=PM(a)P^{\mathsf T}$, extending $b$ by zero off its span. Indeed the two
+coefficients over each projected point add modulo two, even when they cancel as integers,
+and the pivot projects to zero. The Gram rank drops by at most two, as this deletes one
+row and column. The drop is zero precisely when $v\notin R_a$. To see this, restrict
+$M(a)$ to the annihilator of $v$. Its image still fills $R_a$ precisely when $\ker M(a)$
+contains a form nonzero at $v$, or equivalently $v\notin R_a$ by symmetry. In that case
+$P$ is injective on $R_a$ as well.
+
+For $d\ge2$, equation~\eqref{eq:pivot} adds translates of $U$ modulo two, with zero
+irrelevant. On each translate the matrix sum is the same as on $U$ since both $|U|$ and
+its vector sum vanish modulo two. The diagonal counts on $U$ are $2^{d-1}$ and the
+off-diagonal counts $2^{d-2}$. Consequently
+\begin{equation}\label{eq:gramstep}
+ M(a)=M(b)\oplus0
+ \quad\text{except when }d=2\text{ and }|a(v)|\,|T|\text{ is odd}.
+\end{equation}
+In the exception we add a nonsingular alternating plane on $U$.
+
+To lower $g=2m+\delta$ to zero thus takes at least $m+\delta$ steps of size at most two,
+and an odd rank requires a singleton. Mark $\delta$ such singletons and $m$ other steps
+of size at most two. The cost $2^d-1+c_s-2^sd$ is nonnegative, vanishing precisely at
+$s,s+1$. At two and one its values are the coefficients of $m$ and $\delta$
+in~\eqref{eq:lines}, in increasing order. Summing and using $j\le E$ proves the bound.
+The choice $s=3$ gives~\eqref{eq:gram}.
+
+At equality all steps have minimal support loss and unit pivot magnitude, and $E$ drops
+by one each time. The marked steps have sizes one and two as prescribed.
+Lemma~\ref{lem:split} splits all steps of size at least two. The possible singleton is
+different. Minimal support loss gives a unique lift of each remaining label, but the
+choice of lift need not a priori be linear.
+
+\smallskip\noindent\emph{Testing the opposite pivot sign.}
+Remove the summands preceding the singleton. Write $j$ for the number of character blocks
+in its restriction $b$, all of dimensions at least two. Multiply $a$ by a character to
+make the pivot and $b$ positive. Indeed twisting $a$ by $\chi$ translates the variable
+$\lambda$ and multiplies $b$ by $\chi|_{H_0}$, since the pivot sign changes by the factor
+$\chi(v)$. We can prescribe $\chi$ independently on $v$ and $H_0$. Since
+$b(y)=a(y)-a(y+v)$, each label $y$ of block $i$ lifts to $y+f_i(y)v$ with sign
+$(-1)^{f_i(y)}$.
+
+With $(-1)^{\lambda(v)}=-1$ the lift bits disappear. With the opposite sign the pivot
+contributes one and the blocks have signs $(-1)^{f_i}$. Their minima can be attained
+independently. Writing $-E_i$ for these minima, we obtain
+\[
+                   1-\sum_i E_i\ge -E(a)=-(1+j).
+\]
+Each $E_i$ is odd and positive. A value one forces character signs by
+Proposition~\ref{prop:balanced}. Thus at most one lift is nonlinear, and its $E_i$ must
+be three.
+
+\smallskip\noindent\emph{Parity of the lift.}
+On such an exceptional block extend the signs by $+1$ at zero. One full character sum
+equals $-2$. All full sums are congruent modulo four to minus twice the number of
+negative signs, since a nontrivial character changes an even number of signs. Thus the
+number of marked labels $f_i(y)=1$ is odd there and even on every other block.
+
+The projected labels in each block sum to zero. An odd total number of marks would cancel
+the pivot in the sum of all the lifted columns together with $v$. But this sum is the
+diagonal of $M(a)$. A zero diagonal makes the form alternating, of even rank, whereas the
+Gram rank at the singleton is odd by~\eqref{eq:gramstep}. Thus every lift is linear, and
+a change of complement splits the singleton. The converse follows by summing the block
+parameters.
+\end{proof}
+
+Set $F(0,0)=0$. For feasible $r,E,g$ with $r-g\ge3(E-m-\delta)$
+the exact minimum support is
+\[
+               3m+\delta+F(r-g,E-m-\delta).
+\]
+For $E>m+\delta$ choose $s=\lfloor(r-g)/(E-m-\delta)\rfloor$ and balance the remaining
+dimensions. If $E=m+\delta$, every step is marked, so $r\le2m+\delta=g$. Hence $r=g$ and
+the remaining sum is empty. For smaller ratios a further supporting line is
+$|A|+2E+m\ge3r$. Indeed $2^d-1+2\ge3d$ except at $d=2$. There a rank drop of two uses one
+unit of $m$. Without this drop the pivot has even magnitude or $|T|\ge2$, either of which
+covers the missing unit. Appendix~\ref{app:gram} solves the minimum support problem for
+all $r,E,g$. In the intermediate range the key additional inequality is
+\[
+                 4|A|+5E+7m+2\delta\ge11r .
+\]
+Its two sides never differ by one.
+
+\begin{corollary}\label{cor:anticode}
+Let $D$ be a full-support binary linear code of length $\ell$, dimension $r$ and maximum
+weight $B$. Put $g=r-\dim(D\cap D^\perp)$. Then
+\begin{equation}\label{eq:anticode}
+                  8r+16\ell+2g\le34B.
+\end{equation}
+Equality holds precisely for direct sums of simplex codes of dimensions two, three and
+four.
+\end{corollary}
+
+\begin{proof}
+For the column multiplicities of a generator matrix $G$ we have $M=GG^{\mathsf T}$ and
+$E=2B-\ell$. The kernel of $M$ corresponds to $D\cap D^\perp$. Use $|A|\le\ell$
+in~\eqref{eq:gram}, dropping the term $8\delta$. At equality $g$ is even, all columns are
+distinct, and changing basis displays the simplex summands. The converse follows from the
+same calculation.
+\end{proof}
+
+More generally $\ell\ge F(r,2B-\ell)$ for $r>0$. The lines through consecutive values of
+$2^d-1$ give
+\[
+           2^t r+(c_t-1)\ell\le2c_t B,\qquad
+           c_t=(t-1)2^t+1,\quad t\ge1.
+\]
+Indeed $2^d-1\ge2^td-c_t$ with equality only at $d=t,t+1$. Equality requires distinct
+columns and the corresponding balanced case of Proposition~\ref{prop:balanced}. For $t=1$
+the circuits then have odd size.
+
+\subsection{Applying the estimate to a coset}
+By Lemma~\ref{lem:short}, $g=q$, $r=(n+q)/2-w$, $\ell=n-w$ and $B\le n-2w$. Substitution
+in~\eqref{eq:anticode} gives
+\[
+                              22w+3q\le7n.
+\]
+At equality write $b_j$ for the number of simplex summands of dimension $j$. We can now
+read the defect in two ways. Only a plane contributes to the Gram rank, giving $q=2b_2$.
+On the other hand $B=2r-q$, so the simplex maximum weights give
+\[
+                  q=2r-B=2b_2+2b_3.
+\]
+Thus $b_3=0$. Only lengths three and fifteen remain.
+
+On a length-three block the simplex code is the even-weight code, its radical is zero and
+its dual is generated by $111$. Adding an even pair reduces $111$ to weight one.
+Lemma~\ref{lem:short} and parity therefore force its image under $\pi$ to have weight
+one. Dot-product preservation makes this coordinate disjoint from the images of the
+other summands. The
+graph on these four positions is the repetition code of length four. After removing all
+these blocks we are in the self-dual case of~\eqref{eq:simplex}. We next show that each
+length-fifteen block recovers precisely seven coordinates.

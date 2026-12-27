@@ -1,0 +1,114 @@
+\section{The low binary digits}\label{lastlayer}
+
+A fixed residue class in the recursive law can prevent cancellation
+at even conductors. We vary the last shift to recover cancellation.
+The product rule also introduces powers of two which must divide
+the summands represented by those products. Matching the low digits
+of the target supplies these powers.
+
+\subsection{Restoring variation at powers of two}
+
+Three further shifts will distinguish characters of small $2$-power
+conductor. For large $2$-power conductor the original law already
+suffices, by the bound on its largest atom.
+
+\begin{proof}[Proof of Proposition~\ref{center}]
+First work at a large scale $X$. Take the law of
+Proposition~\ref{recursive} as the first branch.
+Put $j=\lfloor20\epsilon\log_2 X\rfloor$. The other three branches
+take $x=W+2^jY$, one for each $W\in\{1,3,5\}$.
+Take $K,r$ from \eqref{scale} and use the adjusted input scale
+$P_0=(X/2^{j+1})^{1/r}$ in place of $P$. This satisfies
+\eqref{scalerange} and $r\log P_0\ge(1-30\epsilon)\log X$.
+Thus the estimates through \eqref{sieved} apply with the recursive
+law at $P_0$. Condition on $\mathcal R$ for each $W$. Since
+$j\ge r$ for sufficiently large $X$, the product packet of length
+$2^{r-1}Y$ doubles to length $2^{j-1}Y$. An ordinary insertion
+around $W$ gives $x$ at cost $\ell(X)+O(1)$.
+Here $x\le X$ and the largest atom is at most
+\[
+ O((\log X)^{30})(P_0^r)^{-1+\epsilon+8/(\kappa K)}
+                 \le X^{-1+22\epsilon}.
+\]
+
+Restrict every branch further to $[X^{1-30\epsilon},X]$, losing
+$O(X^{-8\epsilon})$ probability, and mix the four normalized branches
+with equal weights. The first branch still has atoms at most
+$2X^{-1+\epsilon}$. We show that for $f\le X^\xi$, $|t|\le X^\xi$
+and a primitive character $\chi$ of conductor $f$,
+\begin{equation}\label{weakgap}
+   |\E\chi(x)x^{it}|\le 1-X^{-60\epsilon}
+        \qquad\text{if } f>1\text{ or }|t|\ge X^{-20\epsilon}.
+\end{equation}
+For a random variable taking values on the unit circle or at zero,
+suppose every arc of angular radius $\eta\le1$ receives at most half
+the probability. Projection onto the direction of the mean bounds its
+modulus by $(1+\cos\eta)/2\le1-c\eta^2$. A saving in just one of the
+four branches gives a quarter of that saving in the mixture.
+
+\par\smallskip\noindent\emph{Frequencies $|t|\ge X^{-20\epsilon}$.}
+In the first branch consider a fixed arc of radius
+$\eta=X^{-26\epsilon}$. On each unit class modulo $f$ the character
+is constant. The phase $t\log x$ crosses any such arc on
+$O(1+|t|\log X)$ intervals of length $O(\eta X/|t|)$, by
+monotonicity and the derivative bound. Counting the integers on
+the progressions over all classes gives at most
+\[
+       O\big((1+|t|\log X)(\eta X/|t|+f)\big)
+                      \ll X^{1-5\epsilon}
+\]
+points. By the atom bound their mass is $o(1)$ in that branch.
+The saving $\gg\eta^2$ in one branch suffices for \eqref{weakgap}.
+
+\par\smallskip\noindent\emph{Small frequencies and a large power of two.}
+Write $f=2^a d$, $d$ odd, and suppose $|t|< X^{-20\epsilon}$.
+If $2^a>X^{8\epsilon}$ the order of $\chi$ is at least $2^a/4$.
+Indeed $5$ generates the units congruent to $1\bmod4$ modulo $2^a$,
+since $v_2(5^{2^i}-1)=i+2$ by repeated squaring.
+The local component $\chi_{2^a}$ is nontrivial on
+$1+2^{a-1}$, the generator of the kernel of reduction modulo $2^{a-1}$,
+by primitivity. Thus $\chi_{2^a}(5)$ has order $2^{a-2}$ and the
+order of $\chi$ is a multiple of this by the Chinese remainder theorem.
+The unit residues are equally distributed over the image of $\chi$.
+For an arc of radius $X^{-4\epsilon}$ at most
+$O(X^{1-4\epsilon})$ integers up to $X$ map to it, by counting
+complete periods and bounding the last by one more period. The
+first branch again gives the required saving at $t=0$.
+Changing the frequency costs at most $|t|\log X$.
+
+\par\smallskip\noindent\emph{Small frequencies and a small power of two.}
+Now $2^a\le X^{8\epsilon}$, so on the three last branches
+$x\equiv W\bmod 2^a$. When $d>1$, apply \eqref{sieved} to the
+odd component. If $d$ has a prime factor at least five the
+multiplier has modulus at most $1/3$. If $d$ is a power of three,
+the multiplier for $W=3$ vanishes. Thus at least one branch has
+a fixed saving at zero, even after truncation. If $d=1$ and $f>1$,
+the three values $\chi(1),\chi(3),\chi(5)$ cannot all be equal.
+Indeed $3$ and $5$ generate the unit group by the calculation
+above and reduction modulo four. Two distinct values differ by
+$\gg 2^{-a}$. Their mean therefore has modulus at most
+$1-c2^{-2a}$. In both cases the cost $|t|\log X$ is smaller than
+the saving. This proves \eqref{weakgap}.
+
+\par\smallskip\noindent\emph{Centring.}
+To keep the logarithm of the final product centred at the prescribed
+scale, we need zero mean for the logarithm of each normalized factor.
+Use the four-branch law at the scales $X=P^{1-100\epsilon}$
+and $X=P^{1+100\epsilon}$. The log of a draw relative to $P$
+lies respectively between $-131\epsilon\log P$ and
+$-100\epsilon\log P$, or between $69\epsilon\log P$ and
+$100\epsilon\log P$. Mix them to make the mean zero. This gives
+the variance assertion, the stated support and atom bounds and
+the required lower bound on prime factors. The cost is
+$\ell(P)+O(1)$ since $\ell(X)\le\ell(P)+1$ for large $P$.
+Use \eqref{weakgap} in both components when $f>1$ or
+$|t|>P^{-19\epsilon}$. For the remaining trivial character
+frequencies take independent copies $Z,Z'$ of the centred logarithm.
+Then $|t(Z-Z')|\le1$ for large $P$, so
+\[
+  1-|\E\exp(itZ)|^2
+       =\E[1-\cos(t(Z-Z'))]\ge t^2\E[(Z-Z')^2]/4
+       =\sigma^2t^2/2 .
+\]
+This proves \eqref{gap}.
+\end{proof}

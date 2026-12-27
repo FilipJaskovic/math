@@ -1,0 +1,226 @@
+\subsection{A shifted product in residue classes}\label{shiftsec}
+
+Since $P<X^\kappa$ for large $X$, every product $Y>1$ of the smaller
+factors has a prime divisor below the new cutoff. The shift allows
+us to impose the prime factor condition afresh.
+For the input law in Proposition~\ref{recursive} at scale $P$ of
+\eqref{scale}, put $z=X^\kappa$ and consider
+\[
+           x=W+cY .
+\]
+Here $W\in\{1,3,5\}$, $c$ is $2^j$ or $3\cdot2^j$ with $j\ge1$,
+$(W,c)=1$ and $x\le X$.
+Only $W=1$ is used for the recursion itself. For odd squarefree
+$d$ write $g(d)=1/\varphi(d)$ and for a primitive character
+$\chi$ of odd conductor $f$ put
+\[
+       C_f(\chi)=\frac1{\varphi(f)}
+                    \sum_{a\in(\mathbb Z/f)^\times}\chi(W+ca).
+\]
+The trivial character has $C_1=1$. The next estimate compares $Y$
+with a uniform unit modulo $df$. We sum the errors over $d$ so that
+the comparison survives the sieve.
+
+\begin{lemma}\label{shift}
+Uniformly for odd $f\le X^\xi$,
+\begin{equation}\label{shiftest}
+ \sum_{\substack{d\le X^\Delta,\ d\ {\rm squarefree}\\ (d,2Wcf)=1}}
+ \left|\E[\chi(x)\one_{d\mid x}\one_{(Y,f)=1}]
+                   -g(d)C_f(\chi)\right|
+                      \ll P^{-\xi/100}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+On the units modulo $df$ expand $\one_{d\mid W+cY}\chi(W+cY)$
+in multiplicative characters. The omitted nonunits contribute zero
+by $(d,W)=1$ and the indicator at $f$. The congruence selects one
+unit modulo $d$, so the principal coefficient is $g(d)C_f(\chi)$.
+Every coefficient has modulus at most
+\begin{equation}\label{jacobi}
+              g(d)\min\left(1,\frac{\sqrt{15f}}{\varphi(f)}\right).
+\end{equation}
+Indeed the factor at $f$ is an average of
+$\chi(W+ca)\overline{\psi(a)}$ over units. Writing
+$\tau_f(\psi,h)=\sum_{a\bmod f}\psi(a)\e(ah/f)$, we have
+\[
+  \sum_{a\in(\mathbb Z/f)^\times}\chi(W+ca)\overline{\psi(a)}
+   =\frac{\tau_f(\overline\psi,c)\tau_f(\overline\chi\psi,W)}
+          {\tau_f(\overline\chi,1)} .
+\]
+Expand $\chi$ in additive characters and replace $a$ by $a/v$ for
+each unit numerator $v$. For any character modulo $f$ the Gauss sum
+at $h$ is bounded by $\sqrt{f(f,h)}$. Its magnitude is constant
+over the $\varphi(f/(f,h))$ frequencies in the unit orbit of $h$,
+and the total squared magnitude is $f\varphi(f)$ by Parseval.
+The bound follows since $\varphi(f)/\varphi(f/(f,h))\le(f,h)$,
+as one sees prime by prime. Now use $(c,f)\le3$ and $(W,f)\le5$.
+
+Removing $(Y,df)=1$ from the principal term costs
+$O(rP^{-\kappa/3}\sum_{d\le X^\Delta}1/\varphi(d))$ by \eqref{exclude}.
+This is $O(P^{-\xi/100})$. We use
+$\sum_{n\le x}1/\varphi(n)\ll\log(2x)$, obtained by expanding
+$n/\varphi(n)=\sum_{l\mid n}\mu(l)^2/\varphi(l)$ and summing.
+Indeed $\sum_l\mu(l)^2/(l\varphi(l))$ converges by the Euler
+product with factors $1+1/(p(p-1))$.
+
+A character induced from a primitive $\psi$ of conductor $b>1$
+contributes at most $U_\psi(0)$ before multiplication by its
+coefficient. This uses independence and the mask $l=df$ in \eqref{U}.
+Since $b/(b,f)\mid d$, the sum of $g(d)$ costs
+$O((\log X)^2\min(1,f/b))$. Here $1/\varphi(d)\ll\log(2d)/d$
+by the same divisor identity. Lemma~\ref{moment} bounds the
+contribution of $D\le b<2D$ by
+\[
+ \ll(\log X)^2(2D)^{1/100}\min(1,f/D)
+                 \min(1,\sqrt{15f}/\varphi(f)).
+\]
+The last two factors are together $O(D^{-1/3})$, by separating
+$f\le D$ and $f>D$. For $2D<P^{\xi/4}$ use the exponential saving
+instead. Summing proves \eqref{shiftest}.
+\end{proof}
+
+\subsection{A finite sieve}\label{finitesieve}
+
+The comparison in Lemma~\ref{shift} is available only up to $X^\Delta$.
+To keep within this range while achieving a fixed relative error,
+we truncate inclusion--exclusion separately in groups of primes.
+For any set $\mathcal P$ of odd primes below $z$ put
+\[
+       V(\mathcal P)=\prod_{p\in\mathcal P}(1-g(p)).
+\]
+There are upper and lower divisor sums $U(x),D(x)$ bounding the
+indicator of avoiding $\mathcal P$. They have squarefree divisors
+$d\le z^{804}$ composed of these primes, and coefficients bounded
+by $O(\log\log(3z))$. On replacing each $\one_{d\mid x}$ by $g(d)$,
+both sums give $V(\mathcal P)$ to relative error at most $10^{-12}$.
+Also $V(\mathcal P)\gg(\log(3z))^{-30}$.
+
+To verify this, split the primes into groups
+$z^{1/2^{j+1}}\le p<z^{1/2^j}$, $j\ge0$.
+In one group $\sum g(p)\le8$. Indeed
+$\sum_{p\le y}(\log p)/p\le2\log y$ follows from the factorial
+using $\lfloor y/p\rfloor\ge y/(2p)$, and $g(p)\le2/p$.
+Since $g(p)\le1/2$ and $\log(1-u)\ge-2u$ for $0\le u\le1/2$,
+the local product $V_j$ is at least $e^{-16}$.
+There are at most $\log_2\log z+O(1)$ nonempty groups, proving
+the lower bound on $V$.
+
+As $j$ increases the primes get smaller, so we can take more factors
+at less cost in the divisor bound. Truncate inclusion--exclusion in
+group $j$ at $k_j=400+2j$
+and $k_j-1$ prime factors, giving upper and lower bounds
+$U_j,D_j$ by the alternating binomial identity. Use
+\[
+       U=\prod_j U_j,\qquad
+       D=U-\sum_j (U_j-D_j)\prod_{i\ne j}U_i .
+\]
+For the lower bound, telescope the difference between $\prod_j U_j$
+and the product of the exact indicators. In each term the unchanged
+indicators are at most the corresponding nonnegative $U_i$. This
+avoids multiplying lower bounds that may be negative. The divisor cutoff follows from
+$\sum_j k_j2^{-j}=804$. After the replacement, the local difference
+is at most $8^{k_j}/k_j!$. The sum of these bounds divided by
+$e^{-16}$ is below $10^{-14}$, which proves the claimed precision
+by multiplication. For instance, use $k!\ge(k/\exp(1))^k$ for
+the first bound and ratio at most $64/(401\cdot402)$ thereafter.
+Our divisors are within the range of \eqref{shiftest} since $804\kappa<\Delta$.
+
+\subsection{Conditioning on rough values}
+
+Let $\mathcal R$ be the event that $x$ has no prime below $z$,
+and let $V$ be the product at all odd primes below $z$ not
+dividing $Wc$, with $V_f$ the product omitting also the prime
+divisors of $f$. We claim for odd $f\le X^\xi$ that
+\begin{equation}\label{sieved}
+       \left|\E[\chi(x)\one_{\mathcal R}]-C_f(\chi)V_f\right|
+                                      \le 10^{-8}V .
+\end{equation}
+Indeed $x$ is odd, and no prime dividing $Wc$ divides $x$ since
+$(W,c)=1$ and $Y$ has no prime factor below $P^\kappa>5$.
+Insert the indicator at $(Y,f)=1$ at cost $O(rP^{-\kappa/3})$
+by \eqref{exclude}. A complex character need not preserve a sieve
+inequality. We therefore use the upper divisor sum for $V$ as an
+approximation, bounding its error in absolute value. Replacing
+the indicator of $\mathcal R$ costs at most $\E[U-D]$, which by
+\eqref{shiftest} at conductor one is at most
+$2\cdot10^{-12}V+O((\log\log X)P^{-\xi/100})$. In the character
+average terms with $(d,f)>1$ vanish. Deleting these terms from
+$U$ gives precisely the upper sum for $V_f$. Now use
+\eqref{shiftest} again. The error
+$O((\log\log X)P^{-\xi/100})$ is $o(V)$ by \eqref{scalerange}.
+
+For the remaining relative error we verify $|C_f(\chi)|V_f\le V$.
+Factor $C_f$ by the Chinese remainder theorem. At $p^a\Vert f$
+with $p\nmid c$, uniform units $u$ give $W+cu$ uniform on classes
+other than $W\bmod p$. For $p\mid W$ the character mean is zero.
+Otherwise it vanishes when $a>1$ and equals
+$-\chi_p(W)/(p-1)$ when $a=1$, where $\chi_p$ is the local character.
+The ratio $V_f/V$ costs at most $(p-1)/(p-2)$ at this prime.
+For $p\mid c$ there is no adjustment and the character mean has
+modulus at most one. This proves \eqref{sieved}.
+
+\subsection{Closing the recursion}\label{close}
+
+The local estimate loses all cancellation at conductor three. For
+$W=1$ and $3\nmid c$, the two conditions $3\nmid Y$ and
+$3\nmid 1+cY$ force $x\equiv-1\bmod3$. For $3\mid c$ we have
+$x\equiv1\bmod3$. To balance the two residues, take
+\[
+             x=1+2^{r+1}Y
+       \quad\text{or}\quad
+             x=1+3\cdot 2^{r+2}Y
+\]
+with equal weights \emph{after} conditioning each law on $\mathcal R$.
+The size bound $x\le X$ follows from \eqref{scale}.
+By \eqref{sieved} the normalized character averages are within
+$10^{-6}$ of $C_f(\chi)V_f/V$. When an odd prime at least five
+divides $f$, both predicted averages have modulus at most $1/3$. When
+$9\mid f$ the first vanishes. At $f=3$ the two multipliers are
+$-1,+1$, respectively. This proves (iii).
+
+For the first choice, the product packet for $Y$ has length
+$2^{r-1}Y$. Apply Lemma~\ref{pair} to give the exact length $x$.
+For the second, first take a packet product with a paired packet of
+length three, which has bounded cost. This is available by taking
+two copies of an ordinary packet. The length before applying
+Lemma~\ref{pair} is now $3\cdot 2^r Y$, as required.
+In either case the new cost is one plus the maximum input cost,
+including the fixed seed if used.
+
+To initialize at every sufficiently large $X$, take uniform integers
+in $[X/2,X]$ and condition on (i). Use the same sieve with
+$g_0(p)=1/p$, including two. For a nonprincipal character, terms
+with $(d,f)>1$ vanish. The other terms have mean $O(f/X)$ by
+splitting multiples of $d$ into periods. For the trivial character
+the mean is $1/d+O(1/X)$. Summing these errors gives
+$O(X^{\Delta+\xi-1}\log\log X)$. This suffices for (iii), and (ii)
+holds with exponent loss $\epsilon/4$.
+
+Start with this law for $X_1\le X\le X_0$ with $X_1$ sufficiently
+large and then $X_0$ sufficiently large that $P\ge X_1$ and all
+preceding estimates apply when $X>X_0$. The bounded initial interval
+needs only a bounded cost by \eqref{rules} and taking copies.
+All the implied constants in the inductive step are uniform in the
+input law. They depend only on the displayed bounds.
+In the inductive step each map $Y\mapsto1+cY$ is injective. By
+\eqref{atom} and \eqref{sieved} the largest atom is at most
+\[
+        O((\log X)^{30})(P^r)^{-1+\omega+8/(\kappa K)}
+             \le X^{-1+\omega+12/(\kappa K)},
+\]
+using $P^r=X/(64\cdot2^r)$ and $r=O(\log X/(K\log\log X))$.
+
+For the depth bound we must pay only one step per logarithm, even
+though $P$ may exceed $\log_2 X$. Measure the depth using
+$F(X)=\exp(\sqrt{\log X})$. By \eqref{scalerange},
+$F(P)\le\exp(\sqrt{2K\log\log X})\le\log_2 F(X)$ for large $X$.
+Thus $\ell(F(X))$ decreases by at least one per step, and the number
+of steps is at most $\ell(X)+O(1)$. The total exponent loss is at most
+\[
+       \epsilon/4+\frac{12}{10^{100}\kappa}
+                       \sum_{j\ge0}(1+j)^{-2}<\epsilon,
+\]
+since the values of $\ell(F(X))$ at the successive induction steps
+are distinct nonnegative integers bounded at each step by $\ell(X)$.
+This proves Proposition~\ref{recursive}.

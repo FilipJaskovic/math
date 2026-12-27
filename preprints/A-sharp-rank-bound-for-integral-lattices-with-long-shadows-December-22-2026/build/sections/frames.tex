@@ -1,0 +1,236 @@
+\section{From the seven signs to a summand of rank 23}\label{sec:frames}
+
+We keep~\eqref{eq:equality}. By Proposition~\ref{prop:hamming} write
+$v_{ig}$ for the axes in $U_w$, with $1\le i\le k$ and
+$0\ne g\in V=\F_2^3$. Thus $w=\sum_{i,g}v_{ig}$. A part of $w$
+is the sum over a Hamming word in each block. We will find the
+other two groups of eight in~\eqref{eq:labels} by changing the
+partition of $W$. The key observation is that a line of three
+positions can stay fixed while its complementary four exchange
+roles with a norm-four part of $a$ or $b$. The same line will then
+be visible in two Hamming codes. A second change of partition
+determines the half coordinates needed to glue all three groups.
+
+\subsection{A common line}
+Choose a line in each block, the nonzero elements of a plane
+$P_i\le V$. Let $z_i$ be the sum of the three axes on the line
+and $c_i$ the sum of the complementary four. Write
+\[
+                    e=\sum_i z_i,\qquad c=\sum_i c_i .
+\]
+These are complementary parts of $w$. The lifts of $c$ are exactly the independent choices
+of signs on the $c_i$. Indeed a Hamming word disjoint from a line is empty or its
+complement, and every part of $c$ is a part of $w$. Their ordinary signs are all positive,
+so $u(c)=2k$. Monotonicity likewise gives $2k=u(a)\le u(a+e)\le u(W)=2k$. Since
+\[
+           c^2=4k,\qquad (a+e)^2=4k+3k=7k,\qquad
+           W=c+b+(a+e),
+\]
+the change of partition
+\begin{equation}\label{eq:change}
+               (a,b,w)\ \longmapsto\ (c,b,a+e)
+\end{equation}
+preserves~\eqref{eq:equality}. In particular $X_{a+e}$ too has
+a realization by $k$ Hamming codes.
+
+The $z_i$ are parts of $a+e$ of norm three, hence lines in this
+new realization. They are in distinct blocks since two lines in
+a block meet. The complementary fours give $a=\sum_j a_j$,
+and $X_a$ consists of the independent signs on the $a_j$. The
+vectors $a_j$ are intrinsic, being exactly the parts of $a$
+of norm four.
+
+So far the two realizations have the same \emph{line sum} $z_i$.
+We need the stronger assertion that they share its three individual
+axes. Fix $g$ on the chosen line in block $i$ and put $v=v_{ig}$. Take
+$p\in\Aset_a(w)$ projecting to $v$. Both $p$ and its companion $a+2v-p$
+are parts of $a+w$ perpendicular to $c$, hence parts of $a+e$. Their sum
+is $a+2v$, so $v\in U_{a+e}$ since $a$ too is a part of $a+e$.
+
+Take another line of the original block meeting the chosen one at $g$ and let $q$ be its
+mask sum. This is a part of $w$ with product one with $a+e$, hence belongs to
+$\Aset_c(a+e)$. Its projection onto $U_{a+e}$ is a unit axis by
+Proposition~\ref{prop:hamming}. Since $v\in U_{a+e}$, the projected unit vector has
+product $q\cdot v=1$ with $v$, and hence is $v$ itself.
+
+\subsection{The two eights}
+For $p\in\Aset_a(w)$ projecting to $v_{ig}$, choose the common line
+through $g$. Then $p$ is a part of $a+e$ by the same perpendicularity
+to $c$. On the union of the common lines it meets just the position
+$v_{ig}$. In its new Hamming block the only words meeting that line in the
+prescribed point alone are the two other lines through the point. In every
+other block the word must be empty or the complementary four.
+
+The two outside pairs on the lines through the point partition the complementary four. If
+the four axes sum to $a_j$ and the two pairs have sums $p_+,p_-$, write
+\[
+          d_{ig}=\tfrac12(p_+-p_-),\qquad
+          p_\pm=\tfrac12 a_j\pm d_{ig}.
+\]
+Thus $d_{ig}$ is a unit vector perpendicular to $a_j$. It follows that
+the points of $\Aset_a(w)$ projecting to $v_{ig}$ are exactly
+\begin{equation}\label{eq:twins}
+       v_{ig}+\tfrac12a_j\ \pm d_{ig}+\sum_{l\in I}a_l,
+       \qquad I\subseteq\{1,\ldots,k\}\setminus\{j\}.
+\end{equation}
+Here $a_j$ is the complementary four to $z_i$ in the realization of $X_{a+e}$. Conversely
+each indicated mask on $a+e$ is a part of $a+w$ since it is perpendicular to $c$. It has
+product one with $w$ and with $v_{ig}$, so its projection is $v_{ig}$.
+
+The set of points projecting to $v_{ig}$ is independent of the
+choice of lines. Its affected index $j$ is detected by product two with
+$a_j$, while the other products are zero or four. With $I$ empty
+the two points determine $d_{ig}$ up to sign. Any two positions
+of an original block lie on a common line. Thus $j$ is the same
+throughout that block, and these indices are a permutation of the
+blocks. Renumber to have $j=i$.
+
+The $d_{ig}$ are orthonormal and perpendicular to the $a_l$.
+Indeed we can choose lines treating any two positions simultaneously.
+For positions on one line the three bisections of its complementary
+four give, up to sign and permutation, the rows of
+\[
+             \frac12\begin{pmatrix}
+              1& 1&-1&-1\\
+              1&-1& 1&-1\\
+              1&-1&-1& 1
+             \end{pmatrix}.
+\]
+These rows are orthonormal and perpendicular to the constant row. Positions from different
+blocks use disjoint fours. The $d_{ig}$ are perpendicular to $U_w$ and $U_b$ by
+\eqref{eq:twins} and the partition property. Their doubles belong to $L$ by subtraction.
+Set
+\[
+                     A_{i0}=a_i/2,\qquad A_{ig}=d_{ig}\quad(g\ne0).
+\]
+Repeat the argument for $b$, obtaining $b_i$ and $B_{ig}$. The two eights are
+perpendicular to one another, also across blocks. Indeed for points of~\eqref{eq:twins}
+and its analogue with $I$ empty, distinct projections give product zero by matching. Equal
+projections give product one since the products with a point and its companion sum to two.
+Subtracting the contribution of the common seven coordinates proves that every
+$A_{i0}\pm A_{ig}$ is perpendicular to every $B_{j0}\pm B_{jh}$, with independent choices
+of signs. Adding and subtracting gives the assertion for the individual axes.
+
+We have therefore found $k$ mutually orthogonal spaces
+\[
+  E_i=\Span\{v_{ig}:g\ne0\}\ \perp\
+          \Span\{A_{ig}:g\in V\}\ \perp\
+          \Span\{B_{ig}:g\in V\}
+\]
+of dimension $7+8+8=23$. The basis agrees with~\eqref{eq:labels}. In each block the copy
+$M_i$ of $M$ lies in $L$. We have the doubled axes, the Hamming words and the
+triples~\eqref{eq:triples} by~\eqref{eq:twins}. Since $2e\in M_i$ for each axis $e$ and
+$L$ is integral, all vectors of $L\cap E_i$ have half-integral coordinates. Pairing with
+$M_i$ shows that their half masks belong to the check space~\eqref{eq:mask}.
+
+\subsection{Changing the partition twice}
+The inclusion $M_i\subseteq L$ leaves a possible obstruction to splitting.
+Half masks on $E_i$ could occur only in conjunction with masks on other
+blocks. We must realize every mask~\eqref{eq:mask} by a vector supported
+on $E_i$ alone. The change~\eqref{eq:change} will first give the two masks
+of whole eights. Repeating it in the new frame will give the masks on the
+seven. Suppress the index $i$ within that block and write $P=P_i$.
+
+Under~\eqref{eq:change} the three common axes on $P$ are joined
+by four new axes $s$ whose sum is $a_i$. They have the form
+\begin{equation}\label{eq:had4}
+               s=\tfrac12\left(A_0+
+                 \sum_{0\ne g\in P}\delta_g A_g\right),
+                    \qquad \delta_g=\pm1 .
+\end{equation}
+In fact $A_0$ is half their sum, and the three $A_g$ on the line
+are half differences of complementary pair sums by~\eqref{eq:twins}.
+Taking inner products in this orthonormal basis gives~\eqref{eq:had4}.
+
+For the new partition call the two eights $C'$ for $c$ and $B'$
+for $b$. Use as their nonzero indices the seven new axes themselves.
+Then
+\begin{equation}\label{eq:common}
+                 C'_0=c_i/2,\qquad B'_0=B_0,\qquad
+                 B'_{v_g}=\pm B_g\quad(0\ne g\in P).
+\end{equation}
+For the first identity use the common line $z_i$ again. Its
+complement in $X_{c+e}=X_w$ is the original $c_i$. For the other
+identities use $v_g+B_0\pm B_g$, parts of $W$ perpendicular to $c$
+and with product one with $a+e$. Their projections onto $U_{a+e}$
+are $v_g$ by the common axis and product one. Formula~\eqref{eq:twins}
+in the new frame identifies the block by the product two with
+$b_i$ and the zero products with the other $b_j$. It also identifies
+the two opposite differences.
+
+For any of the four new axes $s$ in~\eqref{eq:had4},
+\[
+                          q=s+B_0+B'_s
+\]
+is a norm-three part of $W$ by~\eqref{eq:twins}. It is perpendicular
+to $c$ by the partition property and to $e$ since its projection
+on $U_{a+e}$ is $s$. Thus $q$ is a part of $W$ perpendicular to $c+e=w$. It follows that
+$q\in\Pset_{a+b}$ and, by substitution, $q\perp U_w$. Its product with
+$a_i$ is one and with every other $a_j$ zero by~\eqref{eq:had4}.
+
+So far the projection $s$ determines just four coordinates on the $A$
+axes. The point is that we can hold $q$ fixed and vary the original lines.
+For \emph{every} choice with sum $e^*$ we have $q\perp e^*$ and
+$q\cdot(a+e^*)=1$, hence $q\in\Aset_b(a+e^*)$. Its projection to $U_{a+e^*}$
+must be one of the four axes~\eqref{eq:had4} for this same block,
+by the product with $a_i$. Every $g\ne0$ occurs on some line, so
+$|q\cdot A_g|=1/2$ for all eight indices, including zero.
+Also $q\cdot B_0=1$. These coordinates already account for the entire
+norm,
+\[
+         \sum_{g\in V}(q\cdot A_g)^2+(q\cdot B_0)^2
+                  =8\cdot\tfrac14+1=3=q^2 .
+\]
+Thus $q$ has no component in any other block or even outside the
+spaces $E_j$. Consequently
+\begin{equation}\label{eq:half}
+ \begin{gathered}
+           q=B_0+\tfrac12\left(A_0+\sum_{g\ne0}\epsilon_g A_g\right),
+                      \qquad \epsilon_g=\pm1,\\
+           B'_s=q-s-B_0\in\Span\{A_g:g\notin P\}.
+ \end{gathered}
+\end{equation}
+Indeed $s$ accounts for the coordinates on $A_0$ and the three $A_g$
+on $P$ by the original projection. Subtracting $s+B_0$ leaves exactly
+the four outside coordinates. We have produced the mask $(0,1,0)$ in $E_i$.
+Interchanging the two external parts gives $(0,0,1)$.
+
+The first assertion of~\eqref{eq:half} applies to every partition
+satisfying~\eqref{eq:equality}. Apply it with the two eights
+interchanged in the new partition~\eqref{eq:change}. This gives
+a norm-three part of $W$ of the form
+\[
+                   C'_0+\tfrac12\left(B'_0+\sum_x\eta_x B'_x\right),
+                   \qquad \eta_x=\pm1 ,
+\]
+where $x$ runs over the seven new axes. By~\eqref{eq:common} and \eqref{eq:half} the
+vector is in $E_i$, with component $c_i/2$ on the original seven. Its mask parameter $h$
+is thus the nonzero functional with kernel $P$. As $P$ varies, all seven nonzero
+functionals $h$ occur. Mask addition is binary, so adding the two whole-eight masks
+independently adjusts $t,u$. This realizes every parameter $(h,t,u)$ in~\eqref{eq:mask}
+inside $E_i$.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:all}]
+For each $i$, the sublattice of $L\cap E_i$ generated by $M_i$
+and the norm-three parts just obtained has at least $32$ cosets
+modulo $M_i$ by their distinct half masks. Its covolume is at most
+$32/32=1$ and at least one, since its Gram determinant is a positive
+integer. Thus this lattice $K_i$ is unimodular and has precisely one
+coset for each mask. In particular its integer kernel is $M_i$. For $x\in L$ we have
+$\operatorname{proj}_{E_i}x\in K_i^*=K_i$, so $K_i$ splits off
+$L$ orthogonally. The component $W_i$ of $W$ there is the
+vector $W_0$ of Section~\ref{sec:example}. It is characteristic
+on $M_i$ and on the added generators, the latter because they are
+parts of $W$. Lemma~\ref{lem:unique} identifies the summand with
+$O$. As $W=\sum_i W_i$, the class on the remaining orthogonal
+complement is zero. Conversely the characteristic class of $O$
+has signed order eleven and norm fifteen, and orders and norms add on
+orthogonal products.
+\end{proof}
+
+This also identifies $O$ with the shorter Leech lattice. Indeed
+the latter has rank $23$, is reduced and has characteristic minimum
+$15$ as recalled in Section~1. Its characteristic class must attain
+equality by Proposition~\ref{prop:theta}, so it is isometric to $O$.
+Thus the use of its customary name requires no classification
+theorem in our proof.

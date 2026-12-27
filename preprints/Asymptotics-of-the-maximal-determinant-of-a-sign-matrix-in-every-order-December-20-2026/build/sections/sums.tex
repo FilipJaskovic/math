@@ -1,0 +1,130 @@
+\section{Elementary exponential sums and moments}\label{app:sums}
+
+In both appendices $e(t)=\exp(2\pi\ii t)$. All sums over intervals
+are over the integers, with either endpoint convention. Phases are
+real, length parameters are at least one, and the moment and divisor
+indices are positive integers. Constants in estimates for smooth
+functions may depend on finitely many of their derivatives.
+
+\begin{lemma}\label{lem:derivative}
+Let $F>0$ and let $f$ on an interval of length $O(N)$ have continuous
+derivatives up to the indicated order.
+If $f'$ is monotone and remains in $[m+\delta,m+1-\delta]$ for an
+integer $m$ and $0<\delta<1/2$, then $\sum e(f(n))\ll1/\delta$.
+If $|f''|\asymp F/N^2$, then
+\[
+             \frac1N\left|\sum e(f(n))\right|
+                   \ll \sqrt F/N+1/\sqrt F.
+\]
+For fixed $r\ge2$ and $0<\eta<1$, the conditions
+$|f^{(r)}|\asymp F/N^r$ and $N^\eta\le F\le N^{r-\eta}$
+give $O(N^{-c})$ on the left with $c=\eta/(2\cdot8^{r-2})$.
+These estimates hold with any weight of bounded supremum and total variation.
+\end{lemma}
+
+\begin{proof}
+Telescope the differences $e(f(n+1))-e(f(n))$, multiplying each by
+$(e(f(n+1)-f(n))-1)^{-1}$. These multipliers have size and total
+variation $O(1/\delta)$ by monotonicity and the cotangent formula.
+For the second assertion take $\delta=\sqrt F/N$, the case $\delta\ge1/2$
+being trivial. There are $O(1+F/N)$ integers near the range of $f'$.
+Around each, a derivative interval of radius $\delta$ contains
+$O(1+\delta N^2/F)$ terms. Apply the first bound between these intervals.
+
+For the last assertion use induction. For $r>2$, average translates
+by $1,\ldots,H=\lfloor NF^{-1/r}\rfloor$ of the zero-extended summands.
+Expanding after Cauchy--Schwarz bounds the square of the normalized sum by
+\[
+ O\left(H^{-1}+\frac1H\sum_{h=1}^H
+       \frac1N\left|\sum_n e(f(n+h)-f(n))\right|\right)
+\]
+on the respective overlaps. Here $H\gg N^{\eta/r}$. Discard
+$h<HN^{-\eta/(2r)}$. For the other shifts the derivative of order $r-1$
+has parameter $\asymp hF/N$, by integration and constant sign.
+It lies between $N^{\eta/4}$ and $N^{r-1-\eta/4}$ for large $N$.
+Taking square roots costs a factor two in the saving exponent, and
+$\eta/(4r)\ge\eta/(2\cdot8^{r-2})$ for $r\ge3$. This proves the
+induction step. Partial summation permits the weights.
+\end{proof}
+
+\begin{lemma}\label{lem:moments}
+Let $d_k(m)$ count ordered factorizations into $k$ positive integers.
+For positive integers $h,k$ we have $d_k(m)^h\le d_{k^h}(m)$ and
+\[
+                 \sum_{m\le M}d_k(m)\le M(1+\log M)^{k-1}.
+\]
+For fixed $k$ we also have $d_k(m)=m^{o(1)}$.
+For any finite set of real frequencies $\lambda_j$ with mutual
+distances at least $\delta>0$ and $T>0$,
+\[
+           \int_{-T}^T \left|\sum_j a_j \ee^{\ii t\lambda_j}\right|^2
+                      \dd t \ll (T+\delta^{-1})\sum_j|a_j|^2 .
+\]
+In particular the factor is $T+N$ for $\lambda_j=\log(j/N)$,
+$1\le j\le N$. If $|a_j|\le A/N$, then
+\[
+ \int_{-T}^T \left|\sum_{j\le N}a_j(j/N)^{\ii t}\right|^{2h}\dd t
+       \ll A^{2h}(1+T/N^h)(1+h\log N)^{h^2-1}
+\]
+with an absolute constant.
+\end{lemma}
+
+\begin{proof}
+At a prime power, $h$ weak compositions of the exponent into $k$ parts
+can be realized as the one-dimensional margins of an $h$-dimensional
+array of side $k$. Give each of the exponent's units a label in each
+coordinate with the prescribed frequencies and count the resulting
+tuples. This proves the first assertion by multiplicativity.
+Sum over the first $k-1$ factors with reciprocal weights for the second.
+For each $\eps>0$, $d_k(p^l)=\binom{k+l-1}{l}\le k^l$ is at most
+$p^{\eps l}$ for all sufficiently large $p$, and $O_{p,\eps,k}(p^{\eps l})$
+at each remaining prime by polynomial growth.
+
+For the integral, majorize the interval by
+$2(\sin(t/(4T))/(t/(4T)))^2$. Its transform is supported on
+$[-1/(2T),1/(2T)]$ and bounded by $O(T)$, by convolution of two
+interval indicators. Thus after expanding the square each frequency
+pairs with $O(1+1/(T\delta))$ others. Use
+$2|a_i a_j|\le |a_i|^2+|a_j|^2$. The logarithmic frequencies have
+spacing at least $1/N$. In the $h$th power the coefficients at
+$m\le N^h$ are bounded by $(A/N)^h d_h(m)$, so the first two
+inequalities give the last assertion.
+\end{proof}
+
+\begin{lemma}\label{lem:factorcount}
+Write $\Omega_{\rm p}(n)$ for the number of prime factors with multiplicity.
+Then
+\[
+  \sum_{n\le X}(3/2)^{\Omega_{\rm p}(n)}\ll X(1+\log X)^2 .
+\]
+If $m\le V^C$ and $l\le\log V$, the number of ordered $l$-tuples of
+positive integers with product dividing $m$ and at most $b$ prime factors
+in total is at most $\exp(O_C(b\log\log V))$ for large $V$.
+\end{lemma}
+\begin{proof}
+For $X\ge2$ put $s=1+1/\log X$. The first sum is at most
+\[
+ X^s\prod_p(1-\tfrac32p^{-s})^{-1}\ll X\zeta(s)^2,
+\]
+since $(1-u)^2\le1-3u/2$ for $0\le u\le1/2$. Use
+$\zeta(s)\le1+1/(s-1)$. For the second assertion, each selected
+prime is one of $O_C(\log V)$ prime occurrences of $m$ and is assigned
+to one of the $l$ slots. Listing these choices, with blanks allowed,
+gives the bound.
+\end{proof}
+
+Use the Fourier transform
+\[
+                \wh\phi(t)=\int_\R\phi(u)\exp(-\ii tu)\dd u.
+\]
+On any prescribed open interval we can choose a smooth probability density
+$\phi$ with compact support in that interval such that
+\begin{equation}\label{eq:bump}
+                      |\wh\phi(t)|\ll\exp(-c\sqrt{|t|}).
+\end{equation}
+For completeness take the sum of independent variables uniform on
+$[-a/j^2,a/j^2]$, $j\ge1$, with $a>0$ sufficiently small, and translate
+its distribution inside the interval. Each factor in the characteristic
+function has modulus at most $\min(1,j^2/(a|t|))$. The first
+$\lfloor\sqrt{a|t|/2}\rfloor$ give the bound. Fourier inversion
+and differentiation under the integral give a smooth density.

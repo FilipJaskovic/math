@@ -1,0 +1,431 @@
+\section{Two initial lines and a choice of directions}\label{sec:classes}
+
+At width $28$ we began with a complete matrix. Here we begin with a
+pairing of coordinates. The initial code has just two counted lines.
+We enlarge a space of functions on the pairs, keeping track of
+\emph{all} the signs in the resulting code. The last direction in
+an affine plane can be left undecided until the final stage. This
+gives the paths at widths $2(r^2+1)$ in Theorem~\ref{thm:starts}
+and, at $r=3$, the second local example.
+
+The first part of the argument works for every odd $r\ge3$, even
+when no finite field of order $r$ is available. Here $r$ is an
+integer parameter, distinct from the missing-row count $r(E)$.
+
+\subsection{Paired coordinates}
+Let $r\ge3$ be odd and put $\nu=r^2+1$. We work at width $n=2\nu$
+over $R=\Z/m\Z$ with $m=\nu/2$.
+Then $m$ is odd, $r^2=-1$ in $R$, and $2,r,1+r,1-r$ are units
+since $(1+r)(1-r)=2$ in $R$.
+Use two copies of $\nu$ coordinates indexed by $\infty$ and a set
+$\mathcal P$ of $r^2$ points. We want to vary one submodule freely
+and let duality determine the other. The square root $r$ of $-1$
+allows us to do this in the sum and difference coordinates.
+For $(x,y)$ write $A=(x+y)/2$, $B=(x-y)/2$ and set
+\[
+                       u=A+rB,\qquad v=A-rB .
+\]
+This invertible change over $R$ pairs the two new halves,
+\[
+  x\cdot x'+y\cdot y'=2(A\cdot A'+B\cdot B')
+                     =u\cdot v'+v\cdot u',
+\]
+where the second equality uses $r^2=-1$ in $R$. Write $\One$ for the
+length-$\nu$ ones vector. For $\langle\One\rangle\subseteq U\subseteq
+\One^\perp$ put
+\[
+               E(U)=\{(x,y): u\in U,\ v\in U^\perp\}.
+\]
+The pairing vanishes on this module, and its size is
+$|U|\,|U^\perp|=m^\nu$. Thus it is self-dual. Both
+$(\One,\One)$ and $(\One,-\One)$ belong, since $\One$ lies in
+$U$ and $U^\perp$. For $U\subseteq U'$ we have
+\begin{equation}\label{eq:index}
+       \ind(E(U),E(U'))=|U'/U|,
+\end{equation}
+since the intersection in the new coordinates is $U\times (U')^\perp$.
+The index is easy to read from the growing $U$. Retention needs
+a separate check because $U^\perp$ shrinks.
+
+For signs, use the same formulas over the integers and write
+$z=A+iB$. Its entries lie in $\{1,i,-1,-i\}$. Conversely $x=A+B$,
+$y=A-B$. Multiplication by $i$ sends $(x,y)$ to $(y,-x)$
+and multiplies $u,v$ by $r,-r$ respectively modulo $m$.
+Constant words give the two lines above. Any other counted row is
+orthogonal to both, so
+$\sum x=\sum y=0$, or equivalently $\sum z=0$. Each orbit under
+multiplication by $i$ then gives two real sign lines. We represent
+the orbit by its unique word with $z_\infty=1$. The following
+dictionary relates the letters to their residues.
+\[
+ \begin{array}{c|rrrr}
+        z&1&i&-1&-i\\ \hline
+        u&1&r&-1&-r\\
+        v&1&-r&-1&r\\
+        u/r&-r&1&r&-1
+ \end{array}
+\]
+The four values of $u$ are distinct since $2,r,1+r,1-r$ are units.
+Thus constant $u$ forces constant $z$, and the initial code
+\[
+                         E_0=E(\langle\One\rangle)
+\]
+has precisely the two constant lines. It only uses the pairing of the
+coordinates and the integer $r$.
+
+\subsection{The first gain and the intermediate codes}
+The next observation uses only $\nu=2m$, $m>1$ odd and
+$r^2\equiv-1\bmod m$. Here $r$ can be any such square root.
+\begin{proposition}\label{prop:paired}
+Every change from $E_0$ retaining its two lines and gaining a
+line has index divisible by $m$. At index $m$ the positive gains
+are all two, with exactly $\binom{2m}{m}^2/4$ possible endpoints.
+For $U\subseteq U'$ all shortest unrestricted sequences from
+$E(U)$ to $E(U')$ are given by $E(W)$ along composition flags
+from $U$ to $U'$.
+\end{proposition}
+\begin{proof}
+For the last assertion the intersection in paired coordinates is
+$U\times(U')^\perp$. The intermediate submodules in the flag of
+Proposition~\ref{prop:short} are $W\times(U')^\perp$, and their
+nearest extensions from $E(U)$ are $E(W)$.
+
+A new sign perpendicular to the two constant lines has both halves
+balanced. Thus $u,v$ have sum zero and $u\cdot v=\nu=0$ in $R$.
+The order of its class modulo $E_0$ is $m$, since two distinct
+letters of $u$ differ by a unit. Its unique nearest extension is
+$E(\langle\One,u\rangle)$ by~\eqref{eq:index} and
+Proposition~\ref{prop:short}. Another new sign there has
+$u'=a u+b\One$ with $a$ a unit, by the same order test.
+Each of the two sets of letters is either an opposite pair or the
+full set $\{\pm1,\pm r\}$, by balance. Summing once over the
+distinct letters gives $b=0$, so $a\in\{\pm1,\pm r\}$.
+These are exactly the four orientations of the complex word,
+giving two real lines. Divide the number of ordered balanced halves
+by four.
+\end{proof}
+In particular when $m$ is composite, no positive path can even
+start at $E_0$. We now return to $\nu=r^2+1$.
+
+\subsection{How a new class supplies the rows}
+A class partitions $\mathcal P$ into $r$ geometric lines of size $r$.
+Lines in distinct classes must intersect in one point. We distinguish
+geometric lines from sign lines by context. For a line $T$ put
+\[
+           \ell_T=\One_T-r^{-1}\One_{\mathcal P}.
+\]
+Both terms vanish at $\infty$. Let $L_e$ be the span of these
+vectors for class $e$. Its functions are constant on the lines,
+zero at $\infty$, with the $r$ line values summing to zero.
+Indeed subtracting the mean projects $R^r$ onto its sum-zero
+submodule, since $r$ is a unit. The only relations are multiples of
+$\sum_{T\in e}\ell_T=0$.
+Thus any $r-1$ form a basis, also over composite moduli.
+Different $L_e$ are perpendicular by the intersection rule.
+Indeed for lines $T,T'$ the inner product is
+\[
+                        \ell_T\cdot\ell_{T'}=|T\cap T'|-1 .
+\]
+On each $L_e$ the pairing is $r$ times the dot pairing on the
+sum-zero space of $R^r$. This space is the orthogonal complement
+of the constant vector, whose norm $r$ is a unit in $R$.
+Thus the pairing is nonsingular.
+
+Put $K=(r-1)/2$. Take a set $S$ of $k\le K$ classes, a further class $e$ and any
+submodule $W\subseteq L_e$. Define
+\[
+  U_S=\langle\One\rangle\oplus\bigoplus_{f\in S}L_f,\qquad
+  U=U_S\oplus W .
+\]
+The sums are direct by nonsingularity and the infinity coordinate.
+All summands are perpendicular to $\One$. The classes in $S$ are
+fully present. The submodule $W$ records how much of $e$ has been
+added. It need not be free, even on a shortest path.
+
+\begin{proposition}\label{prop:affine}
+If $k<K$, then $t(E(U))=2$. If $k=K$, then
+\begin{equation}\label{eq:rows}
+           t(E(U))=2+2r\,\#\{T\in e:\ell_T\in W\}.
+\end{equation}
+For each such $T$, the new pairs of lines are indexed by $P\in T$.
+Their normalized word is $1$ at $\infty$, $-1$ at $P$, and $i$ at
+the other points on the lines through $P$ of $S\cup\{e\}$. It is
+$-i$ everywhere else. In particular these lines persist when $W$ grows.
+\end{proposition}
+
+\begin{proof}
+Suppose a nonconstant counted pair exists. Normalize at $\infty$ as
+above, so that $\sum_{\mathcal P}(A,B)=(-1,0)$.
+If $k=0$, $u$ is constant along the lines of $e$, hence so is $z$.
+The finite sum would be a multiple of $r$ in $\Z[i]$, so it
+cannot be $-1$. Assume $k>0$.
+
+\smallskip\noindent\emph{One distinguished line in each old class.}
+Use the second projection $v\in U^\perp$. For each $f\in S$ its
+line sums agree modulo $m$ since $v\perp L_f$. Their total is $-1$,
+so each is $-1/r=r$ in $R$.
+Write $a,b$ for the integer sums of $A,B$ along one line. Each
+summand of $a-rb$ is odd and there are $r$ of them. Thus $a-rb$
+and $r$ have the same parity. Their congruence modulo the odd
+integer $m$ lifts to one modulo $2m$, giving
+\[
+               a-rb\equiv r\pmod{r^2+1},\qquad |a|+|b|\le r .
+\]
+The only possible values of $a-rb$ in $[-r^2,r^2]$ are $r$
+and $r-r^2-1$. In the first case $a$ is a multiple of $r$.
+In the second $a\equiv-1\bmod r$. Imposing $|a|+|b|\le r$ gives
+\[
+                  (a,b)=(r,0),\quad (0,-1),\quad (-1,r-1).
+\]
+If these three types occur $n_1,n_2,n_3$ times, respectively,
+then the number of lines and the two finite sums give
+\[
+ \begin{aligned}
+           n_1+n_2+n_3&=r,\\
+                rn_1-n_3&=-1,\\
+           -n_2+(r-1)n_3&=0 .
+ \end{aligned}
+\]
+It follows that $(n_1,n_2,n_3)=(0,r-1,1)$. The distinguished
+line $T_f$ of the last kind
+contains one $-1$ and $r-1$ copies of $i$.
+
+\smallskip\noindent\emph{The form of the first projection.}
+Compare the sum of $u$ on $T_f$ with that on any other line of $f$.
+The difference is
+\[
+            \big(-1+r(r-1)\big)-(-r)=r^2-1=-2\quad\text{in }R .
+\]
+All summands other than $L_f$ contribute equally to those sums.
+The values of the $f$-component on the two lines therefore differ
+by $-2/r$. Since this component has mean zero and the infinity
+entry of $u$ is one, we have
+\begin{equation}\label{eq:proj}
+      u=\One-\frac2r\sum_{f\in S}\ell_{T_f}+w,\qquad w\in W .
+\end{equation}
+
+\smallskip\noindent\emph{Concurrency.}
+To eliminate the unknown $w$, compare two entries on the same line
+$T$ of the new class. Write $a_X$ for the number of
+distinguished lines through $X\in T$. We have $\sum_{X\in T}a_X=k<r$.
+Thus there is an uncovered point on every $T$. At the uncovered
+points of $T$, $u/r$ has a common representative $c$
+in $\{-r,-1,1,r\}$. At a covered point $X$, its representative
+$d$ is $1$ or $r$, corresponding to $i$ or $-1$. In
+\eqref{eq:proj} the term $w$ is constant on $T$. Comparing $X$
+to an uncovered point and using $r^2=-1$ in $R$ gives
+\[
+       d-c\equiv-\frac2{r^2}a_X\equiv2a_X\pmod m .
+\]
+Both sides are even, so the congruence holds modulo $2m$. But
+\[
+        |d-c-2a_X|\le2r+2K=3r-1<r^2+1=2m ,
+\]
+giving the integer equality $d-c=2a_X$. For $d=1$ the only smaller $c$
+within $2K=r-1$ is $-1$.
+For $d=r$ it is $1$. Thus the possibilities are
+\[
+              (c,d,a_X)=(-1,1,1)\quad\text{or}\quad(1,r,K).
+\]
+Some distinguished line contains a letter $-1$, so at that point
+$P$ we have $d=r$. The second alternative forces
+$K=a_P\le k\le K$. Thus $k=K$ and every distinguished line passes
+through $P$. It is the only
+covered point on its line $T$ of class $e$. Each other line of
+$e$ has a covered point and none can have a second $-1$, since each
+distinguished line contains only one. The two alternatives determine
+the entire word as in the statement.
+
+\smallskip\noindent\emph{Membership.}
+Conversely, for the word in the proposition the entries $1$ and
+$-1$ cancel. The number of entries $i$ is
+$(K+1)(r-1)=(r^2-1)/2$, equal to the number of entries $-i$.
+The total sum is therefore zero. In each of the $K+1$ classes the line through $P$ has
+sums $(-1,r-1)$ and each other line has sums $(0,-1)$, by the
+intersection rule. Thus $v\perp U_{S\cup\{e\}}$. Directly at each
+point,
+\[
+                 u=\One-\frac2r\left(\sum_{f\in S}\ell_{T_f}
+                                               +\ell_T\right).
+\]
+Indeed at a finite point on $j$ of these lines the right side is
+\[
+  1-\frac2r\left(j-\frac{K+1}r\right)
+     \equiv -r+2rj
+     \equiv\begin{cases}-r&j=0,\\r&j=1,\\-1&j=K+1\end{cases}
+     \pmod m .
+\]
+These are the required values of $u$. The sum is direct and $-2/r$
+is a unit. Membership is therefore equivalent to
+$\ell_T\in W$. The point $P$ is recovered from the unique $-1$,
+so there is no duplication.
+\end{proof}
+
+\subsection{Introducing classes by prime-index moves}
+Let $r$ be an odd prime power and take $\mathcal P=\F_r^2$.
+Starting at $E_0$, introduce the vertical class and then any $K-1$
+distinct slopes, one class at a time. To introduce a class $e$,
+grow $W$ from zero to $L_e$ using any $r-1$ of its lines.
+
+Here and below refine one basis addition into prime moves as follows.
+Factor $m=p_1\cdots p_{\Omega(m)}$ with repetition. Adjoin successively
+\[
+           \frac{m}{p_1\cdots p_j}\ell_T,\qquad 1\le j\le \Omega(m) .
+\]
+The coefficient subgroup of $R$ on this basis vector has order
+$p_1\cdots p_j$ after step $j$. Thus the indices are $p_j$ by
+freeness of the ambient class and~\eqref{eq:index}.
+Proposition~\ref{prop:affine} shows that all these preparatory moves
+retain exactly two rows. Equivalently one can start the recovery at
+$E(U_S)$ with these $K$ classes already present.
+
+\subsection{The choice left open}
+A transversal $T$ has $r$ points and meets each of the $rK$ old lines
+once. It can be found from $U_S$ by testing
+\begin{equation}\label{eq:local}
+           |T|=r,\qquad T\subseteq\mathcal P,\qquad
+                        \ell_T\perp U_S .
+\end{equation}
+Indeed the products with old line vectors are the intersection
+sizes minus one, and $r<m$. There is always a choice, since the
+graph of any unused slope passes the test. No slope is prescribed
+by the test. \emph{Every} passing set works. It meets each vertical
+line once, so its vertical translates $T+(0,b)$, $b\in\F_r$, form
+a partition. Translations preserve each old class. This supplies
+the last class $e$ after the choice of $T$.
+
+Begin with $T$ and introduce the class as above. With $j<r-1$ basis
+vectors fully adjoined the line count is
+\[
+                            2+2rj.
+\]
+It stays there during a proper partial addition. Indeed the omitted
+line vector is minus the sum of the basis vectors, so cannot occur
+until all coefficients are unrestricted. The last move gives $2+2r^2=n$
+lines. Thus the gains on finishing successive generators are $2r$
+on the first $r-2$ and $4r$ on the last. For prime $m$ these moves
+in the last class are all positive. For composite $m$ some prime moves
+can have zero gain.
+
+Each of the $K+1$ classes contributes $r-1$ basis vectors. Since
+\[
+       (K+1)(r-1)=\tfrac12(r^2-1)=m-1 ,
+\]
+the endpoint index from $E_0$ is $m^{m-1}$. The path takes
+$(m-1)\Omega(m)$ moves, with prime factors counted with multiplicity. From $E(U_S)$ it takes $(r-1)\Omega(m)$.
+Each path is shortest to its specified endpoint even allowing losses,
+by~\eqref{eq:triangle}. Within the last class the gain at any index budget
+is also sharp. To count $j$ specified line vectors for $j<r$ requires
+$|W|\ge m^j$ by independence, and $j=r-1$ forces the whole class.
+These assertions concern the indicated family of submodules.
+They do not minimize the distance to arbitrary complete codes.
+
+For a fixed last class, \emph{every} shortest unrestricted sequence
+from $E(U_S)$ to $E(U_S\oplus L_e)$ retains all lines. This follows
+from Propositions~\ref{prop:paired} and~\ref{prop:affine}. We can
+choose any ordered partition of the $r$ geometric lines into batches
+with at least two lines in the last batch. To bring in one batch
+at once, take the span up to that batch and on it choose a functional
+modulo a prime dividing $m$, zero on the earlier lines and nonzero
+on each new vector. Only in the last batch must the values sum to
+zero. Use opposite pairs and, for odd size, a triple $1,1,-2$.
+Refine the inclusion from the preceding span to the kernel and
+take its final prime step. The single relation between the $r$
+vectors excludes any last singleton. Thus for prime $m$ exactly
+$r!/2$ paths to that endpoint are positive, given by ordering the
+first $r-2$ lines. For composite $m$ the length exceeds $r-1$,
+so there is no positive path.
+
+\subsection{Different endpoints and the conference matrix}
+The code with $K$ classes has at least $r+1-K$ different completions
+obtained by taking different last slopes. In fact two possible last
+classes give exactly $2r$ common new lines per shared geometric
+line. A normalized word determines $P$ and which points carry $i$.
+Removing the old lines through $P$ and putting $P$ back recovers
+the last line through it. The start therefore leaves
+the recovered lines undecided. The choice at~\eqref{eq:local}
+uses only incidences in the current code. Supplying all $K+1$
+classes at the start would already specify a solution.
+
+The endpoint is classical. Write $D$ for the symmetric zero-diagonal
+matrix on the finite points with entry $+1$ for pairs on a common
+chosen line and $-1$ otherwise. By Proposition~\ref{prop:affine}
+the complex array of row representatives is
+\[
+         \begin{pmatrix}1&\One^\top\\\One&-I+iD\end{pmatrix}.
+\]
+Both real lines in each pair are counted. The ordinary dot products
+with the two real rows represented by $z'$ and $iz'$ are twice the
+real and imaginary parts of $\sum_j z_j\overline{z'_j}$, respectively.
+Thus the complex rows are orthogonal. Multiplying the finite rows by $-i$ and
+the first column by $i$ gives $C+iI$, where
+$C=\left(\begin{smallmatrix}0&\One^\top\\\One&D\end{smallmatrix}\right)$.
+The row norms give
+\[
+                (C+iI)(C-iI)=\nu I,\qquad C^2=(\nu-1)I=r^2 I .
+\]
+Thus the real array is a conference-matrix construction. For straight lines the finite graph is the familiar
+half-direction construction. See \cite[Section 3]{ay} for the
+orthogonal-array description and \cite{paley} for the classical
+orders. Thus a conference matrix results from the path. Only the coordinate
+pairing, $r$ and the indicated incidence choices are used to start
+and continue it.
+
+\input{sections/affine}
+
+\subsection{The local code at width 20}
+Take $r=3$ and the vertical class. Here $K=1$, $m=5$ and the three
+lines are triples. The code at the end of the preparatory stage is
+$\cy=E(U_S)$. It still counts just the two lines of $E_0$, but a
+transversal can now give six rows at index five. From $E_0$ the
+largest such gain was two by Proposition~\ref{prop:paired}.
+
+\Needspace{6\baselineskip}
+\begin{proposition}\label{prop:20}
+From $\cy$ at index bounds $1,5,25$ the maximum gains are
+$0,6,18$, even if losses are allowed. There are 27 best first moves.
+Each admits exactly 16 further moves of positive gain, all completing
+the matrix. The 432 paths give 360 different full row sets.
+\end{proposition}
+\begin{proof}
+Proposition~\ref{prop:affine} gives six rows for the first transversal
+and twelve more for the second. There are $3^3=27$ transversals,
+giving different first batches since their words recover $T$.
+
+The first and second additions have index five each, so their total
+index is 25 by~\eqref{eq:index}. \App{twenty} gives the finite
+enumeration proving optimality, including the case of losses, and
+counting all continuations.
+\end{proof}
+
+To check $\mu(\cy)=15$, the only smaller odd multiple of five to
+exclude is five. A lift $a\in\Lambda_{\cy}$ of norm five has odd
+sum divisible by five, so
+\[
+         5=\sum_j a_j^2\ge\sum_j|a_j|\ge\Big|\sum_j a_j\Big|\ge5 .
+\]
+Equality forces five ones and all other entries zero, up to negation. On zero-one
+pairs the four values of $2x-y$ are distinct modulo five. Thus the
+pairs are constant on triples. There must be a one in both infinity
+coordinates and just one occupied triple in one half. This contradicts
+equality of the triple sums of $v$. A witness of norm 15 and sum $-5$,
+written as ten pairs, is
+\[
+           (-2,-1),\quad (0,0)\ \text{six times},\quad
+                    (-1,2),\quad(-2,0),\quad(0,-1).
+\]
+Here the triples are consecutive groups of three after $\infty$.
+For this witness $u$ is two at infinity and has triple values
+$0,0,1$. The sum of $v$ in each triple is zero modulo five.
+Thus it belongs to $\Lambda_{\cy}$ and persists after adding the
+transversal of first positions since the sum of $v$ on it vanishes
+modulo five.
+All first transversals are equivalent by permutations within
+triples. With eight lines, norm five is impossible by~\eqref{eq:bessel}.
+Thus the deficit along every greedy path is $1,1,0$.
+
+Fix any endpoint of a greedy path from $\cy$ and call it
+$\widehat C_{20}$. Since the two moves are positive,
+Proposition~\ref{prop:short} gives
+$\ind(\cy,\widehat C_{20})=5^2$. This supplies the second local
+endpoint for the product construction.

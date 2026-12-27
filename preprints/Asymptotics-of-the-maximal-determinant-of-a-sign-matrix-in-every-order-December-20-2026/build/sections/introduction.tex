@@ -1,0 +1,407 @@
+\section{Introduction}\label{sec:intro}
+
+A \emph{sign matrix} has entries in $\{-1,1\}$. Let $D_v$ be the largest
+absolute determinant of a sign matrix of order $v$.
+Hadamard's inequality \cite{Hadamard} gives $D_v\le v^{v/2}$, with
+equality precisely at Hadamard orders. For $v>2$ equality requires
+$4\mid v$. Indeed, after signing the columns to make the first row
+positive, the four sign pairs in any two other rows must occur
+equally often. We call $j=v\bmod4$ the \emph{class} of $v$.
+In classes one, two and three the bounds of Barba \cite{Barba},
+Ehlich \cite{EhlichII,EhlichI} and Wojtas \cite{Wojtas} improve on
+Hadamard's bound by distinct constant factors in the limit.
+We prove that all four bounds are asymptotically sharp.
+
+\pdfbookmark[2]{Theorem A. Asymptotics in every order}{result-a}
+\begin{mainthm}\label{thm:main}
+Let $j=v\bmod4$ and put
+\[
+           (C_0,C_1,C_2,C_3)=\left(1,2,4,4\cdot\frac{11^6}{7^7}\right).
+\]
+Set $\sigma_0=1$ and $\sigma_1=\sigma_2=\sigma_3=\log_6 2$. For large $v$ define
+\[
+  \mathsf h(v)=\frac{(\log v)^{1/3}}{(\log\log v)^2}.
+\]
+Then
+\[
+ \frac{D_v^2}{(v-j)^v}=C_j+O\left(v^{-1/4+\mathsf h(v)^{-\sigma_j}}\right).
+\]
+In particular the error is $O_c(v^{-c})$ for every fixed $c<1/4$.
+\end{mainthm}
+
+In class $j$ we have $D_v/v^{v/2}\to\sqrt{C_j}\,\ee^{-j/2}$. This proves
+Brent's conjecture~\cite[slide~8]{Brent} that $\inf_{v\ge1}D_v/v^{v/2}>0$.
+Indeed, all four limits are positive, and $D_v>0$ for every $v$ since the
+sign vectors span $\R^v$.
+
+Rokicki et al.\ conjectured the stronger bound $D_v/v^{v/2}\ge1/2$ for
+every $v$ (see~\cite[p.~352]{BOS}). The smallest of the four limits is
+$\sqrt{C_3}\,\ee^{-3/2}=0.6545204\ldots$, so this bound holds for all
+sufficiently large $v$.
+
+In class zero the limit is one. Walsh matrices attain Hadamard's bound at powers
+of two and Paley's construction~\cite{Paley} at $q+1$ for prime powers
+$q\equiv3\bmod4$. The Hadamard conjecture asks for equality at every multiple
+of four and remains open.
+
+\proofstep{The near-optimal families problem}
+Problem~7 in \S5.2 of version~3 of the survey by Egan, Kotsireas, London
+and Ó~Catháin \cite{EKLO} asks whether $D_v$ divided by the respective
+upper bound tends to one through \emph{all} orders of class two and
+through \emph{all} orders of class three.
+
+In class two the Ehlich--Wojtas bound is
+\mbox{$W_v=(2v-2)(v-2)^{(v-2)/2}$}. In class three we distinguish
+two forms of Ehlich's bound. Define $E_v>0$ so that $E_v^2$ is the largest determinant
+of a positive definite symmetric matrix of order $v$ with diagonal
+entries $v$ and all entries integral and congruent to $-1$ modulo four.
+For large $v$,
+\[
+ D_v\le E_v\le U_v:=\sqrt{C_3v(v-1)^6(v-3)^{v-7}} .
+\]
+We prove both inequalities in \cref{sec:upper}.
+Since $W_v^2/(v-2)^v\to4$ and $v(v-1)^6/(v-3)^7\to1$,
+\cref{thm:main} answers both questions affirmatively. In class two we obtain
+$D_v/W_v\to1$. In class three both $D_v/E_v$ and $D_v/U_v$ tend to one.
+
+For class three, versions 1 and 2 asked for the limit along an infinite sequence.
+Kawakami~\cite[Theorems~1 and~2]{Kawakami} answered that question.
+For each power of two $q\ge16$, the first family gives a matrix of
+order $v=28q^2+3$ with absolute determinant $\sqrt{C_3}(v-3)^{v/2}$.
+The second is asymptotically optimal at orders $112q^2+3$ for all
+sufficiently large odd prime powers $q$, with successive order ratios
+tending to one.
+
+Even a gap of one in the orders can matter. By the cofactor formula,
+deleting any row and column of a Hadamard matrix of order $n$ gives
+absolute determinant $n^{n/2-1}=o((n-1)^{(n-1)/2})$.
+In Kawakami's first construction an affine plane of order $q$ multiplies
+the interior order by $q^2$. A shorter sum of Hadamard matrices lets
+us take $q=8$ as well (\cref{prop:shortsums}). To reach a prescribed
+order, we restrict the enlarged interior before applying the next lift.
+We express the restriction itself as a short sum of sign matrices,
+each close to orthogonal after normalization.
+
+In class two Momihara, Suda and Xiang~\cite[Theorem~1.6]{MSX}
+construct matrices with absolute determinant $(v-2)W_v/(v-1)$,
+for instance at $v=4u^4+2$ for every odd positive integer $u$.
+Li, Momihara and Xiang~\cite[Remark~1.6 and Theorem~1.7]{LMX}
+give this ratio and recall the family. For further constructions
+under additional hypotheses see \cite[Results~1.8--1.9]{LMX}.
+In class one Brouwer's design \cite{Brouwer}, used by
+Whiteman~\cite[pp.~24--25]{Whiteman}, gives
+equality in Barba's bound at $v=2q(q+1)+1$ for every odd prime power $q$.
+For the classical bounds and constructions see Browne, Egan, Hegarty
+and Ó~Catháin \cite{BEHO}. The limiting upper constants already appear
+in Ehlich \cite[(4.4)--(4.5)]{EhlichII}.
+
+Let $d$ be the distance from $v$ to the nearest Hadamard order.
+Brent and Osborn \mbox{\cite[Theorem~9]{BO}} prove
+$D_v/v^{v/2}\ge(4/(\ee v))^{d/2}$. When $j\in\{1,2,3\}$ and $v-j$ is a
+Hadamard order, Brent, Osborn and Smith~\cite[Theorem~3.6]{BOS} give
+$D_v/v^{v/2}>(2/(\pi\ee))^{j/2}$. In class one, for example,
+\cref{thm:main} gives the limit $\sqrt{2/\ee}$ without any hypothesis on $v-1$.
+
+\Needspace*{7\baselineskip}
+\subsection{Stability and changes of entries}
+
+When the upper bound is attained, what is the next largest absolute
+determinant? How far can a matrix with such a determinant be from
+an extremal matrix? We first consider orders $v>1$ with $v\equiv1\bmod4$.
+Set $N=v-1$ and $R=2v-1$. The Barba bound is
+\[
+              B_v=\sqrt{R N^{v-1}}.
+\]
+Then $D_v/B_v\to1$ by \cref{thm:main}. Call a sign matrix $W$ of order
+$v$ \emph{exact} if $|\det W|=B_v$. Put $L=v\log(B_v^2/(\det W)^2)$,
+taking $L=+\infty$ if $W$ is singular.
+
+The factor $v$ in $L$ distinguishes losses of relative order $1/v$.
+For instance, changing one entry of an exact matrix gives $L\to4$,
+and changing two gives $L\to8$. We ask whether every matrix in this
+range arises by such changes. Exactness requires $R$ to be a square.
+In the analysis of near equality, two other possible squares arise
+from the row and column~sums.
+
+\Needspace*{16\baselineskip}
+\pdfbookmark[3]{Theorem B. The gap below the Barba bound}{result-b}
+\begin{mainthm}\label{thm:gap}
+For all sufficiently large $v\equiv1\bmod4$, every sign matrix $W$
+of order $v$ with $|\det W|/B_v\ge 1-4/N$ satisfies one of the following
+alternatives.
+\begin{enumerate}
+\item $W$ differs from an exact matrix in at most two entries.
+\item For some $a\in\{1,2\}$, $R+8a$ is a square and
+      $L>8-4a(\sqrt2-1)^2$.
+\end{enumerate}
+At any such order with $D_v=B_v$, the table gives the nine largest distinct
+absolute determinants in decreasing order, normalized by $B_v$. Here $h=1/\sqrt R$
+and $d=1-4/N$. Within each row take $\lambda$ in the order shown.
+\[
+\begin{array}{ccll}
+\toprule
+\textup{Rank} & \textup{Changes} & \textup{Normalized value} & \textup{Values of }\lambda\\
+\midrule
+1       & 0 & 1 & \\
+\textup{2--3} & 1 & 1-2(1-\lambda)/N & h,-h\\
+\textup{4--6} & 2 & d+4h/N+\lambda/N^2 & 8(1-h),0,-16h\\
+\textup{7--9} & 2 & d+\lambda/N^2 & 8(1+h),8(1-h),0\\
+\bottomrule
+\end{array}
+\]
+\end{mainthm}
+
+When $R$ is a square the second alternative is impossible for large $v$.
+In particular, at every sufficiently large order attaining the Barba
+bound the only normalized values in $[1-4/N,1]$ are the nine listed
+above. Distinguishing the six values from two changes requires terms
+beyond the limiting cost.
+For comparison, in class three Uyar \cite[Theorems~B.4 and~B.6]{Uyar}
+shows that every sign matrix $W$ of order $v\ge11$ with $|\det W|<E_v$
+satisfies
+\[
+          1-(\det W)^2/E_v^2\ge\max\{363/(28v^2),1/(20v)\}.
+\]
+
+\Needspace*{18\baselineskip}
+For multiples of four, consider the deficit $1-(\det X)^2/v^v$.
+We exhibit near-optimal matrices for which even the best local changes
+reduce this deficit by at most a constant factor. A Gram matrix
+obstruction persists under the deletions specified below. Write
+$\fn M^2=\tr(MM\T)$ and $x_+=\max(x,0)$. In an $r$ by $s$ submatrix
+the budget $kv$ allows all but $(rs-\lfloor kv\rfloor)_+$ entries
+to be erased by replacing signs by zeros.
+
+\pdfbookmark[3]{Theorem C. Determinant deficit under local changes}{result-c}
+\begin{mainthm}\label{thm:rigidity}
+There are absolute constants $c_*,\alpha_*>0$ with the following
+property. For each sufficiently large multiple $v$ of four and every
+\[
+        v^{-1/4+1/\mathsf h(v)}\le\alpha\le\alpha_*,
+\]
+there are at least $\exp(c_*v)$ sign matrices $S$ of order $v$ with
+$1-(\det S)^2/v^v\ll\alpha$ and
+\[
+  \min_{O\T O=I_v}\fn{S/\sqrt v-O}^2\ll\alpha.
+\]
+They differ pairwise in at least $c_*v^2$ entries even after arbitrary
+row and column permutations, signings and transposition. Each $S$
+has both of the following properties.
+\begin{enumerate}
+\item\label{it:det} Every sign matrix $X$ of order $v$ differing from $S$ in at most
+      $c_*v^{3/2}/\log v$ entries satisfies $1-(\det X)^2/v^v\ge c_*\alpha$.
+\item\label{it:gram} Let $1\le k\le c_*\sqrt v/\log v$ be real. Let $T$ be
+      any $r\times s$ submatrix of $S$ or $S\T$ with $s\ge1$ and $r\ge v-c_*v/k$.
+      Suppose that
+      \[
+           u:=(rs-\lfloor kv\rfloor)_+\ge v\sqrt{\alpha s}.
+      \]
+      Let $X$ be any integer matrix with $\fn{X-T}^2\le kv$.
+      For $0\le \rho\le 1/2$, let $D$ be any real diagonal matrix
+      with at most $v/16$ entries greater than $v+\rho\sqrt{v\alpha}$.
+      Then
+      \[
+           \fn{XX\T-D}^2\ge \tfrac14(\tfrac12-\rho)^2 v^2\alpha .
+      \]
+\end{enumerate}
+\end{mainthm}
+
+Thus the minimum deficit in part~\textup{(\ref{it:det})} has order
+$\alpha$, even at Hadamard orders. By \cref{thm:ordinary} the minimum over
+all sign matrices is $o(\alpha)$. For a sign matrix $X$, taking $D=sI_r$ in
+part~\textup{(\ref{it:gram})} with $\rho=0$ gives a lower bound of
+$v^2\alpha/16$ for the sum of squared inner products between
+distinct rows. The same sum is at least $v^2\alpha/64$ for
+every admissible integer $X$ if
+\[
+                        s+48k\le v+\tfrac14\sqrt{v\alpha}.
+\]
+Indeed, at most $v/16$ rows have squared cost greater than $16k$.
+By \eqref{eq:integerrows} we may take $\rho=1/4$ and $D$ equal to the
+diagonal of $XX\T$.
+
+The condition on $u$ holds in particular for $s\ge2k$. Its scale
+is necessary. With the same conditions on $r,k$ but arbitrary
+$1\le s\le v$, \cref{prop:erasure} below gives an admissible $X,D$
+with $\fn{XX\T-D}^2\le2u^2/s$.
+A different local question is whether every nonempty set of changes
+up to a given size strictly decreases the absolute determinant.
+For $v=20s$ with $s$ a Hadamard order, \cite[Theorem~7.2]{Banica}
+gives non-Hadamard examples with this property for fewer than $v/15$
+changes. \Cref{thm:rigidity} bounds the remaining deficit without
+asserting strict local optimality.
+
+\Needspace*{14\baselineskip}
+\proofstep{The leading values in class zero}
+The deficit in \cref{thm:rigidity} is much larger than $1/v$.
+At the latter scale one can classify the matrices themselves.
+Call two matrices equivalent if they differ by permutations and
+signings of rows and columns. A weighing matrix of weight $w$ is a
+square matrix with entries in $\{0,1,-1\}$ and row Gram matrix $wI$.
+
+\pdfbookmark[3]{Theorem D. The leading values in class zero}{result-d}
+\begin{mainthm}\label{thm:band}
+Let $4\mid n$, $n\ge1024$, and let $H$ be a sign matrix of order $n$.
+The following conditions are equivalent.
+\begin{enumerate}
+\item $d=|\det H|/n^{n/2}\ge 1-4/n$.
+\item $\fn{HH\T-nI}^2\le16n$.
+\item Either $H$ differs from a Hadamard matrix in at most two entries,
+or it is equivalent to
+\[
+              \begin{pmatrix}P+T&P-T\\P-T&P+T\end{pmatrix}
+\]
+for weighing matrices $P,T$ of order $n/2$ with complementary supports
+and respective weights $n/4+1,n/4-1$.
+\end{enumerate}
+The equivalence persists if the first two inequalities are weakened to
+$d\ge\exp(-4(n+4)/n^2)$ and $\fn{HH\T-nI}^2<16(n+4)$, respectively.
+At a Hadamard order the distinct values of $d$ in this interval are
+\[
+  1>1-\frac2n>1-\frac4n+\frac8{n^2}>
+       \left(1-\frac{16}{n^2}\right)^{n/4}>1-\frac4n,
+\]
+with the fourth term present precisely when such a pair $P,T$ exists.
+It occurs at infinitely many Hadamard orders.
+\end{mainthm}
+
+For $4\mid n$ and squared Gram error $8(n-1)$,
+Mark~\cite[Theorem~2.2]{Mark} proves that a unique single change
+restores a Hadamard matrix.
+\Cref{thm:band} reaches the scale of two changes.
+The third value in \cref{thm:band} comes from changing opposite entries
+of a nonsingular minor of order two. The fourth comes from matrices
+whose nonzero inner products between distinct rows form a matching.
+
+\subsection{Outline of the proofs}\label{sec:outline}
+
+\Cref{sec:upper} gives the upper bounds by optimizing the Gram
+determinant. The lower bounds turn on how accurately we must
+approximate the maximizing Gram matrix. In class zero, dividing
+a sign matrix by $\sqrt v$ gives a Gram matrix $I+F$ with $\tr F=0$.
+Hence the loss in log determinant is $O(\fn F^2)$ for small $F$.
+
+In the other classes the target has a few eigenvalues separated
+from one. At $G=I+ee\T$ with $\norm e=1$, for example, the first
+variation in a traceless direction $F$ is $-e\T Fe/2$. More generally,
+write $G=I+E\mathcal B E\T$ with a bounded number of orthonormal
+columns in $E$ and the least eigenvalue of $G$ bounded away from zero.
+For small symmetric $F$ of trace zero,
+\[
+ \log\det(G+F)-\log\det G
+   =\tr\big(((I+\mathcal B)^{-1}-I)E\T F E\big)+O(\fn F^2).
+\]
+We can therefore afford an error of order $\delta$ in Frobenius norm
+if its compression to the columns of $E$ is of order $\delta^2$.
+At each lift the columns of $E$ are constant on the new copies of
+each retained coordinate.
+
+\proofstep{Orders divisible by four}
+In \cref{sec:ordinary} we arrange sign matrices in a rectangular array
+and mix their direct sum along the rows and columns of the array.
+Equal cell orders would give signs after scaling, but would restrict
+the total order to a multiple of the number of cells. Allowing unequal
+orders leaves a small rounding error. In all but one cell we use
+Hadamard matrices of orders divisible by a common power of two
+(\cref{sec:lengths}). In certain cells we prescribe a Paley tensor
+factor to obtain the required numbers of extra rows or columns.
+The remaining cell carries the residue modulo that power of two.
+We repeat the construction in this cell, choosing the successive
+dimensions so that a prime supplies the last Hadamard order.
+
+\proofstep{The three bordered classes}
+We start with a bordered matrix as in \cref{sec:seeds}, scaled by
+the square root of its interior order. If the unscaled interior
+is a sum of Hadamard matrices, a sufficiently large affine plane
+of even order gives an exact enlargement.
+On constants in the plane coordinate the normalized action is
+unchanged. On the orthogonal complement the summands act separately,
+each on the space of functions constant on parallel lines and of
+mean zero. This preserves the absolute determinant of the normalized
+bordered matrix but multiplies the interior order by a square.
+
+To change the order between lifts we enlarge only a restriction
+of the preceding interior. Two facts make this possible.
+First, the restriction is again a sum of few sign matrices whose
+individual deviations from orthogonality we can bound
+(\cref{sec:background,sec:lift,sec:truncation}). Second, on the constants we can restore
+the discarded coordinates, up to a change of scale. At intermediate
+steps only a small square then needs to be replaced. Its rows carry
+little of the mass of $E$. In the last lift we leave three quarters
+of the frequencies free to adjust the order by the class-zero
+construction (\cref{sec:enlargement}).
+
+We compare the new Gram matrix with the preceding one extended by
+an identity block. Keeping the border corner of order $D$ zero makes
+the difference traceless until the last step, when filling the corner
+contributes $D^2/(v-D)$ to its trace. In \cref{sec:border} we bound
+both the Frobenius norm of the difference and its compression to
+the embedded old directions $E$.
+
+In class three we start with an interior of order $28$. In classes
+one and two we use the same growing family of designs. In
+\cref{sec:cyclic,sec:short} we construct matrices attaining Barba's
+bound with an adjustable cyclic factor and obtain a short sum after
+deleting rows and columns. Tensoring the normalized bordered matrix
+with $H_2/\sqrt2$ gives the two exceptional directions for class two.
+The fixed input of order four in \cref{prop:shortsums} is used only
+for the special family there.
+
+Appendices~\ref{app:sums} and~\ref{app:zerofree} supply the exponential
+sum, moment and prime sum estimates for
+\cref{sec:lengths,sec:ordinary,sec:multipliers}. We use
+standard calculus, linear algebra, Fourier analysis and elementary complex
+analysis, including the residue theorem and the Poisson formula.
+The accompanying programs check finite identities, examples and
+exponent calculations. The proofs do not depend on their output.
+
+\proofstep{Why a quarter}
+Write $v=x^{4m+16}$. In class zero the last cell has order
+$x^{3m+6+o(1)}$. We allow increments of order $x^{m+2}$ there.
+By \eqref{eq:ordinarycost} adjusting all $O(x^2)$ cells at that step
+costs at most $x^{2+2(m+2)-(3m+6)+o(1)}=x^{-m+o(1)}$ in squared
+Frobenius error. The resulting exponent $m/(4m+16)$ tends to $1/4$.
+
+In the bordered classes let $\delta$ be the target error in norm.
+The first lift gives $P_0$ positions, each with at most $28$
+coordinates. Discarding a fraction $\epsilon$ of these positions
+costs $O(\epsilon\sqrt{P_0})$ at the next lift. Since we take
+$P_0=\delta^{-2}v^{o(1)}$, we seek relative precision
+$\delta^2$ up to factors $v^{o(1)}$. Each of two second moments in
+\cref{sec:multipliers} uses a product on the reciprocal scale.
+The multipliers enter squared in the order, so their product times
+the square root of the initial interior order is of size $\sqrt v$.
+This gives the balance $\delta^{-4}=v^{1/2+o(1)}$. The exponent
+for the squared error after stages $0,\ldots,J$ is
+$(2^J-4)/(4\cdot2^J-3)$ (\cref{sec:parameters}).
+
+The prime sum estimate in Appendix~\ref{app:zerofree}
+saves a factor $\exp(c(\log v/\log\log v)^{1/3})$ at scales polynomial
+in $v$. In class zero we vary the dimensions on a geometric sequence
+of logarithmic scales. This allows $m$ of order $\mathsf h(v)$ with
+only $O(\log m)$ steps. In the other classes the number of prime
+factors needed is $O(6^J)$. A large prime in the last enlargement
+lets us control the large values of a smaller prime sum and take
+$6^J$ of order $\mathsf h(v)$. The endpoint $O(v^{-1/4})$ remains open.
+
+\proofstep{Stability and local changes}
+In \cref{sec:gap} we locate the integer errors in both Gram matrices.
+An error concentrated on a few lines leads to at most two sign
+changes or to the square $R+8$. A dispersed error has complete
+bipartite components. The row and column sums then determine a
+nearby square, but even after identifying the limiting loss we
+need a finite correction to obtain the strict inequality in
+\cref{thm:gap}.
+In \cref{sec:rigidity} we randomize the outer array of \cref{sec:ordinary}.
+On wide submatrices with small off-diagonal Gram error, a sample of
+rows and columns predicts the changes on a large rectangle. For each
+fixed prediction, reversing the unobserved signs gives a lower bound
+on the sum of two eigenvalue counts. Concentration makes a small
+count unlikely even after summing over the predictions.
+In \cref{sec:hadamard-gap} the identity
+$(HH\T-nI)H=H(H\T H-nI)$ couples the two Gram matrices. Under either
+cutoff in \eqref{eq:band}, if the row products agree and the column
+products agree, a three-index inequality
+excludes triangles in the supports of the Gram errors. This removes
+the cubic term in the log determinant and forces equality in a
+Frobenius norm bound.

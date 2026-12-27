@@ -1,0 +1,288 @@
+\section{Projection and the two character sums}\label{sec:projection}
+
+Write $R=R_\xi(w)$, $B=R_\xi(b+w)$ and $r_1=u(b)$ in Theorem~\ref{thm:two}, and keep
+$D,r,\sigma$ from Section~\ref{sec:pairs}. By~\eqref{eq:twofaces},
+\begin{equation}\label{eq:budget}
+                         B\ge r_1+r .
+\end{equation}
+The difference between the two sides of the desired inequality is
+\[
+           3R+B-r_1-2D
+                =3(R-r)-2\sigma+(B-r_1-r).
+\]
+The last parenthesis is nonnegative. By Proposition~\ref{prop:support}
+it would therefore suffice to find a character for which at least
+$2\sigma/3$ of the phases $\lambda_i\chi_0(g_i)$ differ from one. A label
+of order at least three allows three distinct choices of phase, whereas
+a label of order two may allow only the signs. The latter labels also give
+orthogonal axes. We prove the inequality by induction on $D$, projecting
+off such axes and estimating the change in \emph{both} $R$ and $B$.
+
+A \emph{leading list} consists of $\sigma$ projections $f_i$ to $U$
+of points in $\Aset_a(w)$ whose signs satisfy~\eqref{eq:choose}.
+
+\subsection{Projecting one coordinate}
+Take $v=f_i$ with $2g_i=0$. By~\eqref{eq:group}, $2v\in L$ and $v\cdot f_j=\delta_{ij}$
+for every $j$. In particular $v^2=1$. Also $w\cdot v=1$, so $v\notin L$. Since $v\in U_w$,
+it is perpendicular to $U_a,U_b$. All $x\in X_w$ have $x\cdot v=\pm1$.
+
+On the larger shells $X_{a+w},X_{b+w}$ the coordinate can also be zero.
+To bound it we use representatives in the opposite family. The first-layer
+point $q=q_i$ chosen just after~\eqref{eq:choose} satisfies $q\cdot v=1$. The vector $q'=b+2v-q$ also lies in
+$\Aset_b(w)$. Indeed $q'\cdot w=1$ and
+\[
+       (q')^2=b^2+4+q^2-2b\cdot q-4v\cdot q
+             =b^2-b\cdot q+1=b\cdot q'+1.
+\]
+Every $p\in\Pset_{a+w}$ has product zero or one with each of $q,q'$, since $p,a+w-p$ are
+parts of $a+b+w$ and each of $q,q'$ has product one with $a+w$. Since $p\perp b$, we have
+$2p\cdot v=p\cdot q+p\cdot q'$. Hence
+\begin{equation}\label{eq:coordinates}
+       p\cdot v\in\{0,\tfrac12,1\}
+            \quad(p\in\Pset_{a+w}\text{ or }p\in\Pset_{b+w}),
+\end{equation}
+where the second case uses $p_i$ in place of $q_i$.
+
+\smallskip
+\noindent\emph{The projected lattice.} The half entries in~\eqref{eq:coordinates} explain
+why we first restrict to a sublattice. With $\pi$ the orthogonal projection off $v$, put
+\[
+            L_0=\{p\in L:p\cdot v\in\Z\},\qquad L'=\pi L_0 .
+\]
+It is integral by subtraction of integral coordinates and discrete since $2L'\subseteq L$.
+The kernel is $\Z(2v)$, since any allowed coordinate is integral and $v\notin L$. Thus
+each $y\in L'$ has a unique lift $y+\eta(y)v$ with $\eta(y)\in\{0,1\}$, and $\eta$ is
+additive modulo two.
+
+For $z=w,a+w,b+w,a+b+w$ write $z'=z-v$. For a lift $y+lv\in L_0$ with $l\in\Z$,
+shortestness gives
+\[
+        0\le(y+lv)^2-z\cdot(y+lv)=y^2-z'\cdot y+l(l-1).
+\]
+Taking $l=\eta(y)$ shows $y^2\ge z'\cdot y$ for every $y\in L'$,
+so $z'$ is shortest in its class. Both terms on the right are now
+nonnegative. Equality requires $y$ to be a part of $z'$ and
+$l\in\{0,1\}$, which determines $l$ uniquely. Thus projection gives
+a bijection
+\begin{equation}\label{eq:lift}
+       \{p\in\Pset_z:p\cdot v\in\Z\}
+                \longrightarrow \Pset_{z'}(L') .
+\end{equation}
+In particular $a,b,w'$ are an orthogonal partition of a shortest lift.
+
+\smallskip
+\noindent\emph{The external parts survive.} Use primes for the quantities in $L'$.
+Multiply the ordinary signs at $a+w-2p$ by its coordinate $1-2p\cdot v$, and project.
+By~\eqref{eq:coordinates} this kills the half-integral parts. By~\eqref{eq:lift} it leaves
+precisely the ordinary signs in the projection, since for $p=y+\eta(y)v$,
+\[
+            (-1)^{p^2}(1-2p\cdot v)
+               =(-1)^{y^2+\eta(y)}(-1)^{\eta(y)}=(-1)^{y^2}.
+\]
+Multiplication costs one degree and restriction to $v^\perp$ cannot
+lower the order. The norm also drops by one, so
+\[
+          \sigma'(a+w')\ge\sigma(a+w)-1,\qquad
+          u'(a+w')\le u(a+w)=u(a).
+\]
+
+The shell of $a$ in $L'$ may have acquired new lifts. To show that the original order on
+$a$ has not increased by cancellation, we compute one projected moment exactly. Take the
+measure~\eqref{eq:external} for $a,w$, obtained from the ordinary signs by multiplying by
+$Q$ on $U_a$. Its test polynomial is unchanged by projection. After the same coordinate
+multiplication and projection, its mass on $w'+X_a(L')$ comes from $p\cdot w=p\cdot v$.
+Indeed this says that the projected part is perpendicular to $w'$, so is a part of $a$ in
+$L'$. Among integral-coordinate lifts only the cases $p\cdot w=p\cdot v=0$ and
+$p\cdot w=p\cdot v=1$ occur. The zero layer contributes one by~\eqref{eq:external}, since
+its parts belong to $\Pset_a$ and hence are perpendicular to $v$. On $\Aset_a(w)$,
+equations~\eqref{eq:layer} and~\eqref{eq:isometry} give
+\[
+                 \sum_p\lambda_p(p\cdot v)=1
+                      =\sum_p\lambda_p(p\cdot v)^2 .
+\]
+Subtracting shows that the half entries have total weight zero,
+because $t-t^2$ is $1/4$ at $t=1/2$ and zero at $0,1$. Thus the
+entries with $p\cdot v=1$ have total weight one. The latter contribute one
+to the mass because the multiplier cancels the sign of the first
+layer. On this face $Q(w'+x)=Q(x)$, and the projected signs restrict to the
+ordinary signs of $a$ with reference $a$. We have proved
+\[
+      \sum_{x\in X_a(L')} \epsilon(x)Q(x)=1+1=2 .
+\]
+In particular $\sigma'(a)\le\deg Q=\sigma(a)$, so $u'(a)\ge u(a)$.
+Together with monotonicity this yields
+\[
+                      u'(a)=u'(a+w')=u(a).
+\]
+The same argument gives $u'(b)=u'(b+w')=r_1$.
+
+\emph{The remaining list.}
+On $X_w$ the projection is bijective by~\eqref{eq:lift}, since
+$x\cdot v=\pm1$ for every $x\in X_w$. The same multiplication
+by $x\cdot v$ gives the ordinary signs on $X_{w'}$. Thus the order
+is at least $\sigma-1$ and the remaining product has nonzero signed
+sum by~\eqref{eq:choose}. The order drops by exactly one and
+$u'(w')=r$. Moreover $U_{w'}=U_w\cap v^\perp$, since $v\in U_w$.
+For $j\ne i$ the two representatives $p_j,q_j$ are perpendicular to
+$v$ by their common projection $f_j$ on $U_w$. They remain first-layer
+points with unchanged projections. In particular the remaining list
+is leading.
+
+\subsection{Projecting several coordinates}
+
+Let $P$ be any set of positions with $2g_i=0$. Put $N=|P|$ and let $J$ be the binary span
+of the labels in $P$. Say that $P$ is \emph{closed} if it includes every position of the
+list whose label is in $J$. Project off the axes in $P$, starting with the sublattice
+integral on those axes. Call the image $L_P$ and put $w_*=w-\sum_{i\in P} f_i$.
+
+The axes are orthonormal, so projecting away one leaves the coordinates
+on the others unchanged. Thus we may project successively. At each step the axis
+is perpendicular to all remaining forms, its double is in the
+current lattice, and both first-layer representatives are available.
+If the axis is absent from the lattice, the preceding argument
+applies. It used the absence of that unit alone. If present, split off
+the unit line. The lifts then form a product with one sign coordinate,
+whose ordinary sum $\ee^z-\ee^{-z}$ has order one. Multiplying by
+that sign and projecting gives twice the remaining signed sum.
+Thus in both cases the remaining list stays leading, $a,b$ remain
+external, and $u$ on $w_*,a,b$ is unchanged.
+
+If $P$ is closed, $w_*$ has no unit part. Indeed such a part would give a free sign
+coordinate in the product of lifts. A linear form taking only values $\pm1$ and depending
+on this coordinate equals it up to sign, since flipping the sign gives a fixed nonzero
+difference. At least one remaining form must depend on it, or the leading sum would
+vanish. Only one can do so by~\eqref{eq:uniform}. Thus some remaining $f_j$ is this unit
+up to sign and is perpendicular to every other remaining form. Lift it to
+$f_j+\sum_{i\in P} k_i f_i\in L$ with integral $k_i$. The orthogonality just proved
+verifies all the inner-product conditions in~\eqref{eq:group}. Hence $g_j\in J$, a
+contradiction.
+
+For $y\in L_P$ choose an integral-coordinate lift $p$ and set
+\begin{equation}\label{eq:eta}
+      p=y+\sum_{i\in P}k_i f_i,\qquad
+      \eta_P(y)=\sum_{i\in P}k_i g_i\in J .
+\end{equation}
+This map is well-defined and additive. An integral combination
+of the axes in $P$ lies in $L$ exactly when the corresponding
+combination of labels is zero, again by~\eqref{eq:group}.
+For $z=w,b+w$ write $z_*$ for its projection. Then
+\[
+           p^2-z\cdot p = y^2-z_*\cdot y+\sum_{i\in P}(k_i^2-k_i).
+\]
+Thus every part of $z_*$ has exactly $2^N/|J|$ lifts to parts of
+$z$ with integral coordinates on $P$. They are the bit choices
+$k_i\in\{0,1\}$ with the prescribed label sum, since
+$\F_2^P\to J$ is onto.
+
+\subsection{Selecting the integral coordinates}
+
+Suppose also $\xi(2f_i)=1$ on $P$. Choose signs $\zeta_i$ on $P$
+with $\zeta^h=\xi(F(h))$ for $h\in H$ supported on $P$.
+The phases of Proposition~\ref{prop:support} work, since their
+squares on $P$ are one. They may be multiplied by the values of any
+sign character of $J$. Define the sign character of $L_P$
+\[
+           \xi_*(y)=\xi(p)\prod_{i\in P}\zeta_i^{k_i}
+\]
+using~\eqref{eq:eta}. The condition on $\zeta^h$ makes this independent
+of the lift. The same choice must work on $X_w$ and $X_{b+w}$. On $X_w$
+we can use every lift, but on $X_{b+w}$ we must also discard parts with
+half-integral coordinates. The extra degree this costs depends on a quotient.
+
+Let $t$ count the negative $\zeta_i$, let $J_+$ be the
+span of the positive labels, and put $d'=\dim(J/J_+)$.
+Let $c$ be the maximum, over $z\in J/J_+$, of the fewest negative
+labels summing to $z$ in this quotient. In particular $c\le d'$.
+
+\begin{lemma}\label{lem:select}
+With the above hypotheses,
+\begin{equation}\label{eq:select}
+        R_{\xi_*}(w_*)\le R-t,\qquad
+        r+r_1\le R_{\xi_*}(b+w_*)\le B-t+2c .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $x=z-2p$ write $x_i=x\cdot f_i$. On $X_w$ these coordinates are
+signs. Multiply the twisted signs by the product of $x_i$ at
+the $N-t$ positive positions. On bit lifts the result is
+\[
+   (-1)^{p^2}\xi(p)\prod_{\zeta_i=1}x_i
+    =(-1)^{y^2}\xi(p)(-1)^{\sum_{\zeta_i=-1}k_i}
+    =(-1)^{y^2}\xi_*(y).
+\]
+After projection the multiplicity is constant. The order drops by
+at most $N-t$ and the norm by $N$, proving the first bound.
+
+On $X_{b+w}$ the $x_i$ are $0,\pm1$ by~\eqref{eq:coordinates}.
+The bits $1-x_i^2$ record the half-integral coordinates of $p$.
+They annihilate every binary relation on the labels in $P$, since
+$1-x_i^2\equiv2p\cdot f_i\bmod2$ and the corresponding sum of axes
+lies in $L$. They therefore have the form $\lambda(g_i)$ for a
+linear functional $\lambda$ on $J$. The product of the $N-t$ coordinates above is nonzero
+only when $\lambda$ vanishes on $J_+$, so that it factors through $J/J_+$.
+
+To select $\lambda=0$, average $(-1)^{\lambda(z)}$ over $z\in J/J_+$. Represent $z$ by at
+most $c$ negative labels. The sign is the product of the corresponding factors $2x_i^2-1$.
+This costs at most $2c$ more degrees and leaves exactly the bit lifts with the same
+weights as above. The total degree is at most $N-t+2c$ against a drop in norm of $N$. This
+proves the upper bound. The lower bound follows from~\eqref{eq:twofaces} and preservation
+of $r,r_1$.
+\end{proof}
+
+The degree $c$ in the bits is optimal on the full set of these
+functionals. A polynomial of degree $e$ in the bits expands into
+characters indexed by sums of at most $e$ labels. The indicator
+of zero uses every character by orthogonality. In particular $c\le d$
+if $d$ counts the distinct positive weights of the bit words, since
+a polynomial in the weight vanishing at all those values suffices.
+
+\begin{proof}[Proof of Theorem~\ref{thm:two}]
+At $D=0$ use~\eqref{eq:budget}. For $D>0$ take a leading list.
+Suppose first that no index $i$ satisfies
+\begin{equation}\label{eq:eligible}
+                     2g_i=0,\qquad \xi(2f_i)=1 .
+\end{equation}
+Here the first condition ensures $2f_i\in L$. For every $i$ with $2g_i=0$ we then have
+$\lambda_i^2=\xi(2f_i)=-1$, so $\lambda_i\chi_0(g_i)$ is never one. For each remaining
+index choose a character $\psi_i$ of $G$ with $\psi_i(g_i)^2\ne1$. This is possible on the
+cyclic subgroup since $g_i$ has order at least three or infinite, and we can extend as in
+Section~\ref{sec:pairs}.
+
+Starting at any character $\chi$, put $\chi_0=\chi\prod_i\psi_i^{a_i}$, with independent
+uniform choices $a_i\in\{0,1,2\}$ on these remaining indices. Conditional on the other
+choices, the three values of $\lambda_i\chi_0(g_i)$ are distinct. Thus each index
+contributes at least $2/3$ to the expected support. By~\eqref{eq:support}
+and~\eqref{eq:budget},
+\begin{equation}\label{eq:average}
+  R\ge r+\tfrac23\sigma,\qquad
+  3R+B-r_1\ge 3r+2\sigma+r=2D .
+\end{equation}
+
+Otherwise take $P$ to consist of all indices satisfying~\eqref{eq:eligible}.
+This is closed. Indeed if $g_j\in J$ then $2g_j=0$ and
+$f_j-\sum_{i\in P}a_i f_i\in L$ for integral $a_i$. Doubling
+this relation gives $\xi(2f_j)=1$.
+
+For $N=|P|$ the left side $2D$ drops by $2N$. Lemma~\ref{lem:select}
+guarantees a drop of at least $4t-2c$ on the right, with $3t$ from $3R$
+and $t-2c$ from $B$. To make this at least $2N$, choose the signs
+$\zeta_i$ above to maximize $t$. Then
+\[
+                            2t\ge N+d' .
+\]
+To see this, fix $d'$ negative labels forming a basis modulo $J_+$.
+Multiply the signs by a uniform random character of $J$ trivial
+on these labels. Each positive label changes sign with probability
+one half since it is nonzero and the chosen span meets $J_+$ trivially.
+At most $(t-d')/2$ negatives change in expectation. By maximality
+the expected change in $t$ is nonpositive, giving the claim.
+
+The projected $w_*$ has no unit part. Apply induction with $\xi_*$
+and use Lemma~\ref{lem:select} to get
+\[
+  2(D-N)\le3R_{\xi_*}(w_*)+R_{\xi_*}(b+w_*)-r_1
+      \le3R+B-r_1-4t+2c\le3R+B-r_1-2N .
+\]
+This proves~\eqref{eq:two}.
+\end{proof}

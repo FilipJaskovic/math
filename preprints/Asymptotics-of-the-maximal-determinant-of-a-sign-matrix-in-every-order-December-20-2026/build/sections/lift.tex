@@ -1,0 +1,272 @@
+\section{Lifting a sum of sign matrices}\label{sec:lift}
+
+We index rows and columns by pairs consisting of a \emph{position}
+and an \emph{axis}. A matrix on $P$ positions with $a$ axes per
+position has order $aP$, and we normalize it by dividing by $\sqrt{aP}$.
+The construction increases the number of positions and leaves the
+axes unchanged.
+
+Suppose that a sign matrix is a sum of $r$ sign matrices $A_i$.
+We want the sum to act on vectors constant in the new coordinates
+and each $A_i$ to act separately off the constants. The number of
+copies of $A_i$ matters. Even a small error made on each copy may
+be too large in Frobenius norm after the lift. For a sign matrix
+$A$ of order $m$ write
+\[
+                  e(A)=\min_{U\T U=I_m}\fn{A/\sqrt m-U}.
+\]
+\Cref{prop:lift} counts the copies. Its parameter $k$ will also let
+us leave part of the frequency space unused.
+
+Let $V\to\infty$ and $\exp((\log V)^{2/3})\le t\le V$.
+In this and the next three sections all sizes are at most a fixed
+power of $V$, and $t^{o(1)}$ denotes bounds uniform in the indicated
+parameters. Choose a dyadic $Q\ge16$ by \cref{prop:width} through
+a sufficiently large fixed power of $V$, with $\log Q\ll(\log\log V)^3$. We can take $Z(1)=H_Q$ by pairing equal idle
+labels in two colors and then applying the two Walsh matrices.
+Fix an axis Hadamard matrix $H_a$. The input has $T$ positions, where $T=1$
+or $Q\mid T$. For $r\ge1$ sign matrices $A_i$ of order $aT$, form
+\[
+            W_*=\sum_{i=1}^r A_i.
+\]
+We require that $W_*$ have signs, so $r$ is odd.
+Put $q_*=1$ if $T=1$ and $q_*=Q$ otherwise, and $n_0=T/q_*$.
+Use the reference
+\[
+ H_*=\begin{cases}
+           H_a,&T=1,\\
+           Z(n_0)\otimes H_a,&T>1 .
+        \end{cases}
+\]
+Take $K\ge1$ prime powers $p_j\equiv1\bmod4$ with $(p_j+1)/2\ge r$.
+Repetitions are allowed since the coordinates are separate. Write $d_j$
+for the size of the signed permutation matrices in \cref{lem:plane}.
+Take an integer $k\ge K$ and a dyadic $f=t^{o(1)}$ such that
+$L_0=f^2/(4Q)$ is an integer divisible by $2Q$ and by every $d_j$.
+Our applications have $d_j=2$. Take $g$ dyadic satisfying \cref{lem:binary}
+with first projection size one.
+
+Put $b=g^2\prod_{j=1}^K p_j$. After the binary step and the first
+$j$ planes, $0\le j\le K$, we have
+\[
+             n_j=n_0\prod_{l=1}^j p_l^2
+\]
+time indices and $g^4q_*n_j$ positions. At $j=K$ this gives
+$b^2T$ positions.
+
+\begin{proposition}\label{prop:lift}
+Let $\Gamma=E^4\times\prod_{j=1}^K\FF_{p_j}^2$, of order $b^2$.
+There is a matrix of order $ab^2T$ on $\Gamma$ times the original
+positions and axes, with physical and frequency supports the same
+set $Y_K\subset E^2$ of size $g^2/2^{k-K}$ in the sense of
+\cref{sec:binary}. Its entries are signs on the physical support
+and zero elsewhere. After normalization it vanishes on the orthogonal
+complement of the indicated frequency space. On that space it acts as
+\[
+            \frac{W_*}{\sqrt{aT}}\ \oplus\ (O+E_0).
+\]
+The first block acts on $e_{b^2}\otimes\R^{aT}$. In the second block $O$ is
+orthogonal and the error satisfies
+\begin{equation}\label{eq:inner}
+                  \fn{E_0}^2\le(b-1)\sum_{i=1}^r e(A_i)^2.
+\end{equation}
+More precisely, the second block is an orthogonal direct sum of $b-1$ copies of
+each $A_i/\sqrt{aT}$ and an orthogonal map. For odd $r$ the same decomposition holds
+for arbitrary real $A_i$ if the entrywise conclusion is dropped.
+\end{proposition}
+
+\begin{proof}
+We describe the entries and the action on the frequency spaces
+together. The latter calculation uses no sign hypothesis on the
+input matrices.
+
+\proofstep{The initial binary group}
+Choose $\epsilon_i=\pm1$ of sum one. Use \cref{lem:binary} with
+the chosen $k$ and these signs. Prescribe the fine subspace $\{0\}\times F_v$,
+where $F_v\subset E$ is a binary subspace of size $f$. Add whole cosets of the
+fine subspace to form a chain $Y_0\subset Y_1\subset\cdots\subset Y_K$ with
+$|Y_j|=2^j |Y_0|$.
+
+Let $L_l$ denote the zero-one matrix of membership of a difference
+in $K_l$. Choose signs $\sigma_d$ for nonzero residues modulo $r$
+with $\sum_{d\ne0}\sigma_d=0$. Set $D_{ii}=A_i$ and $D_{il}=\sigma_{l-i}H_*$
+for $l\ne i$. Define
+\[
+      A_i^{(0)}=\epsilon_i F\otimes H_*+
+          \sum_{l=1}^r L_l\otimes(D_{il}-\epsilon_i\epsilon_l H_*).
+\]
+Here and below a function of differences also denotes its convolution
+matrix. Write $A_0^{(j)}=\sum_{i=1}^r A_i^{(j)}$ at each stage.
+At zero difference the terms in $H_*$ cancel since $\sum_l\epsilon_l=1$,
+and the row sums of $D$ give $A_i$. On $K_l\setminus\{0\}$ the
+blocks are $D_{il}$ and the corresponding column sum is $A_l$. Off
+the union only the first term remains. Thus all these matrices,
+including their sum, have signs precisely on the support $Y_0$ and
+vanish elsewhere.
+
+For a set $Y$ let $\mathcal V(Y)$ denote the subspace given by the
+label frequencies in $Y$, with all other coordinates unrestricted.
+Transform in the binary group. The prescription on each $K_l^\perp$
+follows from the equality argument at the end of
+\cref{sec:binary}. The transforms of $L_l$ are $g^2$ times the
+annihilator indicators. Thus the Fourier block divided by $g^2$
+is $A_i$ at zero, $D_{il}$ on $K_l^\perp\setminus\{0\}$ and a signed
+copy of $H_*$ on the rest of the support. At every nonzero frequency
+in the support the sum is likewise an $A_l$ or a signed copy of $H_*$.
+Off the support all transforms vanish.
+
+\proofstep{Reference matrices and time coordinates}
+On directions that do not carry a prescribed summand we can choose
+the orthogonal action. We make the choice with restriction in mind.
+The time coordinate will combine the old positions and the successive
+planes into one cyclic read. Among the fine binary coordinates we
+leave a factor $H_4$ untouched so that we can change entries on
+pairs of rows and columns in \cref{sec:truncation}.
+
+Split the group coordinate $y=(u,v)$ into a coarse coordinate $\bar y$
+of size $M=g^2/f$ and a fine coordinate $\eta$ of size $f$, using a
+basis adapted to the chosen subspace, without mixing $u$ and $v$.
+Use the dual basis for the label
+$l=(x,X)$, writing it as $(\bar l,\lambda)$. Thus
+$\chi(l\cdot y)=(-1)^{\bar l\cdot\bar y+\lambda\cdot\eta}$.
+Write $\bar Y$ for the image of a union of fine cosets in coarse
+coordinates. For sets $Y,Z$ of equal size of this kind and a bijection
+$\pi:\bar Y\to\bar Z$ use the coarse matrix with entries
+\begin{equation}\label{eq:coarse}
+ [\,\bar y-\bar y'\in\bar Y\,]\,
+        (-1)^{(\bar l-\bar l')\cdot\pi(\bar y-\bar y')},
+\end{equation}
+extended by zero. Its normalized action, dividing by $M$, is orthogonal
+on the frequencies of $\bar Z$ and zero elsewhere, by
+\eqref{eq:simplemask}. Membership of a frequency in this space places no condition
+on the fine indices. Take $\pi$ to be the identity when $Y=Z$.
+
+At level $j$ there are $n_j$ time indices. In the $j$th plane, number the $p_j^2$
+points arbitrarily by $i=0,\ldots,p_j^2-1$. Given the preceding time
+$\tau$, assign the new time
+\begin{equation}\label{eq:time}
+                (4i\bmod p_j^2)n_{j-1}+\tau .
+\end{equation}
+This is a bijection because $p_j$ is odd.
+
+Take $H_{L_0 q_*},H_4$ to be Walsh matrices. Tensor
+\eqref{eq:coarse} with
+\begin{equation}\label{eq:reference}
+                 Z(n_j)\otimes H_{L_0 q_*}\otimes H_4\otimes H_a .
+\end{equation}
+The fine indices and the $q_*$ input labels account for the three
+internal factors of sizes $Q,L_0 q_*,4$, since $f^2 q_*=4Q L_0 q_*$.
+For $T>1$ take the $Q$ labels from the input. In both cases order the fine indices as $(\lambda,\eta)$
+on rows and $(\eta,\lambda)$ on columns.
+Multiply each endpoint by its sign $(-1)^{\lambda\cdot\eta}$.
+Use this convention on every reference matrix. The result has signs
+on physical support $Y$ and, after normalization by $\sqrt{ag^4q_*n_j}$,
+acts orthogonally on $\mathcal V(Z)$ and annihilates its complement.
+Indeed membership of a label frequency in $Z$ is independent of
+its fine coordinate, and the extra tensor and endpoint operations are
+orthogonal after their own normalization. Denote the reference for
+$Y=Z=Y_j$ and the identity bijection by $\mathcal R_j$.
+In particular
+\[
+                        \mathcal R_0=F_+\otimes H_* .
+\]
+For this identity the Walsh sign on the fine indices after signing
+the endpoints is $(-1)^{(\lambda-\lambda')\cdot(\eta-\eta')}$.
+
+\proofstep{The plane steps}
+Suppose the previous list has been constructed on $Y_{j-1}$.
+Its entries have the asserted signs when the input satisfies the
+sign conditions. On the frequency side each matrix and the sum
+preserve $\mathcal V(Y_{j-1})$ and annihilate its complement. Let
+$U_0=Y_{j-1}$ and $U_1=Y_j\setminus Y_{j-1}$.
+For $h,l\in\{0,1\}$ choose reference matrices $M_{hl}$ on the
+preceding positions with physical support $U_h$ and frequency
+support $U_l$, taking $M_{00}=\mathcal R_{j-1}$.
+
+Use the plane functions in \cref{lem:plane} for $p_j$. Their signed
+permutations act by left multiplication on $\log_2 d_j$ bits of
+$H_{L_0 q_*}$, conjugated by the row endpoint signs just specified.
+They do not move time labels or the final four-point factor.
+We use \eqref{eq:planejoin} in this sense, without adding coordinates.
+The representation acts only on free bits. Hence each nonzero transformed multiplier preserves
+the indicated support spaces and, after division by $p_j$, is unitary
+on each of them. In these coordinates the transform
+is taken only in the \emph{new} plane.
+
+In summand $i$ multiply the last three terms of \eqref{eq:planejoin}
+by $\epsilon_i$. Modify the first term as follows. In the family
+of $(p_j+1)/2$ lines for $A_+$ choose $r$ distinct lines $D_l$.
+On these use the full line indicators with coefficients
+\[
+       D_{il}'=\begin{cases}
+           A_i^{(j-1)}, &l=i,\\
+           \sigma_{l-i}\mathcal R_{j-1}, &l\ne i.
+       \end{cases}
+\]
+On the even number of spare lines use $\epsilon_i\mathcal R_{j-1}$
+with an additional sign depending only on the line, positive on half
+and negative on half.
+The result is $A_i^{(j)}$. We use $D_l$ for a direction at this
+step only, with the dependence on $j$ understood.
+
+At plane zero on physical support $U_0$ the coefficients sum to
+$A_i^{(j-1)}$. On a selected punctured line the sum over $i$ is
+$A_l^{(j-1)}$. All other choices are common sign matrices with
+multipliers summing to one up to sign. This proves the sign property
+on $Y_j$.
+
+At a nonzero frequency on a selected line the first term
+acts as $p_j D'_{il}$ on $\mathcal V(U_0)$ and is complemented
+on $\mathcal V(U_1)$ by the second term. The same holds for the
+sum with the column sum $A_l^{(j-1)}$ in place of $D'_{il}$.
+The spare lines and the other class use the ordinary reference maps.
+At frequency zero the previous list survives on $\mathcal V(U_0)$
+and the $A_-$ term gives a reference map on $\mathcal V(U_1)$.
+The two subspaces are orthogonal. In particular, if all $A_i/\sqrt{aT}$
+are orthogonal then every normalized summand is orthogonal on the
+indicated frequency space and the sum is orthogonal there off the
+constants. The matrices are real, so unitarity here gives orthogonality
+on the corresponding real subspace.
+
+\proofstep{The dependence on the original summands}
+Let $B_i^{(j)}$ be the same formula with $D'_{ii}$ replaced by
+$\mathcal R_{j-1}$, and write $L_{ji}$ for coset equality in direction $D_i$
+at step $j$. The useful feature of this choice is the identity
+\begin{equation}\label{eq:onechild}
+ A_i^{(j)}-\mathcal R_j=B_i^{(j)}-\mathcal R_j+
+               L_{ji}\otimes\big(A_i^{(j-1)}-\mathcal R_{j-1}\big).
+\end{equation}
+The dependence on the input continues only along direction $i$.
+For example, let $K\ge2$ and take a nonzero frequency on the
+selected line $i$ in the last plane. On the old support the sum
+selects $A_i^{(K-1)}$ after division by $p_K$. Now take a nonzero
+frequency on a different selected line $l$ in the preceding plane.
+After division by $p_{K-1}$ the block on $\mathcal V(Y_{K-2})$ is
+$\sigma_{l-i}\mathcal R_{K-2}$. The complementary block is also
+independent of the input. In physical coordinates \eqref{eq:onechild}
+gives only one new difference per level, multiplied by all the
+higher coset tests. We restrict these differences separately in
+\cref{sec:truncation}.
+
+In the sum the coefficient of $A_i$ is
+$L_{Ki}\otimes\cdots\otimes L_{1i}\otimes L_i$, coset equality for
+a subgroup of order $b$. These subgroups are transverse. Dividing by
+$b$ gives projections of rank $b$ with mutually orthogonal ranges
+after removing the constants. The binary prescription puts these
+ranges in the stated frequency space.
+
+On the constants the action before normalization is $bW_*$. On the
+mean-zero part of the $i$th projection it is exactly $bA_i$ on each
+of $b-1$ copies of the input space. Indeed a frequency there uses
+$K_i^\perp$ on the binary group and, in each plane, either zero or
+the selected direction $D_i$. At the highest nonzero plane frequency
+the sum selects summand $i$ of the preceding list. Lower nonzero
+plane frequencies keep this summand, as does each zero frequency.
+If every plane frequency vanishes, use the binary sum directly.
+These frequency blocks reduce the operator, and are closed under
+complex conjugation, giving the same real decomposition.
+On the rest the operator is independent of the $A_i$ by the
+coefficient formula, so it is orthogonal after normalization as seen
+by substituting $H_*$ for each $A_i$. Choosing a nearest orthogonal matrix for all
+$b-1$ copies of each $A_i/\sqrt{aT}$ gives equality in \eqref{eq:inner}.
+\end{proof}

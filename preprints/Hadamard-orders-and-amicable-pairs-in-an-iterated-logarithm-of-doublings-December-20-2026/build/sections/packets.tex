@@ -1,0 +1,219 @@
+\section{Packets and the cost of a derivation}\label{matrixsec}
+
+\subsection{From polynomials to matrices}
+
+We use Kolpakov's packets~\cite{kol}. A sign is $1$ or $-1$.
+For a real polynomial matrix put $V^*(z)=V(z^{-1})\tr$.
+For square matrices of the same size write $\ac X Y=XY+YX$.
+A \emph{packet} of length $a$ and width $k=2^w$, for positive
+integers $a,w$, has the form
+$V(z)=\sum_{j=0}^{a-1} V_j z^j$, with $V^*V=2a I_k$.
+The indices have two colours of equal size. In each coefficient,
+every row has one nonzero entry in each column colour, and every
+column has one in each row colour. These entries are signs. We call
+$w$ the log-width. It can be increased at will by taking direct sums
+and permuting the colours into alignment. For integers $e\ge0$,
+a packet of length $2^e a$ realizes $a$ with \emph{excess} $e$.
+Exact length means excess zero. The order-two Hadamard matrix gives
+length one at log-width one.
+
+A \emph{signed tournament} is a real square matrix with zero diagonal
+and, in each pair of opposite off-diagonal entries, one sign and one zero.
+The same polynomial gives Kolpakov's evaluation~\cite[Lemma~5]{kol}
+and the tournament array needed for Section~\ref{seedsec}. Only the
+order of the cyclic shift and the starting exponent change.
+
+\begin{lemma}\label{evaluate}
+The column support condition alone, together with $V^*V=2aI_k$,
+gives a Hadamard matrix of order $ka$. It also gives a $k$ by $k$
+array $W$ of signed tournaments of order $2a+1$ with $WW\tr=kaI$.
+\end{lemma}
+\begin{proof}
+Let $F$ be the direct sum of Walsh matrices of order $k/2$ on the
+two colours. These are tensor powers of
+$\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)$,
+including the empty power. Put $U(z)=V(z)\tr F$. In each coefficient
+each row selects a signed Walsh row from each of the two disjoint
+halves. Thus every entry is a sign. Moreover
+\[
+  UU^*=V(z)\tr FF\tr V(z^{-1})=kaI_k,
+\]
+by evaluating the assumed identity at $z^{-1}$. Substitute the cyclic
+shift of order $a$ for $z$, with constants acting by scalar multiples
+of the identity. Transposition implements $*$ and the first $a$
+powers partition the square. This proves the ordinary assertion.
+For the second use $zU(z)$ and the cyclic shift of order $2a+1$.
+The exponents $1,\ldots,a$ contain exactly one of each pair of
+opposite nonzero residues.
+\end{proof}
+
+\subsection{Products and insertions}
+
+Kolpakov~\cite[Lemma~4]{kol} gives two operations.
+Packets of lengths $a,b$ at log-widths $v,w$ give
+\begin{equation}\label{rules}
+\begin{array}{c|cc}
+ &\text{length}&\text{log-width}\\ \hline
+ \text{product}&2ab&\max(v,w)\\
+ \text{insertion}&2a+b&v+w+1 .
+\end{array}
+\end{equation}
+For the product use packets $V,W$ raised to the same width
+with colour function $\xi$ taking values $0,1$. Form
+\[
+              V(z^{2b})\operatorname{diag}(z^{b\xi(j)})W(z).
+\]
+Its Gram is $4abI$. At exponent $2bi+b\epsilon+j$,
+$0\le i<a$, $\epsilon\in\{0,1\}$, $0\le j<b$, the coefficient is
+$V_i D_\epsilon W_j$ with $D_\epsilon$ the projection to colour
+$\epsilon$. Each row selects exactly one intermediate index and
+hence a signed row of $W_j$. Starting with a column gives the same
+rule on columns. This proves the first operation, including doubling
+at unchanged width.
+
+For insertion let $k=2^v$, $l=2^w$ and $N=2a+b$. Let $C$ be a
+length-one packet matching $V$ in width and colours. Put
+\[
+    A=\big(C\operatorname{diag}(z^{(a+b)\xi(j)})V(z)\big)\otimes I_l,
+    \qquad B=I_k\otimes z^aW(z).
+\]
+Then $A^*A=4aI$, $B^*B=2bI$. On the outer two intervals of
+length $a$ the same intermediate-index argument applies to $A$.
+Only $B$ is active on the middle interval of length $b$. With
+$T^\#=z^{N-1}T^*$ take
+\[
+                 \begin{pmatrix} A&B\\ -B^\#&A^\#\end{pmatrix}.
+\]
+The off-diagonal Gram terms cancel since the two tensor factors
+commute even with adjoints. The diagonal Grams are $2NI$,
+using $VV^*=V^*V$ for a square packet by inversion over rational
+functions. Use the sum modulo two of the two tensor colours,
+independent of the block index. Reversal preserves the middle
+interval and interchanges the outer two. Hence each coefficient
+meets both colour requirements. These operations also give a
+packet of every length at some width, by starting with one and
+two and inserting length one.
+
+\subsection{An insertion preserving pairs}
+
+The following refinement saves one doubling each time the length
+changes from $a$ to $4a+1$. The same refinement appears in
+Young~\cite[Lemma~4.1]{young}.
+
+A \emph{paired packet} has its indices organized as $(c,g,p)$
+with $c,p\in\{0,1\}$ and $c$ the colour. Its support at each
+exponent is invariant under changing $p$ on both sides simultaneously.
+Thus each of the four colour blocks of a coefficient is a signed
+permutation, mapping pairs to pairs. Equivalently, at the level of
+$g$ it is a permutation, with signed permutation blocks of order two
+in the occupied positions. One can always obtain this property by
+taking two copies and letting $p$ distinguish them. We may also
+raise the width by direct sums of paired packets.
+
+\begin{lemma}\label{pair}
+The product in \eqref{rules} preserves paired packets. From a paired
+packet of width $k$ and length $a$ one can construct a paired packet
+of width $2k$ and length $4a+1$.
+\end{lemma}
+
+\begin{proof}
+Each colour block in $V_iD_\epsilon W_j$ is a product of two signed
+permutations mapping pairs to pairs. For the second assertion write
+$H=\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)$.
+Let $C$ act by $H$ on the colour and $B$ by $H$ on the bit $p$,
+leaving all other coordinates unchanged. Put
+\[
+ A=C(D_0+z^{2a+1}D_1)V(z^2)(D_0+zD_1)C,\qquad
+ A^\#=z^{4a} A^* .
+\]
+Here $A^*A=AA^*=8aI$. At exponent $(2a+1)u+2i+v$ with
+$0\le i<a$ and $u,v\in\{0,1\}$, its coefficient is
+\[
+                  h_u h_v\tr\otimes M_{i,u,v},
+\]
+where $h_u$ is column $u$ of $H$ and $M_{i,u,v}$ is the $(u,v)$
+colour block of $V_i$. These are all exponents from $0$ to $4a$
+except $2a$. Form
+\begin{equation}\label{lift}
+       \begin{pmatrix}
+          A & z^{2a}B\\ z^{2a}B & -B A^\# B/2
+       \end{pmatrix}.
+\end{equation}
+Writing $L$ for this matrix, $LL^*=(8a+2)I$ since $B\tr=B$, $B^2=2I$, and the cross
+terms are $z^{-2a}AB$ and $-z^{-2a}B^2AB/2$.
+Thus $L^*L=(8a+2)I$ by inversion over $\R(z)$. The second
+diagonal block has the same structural form as the first at each
+noncentral exponent, with possibly different supports. Indeed for
+every signed permutation $P$ of order two, $HP\tr H/2$ is again
+a signed permutation. Conjugation by $H/\sqrt2$ interchanges
+$\operatorname{diag}(1,-1)$ and the exchange matrix, which generate
+the group. Reversal and transposition preserve the set of noncentral
+exponents and the structure of the paired blocks.
+
+At the centre $B$ reaches both values of the pair bit at a fixed old
+colour. To make both new colours occur there, use $c+p\bmod2$ as
+colour and keep $p$ as pair bit. Include the block index of \eqref{lift}
+with $g$. Off the central exponent
+each row hits both old colours at the same $p$ on the column side,
+so hits both new colours once. The analogous assertion holds for
+columns. Changing both pair bits at fixed new colours also flips the
+old colours, preserving the support. At the centre the support of $B$ contains both
+pair bits, so it too is invariant under the simultaneous change.
+\end{proof}
+
+\subsection{Attainable lengths}\label{costsec}
+
+A \emph{derivation} records the operations producing a packet.
+Its cost is its final log-width, including any width increases.
+In particular doubling a length by the product with the length-one
+packet costs nothing extra.
+
+Let $\mathcal S_w^{(2)}$ consist of lengths obtainable at cost at
+most $w$ from the length-one packet of cost one by \eqref{rules}
+and cost increases. For $\mathcal S_w^{(1)}$ allow also the following
+operations. Two copies of an ordinary packet can be paired at one
+extra unit of cost. The product and cost increases preserve pairing
+when applied to paired inputs. On a paired input of length $a$ and
+cost $u$ one may use Lemma~\ref{pair} to obtain a paired packet of
+length $4a+1$ at cost $u+1$. The pairing can be forgotten at any time.
+
+We count exact lengths. A length belongs to $\mathcal S^{(d)}_w$
+as soon as it has one derivation of cost at most $w$, independently
+of how many such derivations there are. Here $d=1$ allows pairing
+and $d=2$ uses only the original rules. The value of $d$ is the cost
+of the recurring shift from $a$ to $4a+1$, once the input has
+the required form. Without pairing, double $a$ and insert the result around
+the length-one packet.
+
+\begin{mainthm}\label{count}
+Fix $d\in\{1,2\}$. All estimates hold for sufficiently large $X$,
+depending on the fixed parameters. For every $0<\eps<1$ there is
+an integer $B_\eps$ such that
+\begin{align}
+  |\mathcal S^{(d)}_{d\ell(X)-B_\eps}\cap[1,X]|&\le X^\eps,\label{few}\\
+  |\mathcal S^{(d)}_{d\ell(X)+B_\eps}\cap[1,X]|&\ge X^{1-\eps}.\label{many}
+\end{align}
+The second estimate holds even on odd lengths. For each fixed integer
+$c$ there is a $\delta_c>0$ such that
+\begin{equation}\label{fixedcount}
+  |\mathcal S^{(d)}_{d\ell(X)+c}\cap[1,X]|\le X^{1-\delta_c}.
+\end{equation}
+There is a fixed integer $C$ such that
+\begin{align}
+  |\mathcal S^{(d)}_{2d\ell(X)-C}\cap[1,X]|
+       &\le X^{1-1/(3\log\log X)},\label{densitylow}\\
+  |[1,X]\cap\mathbb Z\setminus\mathcal S^{(d)}_{2d\ell(X)+C}|
+       &\ll X^{1-\rho}.\label{densityhigh}
+\end{align}
+\end{mainthm}
+
+In particular the least cost is $2d\ell(m)+O(1)$ for almost all
+lengths $m$, also when restricted to odd $m$. Indeed, for
+$\sqrt X\le m\le X$ the values of $\ell(m)$ and $\ell(X)$ differ
+by at most one for large $X$, since $\log_2 X\le\sqrt X$.
+Thus pairing is essential to attain coefficient two with these rules.
+
+The lower bounds on coverage in \eqref{many} and \eqref{densityhigh}
+come from different stages of the proof of Theorem~\ref{ordinarymain}.
+The first uses the supply of factors before the final insertions.
+The second uses the lengths obtained after case~II.

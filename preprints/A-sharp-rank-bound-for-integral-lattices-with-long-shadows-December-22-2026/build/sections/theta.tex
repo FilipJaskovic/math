@@ -1,0 +1,242 @@
+\section{From a characteristic class to the rank}\label{sec:theta}
+
+For a unimodular lattice the signed sum on the shortest characteristic
+shell occurs in the first Fourier coefficient of a theta series. Its order
+in $z$ is bounded below by the least degree occurring on \emph{any} shell.
+At that degree the transformation law simplifies. After removing the
+prescribed vanishing at the cusp, a degree below $(3s-n)/2$ would give
+negative weight.
+
+We normalize the Fourier transform by
+$\widehat f(y)=\int f(x)\ee^{-2\pi\ii x\cdot y}\,dx$. Poisson summation on a lattice of
+covolume one then reads
+\[
+           \sum_{x\in L}f(x+a)=
+           \sum_{y\in L^*}\ee^{2\pi\ii a\cdot y}\widehat f(y).
+\]
+For our Gaussians this follows by Fourier expansion of the smooth
+periodization of $f$, whose coefficients are obtained by termwise integration.
+
+\begin{proposition}\label{prop:theta}
+Let $L$ be unimodular of rank $n$ with characteristic class $\omega$
+of minimum $s$. Then $s\equiv n\bmod 8$ and
+$\sigma(\omega)\ge(3s-n)/2$. In particular $s=n-8k$ with
+$0\le u(\omega)\le2k$.
+\end{proposition}
+\begin{proof}
+\emph{The signed theta series.}
+The phase in the theta series must reproduce the ordinary signs on
+$X_\omega$ and be compatible with Fourier transformation.
+For $w\in X_\omega$ and $q=\exp(\pi\ii\tau)$ with $\Im\tau>0$, put
+\[
+     \Phi(\tau,z)=\sum_{x\in w+2L}\ii^{x\cdot w}
+                        q^{x^2/4}\ee^{x\cdot z}.
+\]
+The series converges locally normally. For $x=w+2y$ its phase is
+\[
+                    \ii^{x\cdot w}=\ii^s(-1)^{w\cdot y}=\ii^s(-1)^{y^2}.
+\]
+Moreover $x^2-s=4(w\cdot y+y^2)\equiv0\pmod8$. Thus the leading term is
+$\ii^s q^{s/4}S_\omega(z)$ for reference $w$. Put $\gamma=\exp(\pi\ii s/4)$. The
+transformations we need are
+\begin{align}
+       \Phi(\tau+1,z)&=\gamma\Phi(\tau,z),\label{eq:T}\\
+       \Phi(-1/\tau,z/\tau)
+          &=(-\ii\tau)^{n/2}\exp\big(z^2/(\pi\ii\tau)\big)
+                          \gamma^{-2}\Phi(\tau,z).\label{eq:S}
+\end{align}
+Here the power is positive at $\tau=\ii$ and $z^2$ denotes the
+bilinear square. For~\eqref{eq:T} use $(w+2y)^2\equiv s\bmod8$.
+For~\eqref{eq:S} apply Poisson summation on $L+w/2$ with Gaussian
+$\exp(-\pi\ii x^2/\tau+\pi\ii x\cdot w+2x\cdot z/\tau)$.
+Completing the square and continuing analytically from real Gaussians
+gives the transform at $y\in L^*=L$ as
+\[
+      (-\ii\tau)^{n/2}\exp\big(\pi\ii\tau
+                  (z/(\pi\ii\tau)+w/2-y)^2\big).
+\]
+Reindex by $x=w-2y$. Then
+\[
+ \begin{aligned}
+ \pi\ii\tau\big(z/(\pi\ii\tau)+w/2-y\big)^2
+    &=z^2/(\pi\ii\tau)+x\cdot z+\pi\ii\tau x^2/4,\\
+ \exp(\pi\ii w\cdot y)&=\ii^{-s}\ii^{x\cdot w}
+                         =\gamma^{-2}\ii^{x\cdot w}.
+ \end{aligned}
+\]
+The second line is the translation factor in Poisson summation. This
+proves~\eqref{eq:S}, including its phase.
+
+\emph{The congruence.}
+Let $\zeta=\exp(2\pi\ii/3)$ and $\alpha=\zeta+1=\exp(\pi\ii/3)$.
+Translation followed by inversion fixes $\zeta$. Equations
+\eqref{eq:T} and~\eqref{eq:S} give
+\[
+ \Phi(\zeta,z/\alpha)=
+     \ee^{-\pi\ii n/12}\gamma^{-1}
+           \exp\big(z^2/(\pi\ii\alpha)\big)\Phi(\zeta,z).
+\]
+Apply this identity three times. Since $\alpha^3=-1$ and
+$1+\alpha^{-2}+\alpha^{-4}=0$, the Gaussian factors cancel and
+\[
+           \Phi(\zeta,-z)=\ee^{-\pi\ii n/4}\gamma^{-3}\Phi(\zeta,z).
+\]
+Here it matters that we used the whole series. At $\zeta$ an individual
+Taylor coefficient could vanish, but $\Phi(\zeta,z)$ is nonzero as a
+function of $z$ by uniqueness of Fourier coefficients on imaginary
+arguments. Negating $x$ gives parity $(-1)^s=\gamma^{-4}$.
+Comparing the two factors gives $\gamma=\exp(\pi\ii n/4)$, hence
+$s\equiv n\bmod8$.
+
+\emph{The degree.}
+Let $j$ be the first homogeneous degree in $z$ whose coefficient
+polynomial $P(\tau,z)$ in $\Phi$ is not identically zero. Since
+$S_\omega$ occurs at $q^{s/4}$, we have $j\le\sigma(\omega)$.
+At degree $j$ the Gaussian in~\eqref{eq:S} contributes only its
+constant term. Thus each nonzero coefficient $p(\tau)$ of $P$ satisfies
+\[
+   p(\tau+1)=\gamma p(\tau),\qquad
+   p(-1/\tau)=\tau^j(-\ii\tau)^{n/2}\gamma^{-2}p(\tau).
+\]
+To divide out $q^{s/4}$ at infinity without introducing poles in the
+upper half-plane we use the product of the three theta constants
+\[
+   \theta_2=\sum_{m\in\Z}q^{(m+1/2)^2},\qquad
+   \theta_3=\sum_{m\in\Z}q^{m^2},\qquad
+   \theta_4=\sum_{m\in\Z}(-1)^m q^{m^2}.
+\]
+Under translation $\theta_3,\theta_4$ are exchanged and $\theta_2$ acquires
+$\exp(\pi\ii/4)$. Under inversion $\theta_2,\theta_4$ are exchanged, $\theta_3$ stays in
+place and all acquire $(-\ii\tau)^{1/2}$ by one-dimensional Poisson summation. None of
+$\theta_2,\theta_3,\theta_4$ vanishes in the upper half-plane. Indeed
+$\sum_m q^{m^2}\exp(2\pi\ii m z)$ has multipliers $1,\exp(-\pi\ii\tau-2\pi\ii z)$ under
+shifts by $1,\tau$. Integrating its logarithmic derivative around a period parallelogram
+avoiding zeros on the boundary gives $2\pi\ii$. Thus there is a single zero modulo
+periods. Pairing $m$ with $-m-1$ places it at $(1+\tau)/2$. Values at $\tau/2,0,1/2$ give
+the three constants up to nonzero factors.
+
+\Needspace{9\baselineskip}
+Put $f=p/(\theta_2\theta_3\theta_4)^s$, of weight $\kappa=j+(n-3s)/2$. The denominator
+begins with $2^s q^{s/4}$, so $f$ is holomorphic and bounded at infinity. Its exact
+transformation laws are
+\[
+          f(\tau+1)=f(\tau),\qquad f(-1/\tau)=\tau^\kappa f(\tau).
+\]
+Indeed the residual phase is $(-\ii)^{(n-3s)/2}\gamma^{-2}=\exp(-\pi\ii(n-s)/4)=1$ by the
+congruence. Thus $(\Im\tau)^\kappa |f(\tau)|^2$ is invariant under translation and
+inversion. If $\kappa<0$ it has a positive maximum in the upper half-plane. Each orbit
+meets $|\Re\tau|\le1/2$, $|\tau|\ge1$ by first maximizing imaginary part and then
+translating. The maximum height exists since transformed heights are $\Im\tau/|c\tau+d|^2$
+for integers $c,d$. On this region our invariant function tends to zero at infinity. A
+positive maximum is impossible, as the logarithm has Laplacian $-\kappa/(\Im\tau)^2>0$
+away from zeros. Thus $\kappa\ge0$, and
+\[
+    \sigma(\omega)\ge j\ge \frac{3s-n}{2},
+    \qquad
+    0\le u(\omega)=\frac{s-\sigma(\omega)}2
+                  \le\frac{n-s}4=2k.\qedhere
+\]
+\end{proof}
+
+\begin{corollary}\label{cor:weight}
+With the hypotheses of Proposition~\ref{prop:theta},
+\[
+                u(\omega)=2k\qquad\text{or}\qquad u(\omega)\le2k-2 .
+\]
+When $u(\omega)=2k$, the homogeneous term of degree $\sigma=\sigma(\omega)$
+of $\Phi$ is
+\[
+          \ii^s\left(\frac{\theta_2\theta_3\theta_4}{2}\right)^s
+                         S_{\omega,\sigma}(z) .
+\]
+In particular the signed degree-$\sigma$ moments on the shells of
+norms $s+8$ and $s$ are in the ratio $-3s$ to one.
+\end{corollary}
+
+\begin{proof}
+At degree $\sigma$ the weight is $\sigma+(n-3s)/2=4k-2u(\omega)$.
+At the first nonzero degree $j$ it is nonnegative, of the same parity
+by the parity of $\Phi$. At weight zero every normalized coefficient
+$f$ is constant. Indeed at the cusp it extends across the origin in
+the parameter $\exp(2\pi\ii\tau)$ by boundedness, so its modulus
+attains a maximum on the same region including the cusp.
+If $j<\sigma$ this constant would be zero because the shortest shell
+does not contribute. Thus $j=\sigma$ at weight zero and the first coefficient gives the
+formula. With signs from $\Phi$ on both shells, use
+$\theta_2\theta_3\theta_4/2=q^{1/4}(1-3q^2+O(q^4))$.
+
+If $u=2k-1$, the only possibilities are $j=\sigma-2$ with weight zero,
+already excluded, and $j=\sigma$ with weight two. In the latter case
+choose $p$ with nonzero shortest-shell coefficient. Then $f(\tau)\,d\tau$
+is invariant. Integrate around the boundary of the above region cut off
+at height $Y>1$. The vertical edges cancel by translation and the two
+halves of the circular arc by inversion. The horizontal integral is up
+to sign the nonzero constant Fourier coefficient of $f$, contradicting
+Cauchy's theorem.
+\end{proof}
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{thm:rank}
+for unimodular lattices]
+Reduce first, which preserves unimodularity and the difference of rank and characteristic
+minimum. Write $n$ for the reduced rank. For the characteristic class $\omega$,
+Proposition~\ref{prop:theta} gives $s(L)=n-8k$ with $0\le u(\omega)\le2k$.
+Theorem~\ref{thm:all} yields
+\[
+                         2(n-8k)\le15u(\omega)\le30k .
+\]
+Thus $n\le23k$, as claimed. Conversely, if $n=23k$ both
+bounds on $u(\omega)$ must be equalities. This is the point at which
+the equality problem for the rank becomes a finite problem about
+shortest lifts.
+\end{proof}
+
+\begin{corollary}\label{cor:evenloss}
+Let $L$ be reduced and unimodular, $s=n-8k$, and let $0\le a\le k$
+be integral. If $u(\omega)=2a$, then
+\[
+                n\le8k+15a .
+\]
+Equality holds exactly for $O_{23}^{\perp a}\perp M$, with $M$ even
+unimodular of rank $8(k-a)$. In particular if $u(\omega)<2k$ then
+$n\le23k-15$, with equality exactly for $O_{23}^{\perp(k-1)}\perp E_8$.
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{thm:all} gives $s\le15a$. Equality is precisely the
+indicated splitting, since zero characteristic class means evenness.
+The second assertion now follows from Corollary~\ref{cor:weight}
+and the equality criterion in Theorem~\ref{thm:all}.
+
+To identify the rank-eight complement without classification, we find a frame of eight
+orthogonal roots in any even unimodular lattice of rank eight. For a maximal set of roots
+of this kind the perpendicular of rank $m$ has determinant at most $2^m$. Indeed, let $P$
+be the primitive section in the root span and $Q$ its orthogonal complement. Projection
+identifies the quotient of the original lattice by $P\perp Q$ with each of $P^*/P$ and
+$Q^*/Q$. Each projection is onto since a functional on a primitive sublattice extends to
+the whole unimodular lattice, and the kernels before taking the quotient are both
+$P\perp Q$. Pairing with the roots shows $2P^*$ lies in their integral span, so $P^*/P$
+has exponent at most two. In rank $m$ the group has at most $m$ generators. Blichfeldt's
+estimate~\cite{blichfeldt} for the minimum norm in determinant $D$ is
+\[
+        \lambda\le b_m D^{1/m},\qquad
+        b_m=(2/\pi)\Gamma(2+m/2)^{2/m}.
+\]
+Indeed the lattice translates of $(1-2x^2/\lambda)_+$ sum to at most
+one. For the $j$ contributing differences $x_i$,
+\[
+   \tbinom j2\lambda\le\sum_{i<l}(x_i-x_l)^2
+                  =j\sum_i x_i^2-\Big(\sum_i x_i\Big)^2 .
+\]
+Integrating over a fundamental domain gives the estimate. Now $b_8<4$
+gives a first root at determinant one and $b_m<2$ for $1\le m\le7$
+gives a further root whenever $m>0$. Both numerical bounds follow
+from the gamma recurrence and $\pi>31/10$.
+
+In the frame coordinates the lattice lies between $\sqrt2\,\Z^8$
+and $\Z^8/\sqrt2$. Its binary residue code after scaling by $\sqrt2$
+has dimension four and weights divisible by four. It contains $\One$
+by self-duality. Complete $\One$ to a basis. Every nonzero combination
+of the other three rows has weight four. Their eight columns therefore
+run once through $\F_2^3$, by character orthogonality. This constructs
+$E_8$ and determines it up to isometry.
+\end{proof}

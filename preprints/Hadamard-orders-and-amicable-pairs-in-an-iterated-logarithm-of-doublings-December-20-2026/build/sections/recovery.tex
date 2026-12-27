@@ -1,0 +1,53 @@
+\subsection{Recovering exact lengths}\label{recover}
+
+\begin{proof}[Proof of Theorem~\ref{ordinarymain}]
+For every sufficiently large odd $m$ choose $R,b$ as in
+Proposition~\ref{correct}. Put $n=(m-b)/2^R$ and choose a power of
+two $N\le n<2N$. Since $b\le2^{10^{11}}m^{10^{-29}}$ and
+$2^R\le2m^{10^{-40}}$, we have $N\ge m^{0.99}$ and
+$b\le m^{10^{-28}}\le N^{10^{-15}}$ for large $m$. Both
+$(b,n)=(b,m)$ and $\tau(b)$ are at most $\log N$.
+Proposition~\ref{circleprop} gives the first of the representations
+\begin{align}
+ m&=b(1+2^RW)+2^RU+2^RcV,\label{three}\\
+ m&=b(1+2^RW)+2^RcU(1+2V),\label{two}
+\end{align}
+and the second with exceptions. In each row choose $c\in\{1,2\}$ to
+match the parity in that proposition. In \eqref{two} the number of
+exceptional odd $m\le M$ is
+\[
+  \ll (1+\log M)^2 M^{10^{-28}} M^{1-\delta/2}
+  \ll M^{1-\rho}.
+\]
+Indeed there are $O(\log M)$ choices each of $R$ and the dyadic
+scale $N$, two choices of $c$ and at most $M^{10^{-28}}$ choices
+of $b$. For fixed $b,R$ the quotient $n$ determines $m$, and
+$\delta/2-10^{-28}>\rho$.
+
+Put $(Y_1,Y_2,Y_3)=(W,U,V)$. Each $Y_i$ comes with a packet of length $2^{r_i-1}Y_i$ at
+cost $\ell(m)+O(1)$ by \eqref{free}, and $\sum_i r_i=o(\log m)$.
+Since $R$ grows proportionally to $\log m$, we can absorb all
+these excess powers. Double the first packet to length $2^{R-1}W$ and insert around
+one. Its product with the packet of length $2b$ gives
+$4b(1+2^RW)$ at cost $\ell(m)+O(1)$.
+
+For \eqref{three}, double the other two packets to lengths
+$2^{R+1}U$ and $2^{R+1}cV$. Insert first one and then the other
+around the length just obtained. Each contributes twice its length,
+giving $4m$ in total at cost $3\ell(m)+O(1)$.
+
+For \eqref{two}, insert the packet for $V$ around a packet of length
+$2^{r_3-1}$, a power of two of cost one. This gives
+$2^{r_3-1}(1+2V)$. Multiply with the packet for $U$ and double
+from $2^{r_2+r_3-1}U(1+2V)$ to $2^{R+1}cU(1+2V)$.
+This costs $\ell(m)+O(1)$. One insertion around $4b(1+2^RW)$
+gives length $4m$ at cost $2\ell(m)+O(1)$.
+
+By doubling, both bounds for $4m$ extend to even inputs. In the
+second case sum $O((M/2^j)^{1-\rho})$ over the possible valuations
+$j\ge0$. Bounded inputs can always be included by increasing the
+absolute constants. Finally write any integer $m>8$ as $8h+a$ with
+$1\le a\le8$. Insert $4h$ around $a$ for exact length $m$ at a
+further bounded cost. Each exceptional $h$ affects at most eight
+targets. This proves both assertions for exact lengths.
+\end{proof}

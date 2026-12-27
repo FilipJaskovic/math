@@ -1,0 +1,197 @@
+\section{The four upper bounds}\label{sec:upper}
+
+For $s\ge1$ put
+\[
+ \cH_j(s)=
+ \begin{cases}
+ (1+s)^j, & j=0,1,2,\\
+ (1+4s/7)^6(1-3s/7), & j=3.
+ \end{cases}
+\]
+Thus $C_j=\cH_j(1)$. We give a finite proof of the
+bounds of Hadamard~\cite{Hadamard}, Barba~\cite{Barba},
+Ehlich~\cite{EhlichII,EhlichI} and Wojtas~\cite{Wojtas}. The same reduction applies to unequal weights.
+It explains why seven blocks occur in the last case.
+
+\begin{proposition}\label{prop:upper}
+Let $j=v\bmod4$, $v>j$ and $s=v/(v-j)$. Put
+\[
+           \Psi_k(s)=(1+4s/k)^{k-1}(1+(4/k-1)s).
+\]
+For $j\le2$ we have $D_v^2\le(v-j)^v\cH_j(s)$. For $j=3$ we have
+\[
+             D_v^2\le E_v^2\le (v-3)^v \Psi_k(s),
+\]
+where $k=5$ for $v=7,11$, $k=6$ for $15\le v\le63$ and $k=7$ for $v\ge67$.
+Equality in the second inequality holds exactly when $k\mid v$.
+The maximizing Gram matrices in that case are, up to simultaneous
+permutation of the indices, $(v-3)I+4I_k\otimes J_{v/k}-J_v$.
+\end{proposition}
+
+The choice of $k$ optimizes a relaxation in which the block sizes may
+be real. At $v=63$, for example, the relaxation chooses six blocks,
+each of size $63/6$. With integral sizes the optimum has seven blocks
+of size nine \cite[Satz~3.3 and p.~446]{EhlichII}.
+
+The following observation reduces all three nonzero classes to
+small matrices. For a real symmetric matrix $C$ and nonnegative
+weights $p_i$, put $P=\diag(p_i)$ and
+\[
+    \Phi(C,p)=\det(I+PC)=\det(I+P^{1/2}CP^{1/2}).
+\]
+We call the weights admissible if the symmetric matrix on the right
+is positive definite. We can drop indices of zero weight.
+
+\begin{lemma}\label{lem:compress}
+Let $C$ have constant diagonal $a$. Suppose $p$ is admissible and
+distinct indices $i,l$ have positive weights with $|C_{il}|\ge a$. One can either
+place their combined weight on one of them or delete both, preserving
+admissibility and never decreasing $\Phi$. If a strict increase is
+impossible, the two columns agree up to sign on the support of $p$.
+\end{lemma}
+
+\begin{proof}
+Write $x=p_i$, $y=p_l$ and eliminate the other active indices $T$.
+Let $B=C_{T,\{i,l\}}$, $P_T=\diag(p_j:j\in T)$ and put
+\[
+ \begin{pmatrix}u&t\\t&w\end{pmatrix}
+  =\begin{pmatrix}a&C_{il}\\C_{il}&a\end{pmatrix}
+    -B\T(P_T^{-1}+C_{TT})^{-1}B .
+\]
+The subtracted term is zero for $T=\varnothing$. By the Schur
+complement, the ratio of $\Phi$ to its value with both indices deleted is
+\[
+            (1+xu)(1+yw)-xyt^2.
+\]
+Both factors are positive. Choose a sign $e$ with $eC_{il}\ge a$.
+Testing the preceding matrix on $(1,-e)$ gives
+\[
+                  u+w-2et\le 2a-2eC_{il}\le0 .
+\]
+Put $m=\max(0,u,w)$. The ratio is at most $1+(x+y)m$.
+Indeed if either $u$ or $w$ is negative this holds strictly, and
+otherwise $t^2\ge(u+w)^2/4\ge uw$. The new value is attained
+by putting the whole weight at an index with diagonal $m$, or
+deleting both indices when $m=0$. Admissibility follows from
+the same Schur complement. Equality forces $u=w=m$ and $et=m$.
+Thus $C_{il}=ea$ and $B(1,-e)\T=0$, since the middle factor
+in the subtracted term is positive definite.
+\end{proof}
+
+If two columns agree up to sign, so do their rows. After a simultaneous
+sign change if needed, we may merge the two weights without changing
+$\Phi$ or admissibility. Indeed, in the symmetric matrix rotate the two
+coordinates into the direction $(\sqrt x,\sqrt y)$ and its perpendicular.
+The latter splits off with eigenvalue one.
+
+\begin{lemma}\label{lem:seven}
+Let $C$ have diagonal three. Suppose every off-diagonal entry is
+either $-1$ or of modulus at least three. For admissible weights
+of total at most $s$, where $s\ge1$,
+\[
+                    \Phi(C,p)\le\max_{1\le k\le7} \Psi_k(s).
+\]
+If $-3$ is excluded, equality holds precisely when the support splits
+into $k$ groups of weight $s/k$ for a maximizing $k$, with entries
+three within groups and $-1$ between them.
+\end{lemma}
+
+\begin{proof}
+Apply \cref{lem:compress} until all remaining off-diagonal entries
+are $-1$. Under the exclusion of $-3$, every step preserving the value
+can be taken to merge duplicate columns. Write $x_1,\ldots,x_k$ for the
+remaining positive weights. The empty support gives $1<\Psi_1(s)$.
+Put $q(t)=t/(1+4t)$. By rank-one subtraction the determinant is
+\[
+ F(x)=\prod_i(1+4x_i)\left(1-\sum_i q(x_i)\right).
+\]
+Here positivity of $F$ implies admissibility. If $x,y$ are two
+coordinates and $U$ is the sum of $q$ over the others, their
+contribution after dividing out the other factors $1+4x_i$ is
+\[
+              1-U+(x+y)(3-4U)+8xy(1-2U).
+\]
+At fixed sum the sign of $1-2U$ decides between merging and
+averaging. If $2U\ge1$ we may merge the pair into $x+y,0$ without
+decreasing $F$. If every pair has $2U<1$, increasing one coordinate
+increases $F$. In fact the coefficient of that
+coordinate after dividing out the other factors is
+$3-4\sum_{j\ne i}q(x_j)>0$, since $q(t)<1/4$. Thus we may use the
+full budget $s$.
+
+At total $s$, unless all weights agree, choose $x<s/k<y$ and
+replace them by $s/k,x+y-s/k$ if $2U<1$, strictly increasing $F$.
+This fixes one more coordinate at the mean. For $2U\ge1$ delete
+as before. This finite procedure reaches equal weights, giving
+$F=\Psi_k(s)$. If $k\ge8$ then
+$2U=2(k-2)s/(k+4s)\ge1$, so another deletion is possible.
+
+For equality, a pair with $2U=1$ cannot occur. There would be
+a third coordinate $z$. Keeping $x+y$ fixed, set $y$ small
+enough that $y<z$ and $x\ne z$. This leaves $F$ unchanged but
+makes the coefficient of $xz$ positive, since $q$ is strictly
+increasing. Averaging $x,z$ then improves the value. All remaining
+steps except mergers of duplicate columns therefore increase the
+value strictly. Conversely, merging the stated groups gives
+$\Psi_k(s)>0$, as required.
+\end{proof}
+
+\begin{proof}[Proof of \cref{prop:upper}]
+Take a nonsingular sign matrix $A$, put $R=v-j$ and write $AA\T=RI+C$.
+The diagonal of $C$ is $j$. The inner product of two rows is $v$ minus
+twice the number of positions where they differ. It is therefore congruent
+modulo four to $v$ if their products agree and to $v-2$ otherwise.
+For odd $v$ we first multiply each row by its product, so all row products
+are positive. This leaves the Gram determinant unchanged.
+
+For $j=0$ the diagonal bound suffices. For $j>0$ the weights
+$p_i=1/R$ are admissible and give $\Phi=\det(AA\T)/R^v$.
+
+\proofstep{The cases $j=1,2$}
+For $j=1$ every pair has $|C_{il}|\ge1$. By \cref{lem:compress}
+we are left with at most one weight, giving $\Phi\le1+s$.
+Equality forces all off-diagonal entries to have modulus one.
+All are congruent to one modulo four, so $C=J$. The same conclusion
+holds for the transpose after normalizing its row products.
+
+For $j=2$ compress only pairs with the same row product, for which
+$|C_{il}|\ge2$. The remaining weights $x,y$, allowing zeros, give
+\[
+                 \Phi\le(1+2x)(1+2y)\le(1+s)^2 .
+\]
+Equality requires $x=y=s/2$ and a zero cross entry. Undoing the
+mergers gives two blocks $2J_{v/2}$ up to diagonal sign conjugation,
+with zero cross block. Conversely these conditions suffice.
+
+\proofstep{The case $j=3$}
+The entries of $C$ are congruent to $-1$ modulo four. Thus
+\cref{lem:seven} applies, also to the relaxed Gram problem.
+To compare the possibilities,
+observe that $(\Psi_{i+1}(s)-\Psi_i(s))/s^4$ decreases strictly for $s>0$.
+In fact the coefficient of $s^l$ in $\Psi_i$ is
+\[
+                  (1-l/4)\binom{i}{l}(4/i)^l .
+\]
+For fixed $l$ the binomial factor divided by $i^l$ is nondecreasing
+in $i$, and strictly increasing for $l=2$. Thus the differences of
+coefficients are nonnegative in degrees two and three and nonpositive
+above degree four, with all other differences zero.
+Write $F_i=\Psi_{i+1}-\Psi_i$. Direct substitution gives $F_i(7/4)>0$
+for $1\le i\le4$. The remaining two differences change sign as follows.
+\[
+ \begin{aligned}
+    F_5(11/8)&<0<F_5(15/12),\\
+    F_6(63/60)&<0<F_6(67/64).
+ \end{aligned}
+\]
+These comparisons give exactly the three stated ranges.
+
+By \cref{lem:seven}, equality requires the original weights $1/R$
+to form $k$ equal groups, giving the stated form and $k\mid v$.
+Conversely such a partition attains the bound. For $v\ge67$ the bound in \cref{sec:intro} follows from
+\[
+  (v-3)^v\cH_3(s)
+     =\frac{(11v-21)^6(4v-21)}{7^7}(v-3)^{v-7}
+     \le C_3 v(v-1)^6(v-3)^{v-7}.\qedhere
+\]
+\end{proof}

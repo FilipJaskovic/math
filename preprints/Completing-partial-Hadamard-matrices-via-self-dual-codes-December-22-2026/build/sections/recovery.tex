@@ -1,0 +1,488 @@
+\section{From local gains to global gains}\label{sec:recovery}
+
+In Sections~\ref{sec:recovery}--\ref{sec:tensors} we take the
+families of \Sec{products} with \emph{odd} multiplier $a$ and
+$d=|D|\ge1$. Could a change involving several positions outperform
+changes made separately? If every new sign comes from one position,
+its class modulo the starting lattice contributes to the index in
+that summand alone. This bounds the gain even for targets with no
+product structure. On a positive path with only local new signs,
+each new sign determines the whole move. Thus every intermediate
+code is itself a product.
+
+At level zero all the signs under consideration are local. The
+arguments then apply with one position and no lifting.
+
+\subsection{Separation}
+For $s\ge1$ abbreviate $X=X_s$, $Y=Y_s$ and undo $\Delta$ when
+writing coordinates. Every sign perpendicular to the counted rows
+of $E_D$ has a unique expression $\sum_i\Phi_i(f^{(i)})$ with $f^{(i)}\in V$,
+by~\eqref{eq:isometric} and the dimension. The vectors $f^{(i)}$ vanish
+off $D$ by local completeness. On $D$ they are perpendicular to
+the counted rows of $C_h$, including $\One$ by definition of $V$.
+For each finite symbol $z$ let $g_z$ be the vector of the
+negated $z$-coordinates, and let $\gamma$ collect the coordinates
+at infinity. Thus~\eqref{eq:phi} and $f^{(i)}\in V$ give
+\begin{equation}\label{eq:coordinates}
+ \begin{aligned}
+   \gamma_i&=f^{(i)}_\infty,& g_{z,i}&=-f^{(i)}_z,\\
+   \gamma&=\sum_z g_z,& x_z&=X^\top\gamma+Y^\top g_z\in\{\pm1\}^N.
+ \end{aligned}
+\end{equation}
+The same vector $\gamma$ occurs in all $q$ slices $x_z$ of the
+sign. Taking a difference eliminates it. For $v=(g_z-g_{z'})/2$
+we get
+\begin{equation}\label{eq:half}
+ \begin{aligned}
+  Y^\top v&=(x_z-x_{z'})/2\in\{0,\pm1\}^N,\\
+       bv&=Y(Y^\top v)\in\Z^N,\qquad
+       v^2=\frac{(Y^\top v)^2}{b}\le\frac Nb=\frac hq<2 .
+ \end{aligned}
+\end{equation}
+Here $YY^\top=bI$ by~\eqref{eq:outer}. The square of $Y^\top v$
+is the Hamming distance between $x_z$ and $x_{z'}$. We call vectors
+with entries in $\{0,\pm1\}$ \emph{ternary}. If $v$ itself is integral,
+the strict bound $v^2<2$ leaves at most one nonzero entry.
+
+Call a sign \emph{local} if just one $f^{(i)}$ is nonzero. A subset
+$D$ \emph{separates} if every sign perpendicular to the counted rows
+of $E_D$ is local.
+
+\begin{lemma}\label{lem:split}
+If the half-differences in~\eqref{eq:half} for a sign are all
+integral, the sign is local. Thus $D$ separates if the rows of $Y$
+in $D$ are independent modulo each prime $\pi\mid b$.
+
+The local signs in position $i\in D$ correspond bijectively to the
+signs perpendicular to the counted rows of $C_h$. Products within
+one position are multiplied by $b$ and different positions are
+orthogonal.
+\end{lemma}
+\begin{proof}
+Every integral half-difference is zero or a signed coordinate vector.
+Fix $z'$ and compare the vectors $(g_z-g_{z'})/2$ as $z$ varies.
+Two distinct nonzero signed coordinate vectors differ by a vector
+of square at least two, whereas the difference here is itself a
+half-difference. Hence all the nonzero ones coincide.
+
+On every axis $i$ except possibly one, the finite entries of
+$f^{(i)}$ are now constant, say $t$. Then $f^{(i)}_\infty=-qt$.
+For any balanced counted local row $y$,
+\[
+    0=f^{(i)}\cdot y=-qt y_\infty+t\sum_z y_z=-(q+1)t y_\infty ,
+\]
+so $t=0$. Such a $y$ exists since both local starts have at least
+two counted lines. Exactly one axis must remain, since we began
+with a sign. Every entry of its $f^{(i)}$ occurs up to sign
+in~\eqref{eq:phi}, since both outer rows are nonzero. Thus
+$f^{(i)}$ is a sign. Conversely every perpendicular local sign
+gives one of the required signs by~\eqref{eq:phi}
+and~\eqref{eq:isometric}. The latter identity also gives the
+products.
+
+Finally suppose a half-difference has least positive denominator
+$D_0>1$. Choose a prime $\pi\mid D_0$. Then $D_0\mid b$ and
+\[
+       D_0v\not\equiv0\pmod\pi,\qquad
+       Y^\top(D_0v)\equiv0\pmod\pi .
+\]
+This is a nontrivial relation on the rows in $D$, proving the
+independence criterion.
+\end{proof}
+
+For a separating set every completion, up to row signs and order,
+is a choice of one local completion at each position in $D$.
+Indeed each position supplies at most $\ell$ additional lines and
+the total must be $\ell d$.
+
+\subsection{The cost of a set of local rows}
+Suppose $E'$ retains the counted rows of $E_D$ and every new sign
+is local. For the $k_i$ new rows in position $i$ let $\beta_i$ be
+the dimension of the span of their local residues in $\F_p^h/C_h$.
+For $h=28$ this is the image rank in \Sec{paley}. Then
+\begin{equation}\label{eq:gainindex}
+                  p^{\sum_{i\in D}\beta_i}\mid\ind(E_D,E').
+\end{equation}
+To see this at positive levels, consider the group
+\[
+        \frac{L(E_D)+L(E')}{L(E_D)}
+            \cong\frac{L(E')}{L(E_D)\cap L(E')}.
+\]
+It has order $\ind(E_D,E')$ by~\eqref{eq:indices} and contains
+the classes of all the new signs. Compute relations among these
+classes by pulling each sign back to its own summand
+in~\eqref{eq:ortho}. An integral combination there has sum zero and
+constant parity, so by Lemma~\ref{lem:lattice} it belongs to $K(C_h)$
+precisely when it reduces into $C_h$ modulo $p$. The subgroup generated in this
+summand has order exactly $p^{\beta_i}$. The summands are independent,
+so together the new signs generate a subgroup of order
+$\prod_{i\in D}p^{\beta_i}$. This proves~\eqref{eq:gainindex},
+even when $p\mid b$. At level zero we can work directly with
+residues.
+
+For $h=28$, Lemma~\ref{lem:local} already gives
+\[
+           3\bigl(t(E')-t(E_D)\bigr)
+             =3\sum_i k_i\le23\sum_i\beta_i\le23v_7(\ind(E_D,E')) .
+\]
+Thus gaining at least $23f$ costs a multiple of $7^{3f}$, attained
+by undoing $f$ replacements in~\eqref{eq:cube}. This conclusion
+requires no exhaustive enumeration of local signs.
+
+\begin{proposition}\label{prop:profile}
+Under separation, Theorem~\ref{thm:gain} holds. For an upper bound
+on a given gain it suffices that the new signs in question are local.
+\end{proposition}
+\begin{proof}
+\emph{One position.}
+In position $i$ take the span of the old rows and the $k_i$ new
+local rows modulo $p$. It is isotropic by orthogonality and
+$h=4p$. Its image modulo $C_h$ has dimension $\beta_i$ because the
+old rows already belong to $C_h$. Extending it from $C_h$
+by~\eqref{eq:extension} gives a code of index $p^{\beta_i}$
+by~\eqref{eq:adjoin}. It may supply even more rows than requested.
+Thus, with $b_i=\min(\beta_i,c)$,
+\[
+                     k_i\le G_h(b_i)
+\]
+by Propositions~\ref{prop:28} and~\ref{prop:20} when $\beta_i\le c$,
+and by $k_i\le\ell=G_h(c)$ otherwise.
+
+\smallskip\noindent\emph{Distributing the index.}
+For either index condition in Theorem~\ref{thm:gain},
+\[
+        \sum_{i\in D} b_i\le\sum_{i\in D}\beta_i
+                          \le v_p(\ind(E_D,E'))\le j .
+\]
+The increments $\Delta_h(t)=G_h(t)-G_h(t-1)$ for $1\le t\le c$
+are $6,12$ or $3,6,14$. They increase. If two positions receive
+$0<x\le y<c$ units of the exponent, replacing $(x,y)$ by
+$(x-1,y+1)$ therefore changes the sum of their bounds by
+\[
+        G_h(x-1)+G_h(y+1)-G_h(x)-G_h(y)
+                    =\Delta_h(y+1)-\Delta_h(x)\ge0 .
+\]
+We may first use all $j$ units since $j\le cd$ and all increments
+are positive. Repeating the transfer leaves at most one position
+with an exponent strictly between $0$ and $c$. Write $j=ck+e$
+with $0\le e<c$. We have proved
+\[
+                t(E')-t(E_D)\le k\ell+G_h(e)=G_h(j).
+\]
+To attain this bound, complete $k$ positions and, if $e>0$, use
+a local witness of index $p^e$ at one more position. All retain
+the required rows. Lemma~\ref{lem:direct} gives exactly index $p^j$.
+
+\smallskip\noindent\emph{Prescribing a gain.}
+For $1\le f\le d$ we have $G_h(cf-1)<\ell f$, so a gain of at
+least $\ell f$ requires $p^{cf}\mid\ind(E_D,E')$. When $h=28$,
+a decrease of the deficit by at least $f$ forces this gain, since
+\[
+           r(E')\le23d(E')\le23(d-f)=r(E_D)-23f .
+\]
+Undoing $f$ replacements in~\eqref{eq:cube} realizes both
+targets at index $p^{cf}$, also for $f=0$.
+\end{proof}
+
+\subsection{The order of the moves}
+Assume separation. A lower bound on the endpoint index constrains
+even paths with zero gains. To determine the possible order of moves
+we will use positivity.
+
+\smallskip\noindent\emph{The cost of the endpoint.}
+Along a path $B_0=E_D,B_1,\ldots,B_L$, repeated application
+of~\eqref{eq:triangle} gives
+\begin{equation}\label{eq:pathcost}
+ v_p\bigl(\ind(E_D,B_L)\bigr)
+   \le \sum_{\nu=1}^L v_p\bigl(\ind(B_{\nu-1},B_\nu)\bigr)\le L .
+\end{equation}
+The second inequality uses only that each index is prime. At a
+complete endpoint we have gained $\ell d$ rows, so the left side
+is at least $cd$ by Proposition~\ref{prop:profile}. This proves
+the length bound even for a path with zero gains. To attain it,
+use the two moves of gains $6,12$ or the three moves of gains
+$2,7,14$ at each position. Lemma~\ref{lem:direct} lifts these
+moves without changing their gains.
+
+\smallskip\noindent\emph{How a new sign determines a move.}
+Suppose the current code $B$ is a product as in~\eqref{eq:direct},
+with all the initial local lines retained. This is true at the start.
+If a move from $B$ gains a line $x$, the line is perpendicular to
+all the current rows, in particular to the initial ones. By
+separation it comes from some $i\in D$. In that position its local
+representative is perpendicular to the current counted rows by
+Lemma~\ref{lem:split}. Lemma~\ref{lem:choices} gives a local move
+acquiring it. This move lifts by Lemma~\ref{lem:direct}, since it
+keeps the normalizing line.
+
+Now apply Lemma~\ref{lem:choices} over the full odd modulus $m$.
+Every move acquiring $x$ has to give the same code
+\[
+                        \langle x\rangle+(B\cap x^\perp) .
+\]
+Thus the lifted move is the only one, and it acquires precisely the
+batch of the local move. The new code is again a product. Induction
+identifies positive paths with interleavings of positive local paths.
+A move of zero gain supplies no $x$, so this argument alone would
+not give a lower bound for paths allowing such moves.
+
+\smallskip\noindent\emph{Prescribing a best first move at width $28$.}
+Each of the $d$ positions offers eight first moves of gain three.
+Fix one. The three lines it acquired must be present in any
+completion along the path. By separation the completed rows
+in its position form a local completion containing this batch.
+Proposition~\ref{prop:28} bounds the image rank $\beta_i$ of all
+the rows added at this position from below by four for seven
+batches and by five for the remaining batch. Every other position
+in $D$ needs rank at least three. Applying~\eqref{eq:gainindex}
+at the complete endpoint and then~\eqref{eq:pathcost} gives
+\[
+ L\ \ge\ \sum_{i\in D}\beta_i\ \ge\
+   \begin{cases}
+       3(d-1)+4=3d+1 &\text{for $7d$ first moves},\\
+       3(d-1)+5=3d+2 &\text{for $d$ first moves}.
+   \end{cases}
+\]
+These lengths include the first move. Only retention was used
+after that move. To attain the bounds, follow its local witness
+from Proposition~\ref{prop:28} and take a three-move completion
+at every other selected position. Each local deficit stays one
+until completion and then falls to zero. The sum is nonincreasing,
+which proves Theorem~\ref{thm:paths}.
+
+\smallskip\noindent\emph{Interleaving greedy choices.}
+A global greedy move must be greedy in its own position. Otherwise
+a better local move there would lift to a better global one.
+Conversely, fix a greedy path at each position. Among the next
+moves of the unfinished paths choose one of largest gain. This is
+a global greedy move, because each candidate realizes the local
+maximum. Repeating realizes any prescribed collection of local
+greedy paths. The process ends exactly when all these paths end.
+
+At $h=28$ the local deficits remain one. The terminal counts
+$13,14,16,20$ leave $15,14,12,8$ rows missing, respectively.
+Taking sums gives every stated deficiency, with total deficit $d$. A
+sign perpendicular to the terminal rows would be
+perpendicular to the initial rows and hence local by separation.
+It would contradict maximality in its own position.
+
+At $h=20$ each position initially offers $27$ moves of gain six.
+After any of the $27d$ choices, that position offers gain twelve
+and the others only six. The next move therefore completes the same
+position. With twelve rows missing after the first move,~\eqref{eq:bounds}
+forces the local deficit to be one. For a norm-$15$ witness, permute
+within triples as in \Sec{classes}. The deficit falls to zero on completion.
+By Proposition~\ref{prop:20} each position gives $27\cdot16=432$ greedy paths
+and $360$ final line sets. Thus
+\[
+       \#\{\text{greedy paths}\}=d!\,432^d,\qquad
+       \#\{\text{final line sets}\}=360^d .
+\]
+The factor $d!$ records the order of the positions. The final row
+set remembers the lines in each orthogonal subspace, independently
+of this order. This proves Theorem~\ref{thm:greedy}.
+
+\input{sections/flags}
+
+\subsection{When the index is a power of the local prime}
+We now drop separation. A sign involving several positions must
+give a nonintegral half-difference by Lemma~\ref{lem:split}. Its
+denominator divides $b$, so the prime factors of the index can
+already rule it out.
+
+Suppose $p\nmid b$ and $E'$ retains the initial rows with
+$\ind(E_D,E')=p^k$. Each new sign $x$ satisfies
+$p^kx\in L(E_D)$ by~\eqref{eq:indices}. At positive levels the
+uniqueness of the orthogonal decomposition gives
+$p^k f^{(i)}\in K(C_h)$ for $i\in D$. Thus a half-difference $v$
+in~\eqref{eq:half} satisfies
+\[
+            2p^k v\in\Z^N,\qquad bv\in\Z^N .
+\]
+Since $\gcd(2p^k,b)=1$, $v$ is integral. Lemma~\ref{lem:split} makes every new sign
+local, and the proof of Proposition~\ref{prop:profile} gives the
+first assertion of Theorem~\ref{thm:linear}. At $s=0$ it is
+immediate. The same proof applies to a positive move of index $p$
+from any product retaining the initial local lines. We simply use
+its current summands in~\eqref{eq:ortho}.
+
+\subsection{The local prime is necessary}
+Conversely, which primes can occur in a first positive move?
+We work at a positive level, with any set $D$ at either width.
+We now fix an outer column $j$ and vary the finite symbol $z$.
+In~\eqref{eq:coordinates} the term $\Gamma=X^\top\gamma$ is independent
+of $z$. Its entries can be recovered by averaging signs. For any
+balanced counted local row $(1,-B)$ of $C_h$, the set $S_B$ of
+finite symbols where $B_z=1$ has size $2p$. Perpendicularity gives
+$\gamma+\sum_z B_zg_z=0$, so
+\begin{equation}\label{eq:mean}
+       \sum_{z\in S_B}g_z=0,\qquad
+       \sum_{z\in S_B}x_z=2p\Gamma .
+\end{equation}
+In particular $p\Gamma$ is integral and $|\Gamma_j|\le1$.
+At each outer column $j$ the vector $V_j=\sum_i Y_{ij} f^{(i)}$
+has coordinates
+\[
+ (V_j)_z=\Gamma_j-x_{z,j},\qquad
+ (V_j)_\infty=\sum_z x_{z,j}-q\Gamma_j .
+\]
+These vectors are perpendicular to the local start and satisfy
+\begin{equation}\label{eq:columns}
+             \sum_j V_j^2=b\sum_i(f^{(i)})^2=bh=qN .
+\end{equation}
+
+\begin{proposition}\label{prop:necessary}
+Any change from $E_D$ retaining its lines and gaining a row has
+index divisible by $p$. The same holds for any product with all
+positions complete or unchanged, except possibly one position
+after a single positive local move from $C_h$.
+\end{proposition}
+\begin{proof}
+Suppose a gained sign $x$ has a multiple in the old product lattice
+with multiplier prime to $p$. This would hold for every gained sign
+if the index were prime to $p$. By~\eqref{eq:ortho}, multiplying
+each $f^{(i)}$ by that same integer puts it in the current local
+lattice. Thus $f^{(i)}$ is integral at $p$ (its denominator is prime
+to $p$) and reduces into the current local code. Hence $\Gamma$
+is integral at $p$ and therefore ternary. By skew symmetry
+\[
+             \Gamma\cdot\sum_z x_z
+              =q\Gamma^2+\gamma^\top XY^\top\gamma=q\Gamma^2 .
+\]
+Each nonzero $\Gamma_j$ contributes at most $q$ to the left side.
+Equality forces all $x_{z,j}$ there to agree with it, giving $V_j=0$.
+
+At any other column $V_j=(r,(-x_{z,j})_z)$ has
+$r=\sum_z x_{z,j}$ odd and $|r|\le2p-1$ by~\eqref{eq:mean}.
+It cannot reduce into $C_h$. Indeed isotropy would give
+$r^2\equiv1\bmod p$. Absolute value one would give a counted
+local sign perpendicular to itself. Orient the remaining case
+so $r=2p-1$. There are exactly $p$ negatives among the $x_{z,j}$,
+all in every $S_B$. At width 28 the four sets $S_B$ have pairwise
+intersections of size seven, so a common seven requires at least
+$7+4\cdot7>27$ symbols. At width 20 the negatives lie in the second
+half. The first half of $V_j$ is constant $-1$ modulo five since
+$r=9$. By \App{twenty} the second half must be constant on each of
+the three triples. This gives $0$ or $1$ modulo three plus signs
+there, whereas we need five.
+
+We have shown that every nonzero $V_j$ lies outside $C_h$ on
+reduction. Some $V_j$ is nonzero by~\eqref{eq:columns}. Complete
+positions contribute nothing, and all unchanged components reduce
+into $C_h$. Thus there must be an exceptional position $i$ with
+$f^{(i)}$ nonzero modulo $C_h$. All $b$ columns with
+$Y_{ij}\ne0$ give nonzero $V_j$, each of square at least $h$.
+These $b$ columns exhaust the sum~\eqref{eq:columns}. Equality forces
+$|r|=1$ in each. Modulo $C_h$ their classes are $\pm f^{(i)}$,
+in the one direction added by the exceptional move. Hence all
+are signs counted there by Lemma~\ref{lem:choices}. But
+$b f^{(i)}=\sum_j Y_{ij}V_j$, so $f^{(i)}$ lies in the span of
+lines to which it is perpendicular. This is impossible.
+\end{proof}
+
+At width 20 with $5\nmid b$ every greedy path therefore completes
+with the exact counts of Theorem~\ref{thm:greedy}, for every $D$.
+The prime-power argument gives locality at five. Each best first
+move must be followed by completion of its position, so at most
+one exceptional position is present whenever the proposition is
+needed.
+
+\subsection{The first valuation at width 28}
+For every $D$ and every multiplier, a retained gain $g$ at index
+$I$ satisfies
+\begin{equation}\label{eq:primary}
+                         2g+1\le 7^{v_7(I)} .
+\end{equation}
+In particular the exact maximum at $v_7(I)\le1$ is three, without
+a restriction on the other prime factors.
+
+To prove this, project the classes of the gained lines modulo
+$L(E_D)$ to the 7-primary part of the group
+used to prove~\eqref{eq:gainindex}. None vanishes by the proof of
+Proposition~\ref{prop:necessary}. Suppose two agree after orientation.
+Then $y=x-x'$ has a multiple in $L(E_D)$ prime to seven.
+Apply~\eqref{eq:mean} and the column construction to $y$ by
+linearity. Now $\Gamma_j$ is an integer of magnitude at most two,
+and $V_j$ is integral with residue in $\cx$. In fact it has sum
+zero, is perpendicular to $A$, and has finite entries in
+$\{a-2,a,a+2\}$ where $a=\Gamma_j$.
+
+\finite After negation take $a=0,1,2$. For $a=0$ the possibilities
+for $((V_j)_\infty,V_j^2)$ are $(0,0)$ once, $(\pm4,112)$ once
+per sign and $(\pm6,112)$ twelve times per sign. At $a=1$ there
+are none, and at $a=2$ only zero. To reproduce the list, move
+infinity to the end and row-reduce $R$ modulo seven. The first 14
+finite coordinates are pivots. On the finite coordinates of
+$(V_j-a\One)/2$ use all $3^{14}$ ternary pivot assignments.
+The residue at each further finite entry has at most one ternary
+representative. The sum over $S_B$ of the ternary entries fixes
+$-7a$ by perpendicularity. Restore the first entry by zero sum and
+test $A$ and $R$ directly. The script \file{columns.py} splits
+the pivots into two sevens and intersects the allowed sets.
+
+Thus every square is divisible by 112. Their sum for $y$ would
+be $2bh=56b$ by orthogonality, impossible since $b$ is odd.
+This proves~\eqref{eq:primary} by counting distinct classes with
+both orientations. At level zero use Proposition~\ref{prop:28}
+for $v_7(I)\le1$ and the trivial bound for higher valuations.
+
+\subsection{Small primes and short differences}
+For later use, any four or fewer rows of $Y$ are independent
+modulo three. Otherwise a signed sum of $k$ distinct rows vanishes
+there, $1\le k\le4$. Its square is $quk$. At least $(h-k)u$
+columns see every row. For odd $k$ this gives
+$quk\ge9(h-k)u$, impossible. For even $k$ the sum on each such
+column is zero and on the other columns has magnitude at most
+three. This gives $quk\le9ku$, also impossible.
+
+After several positions have changed, Proposition~\ref{prop:necessary}
+may no longer apply. For a positive move of prime index $\lambda$ from
+a product retaining the initial local lines we can still rule out
+$\lambda^2<q$ by the distances between the $x_z$. For
+each half-difference $v$ of~\eqref{eq:half} put
+\[
+              c=\lambda v,\qquad D_0=c^2,\qquad
+              l=\#\{i:c_i\text{ odd}\}.
+\]
+Here $c$ is integral, since $\lambda x$ lies in the old lattice
+and its local components have constant parity. The ternary vector
+$Y^\top c/\lambda$ has weight $quD_0/\lambda^2$.
+For even $D_0$ its support modulo two is the sum of the $l$ rows
+of $X$ on these indices, by complementarity. Hence
+\begin{equation}\label{eq:evenweight}
+               q D_0/\lambda^2\le l\le D_0,\qquad
+                                         l\equiv D_0\bmod4 .
+\end{equation}
+
+For odd $\lambda$ with $\lambda^2<q$, every even $D_0$ thus vanishes. The sign
+columns $x_z$ take at most two values. Indeed relative to any
+one column the integral differences $c$ fall into two parity
+classes by coordinate sum, and within a class the squared
+distance is even. We use the two-column reduction of
+Lemma~\ref{lem:two} in \Sec{slices}, which needs
+only~\eqref{eq:coordinates} and one common balanced local row.
+By~\eqref{eq:scale} we have $g_z=\pm w$, $\gamma=rw$ for a positive
+integer $r$, and $rX^\top w$ and $Y^\top w$ are ternary with
+complementary supports. The nonzero half-difference makes $\lambda w$
+integral. Since some entry of $X^\top w$ has magnitude $1/r$,
+we have $r\mid\lambda$ and
+\[
+                (\lambda w)^2=h\lambda^2/(q+r^2).
+\]
+For $r=\lambda$ this is nonintegral except when $h=28,\lambda=3$.
+There its value is seven and each local component of $\lambda x$
+has scaled norm $9(\lambda w_i)^2/7$. Integrality would force
+$7\mid\lambda w_i$ at every position, impossible. Hence $r=1$.
+Now $f^{(i)}=w_i f$ for one local sign $f$. The order calculation
+in Lemma~\ref{lem:factor} uses only this factorization and $w^2=1$.
+The order is $p$ times the denominator of $w$ and divides $\lambda$.
+Hence $\lambda=p$ and $w$ is a signed axis. Thus at width $28$ no
+positive index-five move
+starts from such a product.
+
+When $h=28$ and every prime factor of $a$ is three or five,
+induction from $E_D$ makes every step of a positive path local
+of index seven. This proves the positive path and greedy counts
+for every $D$ in these families. Maximality at a greedy terminal
+is a separate question. We next address the case when the local prime divides
+the multiplier.

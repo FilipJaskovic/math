@@ -1,0 +1,157 @@
+\Needspace{17\baselineskip}
+\appendix
+\section{An application to partial Hadamard matrices}\label{sec:signs}
+
+Consider a normalized Hadamard matrix of order $4m$, $m\ge2$, with first
+row $\One^\top$. Over $\Z/m\Z$, Munemasa and Tamura
+\cite[Lemmas~6(i) and~7(i) of the preprint]{mt} give the lower bound $m^2$
+for the minimum odd norm in the dual row code when $m\ge3$ is odd, and
+for the minimum type~I norm in the dual incidence code for every $m\ge2$.
+For a fixed admissible code the number of missing sign lines is the
+reduced rank of a projected lattice. Minimizing the deficit from $m^2$
+over admissible codes containing the prescribed incidence rows bounds
+the number of rows still missing after a largest extension.
+
+Let $m\ge2$ and $n=4m$. Take $E=E^\perp\subseteq(\Z/m\Z)^n$
+for the standard dot product, with $\One\in E$. Let $\Lambda\subseteq\Z^n$
+be its full preimage. For even $m$ require also that $E$ be of
+type~II, meaning that $2m\mid b^2$ for all $b\in\Lambda$. Call such
+codes \emph{admissible}. The minimum type~I norm and its scaled deficit are
+\[
+  \mu(E)=\min\{a^2:a\in\Lambda,\ \One^\top a\equiv m\bmod 2m\},
+            \qquad d(E)=\frac{m^2-\mu(E)}{2m}.
+\]
+Count the line of $\One$ and all lines of balanced signs $x$
+(those with sum zero) for which $(\One+x)/2\in\Lambda$.
+Write $n-r(E)$ for their number. This condition is independent
+of the sign of $x$. Distinct counted lines are orthogonal. Indeed,
+for balanced signs $x,y$ counted here,
+\[
+   x^\top y=4\big((\One+x)/2\big)^\top\big((\One+y)/2\big)-4m
+\]
+is divisible by $n$. For odd $m$ a balanced sign $x$ counts exactly when
+$x\in\Lambda$, and the sum condition defining $\mu$ is oddness. For even $m$ one must
+test the incidence vector, as two is not invertible modulo $m$.
+
+Let $F$ consist of orthogonal sign rows including $\One^\top$.
+Write $C_F$ for the module generated modulo $m$ by their incidence
+rows $(\One+x)/2$, including $\One$. Let $R(F)$ be the largest
+number of orthogonal rows obtainable while retaining $F$.
+
+\begin{corollary}\label{cor:sign}
+For every admissible $E$, $d(E)$ is a nonnegative integer and
+\[
+              8d(E)\le r(E)\le23d(E).
+\]
+The number of lifts attaining $\mu(E)$ is divisible by
+$2^{\max(0,n-1-12d(E))}$. Every $C_F$ lies in an admissible code.
+With $d_F=\min_{E\supseteq C_F}d(E)$ over these codes,
+\[
+             8d_F\le n-R(F)=\min_{E\supseteq C_F}r(E)\le23d_F .
+\]
+In particular $F$ is completable if and only if $d_F=0$.
+Taking just $\One^\top$ gives
+$8d_*\le4m-R(4m)\le23d_*$ for the unrestricted minimum $d_*$
+and the largest possible number $R(4m)$ of orthogonal sign rows.
+\end{corollary}
+
+\begin{proof}
+For any submodule $C$ we have $|C||C^\perp|=m^n$, by summing
+$\exp(2\pi\ii x^\top y/m)$ over $x\in C$ and all $y$ in both orders.
+Thus $C^{\perp\perp}=C$ and $|E|=m^{n/2}$.
+
+\emph{A fixed code.}
+Take $D=\{b\in\Lambda:\One^\top b\equiv0\bmod2m\}$.
+Every sum in $\Lambda$ is divisible by $m$. The other sum class
+is $me_i+D$. For $b\in D$, $b^2/m$ is even by type~II for even
+$m$ and by $b^2\equiv\One^\top b\bmod2$ for odd $m$. Hence
+$a^2\equiv m^2\bmod 2m$ on $me_i+D$. This proves the assertion
+on $d(E)$ since $me_i$ qualifies.
+
+To count the balanced lines we remove the line of $\One$. For $b\in D$
+let $j_b=\One^\top b/(2m)$. Orthogonal projection $P$ off $\One$ gives
+$Pb=b-\tfrac12 j_b\One$. Put $K=PD/\sqrt m$. Then
+\[
+                     \frac1m Pb\cdot Pc=\frac1m b\cdot c-j_bj_c
+                           \qquad(b,c\in D).
+\]
+Thus $K$ is integral. The covolume of $\Lambda$ is $m^{n/2}$
+and $D$ has index two. The kernel on $D$ is $\Z\One$.
+Projecting a basis extending $\One$ gives
+\[
+           \rk K=n-1,\qquad
+           \operatorname{covol}(K)=
+                \frac{2m^{n/2}}{\sqrt n\,m^{(n-1)/2}}=1 .
+\]
+The norm of $Pb/\sqrt m$ is $j_b$ modulo two. The vector $2\sqrt m\,Pe_i\in K$ pairs with
+it as $2b_i-j_b$, hence is characteristic. The full coset modulo $2K$ consists of
+$2Pa/\sqrt m$ for $a\in me_i+D$. In a projection fiber the lifts differ by multiples of
+$\One$, so their sums form a single progression of step $4m$, congruent to $m$ modulo
+$2m$. Exactly one sum is $m$ or $-m$ and the corresponding lift is the unique shortest
+one. For that lift
+\[
+       \frac4m(Pa)^2=\frac4m\left(a^2-\frac{(\One^\top a)^2}{4m}\right)
+                     =\frac{4a^2}m-1 .
+\]
+Consequently the minimizing lifts correspond bijectively to the
+shortest characteristic vectors, and
+\[
+           s(K)=4\mu(E)/m-1,\qquad \rk K-s(K)=8d(E).
+\]
+Propositions~\ref{prop:shell} and~\ref{prop:theta} give the stated
+divisibility since $(3s(K)-\rk K)/2=n-1-12d(E)$.
+
+For a unit $Pb/\sqrt m$ the integer $j_b$ is odd. Then
+$x=2Pb=2b-j_b\One$ has $n$ odd coordinates of total norm $n$,
+so is a balanced sign, with $(\One+x)/2=b+(1-j_b)\One/2\in\Lambda$.
+Conversely for any counted balanced sign take $b=(\One+x)/2$.
+It has sum $2m$ and satisfies $2Pb=x$. Thus the unit lines account
+for $n-r(E)-1$ dimensions. This gives $\rk K_{\rm red}=r(E)$.
+Theorem~\ref{thm:rank} yields the fixed-code bounds, with lower
+equality precisely for even $K_{\rm red}$ and upper equality
+precisely for $K_{\rm red}\cong O_{23}^{\perp d(E)}$.
+
+\emph{Prescribing rows.}
+We need to extend the prescribed incidence rows even over composite moduli, where their
+span need not be free. The module $C=C_F$ is isotropic. Its balanced-row generators have
+norm $2m$ and pairwise product $m$, and $\One$ has norm $4m$. For even $m$ all integral
+lifts of $C$ therefore have norm divisible by $2m$, since changes by multiples of $m$
+preserve this congruence.
+
+First construct a self-dual module $B$ of length $n$, of type~II
+when required. For odd $m$ solve $a^2+b^2=-1$ modulo $m$. Modulo
+each $p\mid m$ count squares as before, then lift by changing a
+unit coordinate by a multiple of $p^j$ at stage $j$. Combine by
+the Chinese remainder theorem. Take $m$ copies of the code with
+rows $(1,0,a,b),(0,1,-b,a)$, self-dual by isotropy and size.
+For even $m$ take $m/2$ copies of the eight-coordinate graph
+of the quaternion matrix in Proposition~\ref{prop:transfer},
+using modulus $2m$ in the construction and reducing the graph modulo
+$m$. The norm of every graph lift is divisible by $2m$.
+
+Keep the part of $B$ perpendicular to the prescribed module and adjoin $C$.
+The resulting module $E=C+(B\cap C^\perp)$ satisfies
+\[
+            E^\perp=C^\perp\cap(B+C)=C+(B\cap C^\perp)=E
+\]
+by double perpendicularity and $C\subseteq C^\perp$. At even $m$
+the cross terms preserve divisibility of norms by $2m$. Thus $E$
+is admissible and counts every prescribed line.
+
+Apply the same construction to a largest extension of $F$. Conversely every admissible
+code containing $C_F$ supplies a partial matrix retaining $F$. Hence $n-R(F)=\min r(E)$.
+The codes minimizing $r$ and $d$ need not be chosen together. If $E_r,E_d$ respectively
+minimize $r,d$ subject to this constraint, then
+\[
+        8d_F\le8d(E_r)\le r(E_r)=n-R(F)\le r(E_d)\le23d_F .
+\]
+For the unrestricted problem normalize any one row by column signs.
+\end{proof}
+
+If $F$ has at least $n-7$ rows then every admissible extension
+has $8d(E)\le r(E)\le7$, so $d(E)=0$. This recovers Verheiden's
+seven-row theorem~\cite[Theorem 4.5, pp.~22--23]{verheiden}
+for every order divisible by four, the order-four case following
+directly from the three balanced lines. The companion paper
+\cite{completion} studies the two endpoints and the effect of
+changing the code while retaining the rows already obtained.

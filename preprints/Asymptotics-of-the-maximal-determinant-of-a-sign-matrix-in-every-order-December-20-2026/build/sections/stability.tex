@@ -1,0 +1,903 @@
+\section{The gap below the Barba bound}\label{sec:gap}
+
+Recall that $v\equiv1\bmod4$, $N=v-1$, $R=2v-1$ and $B_v^2=R N^{v-1}$. A sign
+matrix is exact if its determinant has modulus $B_v$. In the
+determinant window of \cref{thm:gap}, both Gram matrices
+have total squared error $O(v)$ from $NI+J$ after signing. One
+changed entry alone can produce this much error, concentrated
+on one row and column of each Gram matrix. We first show that
+there is a gap between the possible row weights. A row of large
+weight permits a correction on a bounded set of entries. If every
+weight is small, the errors instead form two signed graphs. We
+then recover a nearby square from the margins of $W$ and estimate
+the loss in terms of its distance from $R$.
+
+\subsection{Concentration of the Gram errors}
+
+To prove \cref{thm:gap}, consider any sequence of orders tending to infinity and sign matrices
+$W$ with $|\det W|/B_v\ge 1-4/N$. In particular
+\begin{equation}\label{eq:losswindow}
+    L\le -2v\log(1-4/N)=8+24/N+O(N^{-2}).
+\end{equation}
+It suffices to prove the alternatives on a subsequence, since otherwise
+we could start with a sequence of counterexamples.
+
+Multiply the rows and columns by their original products. As $v$ is
+odd, the new row and column products all equal the product of all
+entries of the original matrix. The parity calculation in \cref{sec:upper}
+therefore gives
+\begin{align*}
+ WW\T&=NI_v+J+4M,\\
+ W\T W&=NI_v+J+4M',
+\end{align*}
+where $M,M'$ are integral symmetric matrices with zero diagonal. We use primes
+for quantities obtained by transposition.
+
+In fact, at every such order we have
+\begin{equation}\label{eq:finitebarba}
+       2\max\{\fn M^2,\fn{M'}^2\}\le L(v+L).
+\end{equation}
+To see this put $F=\fn{J+4M}$. Since $(1+4m)^2\ge1+8m^2$
+for integers $m$, we have $F^2\ge v^2+8\fn M^2$.
+For $x>-1$ put
+\begin{equation}\label{eq:g-integral}
+          g(x)=x-\log(1+x)=x^2\int_0^1\frac{t}{1+tx}\dd t .
+\end{equation}
+If $x_i$ are the eigenvalues of $(J+4M)/N$, then
+$\sum x_i^2=(F/N)^2$. The integral decreases in $x$, so
+$\sum g(x_i)\ge g(F/N)$ by comparison at $F/N$.
+The trace and determinant identities, followed by convexity, give
+\[
+  \frac Lv=\sum_i g(x_i)-g(v/N)
+      \ge g(F/N)-g(v/N)\ge\frac{v(F-v)}{NR}.
+\]
+Thus $F\le v+NRL/v^2\le v+2L$. Squaring and applying the same
+argument to $W\T$ proves \eqref{eq:finitebarba}.
+In particular $\on W=O(\sqrt v)$ and the total absolute sums
+of both errors are $O(v)$ by integrality.
+
+\proofstep{Describing a single row}
+Write $a=W\one$, $a'=W\T\one$ and $s=\one\T a/v$. Computing $WW\T W$
+in two ways gives
+\[
+             MW-WM'=\frac{a\one\T-\one(a')\T}{4}.
+\]
+Applying both sides to $\one$ yields
+\[
+             a-s\one=\frac4v(Ma-WM'\one)=O_{\ell^2}(\sqrt v).
+\]
+Here $O_{\ell^2}$ bounds the Euclidean norm, without normalization.
+Since $|s|\le\on W$, the entries of $a,a'$ are $O(\sqrt v)$.
+
+Write $\omega_i=v^{-1}\sum_j|M_{ij}|$ and $P_i=v^{-1}\sum_j M_{ij}^2$.
+Thus $P_i\ge\max(\omega_i,\omega_i^2)$ and $\sum_iP_i=O(1)$.
+For each unit coordinate vector $b_i$ put
+$z_i^{(v)}=(M\one)_i/v$ and $u_i=M'W\T b_i/v$. We claim that, uniformly in $i$,
+\begin{equation}\label{eq:gapcol}
+ \begin{aligned}
+ M b_i&=z_i^{(v)}\one+Wu_i+O_{\ell^2}(1),\\
+ |(u_i)_j|&\le\min(\omega'_j,\omega_i+O(v^{-1/2})).
+ \end{aligned}
+\end{equation}
+The bound by $\omega'_j$ follows directly from the definition, and the bound
+by $\omega_i+O(v^{-1/2})$ follows from the identity for $MW-WM'$.
+For the expansion use
+\[
+  WM'W\T=NM+R J/4+MJ+JM+4M^2-aa\T/4 .
+\]
+Apply this to $b_i/v$ and project off the constants. The terms
+from $MJ$, $M^2$ and $aa\T$ then have bounded norms by the estimates
+just proved. Projecting $Wu_i$ changes it by bounded norm since
+$\norm{u_i}_1=O(1)$ and $a'$ has entries $O(\sqrt v)$.
+Since every entry of $Wu_i$ has modulus at most $\norm{u_i}_1$,
+\eqref{eq:gapcol} also bounds the entries of $M$ uniformly, and
+similarly for $M'$.
+
+Consequently
+\begin{equation}\label{eq:rowparseval}
+                P_i=(z_i^{(v)})^2+\norm{u_i}^2+O(v^{-1/2})
+\end{equation}
+uniformly. Indeed the squared norm of $Wu_i$ is $v\norm{u_i}^2+O(1)$
+by the second Gram identity and the bounded entries of $M'$.
+Its inner product with $\one$ is $O(\sqrt v)$.
+
+\proofstep{The cost of a set of rows}
+With $H=I_v-J/R$, we have $(NI_v+J)^{-1}=H/N$. Taylor expansion at
+$NI_v+J$ gives
+\[
+ L=-\frac{4v}N\tr(HM)+\frac{8v}{N^2}\tr(HMHM)+O(v^{-1/2}).
+\]
+Indeed the perturbation after conjugation by $(NI_v+J)^{-1/2}$ has
+Frobenius norm $O(v^{-1/2})$. The two traces are $-\one\T M\one/R$ and
+$\fn M^2-2\norm{M\one}^2/R+(\one\T M\one/R)^2$. Hence
+\begin{equation}\label{eq:globalcost}
+  L=\frac1v\sum_{i,y}\big(8M_{iy}^2+2M_{iy}\big)
+                 -8\sum_i (z_i^{(v)})^2+O(v^{-1/2}).
+\end{equation}
+Choose $\tau=o(1)$ with $\tau\sqrt v\to\infty$ and let $I=\{i:\omega_i\ge\tau\}$.
+Write
+\[
+        C_I=\frac1v\sum_{(i,y)\in I^c\times I^c}|M_{iy}|.
+\]
+We have $|I|=O(1/\tau)=o(\sqrt v)$. Count the rows in $I$ and their
+transposes in \eqref{eq:globalcost}. Their intersection contributes
+$o(1)$ since the entries are bounded. On the rest use
+$8m^2+2m\ge6|m|$ for integral $m$ and
+$\sum_{i\notin I}(z_i^{(v)})^2\le\tau\sum_i\omega_i$. This gives
+\begin{equation}\label{eq:gapcost}
+ L\ge6C_I+\sum_{i\in I}\big(16P_i-8(z_i^{(v)})^2+4z_i^{(v)}\big)+o(1).
+\end{equation}
+The summand is at least $12\omega_i-8\omega_i^2$ for
+$\omega_i\le1$ and at least four otherwise.
+
+\proofstep{A gap in the row weights}
+Every weight on either side is greater than $1/5$ or is $O(v^{-1/2})$.
+Suppose to the contrary that $d=\omega_i\le1/5$ with $d\sqrt v\to\infty$.
+Take $\tau=o(d)$ with $\tau\sqrt v\to\infty$. The terms of
+$\norm{u_i}^2$ outside $I'=\{j:\omega'_j\ge\tau\}$ sum to
+$O(\tau)=o(d)$. By \cref{eq:gapcol,eq:rowparseval},
+\[
+ d\le P_i\le d^2+(d+O(v^{-1/2}))
+                     \sum_{j\in I'}\min(d,\omega'_j)+o(d).
+\]
+Indeed for $\omega'_j\le d$ use $\omega_j'^2\le d\omega'_j$,
+and otherwise use $(d+O(v^{-1/2}))^2=d(d+O(v^{-1/2}))$. By concavity on $[0,1]$, row $j$ in
+the transposed cost contributes at least $(12-8d)\min(d,\omega'_j)$.
+It follows that
+\[
+             L\ge(12-8d)(1-d)+o(1)\ge 208/25+o(1),
+\]
+contrary to \eqref{eq:losswindow}.
+
+Write $\mathcal I,\mathcal I'$ for the sets of indices of weight greater
+than $1/5$ and $m=\max(|\mathcal I|,|\mathcal I'|)$. Each such index costs at least $52/25$ in \eqref{eq:gapcost},
+so there are at most three on each side. Relabel to fix these sets and
+pass to limits of $L$, of $C_{\mathcal I}$ and its transpose, denoted
+by $C,C'$, and of the coefficients $z_i^{(v)},(u_i)_j$ on the two
+sets, denoted by $z_i,U_{ij}$. Include the transposed limits $z'_j$.
+The coefficient array for the transpose is $U\T$ by the identity for
+$MW-WM'$. The squared norm of $u_i$ off $\mathcal I'$ is
+$O(v^{-1/2})$ by \eqref{eq:gapcol}. Hence for $i\in\mathcal I$,
+\begin{equation}\label{eq:gapstar}
+ \begin{aligned}
+          M_{iy}&=z_i+\sum_{j\in\mathcal I'} U_{ij}W_{yj}+o_{L^2}(1),\\
+          P_i&\longrightarrow z_i^2+\sum_j U_{ij}^2,
+ \end{aligned}
+\end{equation}
+where the mean square of the error over $1\le y\le v$ tends to zero.
+
+\proofstep{The errors after correction}
+Extend $z,z',U$ by zeros. Set $Y=W-4U$, $l=\one+4z$ and $l'=\one+4z'$.
+Define the remaining errors $T,T'$ by
+\begin{align*}
+          YY\T&=NI_v+ll\T+4T,\\
+          Y\T Y&=NI_v+l'(l')\T+4T'.
+\end{align*}
+The entries of $T,T'$ belong to a fixed finite set. Indeed the entries
+of $M,M'$ are bounded integers, and the changes in the two products
+involve only boundedly many fixed coefficients and signs. The maximum
+absolute row sums of $T,T'$ are $o(v)$. To see this, \eqref{eq:gapstar}
+cancels the exceptional rows in mean square and the other rows change
+in at most $m$ positions. Hence the total absolute sums are
+$(C+o(1))v,(C'+o(1))v$.
+For $b=Yl'$ the entries are $O(\sqrt v)$ and
+\[
+     \norm{l'}^2 b=l(l\T b)+4Tb-4YT'l'.
+\]
+The last two terms are $o(v^{3/2})$ entrywise by the row and
+total bounds. For example $|(Tb)_i|\le\max_j |b_j|\sum_j|T_{ij}|$,
+and $YT'l'$ has entries $O(v)$. Thus, with
+$\beta=l\T b/\norm{l'}^2$, we have $b=\beta l+o(\sqrt v)$ uniformly and
+$\beta^2=2v+o(v)$ since $\norm b^2=2v^2+O(v)$ by the second Gram.
+Expanding $4YT'Y\T=(YY\T)^2-NYY\T-bb\T$ now gives the entrywise estimate
+\begin{equation}\label{eq:spread}
+                T=YT'Y\T/v+o(1).
+\end{equation}
+Indeed the rank-one term $(N+\norm l^2)ll\T$ cancels $bb\T$ to
+within $o(v)$ entrywise, and $Tll\T,ll\T T,T^2$ are all $o(v)$
+entrywise. The right side has entries of modulus at most $C'+o(1)$.
+Indeed each exceptional entry of $Y$ costs $o(1)$ by the row sum
+bound on $T'$.
+
+Suppose $C'<1$. Away from the exceptional rows and columns $T$
+still agrees with $M$, so the bound forces these integer entries
+to vanish. The remaining lines have total absolute sum $o(v)$,
+giving $C=0$. The transposed estimate now gives $T'=o(1)$
+entrywise and uniformly, even on the exceptional lines. Here we
+use the fixed finite set of possible values to conclude $T'=0$.
+Applying \eqref{eq:spread} once more gives $T=0$ as well.
+
+\proofstep{The correction on the exceptional lines}
+If $m>0$, then
+$\min(C,C')\le(8-52/25)/6<1$, so $T=T'=0$.
+Take the limiting distribution
+of $w=(W_{yj})_{j\in\mathcal I'}$ for uniform $y$, passing again to a
+subsequence. Its coordinates are orthonormal signs of mean zero and
+$p_i=z_i+\sum_j U_{ij}w_j$ is integer-valued by \eqref{eq:gapstar}.
+Append independent signs to make three coordinates. Each point $w$ has
+probability $(1+\theta w_1w_2w_3)/8$ for some $|\theta|\le1$, by Fourier
+inversion on the cube. One parity class occurs in full. Its four vectors
+$(1,w)$ form the rows of a Hadamard matrix.
+
+For $i\in\mathcal I$, multiply the four integer values of $p_i$ by
+the transpose of this matrix. Thus $b=4z_i$ and $h_j=4U_{ij}$, padded
+by zeros, are integers of the same parity. The cost is $c_i=\norm h^2+b^2/2+b$,
+and the diagonal identity for $YY\T$ gives
+\[
+       \norm h^2-2\sum_j W_{ij}h_j=2b+b^2.
+\]
+If all four are odd of modulus one, this identity makes $\sum_j W_{ij}h_j$
+even, which is impossible. Every other odd case costs at
+least $9/2$. In the even case write $b=2t$, $h=2w_0$. Here $h\ne0$,
+since otherwise $b\in\{0,-2\}$ by the diagonal identity and
+$b/4$ must be integral by \eqref{eq:gapstar}. This forces $b=0$,
+contradicting $\lim P_i\ge1/5$.
+Hence $c_i=4\norm{w_0}^2+2t(t+1)\ge4$.
+
+It follows that $m\le2$. Thus all coefficients are even, since there
+is a padded zero. Integrality of $p_i$ gives $t\equiv\norm{w_0}^2\bmod2$.
+Since $c_i\le8$, the only possibilities for $(\norm{w_0}^2,t)$
+are $(1,-1),(2,0),(1,1)$. In the first two cases the diagonal identity
+gives $W_{ij}=(w_0)_j$ on the support. These are one or two sign changes.
+If they are the only cases on both sides, the total number of changes
+is at most two by the cost bound, and $l,l'$ are sign columns.
+Thus $Y$ is exact.
+
+In the last case the sole nonzero entry of $w_0$ is opposite to the
+corresponding sign of $W$. This leaves a single entry of modulus three
+in $Y$. It exhausts the cost, as it must also do on the transposed side.
+Now $l,l'$ each have one entry three and all others one.
+The Gram identities give $Yl'=k l$ with $k^2=R+8$ by the simple leading
+eigenvalue, and $k$ is integral by any ordinary coordinate. Also
+$\lim L=8$ by the cost of this row. This proves the alternatives when
+$m>0$.
+
+\subsection{Dispersed errors}
+Suppose $m=0$. Now $T=M,T'=M'$. If the matrices are not already
+exact, pass to a subsequence with a nonzero error. Then
+$1\le C,C'\le4/3$ by \cref{eq:spread,eq:gapcost}.
+By \eqref{eq:spread} every nonzero entry of either error is a sign.
+View these entries as edges of two signed graphs. Their common maximum
+degree bound $\Delta$, the largest degree in either graph, satisfies
+$\Delta=O(\sqrt v)$ by the gap in the weights. Write
+$E=\fn M^2$, $C_v=E/v$ and likewise for the transpose.
+
+\proofstep{The components are complete bipartite graphs}
+Sample an ordered edge $(j,k)$ of the primed graph uniformly.
+For an edge $xy$ of sign $\sigma_{xy}$, \eqref{eq:spread} implies
+\[
+ \Pr\{W_{xj}=\sigma_{xy}\sigma'_{jk} W_{yk}\}
+      \ \ge\ (1+1/C')/2-o(1)\ge7/8-o(1),
+\]
+since the expected product of the two signs is $1/C'+o(1)$.
+For a walk of length three apply this event successively with
+$(j,k),(k,j),(j,k)$. Their intersection has probability at least
+$5/8-o(1)$. Thus the expected signed product for
+the endpoints is nonzero with the product sign. By \eqref{eq:spread}
+the endpoints are adjacent with that sign. Shortening odd walks
+excludes odd cycles and joins any two vertices in opposite parts of a component. The
+product around each four-cycle is positive by the same rule,
+which gives the vertex signs by using a base edge. Transpose
+for the other graph.
+
+\proofstep{The margins}
+Substituting the entry bound on $a$ and the degree estimate
+$\sum d_x^2=O(v\Delta)$ into the formula for $a-s\one$ gives
+\begin{align*}
+ \norm{a-s\one}&=O(\sqrt\Delta),\\
+ \norm{a-s\one}_\infty&=O(1+\Delta/\sqrt v).
+\end{align*}
+The same holds on transposing. Let $K$ be the nearest odd integer
+to $s$. Since $\Delta=o(v)$, $s-K=o(1)$, and almost all entries
+of both $a,a'$ equal $K$. The common residues imply that $u=(a-K\one)/4$
+and $u'=(a'-K\one)/4$ are integral. Each nonzero entry is bounded by the
+corresponding absolute deviation from $s$ for large $v$. Thus on both sides
+\begin{equation}\label{eq:barbau}
+ \begin{aligned}
+ \norm u^2+\norm u_1&=O(\Delta),\\
+ \norm u_\infty&=O(1+\Delta/\sqrt v),\\
+ s-K&=O(\Delta/v).
+ \end{aligned}
+\end{equation}
+We have $K^2/v\to2$ by evaluating $\norm a^2$ from the Gram identities.
+Change the sign of $W$ if necessary so that $K>0$. The exact
+relations are
+\begin{align}
+ MW-WM'&=u\one\T-\one(u')\T,\label{eq:barbacomm}\\
+ M\one&=(K^2-R)\one/4+Ku+Wu'.\label{eq:barbasum}
+\end{align}
+
+\proofstep{Constant margins}
+First suppose $u=u'=0$. By \eqref{eq:barbasum},
+$|K^2-R|\le4C_v<6$ for large $v$. Both $K^2$ and $R$ are one
+modulo eight, hence $K^2=R$ and $M\one=M'\one=0$.
+In particular each nontrivial part has equally many vertex signs of
+each kind. Since $W$ is invertible, \eqref{eq:barbacomm} makes the
+errors similar and $E=E'$. The eigenvalues of $M$ come in opposite pairs by bipartiteness.
+On the constants the Gram is exact. Each nonzero pair $\pm x$
+contributes $-\log(1-16x^2/N^2)$ to $L/v$. Summing gives $L\ge 8vE/N^2$.
+On the other hand, $MW=WM'$ and $M\one=0$ imply
+\[
+             WM'W\T=NM+4M^2.
+\]
+On every edge $xy$ of $M$ the entry $(M^2)_{xy}$ vanishes, so $E\ge N$.
+Each component with parts of sizes $a,b$ contributes $2ab$ to $E$,
+a multiple of eight. Thus $E\ge N+4$ contradicts \eqref{eq:losswindow}
+and only $E=N$ remains.
+
+In this equality case, for every edge $xy$ and every ordered primed
+edge $jk$ one has
+\[
+                   W_{xj}=\sigma_{xy}\sigma'_{jk}W_{yk}.
+\]
+Fix a nonisolated row and a nonisolated column. On the neighbors of
+either vertex this relation aligns all the terms of
+\eqref{eq:barbacomm}. Taking absolute values shows that their degrees
+agree. Thus all parts on both sides have the same size $a$.
+For any nonisolated row $x$, the signs $W_{xj}$ on each primed part
+are proportional to its vertex signs, by the displayed relation
+using a common neighbor. Thus the diagonal entry $4a$ of
+$WM'W\T$ is a sum of terms $\pm2a^2$, one per primed component.
+As $a$ is even, $a=2$.
+
+Let $f$ indicate the $b=E/a=N/2$ nonisolated rows. By the same
+proportionality on the row parts, $W\T f$ vanishes on the $b$
+nonisolated columns. But $Mf=0$ and the margins are $K$, so
+\[
+        K^2 b^2=(\one\T W\T f)^2\le(v-b)\norm{W\T f}^2
+                                    =(v-b)(Nb+b^2).
+\]
+Since $K^2=2v-1$ and $b\sim v/2$, this is impossible.
+
+\proofstep{Nonconstant margins}
+If $\Delta=o(\sqrt v)$ then \eqref{eq:barbau} gives
+$\norm a^2=vK^2+o(v)$. The column Gram gives
+$\norm a^2=vR+4\one\T M'\one$, so again $K^2=R$ by the same
+congruence. Now $K\norm u_\infty\le\Delta+\norm{u'}_1=O(\Delta)$,
+forcing $u=u'=0$. We may therefore take $\Delta\asymp\sqrt v$.
+After transposition if necessary let $x$ have degree $\Delta$
+in $M$. By the Gram identities, the row of $MW$ at $x$ has norm
+at least $(1-o(1))\sqrt{v\Delta}$. The same row on the right of
+\eqref{eq:barbacomm} has norm $O(\sqrt v)$ by \eqref{eq:barbau}.
+Thus
+\[
+        (1-o(1))v\Delta\le\sum_j (WM')_{xj}^2\le\sum_j(d'_j)^2 .
+\]
+The indices $J$ with $d'_j\ge\Delta/10$ therefore satisfy
+$\sum_{j\in J}d'_j\ge(4/5)v$ for large $v$, since the others contribute
+at most $\Delta E'/10$. Also $|J|=O(\sqrt v)$. For any edge $yz$,
+\cref{eq:spread,eq:barbacomm} give
+\[
+ v-o(v)\le\sum_j |(WM')_{yj}|
+       \le |J|(d_y+O(1))+E'-\tfrac45v .
+\]
+Hence every nonisolated row has degree $\gg\sqrt v$.
+There are only $O(\sqrt v)$ such rows. Apply the same estimate
+to the transpose, taking all nonisolated rows as the set $J$ there.
+All nontrivial parts on both sides now have sizes $\asymp\sqrt v$,
+so there are boundedly many. Pass to a subsequence fixing their numbers.
+
+\subsection{A finite system on the parts}
+\proofstep{The integer columns}
+Index the parts of nontrivial components by $i$, with size $a_i$
+and opposite part $i^*$. Write $P$ for the interchange matrix.
+Let $Z$ have the signed part indicators as columns,
+so $M=ZPZ\T$, $D=Z\T Z=\diag(a_i)$. Use primed notation on the
+other side. Since all but $O(\sqrt v)$ vertices are isolated,
+\eqref{eq:barbacomm} at two isolates and \eqref{eq:barbau} show
+that $u,u'$ vanish on isolates. Fixing an isolate on just one side
+then gives $u=Zq,u'=Z'q'$ for bounded integer columns $q,q'$,
+which we take fixed by passing to a subsequence. Now
+\[
+ Z(PZ\T W-q\one\T)=(WZ'P'-\one(q')\T)(Z')\T .
+\]
+Since the columns of $Z,Z'$ are independent, some matrix $A_0$ satisfies
+\begin{align*}
+ WZ'&=ZA_0+\one(q')\T P',\\
+ W\T Z&=Z'P'A_0\T P+\one q\T P.
+\end{align*}
+Substitution in \eqref{eq:barbasum} and its transpose, comparing
+the independent columns of $(\one,Z)$ and $(\one,Z')$, gives
+\begin{equation}\label{eq:barbaexact}
+ \begin{aligned}
+     \Lambda&=q\T Pq=(q')\T P'q'=(R-K^2)/4,\\
+     Kq+A_0q'&=P Z\T\one.
+ \end{aligned}
+\end{equation}
+We will need a second identity at finite $v$. It controls the
+sizes of the parts and the first correction to the signed sum of
+the entries of $M$ in the boundary case. Multiply the formula
+for $W\T Z$ by $W$ and use $W\one=K\one+4Zq$. Comparing the
+coefficients of $Z$ with those in $(NI+J+4ZPZ\T)Z$ gives
+\[
+             A_0P'A_0\T P+4qq\T P=NI+4PD.
+\]
+Multiplication on the right by $P$ yields
+\begin{equation}\label{eq:partproduct}
+             A_0P'A_0\T=NP+4PDP-4qq\T .
+\end{equation}
+
+\proofstep{The orthogonal map}
+Write $s_i=\lim a_i/\sqrt v>0$ after taking limits.
+The normalized part columns $e_i=Z_i/\sqrt{a_i}$ are orthonormal.
+By the formula for $WZ'$, each $(W/\sqrt v)e'_j$ lies within $o(1)$
+of their span. Its inner products with the other such images tend
+to the corresponding entries of the identity, by the column Gram
+and $\norm{e'_j}_1=O(v^{1/4})$. Transposing gives the reverse
+dimension inequality. Thus the two numbers of parts agree, say both are $r$.
+Passing to limits gives an orthogonal matrix with entries
+\[
+                 V_{ij}=\lim e_i\T(W/\sqrt v)e'_j.
+\]
+Since $W$ has sign entries, $|V_{ij}|\le\sqrt{s_i s'_j}$. The norm in
+\eqref{eq:barbacomm} after division by $v$ tends to zero by \eqref{eq:barbau}.
+On part columns $M/\sqrt v$ interchanges partners with weight tending to
+$p_i=\sqrt{s_i s_{i^*}}$. Thus
+$p_i V_{i^*,j}=p'_j V_{i,j^*}$, and $V_{ij}=0$ unless $p_i=p'_j$.
+For a fixed weight $p$ the corresponding block is therefore square
+orthogonal, commutes with the interchanges, and has entries of modulus
+at most $p$ by applying the entry bound also to the partners.
+If it has order $b$, its row norm gives $bp^2\ge1$. Since it
+contributes $bp^2$ to $C\le4/3$, there is just one block. Thus $C=C'=rp^2$
+and $PV=VP'$. In particular the entry bound holds on the whole matrix,
+\begin{equation}\label{eq:barbaV}
+                            |V_{ij}|\le p.
+\end{equation}
+The case $r=2$ is impossible since an orthogonal matrix of order two
+commuting with the interchange has an entry of modulus one, greater
+than $p$. Write $s_i=p z_i$ and $s'_j=p z'_j$. Then $z_i z_{i^*}=1$, and
+likewise for the primed variables. With $U_0=\sqrt{C/(2-C)}$ we claim
+\[
+                         U_0^{-1}\le z_i,z'_j\le U_0.
+\]
+Indeed $V_{ij}^2/p^2\le\min(z_i z'_j,1/(z_i z'_j))$.
+When $z_i\ge1$ the sum of these upper bounds over paired columns
+is at most $1+z_i^{-2}$, by maximizing at $z'_j=z_i$ or its
+reciprocal. The row norm gives the result, then use partners
+and transpose.
+
+Let $\alpha_i$ be the limiting average of the vertex signs
+on part $i$. Put $\wh b_i=\sqrt{z_i}\,b_i$ for columns of
+part coordinates, with primed weights on the other side. The limit
+defining $V$ gives $(A_0)_{ij}/\sqrt v\to V_{ij}\sqrt{z'_j/z_i}$.
+Writing $x=\wh q$, $y=\wh{q'}$, we get
+\begin{equation}\label{eq:partsys}
+ \begin{aligned}
+ \sqrt2\,x+Vy&=pP\wh\alpha,\\
+ \sqrt2\,y+V\T x&=pP'\wh{\alpha'}.
+ \end{aligned}
+\end{equation}
+For the second identity use the transpose throughout.
+
+\proofstep{Energy inequalities}
+Put $c=\sqrt2-1$ and $\delta=C-1\in[0,1/3]$. The contribution from the
+signed sum of the entries is determined by
+\[
+ B=\lim\one\T M\one/v=p^2\wh\alpha\T P\wh\alpha.
+\]
+By \eqref{eq:globalcost}, $\lim L=8C+2B$. Both formulas hold after
+transposition since $C=C'$ and $\Delta=O(\sqrt v)$. Define
+\begin{align*}
+ Q&=\tfrac12 p^2(\norm{\wh\alpha}^2+\norm{\wh{\alpha'}}^2),\\
+ H&=\tfrac12(\norm{x}^2+\norm{y}^2).
+\end{align*}
+Pairing the indices gives $Q\le C(U_0+1/U_0)/2=U_0$.
+The quadratic form of the interchange $P$ measures the difference
+between the squared norms in its two eigenspaces. It retains the
+integer $\Lambda$ because $z_i z_{i^*}=1$, whereas the Euclidean
+norm controls the size of the entries. Since $x\T Px=y\T P'y=\Lambda$,
+squaring \eqref{eq:partsys} with and without the interchange yields
+\begin{equation}\label{eq:energies}
+ \begin{aligned}
+ Q&=c^2H+\sqrt2\norm{x+Vy}^2,\\
+ B&=c^2\Lambda+\sqrt2(x+Vy)\T P(x+Vy).
+ \end{aligned}
+\end{equation}
+Consequently $Q\pm B\ge c^2(H\pm\Lambda)$, with $H\ge|\Lambda|$.
+Put $J_1=\norm q_1+\norm{q'}_1$. Taking the two inner products with $x,y$
+and using integrality gives
+\begin{equation}\label{eq:energybarba}
+                  2cH+\norm{x+Vy}^2\le pJ_1\le 2pU_0H.
+\end{equation}
+Indeed $\sqrt{z_i z_{i^*}}=1$ and $|\alpha_i|\le1$.
+Here $H>0$ since at least one of $q,q'$ is nonzero.
+Thus $pU_0\ge c$, and the loss bound gives $B\le-4\delta$.
+
+\subsection{The number of parts}
+
+Our target is $8C+2B\ge8+2c^2\Lambda$ with control of equality.
+By \eqref{eq:energies} the possible shortfall in $B$ comes from
+the component of $x+Vy$ on which $P$ acts by $-1$. We bound the
+whole squared norm first. This will leave just four parts, where
+the two eigenspaces can be treated separately.
+
+Write $\mathcal E=\norm{x+Vy}^2$ and set
+\begin{align*}
+  G(q)&=p\norm q_1-c\norm x^2,\\
+  G(q')&=p\norm{q'}_1-c\norm y^2.
+\end{align*}
+Our two main inequalities are
+\begin{equation}\label{eq:interlock}
+ \begin{aligned}
+  c^2\Lambda-\sqrt2\,\mathcal E&\le B\le-4\delta,\\
+  0&\le\mathcal E\le G(q)+G(q').
+ \end{aligned}
+\end{equation}
+The first follows from the loss bound and \eqref{eq:energies}, the
+second from \eqref{eq:energybarba}. Since $\Lambda$ is even, write
+$\nu=|\Lambda|/2$. Group the coordinates of $q$ into pairs $i,i^*$,
+and likewise for $q'$. A pair of product modulus $b=|q_iq_{i^*}|$
+contributes to $G(q)$ at most
+\begin{equation}\label{eq:pairG}
+   \begin{cases}
+     p-c/U_0, & b=0,\\
+     p(b+1)-2cb, & b\ge1 .
+   \end{cases}
+\end{equation}
+For $b=0$ use $pU_0\ge c$ and $p<2c/U_0$, so $pt-ct^2/U_0$ is
+maximized over nonnegative integers at $t=1$. For $b>0$ use
+$|q_i|+|q_{i^*}|\le b+1$ and the arithmetic--geometric mean inequality.
+
+\proofstep{Eight or more parts}
+For $r\ge8$, $p\le1/\sqrt6<c$. Put $h=p-c/U_0\ge0$. Both bounds
+in \eqref{eq:pairG} are at most $h-(h+2c-2p)b$. The products in
+each vector have absolute sum at least $\nu$. Hence
+\[
+ 2\sqrt2\,\delta-\sqrt2\,c^2 \nu\ \le\ \mathcal E
+ \le (r+2\nu)p-(r-2\nu)c/U_0-4\nu c .
+\]
+The right side decreases in $r$, since $p=\sqrt{(1+\delta)/r}$ and
+$p/2<c/U_0$. At $r=8$ it is already negative for $\nu\ge4$.
+For $0\le \nu\le3$ subtract the left side from the right. By affinity
+it suffices to check negativity at $\nu=0,3$. In each case the
+difference $f$ is concave in $\delta$ on $[0,1/3]$, since $1/U_0$
+is convex. Its tangent at $1/3$ is negative throughout. Explicitly,
+\[
+\begin{array}{c|cc}
+  \nu& f(1/3)&f'(1/3)\\ \hline
+  0&<-0.019&>0\\
+  3&<-0.055&>-0.027
+\end{array}
+\]
+using $U_0'=U_0/(1-\delta^2)$. This excludes $r\ge8$.
+
+\proofstep{Six parts}
+In orthonormal sums and differences of paired coordinates, $V$ is
+the direct sum of two orthogonal matrices $V_+,V_-$, since $PV=VP'$.
+Corresponding entries have absolute sum at most $2p$ by
+\eqref{eq:barbaV}. If $r=6$, divide both blocks by $2\sqrt2/3\ge2p$.
+Corresponding rows $u,w$ of the resulting matrices have
+$\norm u^2=\norm w^2=9/8$ and satisfy $|u_i|+|w_i|\le1$ for $1\le i\le3$.
+Thus $9/8\le\sum_i(1-|u_i|)^2$ gives $\norm u_1\le3/2$. Each row
+and column of either matrix has an entry of modulus at least $3/4$.
+Equality for any entry forces the other two moduli in its row and
+column to be $3/4,0$, by comparing their sum and sum of squares.
+This would force a two-by-two block of entries of modulus $3/4$
+and leave one entry of modulus $\sqrt{9/8}>1$. So the largest
+moduli in each matrix are strictly greater than $3/4$ and occupy
+a permutation. The two permutations are disjoint.
+
+Let $d$ be the smallest of these six moduli and $t=1-d\in[0,1/4]$.
+In a row attaining $d$, the other matrix's permutation position has
+modulus at most $t$. The third entry therefore has modulus at least
+$\sqrt{9/8-d^2-t^2}$. Take the inner product with the row having
+its largest modulus at this third position. At the two remaining
+positions, one factor in each product has modulus at most $t$,
+because two disjoint permutations of three letters differ by a
+three-cycle. The other factors have moduli at most $1$ and $3/4$,
+respectively. Orthogonality would give
+\[
+  \tfrac34\sqrt{1/8+3t/2}
+      \le d\sqrt{9/8-d^2-t^2}\le\tfrac74t,
+\]
+which is impossible on $[0,1/4]$ by squaring.
+
+\proofstep{Four parts}
+We have proved $r=4$, so $p=\sqrt{1+\delta}/2$.
+The two blocks $V_+,V_-$ have order two, and corresponding entries
+have absolute sum at most $\sqrt{1+\delta}<\sqrt2$. Thus the
+largest moduli in their rows occupy complementary permutations,
+without ties. Rounding each block to the corresponding signed
+permutation gives a matrix $V_0$ in the original bases with all
+entries $\pm1/2$. If $t$ is the largest discarded modulus, the
+other block has modulus at least $\sqrt{1-t^2}$ there. Hence
+$t+\sqrt{1-t^2}\le\sqrt{1+\delta}$. Squaring and using $t^2\le1/2$ gives
+\[
+                     t^2\le\frac{1-\sqrt{1-\delta^2}}2<0.17^2.
+\]
+After undoing the permutations and signs the blocks are rotations with
+positive cosine. Therefore
+\begin{equation}\label{eq:partrot}
+     \on{V-V_0}\le\sqrt{2-2\sqrt{1-t^2}}\le0.52\delta .
+\end{equation}
+The last bound follows by rationalizing twice and using $\delta\le1/3$.
+
+For a vector $x$ on the four parts, let $x_+,x_-$ denote its
+two sums and two differences within pairs, \emph{without} division
+by $\sqrt2$. For a weight $z=z_i$ put $\phi(z)=\sqrt z+1/\sqrt z$.
+The bounds on $z$ give $2\le\phi(z)<2.031$ and
+$|\sqrt z-1/\sqrt z|<0.349$.
+By \eqref{eq:partsys}, on the corresponding pair one has
+\begin{equation}\label{eq:partsign}
+    \big|(\sqrt2\, x_\pm+V_\pm y_\pm)_{\rm pair}\big|\le p \phi(z)
+\end{equation}
+in both orientations.
+
+\subsection{The square offsets and their costs}
+
+\proofstep{Excluding $|\Lambda|\ge6$}
+Each pair contributes at most $G_1=2(p-c)$ to its $G$ by
+\eqref{eq:pairG}, since $G_0:=p-c/U_0\le G_1$. Indeed
+$p\ge(1+0.46\delta)/2$ and $1/U_0\ge1-\delta$.
+If $b\ge2$ its contribution is at most
+\[
+              3p-c(4/U_0+U_0)\le 3p-3\sqrt2\,c<0 ,
+\]
+using moduli $2,1$ to maximize the contribution and assigning the
+smaller weight to the larger modulus. If $b\ge3$, the upper bound
+is $4p-11c/\sqrt2$, by using $3,1$ or $2,2$.
+All these estimates use that $pt-czt^2$ decreases on the positive
+integers for $z\ge1/U_0$.
+
+If $\nu\ge3$, each vector has a pair with $b\ge2$. A product of
+modulus at least three would therefore give
+$\mathcal E\le4p-11c/\sqrt2+2G_1<0$.
+Both vectors cannot have two products of modulus two, since then
+all contributions are negative. The sums of signed products agree,
+so the only remaining possibility is $\nu=3$ with products of moduli
+two and one on each side, of the same sign.
+
+Reorder the pairs, interchange partners and change both signs in a pair as needed. Take
+the moduli in order $2,1,1,1$, with the first sign in each pair
+positive, on both sides. Use the sum block for positive products and
+the difference block for negative ones. The corresponding two-vectors
+are $(f(z),\phi(w))$ and $(f(z'),\phi(w'))$, where $z,w$ are the first
+weights in the two pairs and $f(z)=2\sqrt z+1/\sqrt z$. The bounds on $z$
+give $2.87<f(z)<3.22$. Moreover, $f(z)/\phi(z)\ge\sqrt2$ and $p\le1/\sqrt3$
+give
+\[
+                          c f(z)-p \phi(z)>0.016.
+\]
+Denote the block by
+$U$. From the first coordinate in \eqref{eq:partsign} we have
+\[
+      -U_{11}f(z')-U_{12}\phi(w')> f(z)+0.016 .
+\]
+Thus $U_{11}$ is negative and dominant, since $0.17(3.22)+2.031<2.87$.
+The second coordinate forces $U_{22}<0$ as
+$0.17(3.22)<2(\sqrt2-p)$. Consequently $U_{12}=-U_{21}$.
+Adding the displayed inequality to its transpose gives
+$0.032<|\phi(w')-\phi(w)|<0.031$, a contradiction. This proves $\nu\le2$.
+
+\proofstep{The limiting cost}
+We claim that
+\begin{equation}\label{eq:partgoal}
+   \lim L\ge8+2c^2\Lambda,
+\end{equation}
+with equality only if $\delta=0$, both $q,q'$ have entries $0,\pm1$
+and $Vq'=-q$. To prove this suppose $\lim L\le8+2c^2\Lambda$.
+Then $B\le c^2\Lambda-4\delta$ gives
+\begin{equation}\label{eq:diffpart}
+ \begin{aligned}
+  2\sqrt2\,\delta&\le\mathcal E,\\
+  4\sqrt2\,\delta&\le\norm{x_-+V_-y_-}^2-\norm{x_++V_+y_+}^2
+ \end{aligned}
+\end{equation}
+by \eqref{eq:energies}.
+
+First we show that both integer vectors have entries $0,\pm1$.
+If any product has modulus at least three, then
+$\mathcal E\le4p-11c/\sqrt2+3G_1<2\sqrt2\,\delta$, using
+$p\le1/2+\delta/4$. Thus any entry of modulus at least two
+belongs to a pair with even product. The four products in the
+two vectors sum to $\Lambda$, so another product is even.
+That pair contributes at most $G_0$, and the other two at most $G_1$
+each. The pair with the large entry contributes at most
+$2p-4c/U_0$ or $3p-c(4/U_0+U_0)$ according as its product is
+zero or nonzero. Hence
+\[
+  2\sqrt2\,\delta
+   \le \max\{7p-5c/U_0-4c,\ 8p-c(5/U_0+U_0+4)\},
+\]
+which is impossible. Indeed after subtracting the left side both
+functions are concave. The first is negative with positive derivative
+at $1/3$. The second has value below $-0.028$ and derivative between
+$-0.025$ and $0$ at $0.30$, so its tangent there is negative throughout.
+
+\proofstep{Small excess}
+If $\delta\le0.11$, then $U_0<1.117$ and $p<0.527$.
+For any $q_i\ne0$, \eqref{eq:partsys} shows that $(Vy)_i$ has sign
+opposite to $q_i$ and modulus at least $\sqrt{2/U_0}-p\sqrt{U_0}$.
+By \eqref{eq:partrot},
+\[
+  \norm{Vy-V_0q'}\le2(0.52\delta\sqrt{U_0}+\sqrt{U_0}-1)
+                   <\sqrt{2/U_0}-p\sqrt{U_0}-1/2 .
+\]
+Thus the multiple of $1/2$ at $(V_0q')_i$ has modulus at least one.
+This gives $\norm{q'}^2\ge\norm q^2$. Transposing gives equality
+and therefore $V_0q'=-q$. Using $\sqrt{U_0}-1\le0.55\delta$
+by convexity gives
+\[
+ \norm{x+Vy}\le4(\sqrt{U_0}-1)+1.04\delta\sqrt{U_0}
+                \le3.31\delta .
+\]
+This contradicts \eqref{eq:diffpart} unless $\delta=0$, when
+$V=V_0$ and equality holds in \eqref{eq:partgoal}.
+
+\proofstep{Matching the pairs}
+Suppose $\delta>0.11$. Then $\Lambda\le0$. Indeed a positive
+$\Lambda$ would imply
+\[
+ 4c^2\le c^2(H+\Lambda)\le Q+B\le U_0-4\delta<4c^2
+\]
+since $U_0-4\delta$ decreases. A pair with product $+1$ has
+sum of modulus at least two. By \eqref{eq:partsign}, the
+corresponding coordinate of $V_+y_+$ has modulus at least
+$2(\sqrt2-p)>1.67$. Thus the dominant permutation of $V_+$ must
+match it to a pair of product $+1$ on the other side. Otherwise
+the modulus would be at most $\sqrt{U_0}+0.17(2.031)<1.54$.
+The same reasoning matches pairs of product $-1$ using $V_-$.
+If there were a positive product the other product would be
+negative, on both sides, so the two permutations would agree.
+This contradicts complementarity.
+
+The remaining pairs are empty, contain a single unit or have
+product $-1$. Neither vector can be zero, by \eqref{eq:partsys}
+and $pU_0<\sqrt2$. We show that the dominant permutation of $V_-$
+also matches the pairs containing a single unit. If there is a
+negative product, the only possible mismatch is with an empty pair.
+For the occupied coordinate $i$ of such a single unit,
+\[
+   \sqrt{2/U_0}-p\sqrt{U_0}\le |(Vy)_i|
+       \le (0.349+0.17(2.031))/2 .
+\]
+Indeed the primed sum has modulus below $0.349$ on the negative
+pair, and the difference there has coefficient at most $0.17$
+in this row. Yet the left side exceeds $1/2$, a contradiction.
+
+If there is no negative product, it suffices to rule out a vector
+with only one nonzero entry, say $q'_j$. In that case
+$2\sqrt2\,\delta\le3(p-c/U_0)$, so $\delta<0.26$ by concavity
+and the negative difference and derivative at $0.26$.
+The transposed equation \eqref{eq:partsys} gives
+$\sqrt2\, z'_j\le3p$ since each nonzero term from $q$ contributes
+at most $p$ after multiplication by $\sqrt{z'_j}$.
+For any $q_i\ne0$, use $|V_{ij}|\le p\sqrt{z_i z'_j}$ to get
+\[
+       \sqrt2\le p(1/z_i+z'_j)
+                    \le p(U_0+3p/\sqrt2)<\sqrt2 ,
+\]
+again impossible.
+
+Finally the matched nonzero differences have opposite signs after
+applying the signed permutation. Indeed $\sqrt{2/U_0}>2.031p$,
+so \eqref{eq:partsign} forces the opposite sign in $V_-y_-$,
+and the dominant term determines that sign since
+$\sqrt{1-0.17^2}/\sqrt{U_0}>0.17(2.031)$. For matched single
+units the moduli differ by at most
+$\sqrt{U_0}-1/\sqrt{U_0}\le1.1\delta$, and for negative products
+by at most $\phi(U_0)-2\le1.1\delta$. For the first bound, square and rationalize to get
+$2\delta^2/(\sqrt{1-\delta^2}(1+\sqrt{1-\delta^2}))$.
+Thus \eqref{eq:partrot} gives
+\[
+       \norm{x_-+V_-y_-}\le
+       \sqrt2(1.1+0.52(2.031))\delta<3.06\delta .
+\]
+This contradicts \eqref{eq:diffpart} for $0<\delta\le1/3$,
+proving \eqref{eq:partgoal} and its equality statement.
+
+\subsection{The boundary case and the determinant values}
+It remains to consider equality in \eqref{eq:partgoal}. In the
+strict case, $\lim L\le8$ already gives $\Lambda=-2,-4$ and the
+asserted strict lower bound on $L$. In the equality case
+$\delta=0$, so $r=4$, $p=1/2$, all $z_i,z'_j$ equal one,
+$V=V_0$ and $Vq'=-q$.
+In particular $q,q'$ have the same positive squared norm and have
+entries $0,\pm1$. By \eqref{eq:partsys}, $\alpha=2cPq$ and
+$\alpha'=2cP'q'$. Since $2c<1$, both vertex signs occur in each part.
+
+The sign of the next term now matters. In particular, when
+$\Lambda=0$ the limiting loss is $8$, and \eqref{eq:losswindow}
+allows an excess of order $1/v$. We will find a positive correction
+of at least order $v^{-1/2}$. The remainder in \eqref{eq:globalcost}
+is of this same order and must be sharpened.
+
+\proofstep{The cost of variation within a part}
+Put $T=q\T Dq=\norm u^2$ and $T'=\norm{u'}^2$, so
+$T\sim T'\sim \sqrt v\,\norm q^2/2$.
+From $WZ'=ZA_0+\one(q')\T P'$ we get
+$|(A_0)_{ij}|\le a'_j-|q'_{j^*}|$, by testing at each of the
+two vertex signs in part $i$. Use the $(i,i^*)$ entry of
+\eqref{eq:partproduct}. Since $|q'_j|=(q'_j)^2$,
+\begin{align*}
+ N-4q_iq_{i^*}
+   &=\sum_j (A_0)_{ij}(A_0)_{i^*j^*}\\
+   &\le\sum_j (a'_j-|q'_{j^*}|)(a'_{j^*}-|q'_j|)
+     = E'-2T'+O(1).
+\end{align*}
+Transposing gives $E\ge N+2T-O(1)$. Write $\lambda=E/v-1$.
+Thus $\lambda\to0$ and $\lambda\gg v^{-1/2}$. In fact
+$E-2T=E'-2T'$. To see this, write $S=\one\T M\one$ and similarly
+for $S'$. Equality of the traces of the squared Gram matrices gives
+$S+2E=S'+2E'$. On the other hand,
+\[
+   4(S'-S)=\norm a^2-\norm{a'}^2=16(T-T')
+\]
+because $a=K\one+4u$, $a'=K\one+4u'$ have the same sum.
+In particular $E'=E+O(\sqrt v)$.
+
+Each product in the sum for $N-4q_iq_{i^*}$ is at most
+$a'_j a'_{j^*}$, and the total shortfall is $O(\lambda v)$.
+Hence $|(A_0)_{ij}|=a'_j+O(\lambda\sqrt v)$ as $a'_{j^*}\asymp\sqrt v$.
+The corresponding statement for $P'A_0\T P$ makes this also
+$a_{i^*}+O(\lambda\sqrt v)$. Since $E=\sum_i a_i a_{i^*}$, all sizes
+are $\sqrt v/2+O(\lambda\sqrt v)$. By their limiting signs,
+$A_0=\sqrt N V+O(\lambda\sqrt v)$ entrywise.
+
+\proofstep{Cancellation of the linear error}
+Put $X=A_0q'+\sqrt N q$. Since $Vq'=-q$, the entrywise estimate
+above gives $\norm X=O(\lambda\sqrt v)$. This alone bounds the
+cross term in $S$ only by $O(\lambda v)$, too large to decide the
+sign of the correction. The exact product on the parts determines
+this term up to an error quadratic in $X$. By \eqref{eq:barbaexact}
+and by applying \eqref{eq:partproduct} to $W\T$,
+\begin{align*}
+  S&=(Kq+A_0q')\T P(Kq+A_0q'),\\
+  (A_0q')\T P(A_0q')&=N\Lambda+4T'-4\Lambda^2.
+\end{align*}
+Eliminating $q\T P A_0q'$ by expanding $X\T PX$ gives
+\begin{align*}
+ S&=(K-\sqrt N)^2\Lambda
+       +4(1-K/\sqrt N)(T'-\Lambda^2)+(K/\sqrt N)X\T PX\\
+  &=c^2 v\Lambda-4cT'+O(1+\lambda^2 v),
+\end{align*}
+since $K^2=R-4\Lambda$. Also
+$M\one=Z((K-\sqrt N)q+X)$, so
+$\norm{M\one}^2/v^2=c^2T/v+o(\lambda)$.
+
+The remainder in \eqref{eq:globalcost} is now $O(1/v)$.
+Indeed $\tr(M^3)=0$ by bipartiteness, and
+$\tr(((I-J/R)M)^3)=O(v)$ on expanding, since
+$|\one\T M^3\one|\le\on M\norm{M\one}^2=O(v^2)$ and $S=O(v)$.
+The cubic contribution to $L$ is therefore $O(1/v)$, and the
+fourth and higher terms are $O(v(v^{-1/2})^4)$.
+Consequently
+\[
+ \begin{aligned}
+ L &=8+2c^2\Lambda+8\lambda-8(cT'+c^2T)/v+o(\lambda)\\
+   &\ge8+2c^2\Lambda+(8-4c-4c^2+o(1))\lambda ,
+ \end{aligned}
+\]
+using $2T\le v\lambda+O(1)$. The last coefficient tends to $4\sqrt2$. In particular,
+\[
+   \liminf_{v\to\infty}\sqrt v\,(L-8-2c^2\Lambda)
+          \ge 4\sqrt2\,\norm q^2>0 .
+\]
+Thus $\Lambda=0$ contradicts \eqref{eq:losswindow}. For
+$\Lambda=-2a<0$, \eqref{eq:barbaexact} gives $K^2=R+8a$ and we
+have $L>8-4ac^2$. This proves the second alternative of
+\cref{thm:gap} whenever the errors are dispersed and nonzero.
+
+\proofstep{The nine values}
+An exact matrix $Y$ can be signed so both Grams are $NI_v+J$,
+by equality in \cref{sec:upper}. The simple leading direction gives
+both margins equal to $\sqrt R$, after a possible global sign.
+Hence $R$ is a square, excluding the second alternative for large
+$v$. The inverse of $Y$ is $(Y\T-hJ)/N$, where $h=1/\sqrt R$.
+Changing an entry $e$ multiplies the determinant by $1-2(1-eh)/N$.
+For changes in two distinct positions $(i,j),(i',j')$, write
+$e=Y_{ij}$, $f=Y_{i'j'}$, $g=Y_{ij'}$ and $k=Y_{i'j}$.
+The determinant lemma of rank two gives the multiplier
+\[
+     1-\frac4N+\frac{2h(e+f)}N
+             +\frac4{N^2}\big(1-efgk+h(ef(g+k)-e-f)\big).
+\]
+This holds also for coinciding rows or columns.
+If $e=f=-1$ the multiplier is below $1-4/N$ for large $v$.
+The choices $e=f=1$ and $e=-f$ give the two triples in the theorem.
+Every choice occurs. In any two distinct rows the four sign patterns
+$++,+-,-+,--$ have respective counts
+$(v+1+2\sqrt R)/4,N/4,N/4,(v+1-2\sqrt R)/4$,
+each eventually at least two. The displayed values are strictly
+ordered for large $v$ since $h\to0$ and $Nh\to\infty$.
+This completes the proof of \cref{thm:gap}.\hfill$\square$

@@ -1,0 +1,146 @@
+\section{The graphs of lengths twenty and forty-two}\label{app:models}
+
+We have $q=0$. If any coordinates remain after removing the independent
+Golay blocks, there are two possibilities for $D$.
+In both, $\pi$ induces a dot-product isometry on $D^\perp/D$. To identify the coset as
+the shadow, it suffices by~\eqref{eq:polar} to check weight modulo four on generators.
+Conversely an isometry gives a self-dual graph, and $(0,\one)$ is a leader precisely when
+$\wt(\pi z)\le\wt z$ for all $z\in D^\perp$. Indeed adding the graph word changes the
+weight by $\wt(z)-\wt(\pi z)$.
+
+\subsection{Two three-spaces meeting in a plane}
+The shortening has length 14 and rank four. Write $t_1,t_2,t_3$ for the shared labels and
+$c,c'$ for generators off the common plane, one on each side. The two simplex evaluations
+agree on the plane. Thus $D$ is doubly even with minimum four. Its dual has exactly three
+words $p_i$ of weight two, the pairs at the repeated labels. Let $u_i$ be the triple
+$\{t_i,c,c+t_i\}$ on the first side, and $u_i'$ its twin on the second. In $D^\perp/D$,
+\[
+                  u_i+u_i'=\one=p_1+p_2+p_3.
+\]
+Indeed the complements of the two triples on their respective sides are evaluations
+agreeing on the plane, and the set of all nonshared positions is also an evaluation. The
+six classes $p_i,u_i$ are a basis since the $p_i$ are mutually orthogonal and $p_j\cdot
+u_i=\delta_{ij}$.
+
+The images of the $p_i$ are distinct nonzero even words of weight at most two.
+Orthogonality makes their supports disjoint, partitioning the six target positions. Thus
+$u_i,u_i'$ map to complementary words of weight at most three, hence exactly three. This
+proves preservation modulo four and identifies the shadow by~\eqref{eq:metric}.
+
+Conversely, take three ordered target pairs. Send $p_i$ to pair $i$ and $u_i$ to the
+first bit of pair $i$ together with pair $i+1$ cyclically. This gives the prescribed
+pairings, including $u_i\cdot u_j=1$ for $i\ne j$, and preserves weight modulo four.
+There is no increase on words of weight two. From weight three onward an increase by four
+would exceed six. The graph $X_{20}$ is therefore self-dual of dimension ten, with
+minimum four and shadow minimum six.
+
+For uniqueness align the three target pairs. The resulting change of source isometry
+fixes each $p_i$. Since the $p_i$ span their own perpendicular in the quotient, the
+change has the form
+\[
+                        u_i\longmapsto u_i+\sum_j A_{ji}p_j.
+\]
+The dot products say $A$ is symmetric. Adding $p_i$ to $u_i$ preserves its weight,
+whereas adding $p_j$ for $j\ne i$ changes it by two modulo four. Thus each column has an
+even number of off-diagonal ones, and all off-diagonal entries agree. Swapping the two
+target bits of pair $i$ toggles the $i$th diagonal entry. Swapping the two source
+three-spaces gives the all-ones matrix by the relation for $u_i'$. This proves
+uniqueness.
+
+\subsection{A pair of four-spaces}
+In~\eqref{eq:coupled} take $t=4$ and write $v=v_0$. There are 14 positions
+$A=Z^\times\setminus\{v\}$ and 15 positions $B=Y^\times$. Let $D_A$ be the simplex on
+$Z^\times$ shortened at $v$, and $D_B$ the simplex on $Y^\times$. Let $a$ be a linear
+evaluation taking value one at $v$, punctured there, of weight seven. The indicator $f$
+of the five-circuit belongs to $D_B^\perp$, and
+\[
+                D=(D_A\oplus D_B)+\spn{(a,f)}.
+\]
+This code is doubly even of minimum at least eight. The coupling word has weight twelve
+and is orthogonal to the two summands. In its translate the first part weighs seven. In
+the second, a nonzero simplex word meets the five-circuit in at most four points since
+their sum is zero. Thus adding it to $f$ leaves weight at least $5+8-2\cdot4=5$.
+
+Write $H_A$ for the Hamming code on $Z^\times$ shortened at $v$, and $H_B=D_B^\perp\cap
+f^\perp$. Both have dimension ten. Reinserting a zero shows $a\perp H_A$. By dimension
+and orthogonality,
+\[
+  D^\perp=(H_A\oplus H_B)+\spn{(a,f)},\qquad
+  D^\perp/D=(H_A/D_A)\perp(H_B/D_B).
+\]
+Here $(a,f)$ is outside $H_A\oplus H_B$ since $f$ is odd. The quotient dimensions are
+seven and six.
+
+\smallskip\noindent\emph{The first image.}
+Inserting zero identifies $H_A/D_A$ with the full Hamming quotient, by injectivity and
+dimension. We can repeat the incidence argument of Section~\ref{sec:lift}, but only 28 of
+the 35 triples avoid $v$. In the model of Lemma~\ref{lem:isometry} the seven omitted
+triples meet pairwise in a single point by the dot products. They form a Fano plane since
+no pair repeats and they cover $7\cdot3=21$ pairs.
+
+Every nonzero functional sees at least twelve of the remaining triples. Indeed the full
+counts by weight are $15,20,19,16,15,20,35$. The seven lines remove three hits at weights
+one and five, since each point lies on three lines and five lines meet a fixed pair. At
+weight four the complementary three-set meets all seven lines oddly if it is a line, and
+three lines oddly otherwise. In the latter case its three pairs account for three lines
+meeting it twice, leaving three single incidences. Thus the four-set loses at most four
+hits. At the other weights one may subtract seven.
+
+The image uses at least seven coordinates by rank. Its incidence total is bounded below
+by $7\cdot12$ and above by $28\cdot3$, so it uses exactly seven coordinates and each
+triple maps to weight three. The positive incidence bound also shows that the triples
+span, since no nonzero functional annihilates them all. Thus weight modulo four is
+preserved.
+
+\smallskip\noindent\emph{The second image.}
+Choose a full Hamming identification on $B$ taking $f+D_B$ to the last unit vector $e_7$.
+Indeed its image has weight one or five. A vector of weight five can be sent to a missing
+unit by $I+uu^{\mathsf T}$ with $u$ equal to their sum, of weight six. When $x\cdot u=1$
+we have $\wt(x+u)-\wt(x)\equiv6-2\equiv0\bmod4$. Otherwise $x$ is fixed. Permute coordinates to
+finish. Now $H_B/D_B=e_7^\perp$ in this model, and its triples correspond to the twenty
+triples avoiding the last position.
+
+By orthogonality the image under $\pi$ must fill the six positions outside the first
+image. The resulting isometry of six-spaces fixes $\one$, which represents the linear
+functional $x\mapsto x\cdot x$. The twenty triples come in complementary pairs, so their
+images have weight three by nonexpansion. They span since their differences include all
+pairs and they have odd weight. Thus the second image also preserves weight modulo four.
+This proves that the leader is a shadow word.
+
+\smallskip\noindent\emph{Existence.}
+Use the two model maps $\phi_A,\phi_B$ just described, and send $(a,f)$ to zero. This
+defines an isometry of the quotients, giving a self-dual graph $X_{42}$ of dimension 21.
+On $H_A,H_B$ the weight bound follows from the full models. In the translate by $(a,f)$,
+puncturing on $A$ can weaken this bound by one. The extra coordinate on $B$ supplies
+precisely this unit. Indeed
+\[
+  \wt(u+a)+1\ge\wt(\phi_A u),\qquad
+  \wt(b+f)\ge\wt(\phi_B b)+1
+             \qquad(u\in H_A,\ b\in H_B).
+\]
+The first inequality reinserts the bit one at $v$ and uses the full linear evaluation in
+the kernel. The second uses the extra coordinate of $e_7$. Adding the inequalities gives
+nonexpansion on the translate as well. Thus the shadow minimum is thirteen. The distinct
+nonzero columns give minimum at least three in $D^\perp$. A word off the kernel of weight
+three, four or five has image of weight at least three, four or one respectively by
+congruence. The graph has minimum six, attained on triples.
+
+\smallskip\noindent\emph{Uniqueness.}
+On $A$ the stabilizer of $v$ in $\GL(4,2)$ has order $20160/15=1344$ and acts faithfully
+on the full quotient by Section~\ref{sec:lift}. Its intersection with the target
+permutations preserves the seven removed lines, hence has order at most
+$7\cdot6\cdot4=168$. Indeed an ordered noncollinear triple determines the images of the
+other points by taking lines. Thus the products of target permutations and this source
+subgroup number at least $7!\cdot1344/168=40320$, the entire isometry group of weight
+modulo four. These source permutations preserve $a$ modulo $D_A$.
+
+On $B$ extend the two identifications to the full quotient by sending the orthogonal
+class of $f$ to $e_7$. They now differ by a full isometry fixing $e_7$. The source group
+has index two, and a swap of the first two target positions lies in the other coset by
+Section~\ref{sec:lift}. Thus after a possible swap the change is a source permutation
+fixing $f$ modulo $D_B$. These permutations preserve $H_B$ since $D_B\perp D_B^\perp$.
+Together with the permutations on $A$ they fix the class of $(a,f)$ modulo $D_A\oplus
+D_B$, so they can be chosen independently. This proves uniqueness.
+
+Together the two constructions and exclusions prove Proposition~\ref{prop:proj} and
+complete the proof of Theorem~\ref{thm:gap}.

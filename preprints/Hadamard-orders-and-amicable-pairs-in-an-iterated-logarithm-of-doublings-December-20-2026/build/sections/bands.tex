@@ -1,0 +1,172 @@
+\section{Five lengths for one order}\label{bandsec}
+
+We now vary five lengths in two parameters. Three give bands whose
+complements can be cut into windows of the other two lengths.
+The periods must fit together, but we are free to choose the
+parameters in a small box. This lets us avoid all five exceptional
+sets while supplying the primes for the construction.
+
+\subsection{The choice of lengths}
+
+Write $t=(t_1,t_2)\tr$ and let $\mathcal V$ consist of $(2,7)\tr,(7,2)\tr$
+and $(3,3)\tr$. For an integer $n$ we use the following five splittings,
+three indexed by $v$ and two by $i$.
+\begin{equation}\label{fivelengths}
+\begin{aligned}
+ T_v&=v\tr t,& L_v&=(n+T_v)/2,& R_v&=(n-T_v)/2, & n&=L_v+R_v,\\
+ && M_i&=n-t_i, &&& n&=M_i+t_i .
+\end{aligned}
+\end{equation}
+In each splitting $n=L+r$ the larger part $L$ must give a prime $2L-1$
+and the smaller part $r$ must admit a packet.
+Fix an open box for $(t_1/n,t_2/n)$ inside $(0,1/100)^2$.
+
+\begin{lemma}\label{fiveprime}
+Assume the almost-everywhere assertion of Theorem~\ref{ordinarymain}. Fix
+such a box and an integer $J\ge2$. For every sufficiently large $m$ one
+can take $n=2^Jm$ or $2^{J+1}m$ and $t_1,t_2$ multiples of $2^J$, with
+ratios in the box, so that all five splittings have primes $2L-1\equiv3
+\bmod4$ and packets of a common width $k$ with
+$\log_2 k\le 2\ell(m)+O(1)$.
+\end{lemma}
+\begin{proof}
+We give the count also used in Section~\ref{sevensec}. In both
+applications, after restricting the two variables to progressions
+of fixed step, we have $s$ integral affine forms in two variables,
+$s=5$ or $7$. At scale $N$ their constant terms are $O(N)$ and
+their linear parts are fixed and pairwise linearly independent.
+On a closed box of area $\gg N^2$ inside the given region the
+forms take positive values $O(N)$. Each accompanying packet length
+is a nonconstant affine function with positive values $O(N)$.
+
+Suppose that for every prime $p$ there is a point modulo $p$ where
+none of the $s$ forms vanish. Outside the fixed set of primes dividing
+a determinant of two linear parts, each pair of zero lines intersects
+in one point. The proportion avoiding the lines is then
+$1-s/p+O(p^{-2})$. On division by $(1-1/p)^s$ the local factor is
+$1+O(p^{-2})$, and at every remaining small prime the proportion is at
+least $p^{-2}$. The normalized product is bounded below uniformly.
+Thus Tao and Ter\"av\"ainen~\cite[Theorem~1.6]{taoter}, on a box in
+$[-CN,CN]^2$ for fixed $C$, give a sum of products of von Mangoldt
+weights $\gg N^2$.
+
+There are $O(\sqrt N\log N)$ proper prime powers in range, each
+with $O(N)$ preimages under any one form. They contribute at most
+$O(N^{3/2}\log^{s+1} N)$ to the weighted sum. We have
+$\gg N^2/\log^s N$ prime choices left. A single exceptional length
+likewise excludes only $O(N)$ points for each packet, so by
+Theorem~\ref{ordinarymain} the total loss is $O(N^{2-\rho})$.
+
+Here take $N=n$, choosing the scale so that $n\not\equiv1\bmod3$.
+In the variables $t_i/2^J$ the forms are
+\[
+  \begin{aligned}
+   n+v\tr t-1&\qquad (v\in\mathcal V),\\
+   2n-2t_i-1&\qquad (i=1,2).
+  \end{aligned}
+\]
+Their directions satisfy the determinant condition. All values are
+$3\bmod4$. Modulo three take $t_1=t_2=0$ if $n=0$, and $t_1=t_2=1$
+if $n=2$. Modulo five set $t_1=t_2$, leaving at most three forbidden
+values. For $p>5$ the five lines cannot cover $\mathbb F_p^2$.
+The count therefore applies to the five lengths $R_v,t_i$. Raise
+all five widths to the largest one, using $\ell(n)\le\ell(m)+O_J(1)$.
+\end{proof}
+
+\subsection{Local weighing matrices}
+
+A weighing matrix of weight $u$ is square with entries $0,\pm1$
+and row Gram $uI$, hence also column Gram $uI$. Call a row or
+column position a \emph{site}. In an expansion of order $w$, each
+active cell becomes a $w$ by $w$ sign block and every other cell a zero block.
+
+On two cyclically ordered sets of size $L$ a band of width $r$ has mask
+\[
+      D_L(r)=\{(x,y):0\le(y-x)\bmod L<r\}.
+\]
+Each column occupies $r$ successive rows, with every start used once.
+Conversely such windows on distinct columns give a band after ordering
+the columns. Call the two sets and their band a \emph{port}. A label pairs
+two ports of the same splitting with disjoint row sets and disjoint
+column sets. It covers both bands and both complete rectangles from
+the row set of one port to the column set of the other.
+
+\Needspace{5\baselineskip}
+\begin{lemma}\label{bandlocal}
+Suppose $n=L+r$ with $0<r<L$, $p=2L-1$ a prime congruent to three modulo
+four, and a packet of length $r$ and width $k$. With $w=2k$ every label
+for this splitting supports a weighing matrix of weight $wn$ on its
+$2wL$ expanded rows and columns.
+\end{lemma}
+
+\begin{proof}
+We need a full matrix for the crossed rectangles which commutes
+with the packet on the bands. We use the same signed shift for both,
+via a negacyclic form of the Paley construction related to the second
+Paley series of Balonin and {\DJ}okovi\'c~\cite[Section~7]{bands-paley}.
+View $\mathbb F_{p^2}$ as a plane over $\mathbb F_p$ and choose a primitive
+element $\gamma$. For $0\le j<L$ and $e=0,1$ take
+$u_{j,e}=\gamma^{2j+e}$ as representatives of its projective points.
+Let $C_{u,v}=\chi(\det(u,v))$, where $\chi$ is the quadratic character
+extended by zero. Then $C\tr=-C$ and $CC\tr=pI$. Indeed the ratio of
+the determinant forms of two different rows takes every projective value
+once, so the off-diagonal row product sums to zero. Set $H=I+C$.
+
+Let $S$ have a sign $+1$ one step forward in each row, except for $-1$ on
+the wrap, and zeros elsewhere. We use $S$ also for its action on the site
+coordinate of a tensor product. The Hadamard matrix $H$ commutes with $S$.
+Multiplication by $\gamma^2$ has square determinant, its field norm, and
+on passing through $L$ the scalar $\gamma^{2L}$ generates the multiplicative
+group of the base field and is a nonsquare. Thus simultaneous shift of
+representatives preserves entries with one sign change for each wrap. In
+particular each of the four $L$ by $L$ blocks in colour order is a polynomial
+in $S$, since its first row determines the block.
+
+On the same site coordinate let $A$ act by $H$ on the site and two-colour
+coordinates and let $B$ be the packet evaluated at $S$ on the site and
+$k$-dimensional coordinates. Extend each by the identity on the unused
+coordinate. They have weights $2L,2r$ and commute with one another and
+one another's transposes. Thus
+\[
+                   \begin{pmatrix} B&A\\ A\tr&-B\tr\end{pmatrix}
+\]
+has weight $2n$. The two diagonal masks are bands after independently
+ordering their sites. The crossed rectangles are full at site level.
+Colour the $2k$ internal positions by the sum of their two colours
+modulo two. Each row of each active block has a sign in each colour
+and zeros elsewhere. Right multiplication at each site by a direct sum of
+two Walsh matrices of order $k$, one per colour, fills every active block
+and multiplies the weight by $k$.
+\end{proof}
+
+\subsection{Assembling the labels}
+
+Suppose the labels partition a square of $hn$ sites on each side, with
+$h$ a power of two. Each row and column site is then incident to exactly
+$h$ labels since each incident label covers $n$ cells there. Extend the
+weighing matrices by zeros, calling them $A_s$. At every expanded row
+site $x$ take a Walsh matrix $U_x$ of order $h$ with columns indexed by
+the incident labels. Do the same at each expanded column site $y$ with
+$V_y$. Give missing columns value zero.
+\Needspace{6\baselineskip}
+\begin{lemma}\label{localframes}
+The matrix
+\[
+           G_{xa,yb}=\sum_s U_x(a,s) A_s(x,y) V_y(b,s)
+\]
+is Hadamard of order $wh^2n$. If all the extended matrices are symmetric
+and we use the same local Walsh matrices on both sides, $G$ is symmetric.
+\end{lemma}
+\begin{proof}
+Exactly one term supplies a sign. In a row product, summing over $b$
+eliminates unequal labels and gives a factor $h$ on the remaining terms.
+Summing over $y$ then gives zero for distinct expanded sites $x,x'$ and
+$wn$ for each label incident at $x=x'$. The last sum gives
+$h\one_{\{a=a'\}}$ by the row identity of $U_x$. Symmetry follows directly.
+\end{proof}
+
+The Gram calculation uses only the incidence counts and the
+local Gram identities. It still applies when the
+blocks at equal vertices are omitted in Section~\ref{oppositesec}.
+Here we need a full cover. Its Walsh cost is $2\log_2 h$ doublings,
+so we must bound $h$ independently of $m$.

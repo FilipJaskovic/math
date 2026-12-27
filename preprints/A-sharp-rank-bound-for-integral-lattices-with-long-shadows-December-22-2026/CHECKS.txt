@@ -1,0 +1,74 @@
+checks/colors.py
+Oriented three-family tests 112 cross products 12096
+Both families, 128 projections each
+Twisted projection on the two classes [('orders', 480), ('retained', 7), ('second branch costs one', 35)]
+Exact orders on all projected classes, pair buckets 494
+Twisted projection on the two classes [('orders', 480), ('retained', 7), ('second branch costs one', 35)]
+Exact orders on all projected classes, pair buckets 494
+checks/constants.py
+Linear identities, unit counts 131841 rank-23 sums through 512 copies, formal exclusions at 72 and 96
+checks/descent.py
+zero D,r,h,q (0, 0, 0, 0) ordered partitions 1
+unit factors D,r,h,q (5, 0, 0, 0) ordered partitions 32768
+norm-three atom D,r,h,q (3, 1, 1, 0) ordered partitions 8
+cross D,r,h,q (4, 2, 0, 0) ordered partitions 520
+ternary kernel D,r,h,q (6, 3, 0, 0) ordered partitions 5608
+Hamming D,r,h,q (7, 2, 0, 1) ordered partitions 1408
+Hamming and an atom D,r,h,q (10, 3, 1, 1) ordered partitions 11264
+checks/discriminant.py
+Transfer counts: 9 split spaces, 3 distance bounds, 22 short volume checks
+Lifted Gram, distance and characteristic checks at exponents [2, 3, 4, 5, 6, 8, 9, 12, 16] (two lengths at 5)
+checks/example.py
+Rank 23, index 2^34, ordinary counts [(0, 1), (3, 4600)] characteristic lifts 94208 degree-11 radial moment 7357464576000
+checks/frames.py
+Direct block, norm three 4600 characteristic norm fifteen 94208
+Mask and syndrome pairs 1024 allowed cross shifts [0] isometric gluings 2048
+checks/gap.py
+Gap: binary deletion on 3431 multisets
+Gap: exact circuit means through length 128 and 48 simultaneous sign tests
+Gap: conditional square-root moments on 15384 proper subproducts
+Gap: maximal triple unions with a basis of the remaining span 98333
+Gap: ternary rank-three lists, simple and with one repeated direction [8035, 4067]
+Gap: 234 tetrahedra, 59598 minimizing bases, 4104 positive nonleaves
+Gap: order-four marginals, two character biases and both linear inequalities
+checks/incidence.py
+Type II (m, d, r, number of minimizing lifts): [(2, 0, 0, 128), (4, 0, 0, 32768), (4, 1, 8, 128)]
+checks/interpolation.py
+Interpolation on every face [('Taylor reconstructions', 293648), ('constant quotient', 1210), ('dual polynomials', 62536), ('jet degrees', 259316), ('negative order allowance', 7416), ('nonzero lower equality', 42272), ('nonzero upper equality', 11200), ('splittings', 63664), ('two positive parts tight', 1854)]
+checks/labels.py
+Binary configurations 32767 passing on every closed subset 3795
+Index-two chains 1100 nonzero even doubles tested 32767
+checks/leading.py
+Projected triples of orders 56 two-block selectors 1764
+checks/measures.py
+First layer with denominator 8 [(1, 16)]
+First layer with denominator 8 [(0, 8), (2, 8)]
+First layer with denominator 8 [(-1, 8), (3, 8)]
+checks/pairs.py
+Hamming [('negative pairs', 0), ('polynomials', 1024), ('pure faces', 9), ('support tests', 320), ('twists', 128), ('vanishing jets', 500)]
+ternary [('negative pairs', 0), ('polynomials', 36), ('pure faces', 1), ('support tests', 27), ('twists', 18), ('vanishing jets', 18)]
+switching 3 [('negative faces', 2), ('negative pairs', 16), ('polynomials', 256), ('pure faces', 1), ('support tests', 256), ('twists', 32), ('vanishing jets', 418)]
+switching 5 [('canceled zero faces', 20), ('negative faces', 2), ('negative pairs', 64), ('polynomials', 4096), ('pure faces', 1), ('support tests', 4096), ('twists', 128), ('vanishing jets', 7606)]
+checks/rotations.py
+Golay frame, norm-three parts 275 double interchanges 98 mask span 32
+checks/selectors.py
+Nonzero label multisets in F2^3, lengths 1 to 7: 3431
+Twists, circuit decompositions, zero circuit bound: 297726 392 91
+checks/shells.py
+Characteristic norm, size, degree-11 signed moment: 15 94208 7357464576000
+Characteristic norm, size, degree-11 signed moment: 23 8294400 -331085905920000
+checks/signs.py
+D4 D,u (4, 2) signs 128 min R 2 phases 16384
+D5 D,u (4, 2) signs 512 min R 3 phases 0
+Hamming 7 D,u (7, 2) signs 32768 min R 4 phases 0
+D4 and a unit D,u (5, 2) signs 32768 min R 2 phases 0
+triple D,u (3, 1) signs 2 min R 2 phases 0
+Hamming 7 and a triple D,u (10, 3) characters 256 min R 6 phases 0
+ternary kernel D,u (6, 3) characters 64 min R 5 phases 0
+checks/ternary.py
+Ternary rank 2 lists meeting the support bounds 1143 nonzero squarefree coefficients 18
+Ternary rank 3 lists meeting the support bounds 378 nonzero squarefree coefficients 936
+Cubic selector, 115200 character-weighted bit lifts and 72 positive traces
+checks/transfer.py
+Quaternion graphs: 90858 nonzero words, eight tensor cubes, smallest blocks [128, 16, 128, 128, 128, 16, 128, 128]
+Sign transfer: two ternary codes and nonfree examples (m,d,r) [(9, 3, 35), (25, 10, 99), (49, 21, 195)]

@@ -1,0 +1,253 @@
+\section{Outer matrices and larger starting codes}\label{sec:designs}
+
+The Gram identities~\eqref{eq:outer} suffice to combine the local
+examples. To control which subsets of rows of $Y$ can support an
+additional sign, we allow the core to vary from row to row or from
+column to column.
+
+At $a=1$ the orders $(q+1)q^s$ go back to
+Mukhopadhyay~\cite[Lemma~2.1 and Theorem~2.1a, pp.~131--132]{mukho}.
+Seberry~\cite[Theorem~1 and Corollary~2(a), pp.~235--237]{seberry}
+gives the fixed-core recursion, its real substitution and these orders.
+For later formulations see Fender, Kharaghani and
+Suda~\cite[Section~3, (1)]{fks} and Heikoop et al.~\cite[Section~2]{hpp},
+including the discussion after Corollary~2.6 in~\cite{hpp}.
+For $a>1$ we use an orthogonal design in the initial pair.
+
+\subsection{The recursion}
+Start with a pair $X_1,Y_1$ satisfying~\eqref{eq:outer} with $u=a$.
+With $J$ the all-ones matrix of order $q$, set
+\begin{equation}\label{eq:grow}
+ X_{l+1}=Y_l\otimes I,\qquad
+ Y_{l+1}=X_l\otimes J+(Y_l\otimes I)\mathcal Q_l .
+\end{equation}
+Here $\mathcal Q_l$ is block diagonal, with one skew matrix $Q$
+per column of $Y_l$. Each such \emph{core} has zero diagonal,
+off-diagonal entries $\pm1$ and
+\[
+                        QJ=0,\qquad QQ^\top=qI-J.
+\]
+We call~\eqref{eq:grow} the \emph{column variant}. In the
+\emph{row variant} we use one core per row of $Y_l$ and set
+\[
+                   Y_{l+1}=X_l\otimes J+\mathcal Q_l(Y_l\otimes I).
+\]
+In each block an old nonzero entry of $X_l$ gives a signed copy of
+$J$ in $Y_{l+1}$ alone. An old nonzero entry of $Y_l$ gives a signed
+identity in $X_{l+1}$ and a signed core in $Y_{l+1}$. This proves
+complementarity in either variant. For a common core $Q$ the
+recursion amounts to multiplying the row $(X_l,Y_l)$ on the right
+by $\left(\begin{smallmatrix}0&J\\I&Q\end{smallmatrix}\right)$
+using tensor products. This is the coefficient array of the
+fixed-core recursion above, now acting on a pair with complementary
+supports.
+
+To check the Gram identities put $A=Y_l\otimes I$ and $B=X_l\otimes J$.
+Write $Y_{l+1}=B+C$, so $C=A\mathcal Q_l$ or $\mathcal Q_l A$.
+If the old parameter is $u$, then
+\[
+       AA^\top=quI,\qquad BB^\top=quI\otimes J,\qquad
+       BC^\top=0 ,
+\]
+using $JQ=QJ=0$. In the column variant,
+\[
+ CC^\top=A\bigl(I\otimes(qI-J)\bigr)A^\top=quI\otimes(qI-J).
+\]
+In the row variant the same product is
+$\mathcal Q_l(quI)\mathcal Q_l^\top$. Hence
+$Y_{l+1}Y_{l+1}^\top=q^2uI$. In the mixed product we have
+\[
+ \begin{aligned}
+   AB^\top+BA^\top&=(Y_lX_l^\top+X_lY_l^\top)\otimes J=0,\\
+   AC^\top+CA^\top&=
+     \begin{cases}
+       A(\mathcal Q_l^\top+\mathcal Q_l)A^\top &\text{by columns},\\
+       qu(\mathcal Q_l^\top+\mathcal Q_l)&\text{by rows}.
+     \end{cases}
+ \end{aligned}
+\]
+Both expressions on the last line vanish by skew symmetry. Thus the
+new parameter in~\eqref{eq:outer} is $qu$.
+At level $s\ge1$ this gives
+\[
+            u=a q^{s-1},\qquad N=h a q^{s-1},\qquad n=h a q^s .
+\]
+For $q=19$ use $Q_{ij}=\chi(i-j)$ over $\F_{19}$. For $q=27$
+use $Q_{ij}=-\chi(i-j)$ over $\F_{27}$ as in~\eqref{eq:paley}.
+The calculation in \Sec{paley} applies to both. Negating the core
+or permuting its rows and columns simultaneously preserves the
+identities. At $a=1$ the following pair works for both widths.
+\begin{equation}\label{eq:base}
+ X_1=I_h,\qquad
+ Y_1=\begin{pmatrix}0&\One^\top\\-\One&Q\end{pmatrix}.
+\end{equation}
+For $h=28$ this is $Y_1=S$. Taking the same $Q$ in every block
+in one more step gives $X_{s+1}+Y_{s+1}=H_s$ in~\eqref{eq:H}.
+
+\subsection{Initial matrices from good matrices}
+More generally we use a Baumert--Hall array, an orthogonal design
+$OD(4a;a,a,a,a)$ as in \cite[Chapter 4]{sy}. Write it as
+$\sum_{j=0}^3 z_j A_j$, with $A_j$ disjoint signed zero-one matrices
+filling the square. Its defining identities are
+\[
+ A_j A_j^\top=aI,\qquad A_j A_k^\top+A_k A_j^\top=0\quad(j\ne k).
+\]
+Use any good matrices $I_p+Q_p,B_1,B_2,B_3$ of order $p$ in the
+sense of \cite[Definition~1]{good}. Thus these are sign matrices,
+$Q_p$ is skew-symmetric, the $B_j$ are symmetric and commute,
+and
+\[
+  Q_p B_j^\top=B_j Q_p^\top,\qquad
+             Q_p Q_p^\top+\sum_{j=1}^3 B_j B_j^\top=(4p-1)I_p .
+\]
+Then take
+\begin{equation}\label{eq:design}
+ X_1=A_0\otimes I_p,\qquad
+ Y_1=A_0\otimes Q_p+\sum_{j=1}^3 A_j\otimes B_j .
+\end{equation}
+In $Y_1Y_1^\top$ the cross terms cancel in pairs by these identities
+and the diagonal terms give $qaI$. Also $X_1X_1^\top=aI$. In
+the mixed product the coefficient of $A_0 A_0^\top$ is zero by
+skew symmetry and the remaining terms cancel because
+$B_j^\top=B_j$. On the support of $A_0$ the two blocks partition
+the diagonal and off-diagonal entries. Elsewhere $Y_1$ alone is
+nonzero. This proves~\eqref{eq:outer}.
+
+Here are the two choices we use. Take $Q_p$ circulant with first
+row zero followed by $(p-1)/2$ positive and then $(p-1)/2$
+negative signs. Give $B_j$ entry $b_j(x+y\bmod p)$ at $(x,y)$.
+The words below start at zero. The right entries are cyclic
+autocorrelations at shifts $1,\ldots,(p-1)/2$.
+\[
+\begin{array}{c|cc|cc}
+     &\multicolumn{2}{c|}{p=5}&\multicolumn{2}{c}{p=7}\\
+ Q_p&0{+}{+}{-}{-}&(1,-3)&0{+}{+}{+}{-}{-}{-}&(3,-1,-5)\\
+ b_1&{+}{-}{+}{+}{-}&(-3,1)&{+}{-}{+}{-}{-}{+}{-}&(-5,3,-1)\\
+ b_2&{+}{-}{-}{-}{-}&(1,1)&{+}{-}{-}{+}{+}{-}{-}&(-1,-5,3)\\
+ b_3&{+}{-}{-}{-}{-}&(1,1)&{+}{-}{-}{-}{-}{-}{-}&(3,3,3)
+\end{array}
+\]
+The three $B_j$ are symmetric circulants times the reversal $x\mapsto-x$.
+Reversal commutes with these circulants and anticommutes with $Q_p$.
+Thus the $B_j$ commute with one another and satisfy
+$Q_pB_j=B_jQ_p^\top$. The column sums of the correlation data
+are zero, proving the Gram identity. The choices at seven will
+also give large ranks modulo three.
+
+For later use put $a=1$ in~\eqref{eq:design} with the one-letter
+word below. Then $X_1=I_h$ and $Y_1$ is skew-symmetric. Conjugate
+$Y_1$ by the diagonal signs making its first row positive off
+the diagonal. It takes the form
+\begin{equation}\label{eq:seedcore}
+               \begin{pmatrix}0&\One^\top\\-\One&G\end{pmatrix}.
+\end{equation}
+By the Gram identity $G$ is a skew core of order $q$. We number
+its coordinates $0,\ldots,q-1$ in the order left after deleting
+the first row and column.
+
+\Needspace{11\baselineskip}
+\subsection{Small reproducible arrays}
+For $a=1,3,5,7,9$ respectively use the words
+\[
+              \texttt{0},\quad\texttt{012},\quad\texttt{00126},
+              \quad\texttt{0010234},\quad\texttt{000115124}.
+\]
+These are short certificates for the standard construction by
+$T$-matrices and the Goethals--Seidel array \cite{sy,gs}.
+A digit $j$ selects row $j\bmod4$, starting at zero, of
+\[
+ \begin{pmatrix}
+ z_0& z_1& z_2& z_3\\
+ -z_1&z_0&-z_3&z_2\\
+ -z_2&z_3&z_0&-z_1\\
+ -z_3&-z_2&z_1&z_0
+ \end{pmatrix}
+\]
+and negates it for $j\ge4$. For example, digits $2$ and $6$ select
+opposite copies of the third row. Put $Z=\sum_j z_j^2$. The
+inner product of the rows selected by two digits is $Z$ for a match,
+$-Z$ for a difference of four, and zero otherwise.
+
+For each nonzero cyclic shift of each word, the number of matches
+equals the number of differences of four, by direct count. Thus
+the four coordinate sequences, used as first rows of circulants
+$A,B,C,D$, give
+\[
+                  AA^\top+BB^\top+CC^\top+DD^\top=aZI.
+\]
+With $P$ reversal modulo $a$, form
+\[
+ \begin{pmatrix}
+ A&BP&CP&DP\\
+ -BP&A&-D^\top P&C^\top P\\
+ -CP&D^\top P&A&-B^\top P\\
+ -DP&-C^\top P&B^\top P&A
+ \end{pmatrix}.
+\]
+The cross terms cancel by commutation of circulants and
+$PMP=M^\top$. This supplies the array. The script \texttt{outer.py}
+checks the symbolic Gram identities and all entries of the three
+products in~\eqref{eq:outer}.
+
+The same word test admits infinite families. In particular let
+$u,v$ be binary Golay complements of length $L$, meaning that
+their aperiodic autocorrelations sum to zero at each positive
+shift. Write a word of length $a=L+1$ by placing digit $0$ where
+$u_i=v_i$, digit $1$ elsewhere, with sign $u_i$ in both cases.
+Append digit $2$. At two of the first $L$ positions the signed
+match contribution is $(u_i u_j+v_i v_j)/2$. Hence the cyclic
+test adds half the two autocorrelation sums at the forward and
+complementary shifts. This gives zero. Lengths $L=2^k$ are
+obtained by starting with $(1),(1)$ and replacing $u,v$ by the
+concatenations $(u,v),(u,-v)$. For the corresponding polynomials
+on the unit circle this doubles the constant sum of squared
+moduli, which proves complementarity by comparing coefficients.
+
+For this word the upper right $2a$ by $2a$ block of $A_0$ is a
+signed permutation matrix. Indeed only the third coordinate
+sequence contains the singleton digit's $z_0$ and the fourth
+contains no $z_0$. Thus the first half of the rows of $X_1$ has
+an invertible minor at every prime simultaneously.
+
+\subsection{Independent starts at the larger orders}\label{sec:largerstarts}
+We can now apply Lemma~\ref{lem:direct} to the codes of
+\Sec{arithmetic}. At $h=28$ take $\cb$ in the first position and
+$\ca$ everywhere else. The sole balanced line of $\cb$ supplies
+the normalization. Since $\ca$ has no balanced line, we start
+with exactly one global line. In each position follow
+Proposition~\ref{prop:blind}, omitting the first move where it has
+already been made. All moves have index seven and positive gain.
+The number required is
+\[
+                       8+9(N-1)=9N-1=n/3-1 .
+\]
+For instance, first bring every position up to $\cb$. Then apply
+each successive local step at all positions before going on to the
+next step. When every local count is $t$ the global count is
+$N(t-1)$. The rule chooses each move from the current local code
+alone.
+
+Use the orbits of Proposition~\ref{prop:orbit} independently.
+Positions lie in orthogonal subspaces, so this gives
+\[
+                  8\,748\cdot3\,674\,160^{\,N-1}
+\]
+different final row sets. As many as $324$ can be taken pairwise
+disjoint outside the one starting line. This is best possible
+among these products by projection to the first position.
+At $h=20$ take $\cy$ everywhere. Its one balanced line per position
+gives $N$ initial lines, and the two local moves give $2N$ positive
+moves of index five. The $360^N$ choices of greedy local endpoints
+give different final row sets, of which at most $27$ can be taken
+pairwise disjoint outside the start, with equality attainable by
+Proposition~\ref{prop:spaces20}. All these paths are shortest to
+their own endpoints by Proposition~\ref{prop:short}, proving the
+remaining assertions of Theorem~\ref{thm:starts}.
+
+The initial data here are the smaller matrices and the local codes.
+In particular $X_s+Y_s$ itself is Hadamard of order $N$. When $s=a=1$
+this smaller order equals $h$. The designs fix no choice of local
+completion, and no completed matrix of the target order is needed
+for initialization. By comparison, the family $E_D$ uses the fixed
+local completion at positions outside $D$, and even its five-line
+input $\cx$ was constructed from $H_0$.

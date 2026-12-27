@@ -1,0 +1,210 @@
+\section{Prescribing a matrix on affine lines}\label{sec:background}
+
+An exact lift as in \cref{lem:exactplane} uses all the directions
+of a plane. We need to reserve some of the space for changing the
+order. We first specify what can be retained of the plane argument.
+
+On a finite abelian group of order $b^2$, convolution by the indicator of a subgroup
+of order $b$ is $b$ times the orthogonal projection onto functions constant
+on its cosets. If two such subgroups meet only at zero, the ranges of the
+two projections meet in the constants and their mean-zero parts are orthogonal.
+Indeed averaging over both subgroups averages over the entire group.
+Thus a sum of matrices placed on different lines can act on the
+constant space while the individual matrices act separately on the
+mean-zero coset spaces. Kawakami uses this principle over an affine
+plane \cite[Lemma~4]{Kawakami}. We will use products of planes,
+prescribing the summands on a few directions in each factor.
+
+For a finite abelian group $\Gamma$ the convolution matrix with blocks
+$M(z-z')$ acts on functions $z\mapsto\overline{\alpha(z)}u$ by the block
+\[
+           \wh M(\alpha)=\sum_{z\in\Gamma}\alpha(z)M(z).
+\]
+Here $\alpha$ ranges over the characters of $\Gamma$. Character
+orthogonality therefore turns convolution into the direct sum of
+these blocks. A matrix has \emph{scale} $b$ if both its Hermitian
+Gram matrices are $b^2I$. We call subgroups \emph{transverse} if
+distinct ones meet only at zero. For transverse subgroups $K_i$ of
+size $b$ in a group of size $b^2$, their annihilators
+$K_i^\perp=\{\alpha:\alpha|_{K_i}=1\}$ are transverse as well,
+since $K_i+K_j=\Gamma$ for $i\ne j$.
+
+\subsection{Binary coordinates}\label{sec:binary}
+
+Let $g\ge2$ be dyadic, $E=\FF_g$, $\chi(x)=(-1)^{\tr(x)}$.
+In $E^4$ write $z=(x,X,u,v)$ with label $(x,X)$ and group $(u,v)$.
+Write the dual indices as $(\alpha,\beta,\gamma,w)$ in that order,
+using $\chi$ of the dot product. A physical support $Y\subset E^2$
+means $(u,v)\in Y$ with labels unrestricted. A frequency support
+$Y'$ means $(\alpha,\beta)\in Y'$ with the other frequencies unrestricted.
+Thus the physical restriction concerns the \emph{group} coordinates of
+a difference, whereas the frequency restriction concerns the dual
+\emph{label} coordinates. Any additional groups are unrestricted on
+both sides.
+
+\begin{lemma}\label{lem:binary}
+Fix integers $k\ge0$, $r\ge1$ and a binary subspace $V_0\subset E^2$
+of size $f$. Write $d$ for the size of its first projection and
+$\lambda=2^kd$. Suppose
+\[
+             g\ge r\max\{2^{k+1}f,32\lambda\log(8\lambda)\}.
+\]
+Given signs $\epsilon_1,\ldots,\epsilon_r$, one can choose distinct
+slopes $c_i\in E$ and a union $Y_0$ of cosets of $V_0$ with
+$|Y_0|=g^2/2^k$ as follows.
+The subgroups
+\[
+      K_i=\{(c_i X,X,u,c_i u):X,u\in E\}
+\]
+are transverse. There are functions $F,F_+$ on $E^4$ with physical
+and frequency supports both equal to $Y_0$. On these supports their
+values are signs and their transforms have modulus $g^2$, respectively.
+Both functions have value one at zero and transform $g^2$ at zero.
+On $K_i\setminus\{0\}$ they are $\epsilon_i$ and one respectively.
+\end{lemma}
+
+\begin{proof}
+Choose a binary subspace $V\subset E$ of codimension
+$m=\lceil\log_2(8\lambda\log(8\lambda))\rceil$ and a nonzero
+binary functional $\ell$ on $V$. Since $g/2^m\ge2r$, there are at
+least $r$ choices of either sign. Take distinct $c_i\in V$ with
+$(-1)^{\ell(c_i)}=\epsilon_i$.
+The set
+\[
+          \cD=\{d\in E:\chi(cd)=(-1)^{\ell(c)}
+                                \text{ for all }c\in V\}
+\]
+is an affine coset of size $2^m$ missing zero by trace duality.
+Choose $T\subset E$ containing zero and meeting $X^{-1}\cD$ for
+every $X\ne0$. One may achieve $|T|\le g/(2\lambda)$.
+Indeed include each nonzero point independently with probability
+$p=1/(8\lambda)$ and add a point for each missed set. The expected
+size is at most
+\[
+   1+g(p+\exp(-p2^m))\le 1+g/(4\lambda)\le g/(2\lambda).
+\]
+
+Start $Y_0$ with
+\[
+              (T\times E)\ \cup\ \bigcup_i\{(u,c_i u):u\in E\}.
+\]
+Closing under $V_0$ costs a factor at most $d$ on the first strip
+and at most $f$ on the lines. Thus the size is at most
+$g(d|T|+fr)\le g^2/2^k$. Add whole cosets to reach
+equality, possible since $f$ divides $g^2/2^k$. Distinct slopes give
+transversality.
+
+Fix $d_0\in\cD$. Begin a bijection $\pi:E\times T\to T\times E$ by
+$(X,u)\mapsto(u,X+d_0/u)$ for $u\ne0$, and $(X,0)\mapsto(0,X)$.
+For each $X\ne0$ take $t_X\in T$ with $Xt_X\in\cD$, and swap the
+images of $(X,0)$ and $(X,t_X)$. Now for $(a,b)=\pi(X,u)$ we have
+$Xa+ub\in\cD$ except at $(0,0)$, which is fixed.
+
+On the prescribed support use
+\[
+ F(x,X,u,v)=
+ \begin{cases}
+     \chi(xa+vb), &(a,b)=\pi(X,u),\ u\in T,\\
+     \chi(xu+Xv)s(u,v),&u\notin T,
+ \end{cases}
+\]
+where $s(u,c_i u)=\epsilon_i$ for nonzero $u$ and $s=1$ elsewhere.
+Use $F_+=\chi(xu+Xv)$ on the same support. These formulas give
+the required signs on the subgroups, since $c_i(Xa+ub)$ has trace
+$\ell(c_i)$ in the first case off zero, and $xu+Xv=0$ in the second.
+
+To transform the first part of $F$, sum over $x,v$. This selects
+the unique preimage of $(\alpha,w)$ if $\alpha\in T$ and gives
+a sign times $g^2$. The second part, summed over $x,X$, selects
+$(u,v)=(\alpha,\beta)$ with $\alpha\notin T$. The two supports
+are disjoint and give exactly the asserted transform, positive at zero.
+The calculation for $F_+$ uses only the second summation.
+\end{proof}
+
+We will often use a simpler version without prescriptions.
+Write $l=(x,X)$ and $y=(u,v)$. For equal-size subsets $Y,Y'$ of $E^2$ and
+any bijection $\pi:Y\to Y'$, the function
+\begin{equation}\label{eq:simplemask}
+           [\,y\in Y\,]\,\chi(l\cdot\pi(y)),
+\end{equation}
+extended by zero, has physical support $Y$, frequency support $Y'$ and transform
+of modulus $g^2$ there. This follows by summing over $l$.
+
+
+The dual prescription in \cref{lem:binary} needs no further choice.
+For $b=g^2$ we have
+$\sum_{\alpha\in K_i^\perp}\wh F(\alpha)=b\sum_{z\in K_i}F(z)$.
+After subtracting the term at zero, the $b-1$ remaining terms of
+modulus at most $b$ have sum $b(b-1)\epsilon_i$. Thus they are
+all $b\epsilon_i$, and similarly the corresponding values for
+$F_+$ are $b$.
+
+\subsection{Planes over fields of odd order}\label{sec:planes}
+
+For a related use of complementary functions on finite planes to
+construct regular Hadamard matrices see Kline \cite[Theorem~1]{Kline}.
+Here the order selection will let us work entirely with primes
+congruent to five modulo eight, so a quartic character suffices.
+
+\begin{lemma}\label{lem:plane}
+Let $p\equiv1\bmod4$ be a prime power and write $2d$ for the largest
+power of two dividing $p-1$. There are four real matrix functions
+$A_+,B_+,A_-,B_-$ of order $d$ on $\FF_p^2$ with the following
+properties.
+\begin{enumerate}
+\item\label{it:physical} In each pair $(A_+,B_+)$ and $(A_-,B_-)$ exactly one member
+is nonzero at each point. That value is a signed permutation.
+\item\label{it:frequency} In each pair $(\wh A_+,\wh B_-)$ and $(\wh B_+,\wh A_-)$
+exactly one member is nonzero at each frequency. That value has
+scale $p$.
+\item Each $A_\pm$ is a signed sum of $(p+1)/2$ full line indicators
+times $I$, with arbitrary signs adding to one.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Identify the plane with $\FF_{p^2}$ and use the determinant pairing
+$[x,y]$ in the character $\exp(2\pi\ii\tr([x,y])/p_0)$,
+where $p_0$ is the characteristic. Each line through
+zero is its own annihilator. The norm-one group $\{x:x^{p+1}=1\}$ is cyclic of order $p+1$.
+Its subgroup $D$ of order $(p+1)/2$ has odd order and meets
+$\FF_p^\times$ only at one. Each nonzero point has a unique representation $c z x_i$
+with $c\in\FF_p^\times$, $z\in D$, $i=0,1$, for two fixed orbit
+representatives. This partitions the lines into two equal classes.
+For $A_+,A_-$ use respectively the two classes with signs as stated.
+Each full line transforms into $p$ times itself.
+
+Choose a character $\chi_0$ of order $2d$ on $\FF_p^\times$.
+It is odd under negation. Put $U_i(c z x_i)=\chi_0(c)$, zero
+elsewhere. Its sum is zero and its transform at $x_i$ vanishes
+by pairing $(c,z)$ with $(-c,z^{-1})$. Indeed multiplication
+by $z$ preserves determinants, so $[x_i,z^{-1}x_i]=-[x_i,z x_i]$.
+By change of variable the transform modulus is constant on each
+nonzero class. Parseval and equal class sizes give modulus $p$ on
+the opposite class. The same holds for the conjugate character.
+
+Represent a primitive $2d$th root of unity by the signed cyclic shift
+on $d$ coordinates that changes sign on wrapping around, and zero by
+the zero matrix. The eigenvalues of the shift are exactly the odd
+powers of that root. In a unitary eigenbasis the construction therefore
+uses the odd powers of $\chi_0$, each of which satisfies the same
+transform calculation. Using $U_1,U_0$ for $B_+,B_-$ respectively
+proves the two assertions. For $p\equiv5\bmod8$ this shift is just
+the quarter turn in the plane.
+\end{proof}
+
+The combination we will use is
+\begin{equation}\label{eq:planejoin}
+ A_+\otimes M_{00}+B_+\otimes M_{01}
+                       + A_-\otimes M_{11}+B_-\otimes M_{10}.
+\end{equation}
+Here the two choices of first subscript have disjoint physical
+supports and the two choices of second subscript have disjoint
+input frequency supports. For example, consider a nonzero point on a line of $A_+$.
+The physical terms there are $A_+\otimes M_{00}$ and
+$B_-\otimes M_{10}$, one on each physical support. At a nonzero
+frequency on the same line the terms are instead
+$\wh A_+\otimes M_{00}$ and $\wh B_+\otimes M_{01}$, one on
+each input frequency space. This interchange of the two $B$'s
+accounts for the crossed pairs in \cref{lem:plane}.
+We detail the resulting maps in the next section.

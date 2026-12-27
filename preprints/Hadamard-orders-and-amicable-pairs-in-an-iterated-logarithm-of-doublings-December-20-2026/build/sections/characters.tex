@@ -1,0 +1,189 @@
+\subsection{Character expansions on the major arcs}\label{charsec}
+
+For a unit $a\bmod q$ and $\mathbf t\in\R^3$ define
+\[
+  B(a,q,\mathbf t)
+   =\E\left[\e\left(\frac{aF(W,U,V)}q\right)
+                                \prod_{i=1}^3 v_i^{it_i}\right].
+\]
+We expand the rational phase on unit groups. In case~II the common
+factor $U$ in $cU$ and $2cUV$ can cancel part of the denominator
+\emph{twice}. To separate the three independent products we first
+fix the gcds, reducing the denominator of $2cUV$ in two stages.
+
+Write $(a_1,a_2,a_3)=(b,1,c)$ in case I and $(b,c,2c)$ in case II.
+Set $g=(q,b)$, $q_i=q/(q,a_i)$ for $i=1,2$ and
+\[
+ d_i=(Y_i,q_i),\qquad m_i=q_i/d_i.
+\]
+Use these definitions also for $i=3$, taking
+\[
+ (q_3,D_*)=
+ \begin{cases}
+     (q/(q,c),1) &\text{in case I},\\
+     (m_2/(m_2,2),d_2) &\text{in case II}.
+ \end{cases}
+\]
+In case~II the first reduction takes $cU/q$ to denominator $m_2$.
+Multiplication by $2$ leaves $q_3$ before we take the gcd with $V$.
+The cost of cancelling $d_2$ a second time is the factor $D_*$ in
+\eqref{co} below. For primitive characters $\chi_i$ of conductors $f_i$ let
+$l=\operatorname{lcm}(f_2,f_3)$.
+
+\begin{lemma}\label{expansion}
+For $q\le Q$ and fixed $d_1,d_2,d_3$, the corresponding part of $B$
+is a sum of terms
+\[
+       \chi_1(a)\chi_2(a)\chi_3(a)^{\,\eta}\,
+                  B_{q,\mathbf d,\boldsymbol\chi}(\mathbf t)
+\]
+where $\eta=1$ in case I and $\eta=0$ in case II, with $f_i\mid m_i$.
+In both cases $D_*l\le q$ and
+\begin{equation}\label{co}
+ |B_{q,\mathbf d,\boldsymbol\chi}(\mathbf t)|
+ \ll q^{-3+1/100}gD_*\sqrt{f_1 f_3 l}
+            \prod_{i=1}^3 U_{i,\chi_i}(t_i).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+At fixed divisors the three restrictions $(Y_i,q_i)=d_i$ are
+separate. Put $u_i=Y_i/d_i$, a unit modulo $m_i$. With $b'=b/g$
+and $a_2'=a_2/(q,a_2)$, the first two additive phases have
+arguments $ab'u_1/m_1$ and $aa_2'u_2/m_2$.
+In case I the third argument is $a(c/(q,c))u_3/m_3$.
+In case II it is $a(2a_2'/(m_2,2))u_2u_3/m_3$.
+The fixed multipliers are units at the indicated moduli.
+
+Expand each phase in characters on the units. The coefficient at a
+character induced from conductor $f$ modulo $m$ has magnitude at
+most $\sqrt f/\varphi(m)$. Indeed, it is an imprimitive Gauss sum
+divided by $\varphi(m)$, up to a unit phase. By inclusion--exclusion
+on nonunits, the term at a divisor $r\mid m$ prime to $f$ sums
+the primitive character over lifts modulo $m/r$. The additive
+phase sums to zero over the lifts unless $m/r=f$. This leaves at most
+one primitive Gauss sum.
+
+In case I the three primitive characters are independent indices,
+and $f_2\le l\mid q$. In case II take $\chi_1,\chi_3$ inducing the
+first and third characters. Write $\psi_2,\psi_3$ for the characters
+of the second and third phases. Since $m_3\mid m_2$ write $\widetilde\psi_3$
+for the lift to modulus $m_2$. Up to the fixed unit multipliers,
+\[
+ \psi_2(au_2)\psi_3(au_2u_3)
+       =(\psi_2\widetilde\psi_3)(au_2)\psi_3(u_3).
+\]
+The primitive character $\chi_2$ inducing $\psi_2\widetilde\psi_3$
+acts on both $a$ and $u_2$. Once $\chi_2,\chi_3$ are fixed, $\psi_2$
+is determined and its conductor divides $l$.
+In particular the three Gauss sums cost at most $\sqrt{f_1 l f_3}$
+before division by the totients. Since $l\mid m_2$ we retain
+$d_2l\le q$ even when $d_2$ is large.
+
+It remains to estimate the character averages with the prescribed
+gcds. At scale $X_i$ write $d=d_i$, $p_0=P_i$
+and $r=r_i$. Assign the common divisor successively to its draws by
+\[
+        e_j=\left(y_j,q_i/\prod_{k<j}e_k\right).
+\]
+After $j$ steps the unassigned part of $q_i$ is
+$q_i/(q_i,y_1\cdots y_j)$. Thus $\prod e_j=d$, and for a fixed
+allocation the restriction on each draw is separate. In particular
+$u_i=\prod_j(y_j/e_j)$. At most $2\log d/(\kappa\log p_0)\le 5\delta r/\kappa<r/2$
+indices have $e_j>1$, since each such $e_j$ is at least
+$p_0^{\kappa/2}$. For these indices use the bound $p_0^{2\nu}/e_j$
+on the mass of multiples of $e_j$. For $e_j=1$ the draw is restricted
+only to be coprime to the unassigned part of the modulus. There are
+at least $r/2$ such draws, so their total contribution is at most
+$U_{i,\chi_i}(t_i)$ by \eqref{U}, even though the masks may differ.
+The number of allocations is at most
+$r^{2\log d/(\kappa\log p_0)}$. Since
+$\log r/\log p_0\le 2\cdot10^{-40}$ for large scales, the total bound
+is $d^{-1+1/1000}U_{i,\chi_i}(t_i)$. Combine the three bounds with
+the Gauss sums, using
+\[
+ (m_1m_2m_3)^{-1}\ll q^{-3} g d_1 d_2 d_3 D_*,
+ \qquad m/\varphi(m)\le\tau(m)\ll m^{1/1000}.
+\]
+Indeed $a+1\le p^{a/1000}$ for all sufficiently large primes $p$
+and all $a\ge1$. For each of the finitely many smaller primes the
+ratio is bounded independently of $a$. This proves \eqref{co}.
+\end{proof}
+
+\subsection{The denominator sum}
+
+Fix a dyadic interval $D\le q<2D$. The coefficient in
+\eqref{co} is independent of the unit numerator $a$.
+Summing the characters against the target phase before taking absolute
+values replaces the trivial bound $q$ by a bound depending on how
+much of $q$ divides $n$. For fixed characters this gives
+\[
+ \left|\sum_{(a,q)=1}\chi_1(a)\chi_2(a)\chi_3(a)^\eta \e(-an/q)\right|
+                 \le\sqrt{qh},\qquad h=(q,n).
+\]
+This follows from the frequency-orbit bound used in \eqref{jacobi}.
+
+\begin{lemma}\label{arith}
+For fixed primitive characters, sum the absolute bounds in
+\eqref{co} times $\sqrt{qh}$ over $q$ in the dyadic interval,
+$q\le Q$, and over the possible $d_i$. After omitting the factors
+$U_{i,\chi_i}(t_i)$ this is
+\[
+                    \ll(\log N)^2 D^{-1/8}.
+\]
+\end{lemma}
+\begin{proof}
+The divisor choices cost at most $\tau(q)^3\ll D^{1/100}$.
+Use their maximum for each $q$, retaining the divisibilities
+$g f_1\mid q$ and $l\mid q$. We also have
+\[
+        D_* l\le q,\qquad gh\le q\log N .
+\]
+The first bound follows from Lemma~\ref{expansion}. For the second use
+$\operatorname{lcm}(g,h)\mid q$ and $(g,h)\mid(b,n)$. It suffices to sum, for fixed $g\mid b$,
+\begin{equation}\label{raw}
+        D^{-5/2}\,g\sqrt{h f_1}\,D_* l
+\end{equation}
+with the factor $D^{2/100}$ restored at the end. We have used
+$f_3\le l$.
+
+\par\smallskip\noindent\emph{Small $h$ or small $D_*$.}
+There are at most $2D/(g f_1)$ denominators, and also at most $2D/l$.
+Using the first count and $D_*l\le2D$ gives
+$O(\sqrt{h/(Df_1)})$ with $h$ replaced by its maximum. In
+particular this is $O(D^{-1/6})$ when $h\le D^{2/3}$. For
+$D_*\le D^{2/3}$ take the geometric mean of the two counts and use
+$gh\le2D\log N$. The sum of \eqref{raw} is at most a constant times
+\[
+       D^{-3/2}\max_q\big(\sqrt{gh}\,D_*\sqrt l\big)
+           \ll D^{-1/2}\sqrt{\log N}\max_q\sqrt{D_*}
+           \le D^{-1/6}\sqrt{\log N}.
+\]
+
+\par\smallskip\noindent\emph{Both large.}
+In this range the numerator sum and the extra cancellation of $d_2$
+can both be costly. Their common divisor restricts the possible $q$.
+Indeed $e=(D_*,h)>D^{1/3}/2$ since $D_*,h\mid q<2D$. Only case~II
+arises, and $e$ divides both $U$ and the fixed target $n$. Every
+prime of $e$ is therefore at least $P_2^{\kappa/2}\ge(\log N)^{1000}$. Consequently
+\[
+ \sum_{\substack{e\mid n\\p\mid e\Rightarrow p\ge(\log N)^{1000}}}
+               e^{-1/100}
+       \le\prod_{\substack{p\mid n\\p\ge(\log N)^{1000}}}
+                        (1-p^{-1/100})^{-1}\ll 1
+\]
+by the bound $O(\log N)$ on the number of primes. The possible
+denominators are multiples of $\operatorname{lcm}(g,e)$, with
+$(g,e)\le\log N$. Their number is therefore
+\[
+ \ll\frac{D\log N}{g}
+   \sum_{\substack{e\mid n,\ e>D^{1/3}/2\\
+           p\mid e\Rightarrow p\ge(\log N)^{1000}}}\frac1e
+ \ll \frac{D^{0.67}\log N}{g}.
+\]
+Here $e^{-1}\ll D^{-0.33}e^{-1/100}$ throughout the sum.
+Take the geometric mean with $2D/(g f_1)$ and use $h,D_*l\le2D$
+in \eqref{raw}. This gives $O(D^{-0.165}\sqrt{\log N})$.
+Restoring $D^{2/100}$ and summing over at most $\tau(b)\le\log N$
+values of $g$ proves the lemma.
+\end{proof}

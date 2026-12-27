@@ -1,0 +1,209 @@
+\section{Recovering the Hamming codes}\label{sec:hamming}
+
+We complete each of the $k$ triangles of a leading list to the seven nonzero points of a
+binary three-space. In each triangle we hold one vertex fixed and replace the other two.
+These replacements first produce enough orthogonal axes to exhaust the norm of $w$, then
+determine which axes belong together.
+
+\begin{proposition}\label{prop:hamming}
+Assume~\eqref{eq:equality} and that $W$ has no unit part. Then $U_w$ has an orthonormal basis of $7k$
+first-layer forms $v$ with $2v\in L$. These are all the distinct
+first-layer forms. In this basis $w$ is the all-ones vector and the
+negative positions of the vectors of $X_w$ run through
+$\mathcal H^{\oplus k}$, after a permutation of the axes.
+\end{proposition}
+
+Call a form \emph{active} if it occurs in some leading list. Every active $v$ is a unit
+vector with $2v\in L$, by Proposition~\ref{prop:triangles}. For a representative
+$q\in\Aset_b(w)$ of $v$ use also $q'=b+2v-q$ as in Section~\ref{sec:projection}. For
+$p\in\Aset_a(w)$ the two products with $q,q'$ add to $2p\cdot v$. Either match forces
+projection $v$. If $p$ has a different projection, both products are zero, so
+$p\cdot v=0$. Thus the active forms, even those chosen from different lists, are
+orthonormal.
+
+\subsection{Replacing two signs}
+Fix a leading list $T$ with triangles $T_1,\ldots,T_k$ and label
+planes $F_1,\ldots,F_k$. We claim that for each $t\in T_i$ one
+can replace the other two members of $T_i$ by two forms outside
+$T$ and again obtain a leading list.
+
+To replace two factors of the leading product we need a quadratic
+moment on the space perpendicular to $T$. Projection of $T$ will turn
+the two omitted signs into a twist. The estimates of Section~\ref{sec:projection}
+give a \emph{lower} bound on the twisted order. To prove that the quadratic
+moment survives, we first find the exact order on a partial projection.
+
+Let $P$ be a union of $h$ triangles of $T$ and take a character $\alpha$
+nontrivial on each of their planes. Use $\xi=\alpha\circ\eta_P$ as the
+projected twist, starting from ordinary signs. Independence of the planes
+makes $P$ closed. Each plane has two negative labels and one positive,
+and the two negatives agree modulo the positive one. Thus in
+Lemma~\ref{lem:select} there are $2h$ negative positions and the maximum
+number of labels needed in the quotient is $h$. Its bounds force
+\begin{equation}\label{eq:partial}
+                R_\xi(w_*)=2r-2h,\qquad R_\xi(b+w_*)=2r .
+\end{equation}
+Indeed, by Theorem~\ref{thm:two},
+\[
+  7r-6h=2w_*^2\le3R_\xi(w_*)+R_\xi(b+w_*)-r
+                          \le3(2r-2h)+2r-r=7r-6h .
+\]
+By~\eqref{eq:interpolate},
+\[
+  2h\le d_\xi(w_*)\le2r-R_\xi(b)
+                 \le d_\xi(b)\le2r-R_\xi(w_*)=2h .
+\]
+Here the first and third inequalities use $2u=2r$ on the individual
+parts, and the other two use $R_\xi(b+w_*)=2r$. Thus the twisted
+order on $b$, of norm $2r$, is exactly $2h$.
+
+\emph{Passing from a partial to the full projection.}
+Now project all of $T$ and write $c=w-\sum_{v\in T}v$.
+Both $b$ and $c$ have norm $2r$ and ordinary order zero.
+For a character nontrivial on exactly $h$ planes the same selector
+gives $R_\xi(b+c)=2r$ and $R_\xi(c)\le2r-2h$. The orders on
+$b$ and $c$ are equal. Indeed~\eqref{eq:interpolate} gives
+$2r-R_\xi(b)\le d_\xi(b)\le2r-R_\xi(c)$ and the reverse comparison.
+Both orders are therefore at least $2h$.
+
+The order on $b$ is the one we can compare across projections, since
+$b$ itself is unchanged. Fix the character on the $h$ planes and average
+the twisted sum on $b$ over all extensions to the other planes.
+This retains exactly the parts of $b$ whose labels under
+$\eta_T$ lie in the first $h$ planes under consideration. The average
+is the twisted sum on $b$ in the partial projection~\eqref{eq:partial}.
+Indeed in the partial projection every part of $b$ is
+perpendicular to the surviving chosen axes since they lie in $U_{w_*}$.
+Projecting further leaves the part unchanged and its label supported
+on the first $h$ planes. Conversely, a part of $b$ in the full projection
+with label in these planes admits a lift with zero coordinates on the
+other axes by~\eqref{eq:eta}. In the partial projection the lifted vector
+is unchanged, hence still a part of $b$, and both signs agree.
+The average thus has order $2h$, whereas every extension nontrivial
+on an extra plane has order at least $2h+2$. The extension trivial
+on the other planes has order exactly $2h$ on both $b$ and $c$.
+
+\emph{Lifting the quadratic moment.}
+Take the character nontrivial only on $F_i$ and positive at $t\in T_i$. Its order on $c$
+is two. The lifts of $c$ are the projections of $X_w$ by the bit lifting in
+Lemma~\ref{lem:select}. Hence $U_c=U_w\cap(\Span T)^\perp$. The first-layer forms outside
+$T$ span this space by \eqref{eq:isometry} and the orthogonality proved above. Two of
+these forms, say $p,q$, therefore have product with nonzero twisted sum on $X_c$. They are
+distinct, since a squared sign is constant and the order is two.
+
+Let $E=T_i\setminus\{t\}$ and write $M=2^{|T|}/|G|$ for the
+lifting multiplicity. Applying the bit calculation of
+Lemma~\ref{lem:select} gives
+\[
+ \begin{aligned}
+ &\sum_{x\in X_w}\epsilon(x)(p\cdot x)(q\cdot x)
+                             \prod_{v\in T\setminus E}(v\cdot x)\\
+ &\hspace{35mm}=M\sum_{y\in X_c}\epsilon_\xi(y)(p\cdot y)(q\cdot y)
+      \ne0 .
+ \end{aligned}
+\]
+Indeed $p,q$ ignore the removed coordinates, and multiplying by the
+retained signs leaves precisely the twist on the two omitted positions.
+Thus $(T\setminus E)\cup\{p,q\}$ is a leading list, as claimed.
+
+\subsection{Relations and a full basis}
+Each active form has a nonzero image of order two modulo $L$. Use these images as labels,
+so that positions in different leading lists can be compared. Identify active forms with
+their positions and call a set of them a \emph{relation} if their labels sum to zero.
+Flipping the signs of any relation $J$ preserves $X_w$, since the sum of the axes belongs
+to $L$ and so do their doubles. This changes the ordinary sign by $(-1)^{|J|}$ by the half
+difference formula. The product on a leading list $T'$ changes by $(-1)^{|J\cap T'|}$.
+Since the signed sum of this product is nonzero, the two sign changes must cancel. Thus
+\begin{equation}\label{eq:flip}
+                         |J\cap T'|\equiv |J|\pmod2 .
+\end{equation}
+In particular distinct active axes have distinct labels. Otherwise
+a list containing one would contain both, contrary to
+Proposition~\ref{prop:triangles}.
+
+Every triangle of a leading list meets $T$ oddly, so is either one
+of the $T_i$ or consists of a member $t$ of $T$ and an outside pair
+whose sum of labels is the label of $t$. Here we used independence
+of the planes in $T$. In a single replacement at $t\in T_i$ the
+two outside positions must therefore form such a pair with $t$,
+since the other $k-1$ triangles are intact.
+
+For each $i$ choose one replacement at some $t_i\in T_i$ and let
+$D_i$ be the four positions in the symmetric difference of the
+result with $T$. By~\eqref{eq:flip} its indicator vanishes on
+relations, in the sense of even intersection. Indeed the intersections
+of a relation with the old and new lists have equal parity. It thus defines a
+binary functional on the span of the active labels. The outside
+pairs chosen for different indices are disjoint. Indeed testing
+$D_i$ against the triangle formed by $t_j$ and its pair for $j\ne i$
+gives even intersection, and identical pairs cannot have different
+sums. Thus $D=\bigcup_i D_i$ has $4k$ positions and meets every
+relation evenly.
+
+The $4k$ active positions in $D$ already force $4k$ orthogonal axes.
+To reach $7k$ we need a leading list disjoint from $D$. Project
+orthogonally off $D$, writing $\pi$ for this projection.
+All $\pi x$ for $x\in X_w$ have norm $3k$, and
+\[
+             \frac{(\pi x-\pi w)^2}{4}
+                 =\frac{3k-\pi x\cdot\pi w}{2}\in\{0,\ldots,3k\}
+\]
+since we subtracted a Hamming distance from $(x-w)^2/4$.
+Thus a selector for the fiber $\pi x=\pi w$ is
+\[
+               \prod_{j=1}^{3k}
+                  \left(1-\frac{3k-\pi x\cdot\pi w}{2j}\right).
+\]
+Its degree is only $3k$, because the squared distance on this sphere is affine in the
+projected coordinates. All points in this fiber have sign one, since their changed
+positions form a relation supported on $D$, of even size. The signed sum is nonzero, and
+only the top degree can contribute. The projected space is spanned by the first-layer
+forms outside $D$, each perpendicular to $D$. Thus we have a leading list of $3k$ active
+axes disjoint from $D$.
+
+The $4k$ active axes of $D$ and these $3k$ new ones are orthonormal.
+Since every lift has a sign on every such axis, we have
+\[
+      \sum_{\text{these }7k\text{ axes }v}(v\cdot x)^2
+            =4k+3k=7k=x^2\qquad (x\in X_w).
+\]
+They exhaust the norm of each lift. They form a basis of $U_w$. Every first-layer form is
+one of them since it cannot be perpendicular to all of them and
+take value one at $w$. For every choice of the $D_i$ the complement
+of $D$ in this basis is a leading list.
+
+\subsection{Separating the blocks}
+For each $t\in T_i$ choose one single replacement pair as above.
+Any outside pair summing to a different member of $T_i$ meets the
+chosen pair exactly once. Indeed the triangle formed by that pair
+and its sum has even intersection with the four-position difference
+of the replacement. Thus the three chosen pairs for $i$ meet
+pairwise and their labels lie in a single coset of $F_i$. Every
+outside pair summing to any member of $T_i$ meets one of these
+three pairs and so lies in the same coset. Every active axis outside
+$T$ occurs in such a pair, by taking a list containing it. There
+are $4k$ distinct outside labels covered by $k$ cosets of size
+four. The cosets are therefore full and disjoint. If $z+F_i$ is the coset for $i$,
+the seven labels in this block are
+\[
+       (F_i\setminus\{0\})\ \cup\ (z+F_i)
+                      = V_i\setminus\{0\},\qquad V_i=F_i+\F_2 z .
+\]
+In particular, $V_i$ has dimension three.
+
+It remains to check that the $V_i$ are independent. Disjointness of the sets of nonzero
+labels rules out pairwise intersections but does not yet rule out a relation involving
+three or more blocks. For each $i$ choose two of its four-position differences associated
+to distinct $t\in T_i$. Their functionals vanish on all other blocks and are independent
+on $F_i$, since their kernels there are different. Their joint kernel on $V_i$ has just
+one nonzero member $z_i$. Any relation $\sum_i y_i=0$ with $y_i\in V_i$ would thus have
+$y_i\in\{0,z_i\}$. Choose the first of the two differences in each block. The complement
+of their union is a leading list. In each $V_i$ its positions are exactly the nonzero
+elements of the kernel of the first functional, a triangle containing $z_i$. These
+triangles span independent planes by Proposition~\ref{prop:triangles}. Hence all $y_i$ are
+zero.
+
+Finally a mask of negative positions occurs exactly when the sum of the corresponding axes
+belongs to $L$, since changing those signs preserves the norm. This is the binary kernel
+of the labels. The direct sum just proved makes its check equations separate by block,
+giving $\mathcal H^{\oplus k}$. This proves Proposition~\ref{prop:hamming}.

@@ -1,0 +1,295 @@
+\section{Extending row sets and changing codes}\label{sec:moves}
+
+To force prescribed rows into a self-dual code, keep the part of the code
+perpendicular to their incidence vectors and adjoin those vectors.
+This keeps as much of the code as possible. In particular, one new row
+determines the whole of a positive move.
+
+\subsection{Extending an isotropic code}
+Let $C$ be a submodule of $A=(\Z/m\Z)^n$. Summing a character
+in two orders gives
+\[
+ m^n=\sum_{x\in C}\sum_{y\in A}\exp(2\pi i x\cdot y/m)
+                          =|C|\,|C^\perp|.
+\]
+Thus $C^{\perp\perp}=C$ by inclusion and size, and every self-dual
+submodule has size $m^{n/2}$. No freeness assumption is needed.
+
+Say that $C$ is \emph{isotropic} if $C\subseteq C^\perp$. Given
+such a $C$ and a self-dual submodule $B$, put
+\begin{equation}\label{eq:extension}
+                 E=C+(B\cap C^\perp).
+\end{equation}
+Double perpendicularity gives $(B\cap C^\perp)^\perp=B+C$, whence
+\[
+      E^\perp=C^\perp\cap(B+C)=C+(B\cap C^\perp)=E .
+\]
+The middle equality uses $C\subseteq C^\perp$. At even $m$, if
+both inputs have all lift norms divisible by $2m$, so does $E$ by
+orthogonality of the summands. We impose this extra condition on
+all isotropic inputs below. With $\One\in C$, the result is a code.
+The construction also occurs in G\"unther's proof of the neighbor
+distance formula~\cite[Theorem~2.3.6]{guenther}.
+
+Here is a choice of $B$ at every order. At an odd prime $p$ the
+squares and $-1$ minus the squares each occupy $(p+1)/2$ residues.
+Thus $u^2+v^2=-1$ is soluble. Adjusting a nonzero coordinate by a
+multiple of $p^i$ lifts a solution modulo $p^i$ to $p^{i+1}$. For
+odd $m$ combine these solutions modulo $m$ and take $m$ copies
+of the span of $(1,0,u,v),(0,1,-v,u)$, self-dual by isotropy and size.
+
+For even $m$ solve $a^2+b^2+c^2+d^2=-1$ modulo $2m$. Use the
+two-square solutions at odd primes. At two start with $(1,1,1,2)$
+modulo eight, then change the first coordinate by $2^{i-1}$ if
+needed to pass from $2^i$ to $2^{i+1}$, $i\ge3$. Take $m/2$ copies
+of the row span modulo $m$ of
+\[
+    \left(\, I_4\ \middle|\ \begin{matrix}
+       a&b&c&d\\ -b&a&-d&c\\ -c&d&a&-b\\ -d&-c&b&a
+     \end{matrix}\right).
+\]
+Its Gram matrix is zero modulo $2m$, a condition on the diagonal
+preserved by all changes of lift. The identity block gives the
+required size.
+
+\subsection{Prescribed and unrestricted optima}
+Normalize a nonempty partial Hadamard matrix $F$ by column signs
+so its first row is $\One^\top$. Write $C_F$ for the span modulo $m$
+of the $c_x$ for its rows $x$, including $\One$. Each balanced row
+gives an incidence vector of norm $2m$ and any two give inner
+product $m$. Thus~\eqref{eq:extension} supplies a code counting $F$.
+
+Write $R(F)$ for the largest number of rows obtainable while keeping
+$F$, and $d_F$ for the least deficit over codes containing $C_F$.
+Every enlarged row set again has a code. Therefore
+\begin{equation}\label{eq:prescribed}
+       8d_F\le n-R(F)=\min_{E\supseteq C_F}r(E)\le23d_F .
+\end{equation}
+Apply~\eqref{eq:bounds} at a minimizer of $r$ on the left and at
+a minimizer of $d$ on the right. In particular $F$ completes
+if and only if $d_F=0$. Starting with $\One$ alone gives
+\[
+         8d_*\le n-R(n)\le23d_*,\qquad d_*=\min_E d(E),
+\]
+where $R(n)$ denotes the unrestricted maximum at width $n$.
+See also~\cite[Appendix~A]{sharp}.
+
+\subsection{The product criterion}
+Let $F$ consist of any $t$ counted rows of a code $E$, with $\One$
+first. For a lift $a$ in the minimum defining $\mu(E)$, each entry
+of $Fa$ is an odd multiple of $m$, since $x=2c_x-\One$. Bessel's
+inequality gives
+\begin{equation}\label{eq:bessel}
+                   tm^2\le (Fa)^2\le n a^2 .
+\end{equation}
+With all the rows this gives $t(E)\le4\mu(E)/m=n-8d(E)$.
+Equality forces $Fa=m\epsilon$ for a sign vector $\epsilon$ and
+$a$ in the real row span. Hence
+\[
+           a=\frac1n F^\top Fa=\tfrac14 F^\top\epsilon,\qquad
+           \One^\top a=m\epsilon_1,\qquad a^2=tm/4 .
+\]
+Conversely, if $F^\top\epsilon/4\in\Lambda_E$ for some $\epsilon$,
+the last two identities hold by orthogonality. Equality follows,
+and $F$ already lists every counted row. In particular $4\mid t$
+since $m\mid a^2$, and the product of the oriented rows is positive
+in every column. For even $m$ in fact $8\mid t$ by type~II.
+
+\begin{proposition}\label{prop:product}
+Suppose $m$ is odd. For any nonempty partial Hadamard matrix $F$
+the following three conditions are equivalent.
+\begin{enumerate}
+\item Some nonempty even subset of its rows has constant product.
+\item Its real row span contains an integral vector of odd sum.
+\item No integral vector with all entries odd is perpendicular to $F$.
+\end{enumerate}
+Such a subset consists of all the rows, their number is $4\bmod8$,
+and no further sign can be added. In normalized coordinates every
+extending code attains $r=8d$.
+\end{proposition}
+\begin{proof}
+Orient a subset of size $k$ as in the first condition to have product
+$+1$. If $k\equiv2\bmod4$, its column sums are $2\bmod4$. The sum
+of their squares is then $4n\equiv0\bmod16$, whereas orthogonality
+gives $kn\equiv8\bmod16$. Thus $4\mid k$. A quarter of the row sum
+is integral and pairs with each oriented member to $m$. Consequently
+it has odd sum, and every all-odd vector pairs oddly with it. This
+proves the next two conditions and excludes any additional row,
+including a row of $F$ outside the subset. Its norm $km/4$ is odd.
+After normalization the quarter sum lies in every $\Lambda_E$
+extending $C_F$ because four is invertible modulo $m$. The equality
+test above applies.
+
+Conversely, if every member of
+$M=\operatorname{row}_{\R}(F)\cap\Z^n$ has even sum, then
+$y\mapsto-\One^\top y/2$ on $M$ extends to an integer functional
+$y\mapsto z\cdot y$ on $\Z^n$, since $M$ is primitive. Thus
+$\One+2z$ is perpendicular to $F$. Finally, given $a\in M$ of odd
+sum, put $v=Fa$. Its entries are odd, $F^\top v=na$, and
+$t\equiv v^2=na^2\equiv4\bmod8$. Orient the rows so all entries
+of $v$ are $1\bmod4$. Every column sum is divisible by four,
+giving positive product.
+\end{proof}
+
+This proves the lower equality test of Theorem~\ref{thm:endpoints}.
+Repeating each column of the order-four Walsh matrix $m$ times gives
+four rows of positive product~\cite[p.~29]{rahim}. See also
+Beder~\cite[``Maximal row-Hadamard matrices'']{beder}. Any extending
+code has $t=4$ and $d=(m-1)/2$. Taking $m=2d+1$ realizes every
+positive deficit.
+
+At even $m$ equality need not imply maximality. At $m=4$ take
+$F=(H\ H)$ with $H$ a normalized order-eight Walsh matrix. Adjoin
+$2(e_1+e_9)$ to $C_F$ before applying~\eqref{eq:extension}. Its
+norm is eight, and its products with the generators are zero modulo
+four, so this is allowed. It gives $\mu=8$ by~\eqref{eq:bessel}.
+Thus $r=8d=8$, although $(H\ {-H})$ completes $F$.
+
+\subsection{The index along a path}
+The quotient by the intersection of two codes has order divisible
+only by primes dividing $m$. Prime index is the neighbor condition
+for codes over $\Z/m\Z$, since a simple module over this ring has
+prime order. See Nebe~\cite[Section~1.6]{nebe} for Kneser's neighbor
+method. For any three codes,
+\begin{equation}\label{eq:triangle}
+        \ind(E,F)\mid \ind(E,G)\ind(G,F) .
+\end{equation}
+Indeed $[E:E\cap G\cap F]$ is a multiple of the left side, while
+\[
+  [E:E\cap G\cap F]=[E:E\cap G]\,[E\cap G:E\cap G\cap F] .
+\]
+The second factor divides $[G:G\cap F]$ by the inclusion of the
+corresponding quotients. In particular every prime appearing in
+the index between two endpoints must occur on the path, with at
+least the required multiplicity.
+
+\subsection{Shortest paths to a fixed code}
+Write $\Omega(u)$ for the number of prime factors of $u$ with
+multiplicity. Without the requirement to keep rows, the neighbor
+distance from $E$ to $F$ is $\Omega(\ind(E,F))$. This is the
+composition-length formula of G\"unther~\cite[Theorem 2.3.6]{guenther}
+in the present setting. We give the argument with the all-ones condition and record what
+it implies for paths that accumulate rows.
+
+\begin{proposition}\label{prop:short}
+For any isotropic $C$ containing $\One$, the unique nearest code
+to $E$ containing $C$ is $E(C)=C+(E\cap C^\perp)$, both by index
+and by unrestricted neighbor distance.
+
+For $J=E\cap F$, all shortest unrestricted sequences from $E$ to
+$F$ are given, without repetition, by
+\[
+  J=C_0<C_1<\cdots<C_l=F,\qquad
+  [C_i:C_{i-1}]\text{ prime},\qquad G_i=E(C_i).
+\]
+They retain all rows at each step exactly when every row encountered
+is counted by $F$. Every positive path is shortest to its endpoint.
+Its code at each stage is $E(C)$ for the incidence span $C$ of all
+rows counted at that stage.
+\end{proposition}
+\begin{proof}
+Projection modulo $E$ gives
+\begin{equation}\label{eq:adjoin}
+    \ind(E,E(C))=[C:C\cap E]\mid\ind(E,B)
+                      \qquad(B\supseteq C).
+\end{equation}
+Indeed $E(C)$ has image exactly that of $C$, and $B$ has at least this
+image. Also $E\cap B\subseteq E\cap C^\perp=E\cap E(C)$. Equality of
+indices forces equality of these kernels, so $B$ contains $E(C)$
+and hence equals it. For nested isotropic $C\subseteq D$,
+\[
+   E(C)\cap E(D)=C+(E\cap D^\perp),\qquad
+   \ind(E(C),E(D))=[E\cap C^\perp:E\cap D^\perp].
+\]
+Indeed an element of $E(C)$ in $E(D)$ must be perpendicular to
+$D$, and the displayed sum is in both codes. Here $C\cap E$
+already lies in $E\cap D^\perp$. In particular
+\[
+           \ind(E,E(D))=\ind(E,E(C))\,\ind(E(C),E(D)).
+\]
+
+Any composition series of $F/J$ now gives the indicated sequence,
+since $C_i\cap E=J$ and each step has index $[C_i:C_{i-1}]$.
+This proves the distance formula by~\eqref{eq:triangle}. A proper
+multiple in~\eqref{eq:adjoin} has strictly larger $\Omega$, so the
+same optimum holds for distance.
+
+Conversely, on a shortest sequence the product of the step indices
+equals $\ind(E,F)$ by divisibility and equality of $\Omega$.
+At any intermediate $G$ both divisibilities in the proof
+of~\eqref{eq:triangle} are equalities. The first gives $J\subseteq G$.
+The second says that $G\cap E$ maps onto $G/(G\cap F)$, so
+$G=(G\cap E)+(G\cap F)$. Writing $C=G\cap F$ gives $G=E(C)$ by
+the equality case of~\eqref{eq:adjoin}. On the tail starting at $G_i$
+the same argument gives $G_i\cap F\subseteq G_{i+1}\cap F$, with
+index equal to the step prime. Also $F\cap E(C)=C$ when
+$J\subseteq C\subseteq F$, by subtracting the $C$-part. This proves
+bijectivity. A row counted at $G_i$ and at $F$ has its incidence vector
+in $G_i\cap F$, hence in every later code. Conversely, retention requires
+every row encountered to reach $F$.
+
+For a positive path, let $C,D$ be successive incidence spans. Then
+$C\subseteq D$. If the current code is $E(C)$, the next code contains
+$D$ but $E(C)$ does not. Its prime index forces it to be the nearest
+extension of $D$ from $E(C)$, hence
+\[
+             D+(E(C)\cap D^\perp)=D+(E\cap D^\perp)=E(D).
+\]
+Induction and multiplication of the indices prove the last assertion.
+\end{proof}
+
+For example, if $F/J\cong\F_p^u$ there are
+$\prod_{i=1}^u\frac{p^i-1}{p-1}$ shortest unrestricted sequences,
+by choosing each successive direction in the quotient. To count
+retaining ones it suffices to discard flags producing any row
+outside $F$.
+
+\subsection{One new line}
+We can also identify all the signs acquired in a single change.
+For the idea of pivoting to a code with more sign lines see
+also~\cite[entry 381]{mark}.
+
+\begin{lemma}\label{lem:choices}
+For $p\mid m$ prime, take the balanced sign lines perpendicular to
+the rows of $B$ whose $c_x$ have order $p$ modulo $B$. Group them by
+projective point in $(A/B)[p]$, the subgroup killed by $p$. These
+nonempty groups are exactly the batches obtainable by positive moves
+of index $p$. Each determines a unique move. For changes allowing
+losses, drop the perpendicularity requirement.
+\end{lemma}
+\begin{proof}
+An acquired line has nonzero class $c_x+B$ in a quotient of order
+$p$. By~\eqref{eq:adjoin} the new code is necessarily
+\begin{equation}\label{eq:one}
+    B_x=\langle c_x\rangle+(B\cap c_x^\perp)
+           =\langle x\rangle+(B\cap x^\perp)\quad(m\text{ odd}),
+\end{equation}
+where the first formula works for all $m$ and the second uses
+$\One\in B$ and $2$ invertible. Conversely the first formula gives
+a change of index $p$ for any such candidate, retaining all old rows
+when perpendicularity is imposed.
+
+The point alone must force the entire batch, even at two. If two classes
+determine the same point, choose $\alpha$ congruent
+to their ratio modulo $p$ and to one at every other prime dividing
+$m$. Then $c_y-\alpha c_x\in B$ and $\alpha$ is a unit. Squaring
+gives $2\alpha c_x\cdot c_y\equiv0$ modulo $m$ for odd $m$ and
+modulo $2m$ for even $m$ by type~II. The extra factor of two in this last
+modulus allows cancellation at even $m$ as well. Hence $c_x\cdot c_y\equiv0$
+modulo $m$ and $c_y\in B_x$. The converse follows by projection
+modulo $B$.
+\end{proof}
+
+Over an odd prime field one may group the candidates by $[\rho(x)]$
+for any linear map $\rho$ with kernel $B$, for instance $\rho(x)=Dx$
+with $D$ a generator matrix of $B$. With losses allowed the net gain
+is the batch size minus the number of old lines lost.
+
+For a positive path over this field we can continue to use the original
+map $\rho$. Let $U$ be the span of all added signs and $H=U^\perp$.
+On $H$ the map $z\mapsto\rho(z)+\rho(U)$ has kernel
+$U+(B\cap H)$, by subtracting an element of $U$ with the same image.
+This is the current code by Proposition~\ref{prop:short}, since the
+original rows lie in $B\cap H$. Thus at each step one can restrict
+to perpendicular candidates and project their images modulo the
+direction just added.

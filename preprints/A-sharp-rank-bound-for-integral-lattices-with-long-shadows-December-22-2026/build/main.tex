@@ -1,0 +1,104 @@
+\documentclass[11pt,reqno,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[nomath]{lmodern}
+% Keep large delimiters and summation signs searchable in the PDF.
+\ifdefined\pdfglyphtounicode
+  \InputIfFileExists{glyphtounicode-cmex.tex}{}{}
+\fi
+\usepackage{amssymb,booktabs,microtype,needspace,xcolor}
+\definecolor{linkblue}{RGB}{8,166,241}
+\usepackage[colorlinks,allcolors=linkblue,bookmarksnumbered,unicode]{hyperref}
+\setlength{\textwidth}{421pt}
+\setlength{\textheight}{699pt}
+\calclayout
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\setcounter{tocdepth}{2}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Pset}{\mathcal P}
+\newcommand{\Aset}{\mathcal A}
+
+\newcommand{\One}{\mathbf 1}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Char}{\operatorname{Char}}
+
+
+% Use one line of the AMS title margin for the second line of the title.
+\AddToHook{cmd/@settitle/before}{\global\advance\topskip by -14pt\relax}
+\title[Integral lattices with long shadows]{A sharp rank bound for integral lattices\\
+  with long shadows}
+\author{Filip Jaškovič}
+\date{26 December 2026}
+\subjclass[2020]{Primary 11H06. Secondary 11F27, 05B20, 41A05}
+\keywords{Integral lattice, long shadow, shorter Leech lattice, signed moment}
+\hypersetup{
+  pdftitle={A sharp rank bound for integral lattices with long shadows},
+  pdfauthor={Filip Jaškovič},
+  pdfsubject={The sharp reduced rank bound for integral lattices and its equality cases},
+  pdfkeywords={Integral lattice, long shadow, shorter Leech lattice, signed moment}
+}
+
+\begin{document}
+\begin{abstract}
+Let $s$ be the least squared length of a characteristic covector of
+a positive definite integral lattice of rank $n$. Splitting off the
+unit lines leaves a lattice of rank at most $23(n-s)/8$. Equality holds
+precisely when this lattice is an orthogonal sum of shorter Leech lattices. For unimodular lattices
+with $s\ge n-8k$, the greatest reduced rank is $23k$ for every
+integer $k\ge0$. For arbitrary determinant, a nonzero reduction with no vector of norm
+three has rank strictly less than $(23-1/6)(n-s)/8$.
+
+For a unimodular lattice a theta series bounds the degree of the first nonzero
+signed moment of the shortest characteristic vectors from below. We prove a
+complementary upper bound for the shortest lifts of any class modulo twice an
+integral lattice. If they have squared length $D$ and no unit part, some signed
+moment of degree at most $11D/15$ is nonzero. Comparing squared lengths with
+Hamming distances in the equality case recovers the $7+8+8$ coordinates of each
+shorter Leech summand.
+\end{abstract}
+\maketitle
+
+\input{sections/statement}
+\input{sections/descent}
+\input{sections/coordinates}
+\input{sections/pairs}
+\input{sections/projection}
+\input{sections/theta}
+\input{sections/example}
+\input{sections/equality}
+\input{sections/circuits}
+\input{sections/hamming}
+\input{sections/frames}
+\input{sections/transfer}
+\input{sections/gap}
+\input{sections/stability}
+\input{sections/signs}
+\input{sections/ternary}
+\section*{Acknowledgment}
+OpenAI Codex was used in developing the arguments, formalizing the finite proofs
+in Lean, checking the calculations and preparing the manuscript. The Lean files
+and verification scripts are available at
+\href{https://github.com/FilipJaskovic/math}{\texttt{github.com/FilipJaskovic/math}}.
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}

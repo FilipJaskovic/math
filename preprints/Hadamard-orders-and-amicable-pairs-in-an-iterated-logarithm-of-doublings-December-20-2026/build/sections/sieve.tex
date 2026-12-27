@@ -1,0 +1,144 @@
+\subsection{Large sieves and high moments}\label{momentsec}
+
+For a trigonometric polynomial $D$ supported on an interval of
+$L$ consecutive integers and a set of frequencies $\alpha_j$
+at mutual distances at least $u$ on $\T$, where $0<u\le1$, we use
+\begin{equation}\label{add}
+   \sum_j |D(\alpha_j)|^2
+       \ll (L+u^{-1})\int_{\T}|D(\alpha)|^2\dd\alpha .
+\end{equation}
+Shift the supporting interval to start at zero without changing
+absolute values. On disjoint intervals of length $u$ about the
+points, the value of $|D|^2$ at the centre is at most its average
+plus the integral of $2|D D'|$. Sum, use Cauchy--Schwarz and apply
+Parseval to $D,D'$.
+
+We will also use the hybrid large sieve. A star on a character sum
+selects primitive characters, including the trivial character at
+conductor one. Characters vanish off the units. We use character
+orthogonality on finite unit groups. In particular every character
+modulo $q$ is induced by a unique primitive character of conductor
+dividing $q$. This follows by taking on each prime-power factor the
+least exponent through which its local component factors.
+
+\begin{lemma}\label{hybrid}
+For $L,D,T\ge1$ and arbitrary complex $b_n$,
+\[
+ \sum_{f\le D}\ \sideset{}{^*}\sum_{\chi\bmod f}
+ \int_{-T}^{T}
+ \left|\sum_{n\le L} b_n\chi(n)n^{it}\right|^2\dd t
+                 \ll (L+D^2T)\sum_{n\le L}|b_n|^2 .
+\]
+\end{lemma}
+\begin{proof}
+For a sequence $a_n$ supported on $H$ consecutive integers,
+\begin{equation}\label{ordinary}
+ \sum_{f\le D}\ \sideset{}{^*}\sum_{\chi\bmod f}
+ \left|\sum a_n\chi(n)\right|^2\ll(H+D^2)\sum |a_n|^2 .
+\end{equation}
+Indeed expand a primitive $\chi$ in additive characters with
+coefficients $\overline{\chi}(a)/\tau_f(\overline{\chi})$, where
+$\tau_f(\psi)=\sum_{a\bmod f}\psi(a)\e(a/f)$. For a primitive
+character the denominator has modulus $\sqrt f$. To recall why,
+its finite Fourier transform vanishes at nonunits by primitivity
+and has constant magnitude at units by a change of variable.
+Parseval gives the magnitude. For the vanishing, if $(n,f)>1$,
+multiply $a$ by a unit congruent to one modulo $f/(n,f)$ on which
+$\chi$ is nontrivial. Such a unit exists by primitivity.
+Extend the squared character sum over numerators to all characters
+after taking out $1/f$. Orthogonality bounds the result by
+$\sum_{(a,f)=1}|\sum_n a_n\e(an/f)|^2$, with $a$ taken modulo $f$.
+Apply \eqref{add} to the reduced fractions, separated by $D^{-2}$.
+
+For each $\chi$ apply Fourier Plancherel on the line to
+\[
+            g_\chi(x)=\sum_{|\log n-x|\le 1/T} b_n\chi(n)
+                        \qquad(n\le L).
+\]
+With the angular frequency convention its transform has multiplier
+$2\sin(t/T)/t$, of magnitude $\gg 1/T$ on $[-T,T]$.
+Thus the integral in the lemma is at most
+$O(T^2)\int |g_\chi(x)|^2\dd x$. At fixed $x$ the relevant integers
+occupy an interval of length $O(1+L/T)$. Apply \eqref{ordinary} and
+integrate in $x$. Each integer occurs over length $2/T$, which
+gives the asserted bound.
+\end{proof}
+
+
+When a denominator shares factors with $Y$, we will allocate its common
+divisor among the draws. At least half the draws will have only a
+coprimality restriction left, but the excluded primes can vary from
+one draw to the next (Section~\ref{charsec}). We therefore need a bound
+uniform in that restriction \emph{inside} the sum over characters.
+For primitive $\psi$ put
+\begin{equation}\label{U}
+ S_\psi(u)=\E\psi(y)(y/P)^{iu},\qquad
+ U_\psi(u)=\max_{1\le l\le X^2}
+  \left|\E[\psi(y)(y/P)^{iu}\one_{(y,l)=1}]\right|^{r/2}.
+\end{equation}
+A single draw is excluded with small probability. For $l\le X^2$,
+\begin{equation}\label{exclude}
+          \Pr((y,l)>1)\ll(\log X)P^{2\nu-\kappa/2}
+                      \le P^{-\kappa/3}.
+\end{equation}
+Indeed for each relevant $p\mid l$ we have $p\ge P^{\kappa/2}$
+and there are at most $P^{1+\nu}/p$ multiples in the support.
+
+\begin{lemma}\label{moment}
+For $1\le D,T\le X^{2\Delta}$ in the top setting,
+\begin{equation}\label{momentestimate}
+ \sqrt r\,\sigma\sum_{b\le2D}\ps_{\psi\bmod b}
+     \int_{-2T}^{2T} U_\psi(u)\dd u\ll(2DT)^{1/100}.
+\end{equation}
+In both settings, for $1\le D\le X^{2\Delta}$,
+\[
+               \sum_{b\le2D}\ps_{\psi\bmod b}U_\psi(0)
+                              \ll(2D)^{1/100}
+\]
+where only odd $b$ are summed in the recursive setting.
+When $2DT<P^{\xi/4}$ (take $T=1$ for the discrete bound),
+the terms with $b>1$ contribute $O(\exp(-r^{1/2}))$.
+\end{lemma}
+\begin{proof}
+In the small range use \eqref{exclude} and either (iii) or
+\eqref{gap}. For $b=1$ in the integral we have a bound
+$O(\exp(-c r\sigma^2u^2))$ for $|u|\le P^{-19\epsilon}$ since
+$rP^{-\kappa/3}=o(1)$. Outside this region or for other characters
+the bound is $O(\exp(-c r P^{-\beta}))$. In the recursive setting
+(iii) gives exponential decay in $r$ for $b>1$. Thus the polynomial
+factors in $P$ in these small ranges are harmless. In the top setting
+$r^{1/2}P^{-\beta}\to\infty$. In the recursive setting
+$\log P=o(r)$.
+
+For $Z=2DT\ge P^{\xi/4}$ we use a shorter product, just long enough
+to dominate the $D^2T$ term of Lemma~\ref{hybrid}. Put
+$a=\lceil\log(8D^2T)/\log P\rceil$.
+Then $a\le(7\Delta+o(1))r$ in the settings above since
+$r\log P\ge(1-30\epsilon-o(1))\log X$, also in the adjusted
+case below. We may reduce the power $r/2$ in $U_\psi$ to $2a$.
+Write $S_{\psi,d}(u)=\E[\psi(y)(y/P)^{iu}\one_{d\mid y}]$.
+By inclusion--exclusion the masked average for each $l$ is a
+signed sum of at most $H=(C\log X)^{4/\kappa}\le P^\nu$ of these
+terms, since each contributing squarefree divisor of $l$ uses at most
+$4/\kappa$ primes from $O(\log X)$ choices. Bounding by the largest
+summand and then summing its $2a$th power over \emph{all} possible
+divisors removes the dependence on $l$. Thus
+\[
+          U_\psi(u)\le H^{2a}
+             \sum_{d\le P^{1+\nu}}|S_{\psi,d}(u)|^{2a}.
+\]
+At $d$ the coefficients of the $a$th power have total mass at most
+$(P^{2\nu}/d)^a$ by counting multiples, and maximum at most
+$P^{-a(1-2\nu)}$ by \eqref{atom}. Their squared $\ell^2$ norm is at
+most the product of these bounds. After removing a common phase, Lemma~\ref{hybrid}
+bounds the left side of \eqref{momentestimate} by
+\[
+ O\left(\sqrt r\,\sigma H^{2a}(P^{a(1+\nu)}+8D^2T)
+ P^{-a(1-2\nu)}P^{2\nu a}\sum_{d\le P^{1+\nu}}d^{-a}\right)
+    \ll P^{10\nu a}.
+\]
+Here $\sqrt r(\log P)^2\ll P^\nu$. The same calculation using
+\eqref{ordinary} works in the discrete case.
+Finally $P^a\le8PD^2T$, $P\le Z^{4/\xi}$ and
+$10\nu(4/\xi+3)<1/100$ give the assertion.
+\end{proof}

@@ -1,0 +1,229 @@
+\section{Hadamard matrices with a common tensor factor}\label{sec:lengths}
+
+\Cref{sec:ordinary} needs Hadamard matrices at the multiples of
+one small power of two. For \cref{sec:truncation} we also need to
+reproduce specified strings of their entries inside larger matrices.
+We keep track of these strings through the two polynomial operations
+of Kolpakov \cite[Lemma~4]{Kolpakov}. Kolpakov obtains a smaller
+width using a theorem on sums of three smooth numbers. The weaker
+bound below suffices here and has a self-contained proof.
+
+\subsection{Polynomial matrices}
+
+Let $m\ge1$ be an integer and $Q\ge2$ a power of two. For a real polynomial
+matrix write $A^*(z)=A(z^{-1})\T$. A \emph{packet} of length $m$ and width $Q$
+is a real $Q\times Q$ polynomial matrix $A(z)=\sum_{t=0}^{m-1} A_t z^t$
+satisfying
+\[
+                          AA^*=2mI_Q
+\]
+and the following support conditions. The rows and columns each split into
+two color classes of equal size.
+An index consists of its color and a label within that color, called its
+\emph{idle label}.
+In each coefficient every row has one sign in each column color and
+every column one sign in each row color, with all other entries zero.
+We may permute or sign indices and use direct sums to raise the width
+by powers of two. For a fixed row $i$, the sums $\sum_{j\text{ of color }0}(A_t)_{ij}$
+as $t$ runs from $0$ to $m-1$ form a sign sequence. We call this
+sequence a \emph{read} and assign it the color of row $i$.
+
+Right multiplication by a Walsh matrix of order $Q/2$ on each column
+color gives sign coefficients and Gram $QmI$. Substitute the cyclic
+shift of order $m$ for $z$. Its first $m$ powers have disjoint supports
+covering the square and its transpose is its inverse. This gives
+a Hadamard matrix of order $Qm$, denoted by $Z(m)$ when the width
+is understood. Index it by time and then an internal label. Each fixed
+entry in a block is a function of the time difference modulo $m$.
+By signing columns and, if necessary, switching their colors, this
+function or its negative can be used as a read of a packet of length $m$.
+
+\begin{lemma}[Polynomial operations]\label{lem:operations}
+A packet of length one and width two exists. Given packets of lengths
+$a,b$ and respective widths $k,l$, we can construct a packet of length $2ab$
+and width $\max(k,l)$ or one of length $2a+b$ and width $2kl$.
+\end{lemma}
+
+\begin{proof}
+Start with the Walsh matrix of order two. For the product equalize
+widths and colors, let $P_i$ project to color $i$, and use
+\[
+                     A(z^{2b})(P_0+z^bP_1)B(z).
+\]
+The exponent $2bt+bi+u$, $0\le u<b$, determines a unique coefficient
+$A_tP_iB_u$. From each row exactly one intermediate index is selected,
+and the same holds from each column. The Gram is $4abI$.
+
+For insertion put $m=2a+b$, pair rows of $A$ of opposite colors and
+let $C$ be Walsh of order two on each pair, with the positive output
+of color zero. Define
+\begin{align*}
+ U&=C(P_0+z^{a+b}P_1)A(z)\otimes I_l,\\
+ V&=I_k\otimes z^a B(z).
+\end{align*}
+Writing $T^\#=z^{m-1}T^*$ for reversal with transposition, take
+\[
+ \begin{pmatrix}U&V\\-V^\#&U^\#\end{pmatrix}.
+\]
+The two tensor slots commute also with adjoints, giving Gram $2mI$.
+The two outer intervals support $U$, and the middle supports $V$.
+Reversal preserves these sets. Color by the sum of tensor colors modulo
+two, ignoring the block bit. On either outer interval the first slot
+supplies both signs, by the same intermediate selection. The second
+slot does so on the middle interval.
+\end{proof}
+
+In the top block row we can keep a read of color zero from $A$ for the
+first $a$ times, followed by any designated color-zero read of $B$ for
+the next $b$. Use the positive output of the corresponding Walsh pair
+and the selected row of the second factor. Several first reads can thus
+be kept at once.
+
+A read can also be repeated twice. Take the direct sum
+with a copy with opposite row coloring, pair the two selected rows, and
+apply $C(P_0+z^aP_1)$ on the left. Both intervals in the positive row
+then give that read. These observations will let us prescribe small parts
+of a much larger matrix in \cref{sec:truncation}.
+
+\subsection{A bound on the width}
+
+\begin{proposition}\label{prop:width}
+Let $\lambda>0$ satisfy $3(2/3)^\lambda+(1/3)^\lambda<1$, for
+instance $\lambda=3$. For $n\ge2$ all lengths up to $n$ admit packets
+of one common dyadic width $Q\ge4$ with
+\[
+                        \log Q\ll_\lambda (1+\log\log n)^\lambda .
+\]
+Every multiple of $Q$ through $n$ is therefore a Hadamard order.
+\end{proposition}
+
+Multiplication of lengths, up to a factor of two, costs only the
+larger width. Insertion adds the two base-two log-widths and one. We therefore
+seek a bounded number of products of many small factors. Three
+products suffice for the circle method below, since off the major
+arcs we can estimate one factor of the integrand uniformly and
+the other two in mean square.
+
+\begin{lemma}\label{lem:threeproducts}
+Let $m$ be a large integer, $L=\log m$, $k\ge2$ even and
+$k^3(\log L)^2\le L$. Then $m$ is a sum of three products, each of
+$k$ integers in $[Y/4,Y]$, where $Y=m^{1/k}$.
+\end{lemma}
+
+\begin{proof}
+Set $e(t)=\exp(2\pi\ii t)$ and
+\[
+ F(\theta)=Y^{-k}\sum_{Y/4\le x_1,\ldots,x_k\le Y}
+                               e(\theta x_1\cdots x_k).
+\]
+We show that $\int_0^1 F(\theta)^3e(-m\theta)\dd\theta>0$.
+Put $R=\exp(\sqrt{kL\log L})$. Then $k^2\log L=o(\log R)$ and
+$\log R=o(\log Y)$. On the circle take the disjoint arcs
+$|\theta-a/q|\le2R/m$ about reduced fractions with $q\le R$.
+
+\proofstep{Outside the arcs}
+By the pigeonhole principle there is a reduced fraction $a/q$ with
+$R<q\le m/R$ and $|\theta-a/q|\le1/q^2$. Indeed approximate with
+denominator at most $\lfloor m/R\rfloor$ and error at most
+$1/(q\lfloor m/R\rfloor)$. Group the variables into two products
+of $k/2$ factors. The multiplicities of products of $h$ factors are
+bounded by $d_h(l)$, the ordered divisor function of \cref{lem:moments}.
+There we prove
+\[
+           \sum_{l\le U}d_h(l)^2\le U(1+\log U)^{h^2-1}.
+\]
+Thus $\int_0^1|F|^2\le m^{-1}\exp(O(k^2\log L))$.
+Writing $U=\lfloor\sqrt m\rfloor$ and using Cauchy--Schwarz in the
+first product, followed by a geometric sum, gives
+\begin{align*}
+ |F(\theta)|^2 &\ll\frac{\exp(O(k^2\log L))}{U^2}
+       \sum_{|h|\le U}\min\big(U,1/\dist(h\theta,\Z)\big)\\
+ &\ll \exp(O(k^2\log L))\big(q^{-1}+U^{-1}+q/U^2\big).
+\end{align*}
+In the first inequality, the sum of products of multiplicities at
+any fixed difference $h$ is at most their squared norm. For the
+second, in a block of $\lfloor q/2\rfloor$ consecutive indices the
+points are spaced by at least $1/(2q)$ modulo one, so each block
+costs $O(U+q\log q)$, with the zero distance costing $U$.
+The integral outside the arcs is therefore $O(m^{-1}R^{-1/3})$.
+
+\proofstep{On the arcs}
+Let $\pi(q)$ be the probability that $q$ divides a product of $k-1$
+independent uniform residues modulo $q$. For $u=m(\theta-a/q)$ put
+\[
+ V(u)=\int_{[1/4,1]^k} e(u x_1\cdots x_k)\dd x.
+\]
+Summing the last variable in the complete exponential sum gives
+$\pi(q)$ after normalization. On each tuple of residues a Riemann sum
+of mesh $q/Y$ replaces the remaining smooth weight by its integral.
+The error per coordinate is $O((1+|u|)q/Y)$ and the product of the
+other normalized interval lengths is bounded. Hence
+\[
+           F(\theta)=\pi(q)V(u)+O(k(1+|u|)q/Y).
+\]
+Cubing and integrating costs $O(kR^5/(mY))$. With the Ramanujan sum
+\[
+  c_q(m)=\sum_{\substack{a\bmod q\\(a,q)=1}} e(-ma/q),
+\]
+the main term is
+\[
+  \frac1m\left(\sum_{q\le R} c_q(m)\pi(q)^3\right)
+            \int_{-2R}^{2R} V(u)^3 e(-u)\dd u.
+\]
+
+The integral is $\ge\exp(-O(k\log(2k)))$. Indeed
+$|V(u)|\ll 4^k/|u|$ by the last integration, so extending to the
+line costs $O(4^{3k}/R^2)$. Fourier inversion gives the density at
+one of the sum of three products under Lebesgue measure on the
+three cubes. Restrict the first $k-1$ factors in each product to
+$[1-1/(100k),1]$ and the last factors in the first two products
+to $[.33,.34]$. The last factor of the third product solving the
+equation lies inside $[1/4,1]$ and the inverse Jacobian is at least one.
+This gives the lower bound.
+
+\proofstep{The local factors}
+The functions $\pi(q)$ and $c_q(m)$ are multiplicative by the Chinese
+remainder theorem. For every prime $p$,
+$\pi(p^j)\le d_{k-1}(p^j)p^{-j}$ by assigning the required powers to
+the factors. We claim
+\[
+                    \sum_{q\ge1}q^{5/4}\pi(q)^3\le\exp(O(k^2)).
+\]
+For $p\le k^2$ the local sum is at most
+\[
+ \left(\sum_{j\ge0} d_{k-1}(p^j)p^{-j/2}\right)^3
+                              =(1-p^{-1/2})^{-3(k-1)} .
+\]
+Their logarithms sum to $O(k^2)$. For $p>k^2$ use
+$d_{k-1}(p^j)\le k^j$, giving $1+O(k^3p^{-7/4})$, also sufficient.
+Thus extending the series in the main term to infinity costs
+$O(R^{-1/4}\exp(O(k^2)))$. For $j\ge1$ we have
+\[
+        c_{p^j}(m)=p^j[p^j\mid m]-p^{j-1}[p^{j-1}\mid m].
+\]
+Since $\pi(p^j)$ decreases with $j$, the local factor is at least $1-\pi(p)^3$.
+For $p\le k^2$ this is at least $(1-1/p)^{k-1}$, and for larger
+$p$ use $\pi(p)\le k/p$. Their product is at least $\exp(-O(k^2))$.
+The main term dominates all errors, proving the lemma.
+\end{proof}
+
+\begin{proof}[Proof of \cref{prop:width}]
+Let $B(n)$ be the largest minimum log-width $\log_2 Q$ among lengths
+up to $n$. It is finite since \cref{lem:operations} allows doubling
+and replacing $a$ by $2a+1$. For a large odd $n$ take an even
+$k\sim(\log n)^{1/3}/\log\log n$. Write $n=a+2^{k+1}m$ with $1\le a<2^{k+1}$.
+Then $\log m\sim\log n$ and \cref{lem:threeproducts} applies.
+Each of the three products $P$ gives a packet of length $2^{k-1}P$
+at the largest of its factor widths. Double the first length, then
+insert the other two around it to obtain length $2^km$. Insert this
+around $a$ to obtain $n$. The log-width is at most
+\[
+                3B(m^{1/k})+B(2^{k+1})+3 .
+\]
+The two arguments have double logarithms asymptotic to
+$(2/3)\log\log n$ and $(1/3)\log\log n$. Hence the asserted bound
+follows by strong induction with a sufficiently large constant,
+since the sum of the weighted powers is strictly below one.
+Doubling handles even lengths at no cost. Finally equalize widths
+by direct sums.
+\end{proof}

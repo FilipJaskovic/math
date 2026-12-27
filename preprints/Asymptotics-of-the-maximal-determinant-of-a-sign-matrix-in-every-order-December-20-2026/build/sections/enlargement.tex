@@ -1,0 +1,198 @@
+\section{Enlargement to the required order}\label{sec:enlargement}
+
+The input to each lift is
+the restriction to the retained positions, so no sum representation
+is needed for any part of the border. An original design coordinate
+accounts for one position, with both axes kept together in class two.
+At the final stage the lift uses only a quarter of the available
+frequencies. We will use the remaining three quarters to reach
+the exact order~$v$.
+
+\subsection{Restoring the discarded positions}\label{sec:retained}
+
+Start with $\cC$ on $D$ border coordinates and $P_{-1}=T_{-1}$
+positions, each with $a$ axes. The design parameter $KG\nu$ in
+classes one and two has already entered $T_{-1}$. Here and in
+\cref{sec:border}, $P$ counts positions before a lift.
+At the start of stage $i$ we have
+a matrix $M_*$ on the border and $P=P_{i-1}$ positions. It is
+zero on the border square and has signs divided by $\sqrt{aP}$
+elsewhere. Its restriction to $T=T_{i-1}$ positions on each side,
+after undoing this normalization, has the sum required in
+\cref{prop:lift}. Put $d=P-T=d_{i-1}$, $b=b_i$, $g=g_i$.
+Permute the positions separately at the two ends to put the
+retained ones first. These permutations fix the axis constants
+$e_P\otimes\R^a$ pointwise.
+
+Use \cref{prop:lift} on the restriction with $k=K_i$ before the
+final stage and $k=K_i+2$ at the final stage. This gives the primary
+square on $b^2T$ positions. On the constants of $\Gamma$, identified
+isometrically by $e_{b^2}$, its unnormalized action is $b$ times the
+unnormalized restriction. Adjoin the $ad+D$ remaining coordinates
+and on their direct sum with the constant space restore the full
+$b\sqrt{aP}\,M_*$. Its block on the constants already agrees with
+the primary square, which therefore stays unchanged. The two strips
+between primary and adjoined coordinates have signs, since $b$ cancels
+the entry $1/b$ of $e_{b^2}$.
+
+Before the final stage the support is full. Replace the adjoined
+square by arbitrary signs except for the zero border square. Divide by
+$\sqrt{aP_i}$, where $P_i=b^2T+d$, for the next normalized matrix.
+Since $T_i\le b^2T$ and $T_i\sim b^2T$, the required next restriction
+is available within the primary square alone by \cref{prop:truncate}.
+No altered entry is ever used in forming the next sum.
+
+\subsection{The free part of the last stage}\label{sec:free}
+
+Now $i=J$. Put $\xi=\gamma_J$, $B=g^2$, $L=Bl$, $b_{\rm odd}=b/B$ and
+write
+$\cY$ for the physical and frequency support in the binary group.
+Here $l$ is from \eqref{eq:latewidth}. We have $|\cY|=B/4$.
+The primary indices comprise a binary group index and a binary label
+of size $B$ each, the odd planes of total size $b_{\rm odd}^2$ and the
+$aT$ old indices. Translate the binary group index of the output by
+some $z\notin\cY$. This preserves the frequency space
+$\mathcal V(\cY)$ and fixes all group constants. The physical support now consists of differences in $z+\cY$,
+which omits zero. Thus every diagonal pair of groups is free.
+This lets us enforce both margins by choosing the diagonal entries
+of a symmetric array of increments last.
+
+Since $Ql^2\mid T$, we may split the last $aTb_{\rm odd}^2$ indices into
+three indices of sizes $l,l,m_0$, where $m_0=aTb_{\rm odd}^2/l^2$ is a multiple
+of $Q$. Use the first to subdivide each group and the second as a further label.
+There are now $L$ groups and $L$ labels per group. The number of primary
+indices is
+\[
+                         L^2m_0=ab^2T=N-A-ad.
+\]
+Use the label basis given by the columns of $H_L/\sqrt L$, where
+$H_L=H_B\otimes H_l$. Here $H_B$ is the Walsh matrix on the binary
+factor, and $H_l$ exists since $Q\mid l$. The frequency condition
+restricts only the first of these two factors.
+
+Call a pair $(i,j)$ of output and input groups free if the difference
+of their binary group indices lies outside $z+\cY$. Thus the diagonal
+is free and each group has $k_0=3L/4$ free neighbors. Each group also
+has $k_0$ unused label vectors, those with binary frequency outside
+$\cY$. At each input and each output group independently, assign
+these vectors bijectively to the incident free pairs. This accounts
+for the whole orthogonal complement of $\mathcal V(\cY)$, with one
+map between spaces of dimension $m_0$ per free pair. In physical
+labels each endpoint contributes a factor of modulus $1/\sqrt L$.
+Thus a local sign matrix multiplied by $L$ fills the pair of primary
+groups with signs. The primary matrix obtained from the lift vanishes
+on exactly these pairs, so the two contributions have disjoint support.
+
+We enlarge the local orders to $m_0+e_{ij}$ for the free pairs,
+distributing the $A$ extra coordinates nearly evenly. Put
+\[
+                          e_0=\frac A{L k_0} .
+\]
+The powers of $t$ in these quantities are given by
+\eqref{eq:choices} and \eqref{eq:remainders}. Since $l=t^{o(1)}$ we have
+\begin{equation}\label{eq:cellpowers}
+ \begin{aligned}
+           e_0&=t^{3\Delta+7M+o(1)},\\
+           m_0&=t^{8\Delta+20M+o(1)}.
+ \end{aligned}
+\end{equation}
+In particular $Qt^\eta=o(e_0)$ and $2\xi\le\eta-2\Delta$.
+
+\proofstep{Widths for the mixing}
+We need two lists $u_i,v_i$ of Hadamard orders of size $\asymp t^\eta$
+whose sums $U,V$ are also Hadamard orders. Require $u_1\equiv A\bmod Q$ and
+all other widths, including every $v_i$, to be multiples of $Q$. The common
+remainder must satisfy
+\[
+                      B_*=\frac{A-U-V}{L}\equiv0\bmod Q.
+\]
+Writing bars for the two means, we require
+\begin{equation}\label{eq:widthmix}
+ \sum_i\left(\frac{(u_i-\bar u)^2}{\bar u}
+               +\frac{(v_i-\bar v)^2}{\bar v}\right)
+\ll LQ^2t^{-\eta}\le t^{-2\Delta+o(1)} .
+\end{equation}
+Use $u_1=u$ and $U$ from \eqref{eq:latewidth} since $A\equiv N\bmod Q$.
+Divide $U-u_1$ as evenly as possible among the remaining $u_i$
+in multiples of $Q$. Take $V$ nearest $Lt^\eta$ subject to
+$V\equiv A-U\bmod QL$, and divide it evenly up to $Q$ into multiples
+of $Q$. These orders are available by \cref{prop:width}.
+The deviations from the mean for $i\ne1$ in the first list are
+$O(Q+\sqrt t/L)=O(Q)$ and those in the second are $O(Q)$.
+The exceptional term in the first list costs $O(t^{1-\eta})$,
+also sufficient for \eqref{eq:widthmix}.
+
+\proofstep{Orders in the free pairs}
+Choose four distinct nonzero free binary differences. The first two span
+a binary plane. Cycle the four vertices of each of its cosets along
+these directions, preserving the subdivision label, to obtain a permutation $\pi$ of the groups.
+Both orientations of $(i,\pi(i))$ are free and these unoriented
+edges are distinct. Use the other two differences in the same way
+to obtain a second permutation $\tau$, with no edge in common.
+
+Use symmetric increments. On $(i,\pi(i))$ and its reverse take
+$e_{ij}$ nearest $e_0$ subject to $Q u_i\mid m_0+e_{ij}$. Do the
+same on $(i,\tau(i))$ with $v_i$. On the other off-diagonal free
+pairs take nearest multiples of $Q$ to $e_0$. Finally put
+\[
+           e_{ii}=B_*+u_i+v_i-\sum_{j\ne i\ \mathrm{free}}e_{ij}.
+\]
+The row sums of the increments are $B_*+u_i+v_i$, and by symmetry
+these are also their column sums. The increments total $A$ and
+are multiples of $Q$ except possibly $e_{11}$, which is a multiple
+of four. Even on the diagonal their
+deviation from $e_0$ is $O(LQ+Qt^\eta)$ since just four special
+edges occur at each vertex and $B_*+\bar u+\bar v=k_0 e_0$.
+Thus $e_{ij}\sim e_0$ uniformly.
+
+Use exact Hadamard matrices of the enlarged orders except at $(1,1)$.
+On the forward edges of $\pi$ use
+\[
+                 H_{u_i}\otimes H_{(m_0+e_{i,\pi(i)})/u_i}
+\]
+and on the reverse edges its transpose. Use the analogous choices
+for $\tau$. The factor of order $u_1$ comes from \eqref{eq:latewidth}.
+Its complementary factor and both factors for each $u_i$ with $i\ne1$
+and each $v_i$ come from \cref{prop:width}. At $(1,1)$
+use a sign matrix of the enlarged order whose normalized Frobenius
+distance to an orthogonal matrix by \cref{thm:ordinary} is at most
+\[
+ m_0^{-1/8}\exp(O(\cL/\mathsf h(v)))
+     =t^{-\Delta-5M/2+o(1)}\exp(O(\cL/\mathsf h(v)))
+     \le t^{-\Delta}.
+\]
+Indeed $\log m_0\asymp\cL=\log v$, so $\mathsf h(m_0)\asymp\mathsf h(v)$,
+and $M\log t\asymp\cL/2^J$ by \eqref{eq:choices}, with
+$2^J\asymp\mathsf h(v)^{\sigma_j}=o(\mathsf h(v))$. In all cases multiply by $L$. Each local map
+has $m_0$ primary coordinates and $e_{ij}$ extra ones at each end.
+The assignment to label frequencies acts on the primary ones alone.
+Since $e_{ij}\sim e_0$ and $t^\eta=o(e_0)$, there is room for each
+of the following reservations.
+
+\proofstep{Mixing the extra rows and columns}
+An extra column at $(i,j)$ has modulus $\sqrt L$ on primary row
+group $i$ and vanishes on all other primary rows. There are
+$B_*+u_i+v_i$ such columns at group $i$. Reserve $u_i$ from
+$(i,\pi(i))$, permuting that matrix's columns so they have all
+first tensor indices and a common second index. Reserve $v_i$
+from $(i,\tau(i))$ in the same way. Reserve the corresponding
+rows on the reverse edges. Mix the other $B_*$ extra columns
+per group in lists of one from each group with the normalized
+$H_L$. They now have signs on the primary rows. Apply the transposed
+operation to the $B_*$ unreserved extra rows per column~group.
+
+The reserved columns now have exactly the form used in
+\cref{sec:mixing}. The fixed second index gives a signed row of
+$H_{u_i}$ or $H_{v_i}$ times $\sqrt L$ on group $i$, and zero on
+the other primary groups. Take $b=L$ and $r_0=Lm_0$, so that
+$br_0=L^2m_0\le N$. For example, mixing the $u_i$ columns first
+within each group and then across all groups gives modulus
+$\sqrt{u_i/\bar u}$ on group $i$. Thus the two lists and their
+row counterparts give signs on the strips after rounding, with
+total squared cost after normalization at most twice the sum in
+\eqref{eq:widthmix}. The operations meet only in the extra square.
+
+Replace the square on the $A+ad+D$ nonprimary coordinates by
+arbitrary signs, including the border square. We have obtained a
+sign matrix of order $N+D=v$. Divide by $\sqrt N$ to give the last
+normalized matrix.

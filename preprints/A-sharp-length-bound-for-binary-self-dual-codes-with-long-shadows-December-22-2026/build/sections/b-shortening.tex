@@ -1,0 +1,300 @@
+\section{Shortenings within the first gap}\label{app:list}
+
+We continue with $q=0$, so $M(a)=0$ and every restricted Gram matrix also vanishes. The
+column array $a$ is nonnegative, $S(a)\le16$ and $B=2r$. A restriction can leave negative
+coefficients even when we start with a code. We first determine which signed arrays can
+occur after such a step, then restore the missing columns and test the graph by counting
+images of triples.
+
+\subsection{Two signed configurations}
+Independent summands of dimensions three and four with character signs have cost zero.
+After removing them, a nonempty signed array of cost at most six must come from the first
+column of~\eqref{eq:steps} with $\nu=0$. Thus it consists of two signed simplices of
+dimensions three or four sharing one point, removed by cancellation. This array has at
+least three negatives. Exactly three requires that the negative point canceled was in a
+three-space and that the other simplex was positive. These statements follow since a
+nontrivial character on a $d$-space is negative at $2^{d-1}$ points.
+
+Starting from a nonnegative array, a step with two offsets and $\nu=0$ costs at least six
+and leaves one negative coefficient. Thus we need to recognize signed arrays of this type
+up to cost ten. Write $[z]$ for a point mass and $[Z^\times]$ for the sum of the point
+masses on a punctured space.
+
+\Needspace{8\baselineskip}
+\begin{lemma}\label{lem:circuit}
+Suppose $M(a)=0$, $S(a)\le10$ and there is exactly one negative coefficient, equal to
+$-1$. Apart from independent positive simplices of dimensions three and four, the array
+is
+\begin{equation}\label{eq:circuit}
+      -[v_0]+\sum_{y\in Y^\times}[y+f(y)v_0],
+      \qquad \dim Y=4,\qquad v_0\notin Y ,
+\end{equation}
+where $f$ indicates a five-element circuit in $Y$. This part has rank five, absolute mass
+sixteen, $E=2$ and $S=10$.
+\end{lemma}
+
+\begin{proof}
+Remove independent simplices of dimension at least two. They must be positive, and a
+five-space would leave cost at most two for the single negative. At a nonsplit step with
+$d\ge2$ all added terms are positive by the outside-pair argument of Lemma~\ref{lem:one}.
+For $p=2$ the restriction has $S(b)\le4$ and at most two negatives, hence none by the
+description above. This cannot produce a negative in $a$. Only $d=2$, $p=4$, $\nu=0$
+remains. The restriction is a sum of independent signed simplices. Its negatives are
+precisely the three points of $T^\times$ and $v_0$, the negative point retained in $a$.
+Indeed a retained negative on $T^\times$ would require a coefficient $-2$ in $b$. Thus
+the four negatives form an affine plane $v_0+F$ in one three-space, and
+$T=\{0\}\cup(v_0+F^\times)$.
+
+To put this configuration in the form~\eqref{eq:circuit}, take $Y=U\oplus F$. The
+positive points in the affected summand are $F^\times$ and $U^\times+T$. They form the
+graph over $Y^\times$ of the function $\one_{u\ne0}\one_{z\ne0}$ in direction $v_0$,
+where $(u,z)\in U\oplus F$. Adding a nonzero linear form on $U$ by a shear toggles eight
+values, six of them ones. The resulting $9+8-2\cdot6=5$ marked points sum to zero, since
+both the old nine-set and the toggled affine hyperplane have sum zero. Five distinct
+nonzero binary vectors summing to zero form a circuit, since a proper dependence would
+leave another one on the complement.
+
+If $d=1$, the cost forces $m=0$ and $S(b)=0$, so each label lifts once. With a positive
+pivot the character signs on the blocks of $b$ determine linear lifts to positive
+coefficients. The single negative in $a$ changes one such lift $z$ to $z+v$. Linear lifts
+of the blocks have zero Gram matrix, so this change and the pivot together would give
+\[
+           zz^{\mathsf T}+(z+v)(z+v)^{\mathsf T}+vv^{\mathsf T}
+                    =zv^{\mathsf T}+vz^{\mathsf T}\ne0.
+\]
+Hence the pivot is the negative point $v_0$, and $b$ consists of positive blocks. The
+zero Gram matrix says the total number of lift bits equal to one is odd, and their marked
+labels sum to zero in each block.
+
+By the opposite-sign test in Lemma~\ref{lem:one}, at most one lift function is nonlinear.
+There must be one, since a linear form on any of these blocks marks an even number of
+labels. Remove the linear lifts by shears. The remaining block has an odd marked set of
+sum zero and the sign array of the lift has negative minimum at most three. Choose a
+shear minimizing its number $t$ of marks. Averaging over linear forms gives $t\le(2^{\dim
+Y}-1)/2$, and the parity and sum are unchanged by a shear. We cannot have $t=1$. At $t=3$
+a nontrivial character trivial on the marked triangle gives a sum of $-7$. At $t=7$ the
+block is four-dimensional. Extend the signs by $+1$ at zero. Each character is negative
+on an even number of the seven marks since they sum to zero. Thus every full sum is
+congruent to $-2\cdot7=2\bmod8$. These sums are at least $-2$, hence at least two,
+contradicting their mean one. Thus $t=5$ and the marks form a circuit in a four-space.
+Conversely a nontrivial character is negative on two or four circuit points since they
+span and sum to zero. Evaluating with the two pivot signs gives the stated parameters.
+\end{proof}
+
+\subsection{Returning to nonnegative coefficients}
+After restoring all the columns, the following three possibilities remain. In the last
+two there may also be independent positive simplices of dimensions three and four.
+\begin{enumerate}
+\item A multiset of punctured spaces of dimensions three, four or five with at most two
+linear relations between the spaces. Precisely, the map from their external direct sum to
+the label space is onto, injective on each summand, with kernel dimension $a'\le2$. A
+shared point retains multiplicity.
+\item For $Z\cap Y=0$, $\dim Z=t\in\{3,4\}$ and $v_0\in Z^\times$, the configuration
+\begin{equation}\label{eq:coupled}
+       \big[Z^\times\setminus\{v_0\}\big]
+        +\sum_{y\in Y^\times}[y+f(y)v_0]
+\end{equation}
+with $Y,f$ as in Lemma~\ref{lem:circuit}.
+\item On $U\oplus V_0$, with $\dim U=2$, $V_0=F\oplus\spn z$, $\dim F=2$, $x_0\in
+F^\times$ and $\sigma$ the character of $V_0$ with kernel $F$, the array
+\begin{equation}\label{eq:exception}
+        \sigma[V_0^\times]+\big[(U+T)^\times\big],
+              \qquad T=\{0,x_0\}\cup(z+F).
+\end{equation}
+Here the first term assigns coefficient $\sigma(y)$ to $y\in V_0^\times$.
+\end{enumerate}
+
+\begin{proof}[Proof of the list]
+Apply the steps of Appendix~\ref{app:proj}, stripping independent simplices. Only
+dimensions three through five can split. A five-space costs eight. For later use, a
+nonnegative array of cost at most eight can otherwise only have $p=2$, $\nu=1$ over a
+positive sum of cost zero. Indeed $\nu=0$ would leave a single negative in a restriction
+of cost at most two.
+
+\smallskip\noindent\emph{A size-one step.}
+The cost is $10+2m$. At $m=0$ the restriction has cost at most six. If it consists of
+independent signed simplices, the positive lifts are linear, and only the pivot
+contributes to the Gram matrix. In the other case lift the two sharing simplices linearly
+before canceling their shared point. Their opposite signs there lift it to two points
+$z,z+v$. Removing both and inserting the pivot gives the same nonzero Gram matrix
+$zv^{\mathsf T}+vz^{\mathsf T}$ as in Lemma~\ref{lem:circuit}.
+
+At $m\ge1$ the restriction has cost at most four, hence again linear lifts. In addition
+to these lifts and the pivot there are $m\le3$ pairs over nonzero bases $t_i\in H_0$.
+Their contribution together with the pivot has diagonal entry $1+m$ in the pivot
+direction and cross column $\sum_i t_i$. The first must vanish, so $m$ is odd, and the
+second rules out $m=1$. Thus $m=3$ and the bases form a triangle. The six lifts and pivot
+make a punctured three-space meeting the previous span in a plane, at cost sixteen.
+
+\smallskip\noindent\emph{Two offsets.}
+If $\nu=1$ the restriction is nonnegative of cost at most eight. The new simplex meets
+its span in a line. If $\nu=0$, apply Lemma~\ref{lem:circuit} to the single negative in
+the restriction. This needs cost ten, leaving $d=2,3$. The added simplex cancels the
+negative at $v_0$, giving~\eqref{eq:coupled}.
+
+\smallskip\noindent\emph{Four offsets.}
+Here $d=2$. For $\nu=1,2$ the restriction has one or two negatives and cost at most four,
+impossible. At $\nu=0$ it has three negatives and cost at most six. Thus two simplices
+meet at a canceled point $v_0$ and the negatives are $v_0+F^\times$ in the signed
+three-space. Restore the canceled pair, apply the shear in the proof of
+Lemma~\ref{lem:circuit} to this three-space and $U$, and cancel again. The positive
+partner supplies $Z$ in~\eqref{eq:coupled}.
+
+At $\nu=3$ the restriction is a positive sum of cost zero. We claim that $T$ is a plane.
+Otherwise its three nonzero points are independent. To contradict $E(a)=1+E(b)$ we want a
+character negative on all three which also attains the minimum on $b$. The latter
+condition just asks that it be nontrivial on every block. Map the forms on each block to
+their three evaluation bits, projecting the test points there. Each map with nonzero
+kernel allows every value in its image from a nonzero form. If all have such a kernel,
+use joint surjectivity. Any map with zero kernel is an isomorphism, since all blocks have
+dimension at least three. If there are such maps, choose zero values on the others and
+express $(1,1,1)$ as a sum of the required number of nonzero vectors by repeatedly
+splitting one nonzero vector in two. Extend the resulting character trivially on $U$. The
+value on $a$ is $-E(b)+4(1-3)-1<-E(b)-1$, impossible. Thus the step adds a four-space
+meeting the preceding span in a plane.
+
+\smallskip\noindent\emph{Six offsets.}
+The restriction has cost at most two and $5-\nu$ negatives, with $\nu=0,1$. Thus $\nu=1$
+and the negatives form an affine plane $z+F$ in one three-space $V_0$, with sign
+character $\sigma$. Write $T=\{0,x_0\}\cup(z+F)$. Choose the character equal to $\sigma$
+on $V_0$, nontrivial on every other block and trivial on $U$. A value $-1$ at $x_0$ would
+give
+\[
+             -E(b)+8+4(1-1-4)-1<-E(b)-1.
+\]
+Thus every such character is positive at $x_0$. Varying the other blocks independently
+gives $x_0\in F^\times$, proving~\eqref{eq:exception}.
+
+This exhausts~\eqref{eq:steps}. Each attachment in the first case of the list costs at
+least eight per dimension of intersection. The dimensions of these successive
+intersections sum to the dimension $a'$ of the kernel, so $a'\le2$. Each added simplex
+contributes one to $E$ by the restriction rule. Since $2B=\ell+E$, its maximum weight
+adds as well.
+\end{proof}
+
+\subsection{Incidences on a full simplex}
+In the first case let $b_i$ count the $i$-spaces. Then
+\begin{equation}\label{eq:relation}
+        0=2r-B=2b_3-6b_5-2a'.
+\end{equation}
+To use this identity we must decide which spaces can occur in a relation. Take a block of
+dimension $d=4$ or $5$. Write $N=2^d$ and $D_i,H_i$ for its simplex and Hamming codes.
+Let $j\le a'$ be the dimension of the intersection of its label space with the sum of the
+others. Then $H_i\subseteq D^\perp$ on these positions. The kernel on this block
+consists of the forms vanishing on the intersection, since these are exactly the forms
+that extend by zero on the other blocks. Its dimension is $d-j$. For $j>0$ an image
+coordinate need no longer vanish on all of $D_i$ as in Section~\ref{sec:lift}.
+
+Since the radical of $H_i$ is $D_i$, the image has dimension $l=N-1-2d+j$ and radical
+dimension $j$. Within its active coordinates the image lies in the perpendicular of its
+radical, so it needs at least $l+j$ coordinates. We count the incidences with triples
+that these coordinates require.
+
+Represent a functional on $H_i$ by a word $f$ of least weight $h$ modulo $D_i$, and set
+$f(0)=0$. If it is one on $I$ triples, then
+\begin{equation}\label{eq:tritests}
+                    I\ge h(N/2-h),\qquad I\ge hN/6 .
+\end{equation}
+Indeed, every point lies on $N/2-1$ triples and every pair on one. Subtract twice the
+pair count from the point count for the first bound. For the second, put $g=(-1)^f$ and
+$\widehat g(\lambda)=\sum_xg(x)(-1)^{\lambda(x)}$. Adding a simplex word changes $f$ by a
+linear form. Thus the minimality of $h$ gives $\max\widehat g=N-2h$. By character
+orthogonality,
+\[
+ N^2-12I=\sum_{x,y}g(x)g(y)g(x+y)
+     =N^{-1}\sum_\lambda\widehat g(\lambda)^3
+     \le N(N-2h).
+\]
+Here each failing triple gives six ordered pairs, and $\sum_\lambda\widehat
+g(\lambda)^2=N^2$.
+
+Thus every nonzero functional costs at least $N/2-1$ incidences, and one other than a
+point evaluation at least $N-4$. Use the first bound for $2\le h\le5$ and the second
+thereafter. A point evaluation can occur only at a label in the intersection, since it
+must kill the kernel. Such evaluations therefore span at most $2^j-1$ dimensions. Even
+allowing repetitions, at least $l-2^j+1$ coordinates carry other functionals. Every
+triple has image of weight at most three, giving
+\[
+       (N/2-1)(l+j)+(N/2-3)(l-2^j+1)\le(N-1)(N/2-1).
+\]
+This excludes $d=5$ at $j=0,1,2$ and would require $107\le105$ for $d=4$, $j=2$.
+
+For $d=4$, $j=1$ the rank is eight. Let $u$ span the radical $\pi(D_i)$, put
+$s=\wt(u)\le8$, and let $p$ count active positions off its support. Then $s+p\ge9$. Each
+of these $p$ positions vanishes on $\pi(D_i)$, so it defines a nonzero functional on
+$H_i/D_i$. It sees at least fifteen triples by Lemmas~\ref{lem:isometry}
+and~\ref{lem:disjoint}. On the $s$ positions of $u$ all functionals have the same nonzero
+restriction to $D_i$, so just one point evaluation $f_0$ is possible. It sees seven
+triples. Each different functional sees at least twelve. Among these $s$ positions let $h$
+count those carrying a functional different from $f_0$. If $h=0$ then $p\ge7$ by rank, exceeding the
+available $105$ incidences. If $h>0$ the $h$ differences from $f_0$ sum to zero since $u$
+is radical and $s$ is even. Hence $8\le1+(h-1)+p$. Using $h+p\ge8$ and $p\ge9-s$, the
+total incidence is at least
+\[
+                7s+5h+15p\ge130-3s\ge106,
+\]
+again impossible.
+
+We have excluded all five-spaces and all relations involving four-spaces. It follows
+from~\eqref{eq:relation} that $b_3=a'$. One three-space alone has no relation. Thus the
+only possibility besides independent four-spaces is two three-spaces meeting in a plane.
+In~\eqref{eq:coupled} the displayed part has rank $t+4$, length $2^t+13$ and $E=3$. It
+contributes $2t-2^{t-1}$ to $2r-B$, forcing $t=4$ and no independent three-space. In each
+case independent four-spaces split off as Golay graphs by Section~\ref{sec:lift}, since
+their images fill their seven positions.
+
+\subsection{Excluding the rank-five array}
+We finish by excluding~\eqref{eq:exception}. Write $D_0$ for the code on these 22
+positions. It is an independent summand, so its Hamming weights and the incidences on its
+dual can be tested on their own. The character sum at $\chi$ is
+\[
+ -2+8\,\one_{\chi|_{V_0}=\sigma}
+ +4\,\one_{\chi|_U=1}\big(1+\chi(x_0)+4\,\one_{\chi|_F=1}\chi(z)\big).
+\]
+Besides the trivial value 22, there are five values six and all others are $-2$. The five
+characters are the three $(\eta,\sigma)$ for nontrivial $\eta$ on $U$, and
+$(1,\psi),(1,\psi\sigma)$ for $\psi$ nontrivial on $F$ with $\psi(x_0)=1$. They have rank
+four and product one. Thus five weight-eight words sum to zero, and each pair meets in
+two positions since their sum weighs twelve. They mark each position an even number of
+times, with 40 marks and 20 pair incidences. At a position marked $a$ times, $\binom
+a2\ge a/2$ for even $a$, with equality only at zero or two. Thus twenty positions have
+two marks, two for each edge of the complete graph on five vertices, and the other two
+have none.
+
+A fifth independent row has weight twelve throughout its coset modulo the first four. At
+each four-bit label subtract the number of ones in this row from the number of zeros. The
+character transform of these differences is constant $22-2\cdot12=-2$, so the differences
+vanish off zero and equal $-2$ at zero. In the even four-space on five vertices the
+columns with this last bit can therefore be written
+\[
+       (e_i+e_j,0),(e_i+e_j,1)\quad(1\le i<j\le5),
+                       \qquad (0,1)\text{ twice}.
+\]
+There are sixty triples of $D_0^\perp$, forty edge triangles with bits of sum zero and
+twenty using both copies of one edge and one of the final two positions.
+
+Since $D_0$ is self-orthogonal, the induced dot product on $D_0^\perp/D_0$ is
+nondegenerate. A nonzero functional on this quotient therefore has a representative in
+$D_0^\perp\setminus D_0$. Write its values at edge $e$ as $q_e,q_e+p_e$ and its last two
+bits as $0,d$, adding the fifth row if necessary. Orthogonality says that the graph $p$
+has even degrees and $\sum_e(q_e+p_e)=d$ in $\F$. The last twenty triples contribute ten
+hits if $d=1$ and $2|p|$ if $d=0$. Each triangle with nonconstant $p$ contributes two
+more hits. For a constant triangle all four lifts give the sum of the three $q$ bits.
+
+If $p$ is nonconstant at least three vertices have degree two. Indeed degrees zero and
+four cannot coexist, so the graph or its complement has degrees zero and two with a
+nonempty cycle. Counting pairs of incident edges of different colors gives two
+nonconstant triangles per degree-two vertex in total. Thus we get at least twelve hits
+from triangles and six from the last twenty. For $p\equiv1$, $d=0$ the latter already
+give twenty.
+
+For constant $p$ with $d=1$, the graph $q$ is odd and hence is not a cut, as all cuts of
+the complete graph on five vertices are even. For $p\equiv0$, $d=0$ it is even but still
+cannot be a cut, since the four vertex rows generate all cuts and this would represent
+the zero functional. A noncut has an odd triangle, as is seen by fixing one vertex and
+testing the triangles through it. Each of the two tetrahedra through an odd triangle has
+an even number of odd faces and gives a further distinct odd triangle. This gives
+$10+3\cdot4$ hits when $d=1$. When $d=0$ the number of odd triangles is even by counting
+edges, giving at least $4\cdot4$ hits. Every active coordinate therefore costs at least
+sixteen incidences. The image has dimension $22-2\cdot5=12$, but $12\cdot16>3\cdot60$.
+This excludes~\eqref{eq:exception}.

@@ -1,0 +1,131 @@
+\section{Minimum order for the one-bit construction}\label{minsec}
+
+This appendix concerns only the four matrices in
+Lemma~\ref{twosides}. In particular it places no lower bound on
+the recursive construction of Section~\ref{trisec}, which uses special
+properties of the packet supports.
+
+\begin{proposition}\label{least}
+The smallest order $d$ satisfying the hypotheses of
+Lemma~\ref{twosides} is $32$. In fact $16\mid d$.
+\end{proposition}
+
+\begin{proof}
+Section~\ref{maskcert} gives the upper bound. We reduce the lower
+bound to a finite calculation, reproduced in \texttt{checks/least.py}.
+Only the skew-symmetric components of the two frames will be needed.
+We first force divisibility by $16$. At order $16$ we relax the
+problem to finding sixteen pairwise compatible column pairs and
+exclude this by a colouring.
+
+Put $n=d/2$ and $P_i=E_{ii}/n$. Set
+\[
+ \begin{aligned}
+ A&=D_{00}+D_{11},& U&=D_{01}+D_{10},\\
+ Z&=2(P_0-P_1),& X&=UA\tr/n .
+ \end{aligned}
+\]
+Then $AA\tr=UU\tr=nI$, and $X=(E_{01}+E_{10})/n$ is symmetric
+and orthogonal. Since $D_{ii}A\tr=D_{i,1-i}U\tr=E_{ii}$,
+\[
+                 D_{ii}=P_i A,\qquad D_{i,1-i}=P_i U .
+\]
+Thus $P_i^2=P_i$ by taking row Grams. The $P_i$ are complementary
+orthogonal projections. Also $P_iXP_i=0$ by \eqref{project}, so
+$XZ=-ZX$ and $Z^2=4I$. Write $H=H_L$. Equation~\eqref{intertwine}
+shows that $X,Z$ commute with $H$.
+
+All four masks have weight $q=d/4$ in each row and column. Indeed
+$D_{ij}D_{ij}\tr=nP_i$ is independent of $j$, while
+$D_{ij}\tr D_{ij}=A\tr P_j A$ is independent of $i$, since
+$U=XA$ and $XP_iX=P_{1-i}$. The diagonals of the two Grams
+agree by symmetry of each support. This proves the claim and
+shows that $q$ is an integer and $Z$ has zero diagonal.
+
+Put $B=E_{00}-qI=(q/2)Z$. This is an integral symmetric matrix
+with zero diagonal, $B^2=q^2I$ and $BH$ skew-symmetric. For any such matrix
+$Y$ with $Y^2=t^2I$, where $t$ is an integer, we have
+\[
+ t^2=\sum_sY_{rs}^2\equiv\sum_{s\ne r}Y_{rs}H_{sr}
+       =(YH)_{rr}=0\pmod2 .
+\]
+Thus $q$ is even. For any two rows the intersection of their supports
+in \emph{different} masks $D_{ij},D_{kl}$ has even size. For $j\ne l$
+use the zero row product in \eqref{project}. For $i\ne k$ use
+$D_{ij}\tr D_{kl}=0$ and symmetry of the supports. For a fixed mask
+in the first row, sum over all four masks
+in the second row. The total is $q$, so the intersection for the
+\emph{same} mask is even as well. Thus $E_{00}$ and $B$ are entrywise even. Taking $Y=B/2$
+gives $2\mid q/2$, proving $16\mid d$.
+
+It remains to exclude $d=16$. Now $Z=B/2$ is integral. No entry
+can have magnitude two. It would be alone in its row, contradicting
+the zero diagonal of the skew-symmetric matrix $ZH$. Thus $Z$ has four signs
+in each row and zeros elsewhere.
+
+For the classification at order $16$ see Berman~\cite{berman}.
+We include the short enumeration to specify the equivalence used.
+Conjugate $H$ by a diagonal sign matrix to make its first row
+positive off the diagonal.
+At each successive row permute unused indices, keeping equal prefixes
+of their columns together and sorting the new signs within each
+group, positive first. Fill the lower triangle by skew symmetry
+and require orthogonality to all preceding rows. This gives $38$
+matrices. Each is carried to $K$ or $-K$ of Section~\ref{seedsec}
+by a signed permutation. To test equivalence try the images of the
+indices in order. Fix the first sign positive, which forces the
+other signs by the first row, and compare the entries on assigned
+indices at each step. Simultaneous signed permutation of both frames
+and the masks preserves the hypotheses, as does negating both skew
+components. We can therefore use $H=K$.
+
+Next enumerate $Z$ up to sign and conjugation by signed permutations
+fixing $K$. Its sign is immaterial by interchanging both bit labels.
+For row $i$ choose four positions other than $i$, two agreeing with
+row $i$ of $K$ and two disagreeing, since $(ZK)_{ii}=0$.
+Require symmetry, $Z^2=4I$, skew symmetry of $ZK$ and
+$ZKZ\tr=4K$ on the rows chosen so far. The first row can be
+reduced by the subgroup fixing the first index. Identifying completed
+matrices under the whole group leaves $31$ classes, accounting
+for $5\,292$ matrices up to sign.
+
+For a fixed $Z$ list possible corresponding columns $a,u$ of $A,U$.
+They have complementary supports of size eight, with signs there.
+Normalize the first sign of $a$ to be positive, changing $u$ with
+it. Retain both relative signs. These simultaneous changes of
+column signs preserve all the tests below. It suffices that the
+tests are necessary for the original matrices, since we will rule
+out even this larger search space. Taking absolute values
+entrywise, we require
+\[
+ \begin{gathered}
+ |Za|=2|a|,\qquad |Zu|=2|u|,\\
+ a\tr Za=u\tr Zu=a\tr Ku=0 .
+ \end{gathered}
+\]
+Indeed the projections split each column into two disjoint supports
+of size four, $u=Xa$ and $KX$ is skew-symmetric. In particular every row
+of $Z$ meets the support of $a$ evenly, a test one can make before
+assigning signs.
+
+Call two pairs $(a,u),(b,v)$ compatible if $a\tr b=0$, $|a\tr Kb|=8$, and
+\[
+ a\tr F b=\sigma_F u\tr F v,\qquad
+ a\tr F v=\sigma_F u\tr F b
+ \qquad(F=I,K,Z,KZ),
+\]
+where $\sigma_I=\sigma_K=1$ and $\sigma_Z=\sigma_{KZ}=-1$.
+These tests hold for distinct columns since $A\tr K A=-8H_R$
+and $XFX=\sigma_F F$.
+
+Make a graph on the candidate pairs, with an edge for compatibility.
+For each of the $31$ representatives the program colours this graph
+greedily, using the first colour containing no neighbour already
+processed. It lists
+the supports of $a$ lexicographically, then signs with $+$ first,
+and likewise for $u$ on the complement. It processes the candidates
+whose first nonzero entry of $u$ is positive before those where it
+is negative. At most $13$ colours suffice in every case. The $16$
+required pairs have mutually orthogonal first columns, so are
+distinct and would need distinct colours.
+\end{proof}

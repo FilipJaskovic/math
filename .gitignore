@@ -13,3 +13,5 @@
 /preprints/*/build/*.toc
 /preprints/*/build/*.bbl
 /preprints/*/build/*.blg
+/preprints/*/checks/__pycache__/
+*.pyc

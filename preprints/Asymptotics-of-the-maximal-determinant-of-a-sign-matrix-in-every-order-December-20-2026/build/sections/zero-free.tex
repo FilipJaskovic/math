@@ -1,0 +1,370 @@
+\section{Prime sums in progressions}\label{app:zerofree}
+
+The estimates used in \cref{sec:ordinary,sec:multipliers} are
+\cref{lem:logsums} for periodic coefficients and \cref{prop:test}
+for primes in progressions. For the latter we prove the following
+form of the Vinogradov--Korobov zero-free region. For background and
+explicit versions see \cite{Titchmarsh,Ford,Khale}. In the prime sum
+the prime divisors of the modulus belong to a fixed finite set
+$\mathcal P$. We use this restriction only to deal with real
+characters near height zero. Throughout this appendix put $L=\log x$ and
+\[
+                      \mathcal Z=\mathcal Z(L)=L^{2/3}(\log L)^{1/3}.
+\]
+
+\begin{proposition}\label{prop:zerofree}
+For large $x$, let $q\le\exp(\mathcal Z)$ and let $\chi$ be a
+Dirichlet character modulo $q$. Suppose $q$ is supported on $\mathcal P$
+or $\chi$ is not real. For every zero $\beta+\ii\gamma$ of $L(s,\chi)$
+with $|\gamma|\le x^2$ we have
+\[
+                        1-\beta\gg 1/\mathcal Z(L).
+\]
+\end{proposition}
+
+\subsection{Local estimates}
+
+We extend characters of the unit group by zero off the units.
+For any modulus $q$ and character $\chi$, let $\delta_\chi$ equal one
+for the principal character and zero otherwise. For $\Re s>1$ define
+$L(s,\chi)$ by the Dirichlet series $\sum\chi(n)n^{-s}$.
+Its Euler product follows by absolute convergence. The partial sums of
+$\chi$ are $at+O(q)$ up to $t$, with $a=\delta_\chi\vph(q)/q$.
+Partial summation gives the meromorphic continuation to $\sigma=\Re s>0$,
+with at most a simple pole of residue $a$ at one. For $Y\ge1$ it gives
+\begin{equation}\label{eq:euler}
+ L(s,\chi)=\sum_{n\le Y}\frac{\chi(n)}{n^s}
+       +\frac{aY^{1-s}}{s-1}
+       +O\big(q(1+|s|/\sigma)Y^{-\sigma}\big).
+\end{equation}
+
+\begin{lemma}\label{lem:local}
+The number of zeros with $\beta\ge1/40$ and $|\gamma-t|\le1$ is
+$O(\log(q(3+|t|)))$. Let $0<\eta\le1$. In $1/12\le\sigma\le 2$,
+if $s$ is at distance at least $\eta$ from the pole, if present,
+and all zeros with $\beta\ge1/40$, then
+\[
+                 |L'/L(s,\chi)|\ll \eta^{-1}\log(q(3+|\Im s|)).
+\]
+For $\sigma>1$ sufficiently close to one,
+\begin{equation}\label{eq:localupper}
+ -\Re\frac{L'}{L}(s,\chi)
+ \le \delta_\chi\Re\frac1{s-1}+O(\log(q(3+|\Im s|)))
+                  -\sum_\rho\Re\frac1{s-\rho},
+\end{equation}
+where one may retain any subset of the zeros within distance $1/10$
+of $s$, with multiplicity.
+\end{lemma}
+
+\begin{proof}
+We record the elementary disk argument. If $f$ is holomorphic on the
+closed disk of radius $R$ about $z_0$, $f(z_0)\ne0$, and
+$\log|f(z)/f(z_0)|\le M$ there with $M\ge1$, the number of zeros
+in a fixed smaller disk is $O(M)$. On a still smaller concentric disk,
+\[
+               \frac{f'}f(z)=\sum_\rho\frac1{z-\rho}+O(M/R),
+\]
+summing over the first smaller disk. To see both statements scale to
+the unit disk and divide $f/f(0)$ by $(z-\rho)/(1-\bar\rho z)$
+for every zero in the first smaller disk. The maximum modulus bound
+is preserved. At zero the resulting modulus is $\prod|\rho|^{-1}$,
+giving the count. Its analytic logarithm $h$ in the first smaller
+disk has $\Re h\le M$ and $\Re h(0)\ge0$. The positive harmonic
+function $M-\Re h$ has gradient $O(M)$ in the still smaller disk,
+by the Poisson formula on an intermediate circle. Hence $h'=O(M)$.
+The extra terms from the denominators are $O(M)$ there as well.
+
+Apply this to $(s-1)^{\delta_\chi}L(s,\chi)$ about $2+\ii t$
+with radii $1.995,1.985,1.98$. By \eqref{eq:euler} and the Euler
+product at the center we may take $M\ll\log(q(3+|t|))$.
+Centers spaced by $1/10$ suffice to cover the rectangle
+$1/40\le\beta\le1$, $|\gamma-t|\le1$ by a bounded number of the
+smaller disks. This gives the count. For the derivative bound center
+at $2+\ii\Im s$. Any zero in the disk with $\beta<1/40$ is at distance
+at least $1/12-1/40$ from $s$. For \eqref{eq:localupper} use the
+Euler product to exclude zeros
+to the right of one, so each discarded real part is nonnegative.
+\end{proof}
+
+\subsection{A mean value for many powers}
+
+Let $J_s(N)$ count pairs of integer $s$-tuples in $[1,N]^s$ whose first $k$
+power sums agree. Put $K=k(k+1)/2$. The following loose constants
+make uniformity in $k$ explicit.
+
+\begin{lemma}\label{lem:vinogradov}
+For integers $k\ge2$, $s\ge k$ and $t=\min(\lfloor s/k\rfloor,30k)$,
+\[
+          J_s(N)\le\exp(O(k^3\log(2k)))N^{2s-K+K(1-1/k)^{t-1}} .
+\]
+\end{lemma}
+
+\begin{proof}
+By fixing $s-tk$ entries on each side and applying Cauchy--Schwarz
+to the two translated counting functions for the remaining power
+sums, $J_s(N)\le N^{2(s-tk)}J_{tk}(N)$. Thus it suffices to take
+$s=tk$, $1\le t\le30k$, and integer $N$. The range $N\le\exp(C k\log(2k))$
+follows trivially for any fixed $C$. For larger $N$ we may choose
+$2k^3$ primes in $[N^{1/k},C_1 N^{1/k}]$ for an absolute $C_1$.
+Indeed $\sum_{p\le y}\log p\ll y$ by summing the bound from
+$\binom{2m}{m}\le4^m$ on dyadic intervals. Conversely the exponent
+of each $p$ in this binomial coefficient is at most
+$\lfloor\log_p(2m)\rfloor$ by the factorial formula. Since
+$\binom{2m}{m}\ge4^m/(2m+1)$ and higher powers contribute
+$O(\sqrt y\log y)$, we get $\sum_{p\le y}\log p\gg y$ as well.
+Take $C_1$ and then $C$ large.
+
+For each vector of power sums count the $s$-tuples that give it.
+The squared Euclidean norm of this counting function is $J_s(N)$.
+To pass from $s$ to $s+k$, suppose $s=tk$ with $t<30k$.
+In a tuple of length $s+k$ with at least $k$ distinct entries,
+some $k$ positions are distinct modulo one of the chosen primes.
+In fact the nonzero product of pairwise differences on those positions
+has modulus at most $N^{k(k-1)/2}$ and cannot be divisible by all
+these primes. Tuples with fewer than $k$ distinct entries number at
+most $k^{s+k}N^k$. For the others dominate the counting function by
+the sum over choices of positions and prime. There are at most $2k^3\binom{s+k}{k}$ choices, so the triangle
+inequality for the Euclidean norm costs only $\exp(O(k^2\log(2k)))$
+after squaring.
+
+Fix one such choice, with prime $p$. Write
+$E(n)=e(\sum_{j=1}^k\alpha_j n^j)$, $f=\sum_{n\le N}E(n)$ and let
+$g$ sum $\prod_{i=1}^k E(n_i)$ over the distinguished entries, distinct
+modulo $p$. Orthogonality on $[0,1]^k$ expresses the squared norm as
+$\int |g|^2|f|^{2s}$. Split $f$ by residue modulo $p$ and apply Hölder.
+This costs $p^{2s-1}$ times the sum over residues $\xi$ of the same
+integral with all remaining variables in $\xi\bmod p$.
+
+For fixed distinguished entries $x_i$ on one side, those on the other
+side must satisfy, for every $1\le j\le k$,
+\[
+            \sum_{i=1}^k(y_i-\xi)^j
+             \equiv \sum_{i=1}^k(x_i-\xi)^j\pmod{p^j}.
+\]
+There are at most $k!p^{k(k-1)/2}$ choices of the $y_i$.
+Indeed one can complete the target sums modulo $p^k$ in
+$p^{\sum_j(k-j)}$ ways. Modulo $p$ Newton's identities determine
+the multiset since $p>k$. Each ordering lifts uniquely one power
+at a time, since the Jacobian has determinant a signed $k!$ times
+a nonzero Vandermonde product modulo $p$. Also $N\le p^k$.
+With both distinguished tuples fixed, translating and dividing the
+remaining variables by $p$ prescribes differences of power sums.
+The number of solutions is at most $J_s(\lceil N/p\rceil)$
+by Cauchy--Schwarz on the counting function and its translate.
+Here we may translate the interval of remaining indices to start at
+one, since translation changes the prescribed differences by the
+binomial formula.
+
+Consequently, up to a factor $\exp(O(k^2\log(2k)))$,
+\[
+ J_{s+k}(N)\le N^{2k}+
+      \max_p p^{2s}N^k p^{k(k-1)/2} J_s(\lceil N/p\rceil).
+\]
+Starting with $J_k(N)\le N^{2k}$, a bound with exponent $2s-K+\eta$
+in the last factor gives exponent $2(s+k)-K+(1-1/k)\eta$,
+using $p\asymp N^{1/k}$. This exponent is at least $2k$.
+The ceilings and constants cost at most $\exp(O(k^2\log(2k)))$
+at each of at most $30k$ steps, as claimed.
+\end{proof}
+
+\subsection{Short shifts and the zero-free strip}
+
+\begin{lemma}\label{lem:logsums}
+Suppose $\exp(\mathcal Z)\le |t|\le3x^2$ and
+$\exp(\mathcal Z)\le N\le t^2$. If $|a(n)|\le1$ has a positive
+integer period $q\le N^{1/100}$, then on any subinterval of $[N,2N]$,
+\[
+       \left|\sum_n a(n)n^{-\ii t}\right|
+                \ll N\exp\left(-c\,\frac{(\log N)^3}{L^2}\right)
+\]
+for an absolute $c>0$.
+\end{lemma}
+
+\begin{proof}
+Write $\lambda=\log|t|/\log N\ge1/2$, $k=\lceil20(\lambda+1)\rceil$,
+$s=30k^2$ and $W=\lfloor N^{.45}\rfloor$. Thus
+$30\le k\le62\lambda$ and $k\log(2k)=o(\log N)$ uniformly,
+since $\lambda\ll L/\mathcal Z$.
+Average shifts by $quv$ for $1\le u,v\le W$. The periodic weights stay
+unchanged and the endpoint loss is $O(qW^2)$. At each $n$ expand
+$-t\log(1+quv/n)/(2\pi)$ to degree $k$ in $uv$. The error is
+$O(|t|(qW^2/N)^{k+1})=O(N^{-1})$. It remains to bound
+\[
+        S=\E_{u,v}e\left(\sum_{j=1}^k\alpha_j u^j v^j\right),
+\]
+where the Taylor coefficients have modulus $|\alpha_j|=|t|(q/n)^j/(2\pi j)$.
+Let $r(A)$ be the probability that the vector of the first $k$
+power sums of $s$ independent uniform integers in $[1,W]$, minus
+an independent copy, equals $A$. Applying Jensen's inequality with
+power $2s$ to the outer $v$ average gives
+$|S|^{2s}\le\sum_A r(A)\E_v e(\sum_j\alpha_j A_j v^j)$.
+Applying it again to the average over $A$ gives
+\[
+            |S|^{4s^2}\le\sum_{A,B} r(A)r(B)
+                            e\left(\sum_{j=1}^k\alpha_j A_j B_j\right).
+\]
+By Cauchy--Schwarz on the counting function of the power sums and
+\cref{lem:vinogradov},
+\begin{equation}\label{eq:masspowers}
+    \sum_A r(A)^2\le\max_A r(A)
+           \le J_s(W)W^{-2s}\le\exp(O(k^3\log k))W^{-K+\eta},
+\end{equation}
+where $K=k(k+1)/2$ and
+$\eta=K(1-1/k)^{30k-1}\le K\ee^{1/k-30}<10^{-8}\lambda^2$.
+
+\proofstep{Saving on several powers at once}
+Put $B_j=sW^j$. The entries of $A$ and $B$ have modulus at most
+$B_j$ in coordinate $j$. On this box the matrix in the last
+bilinear form is the tensor product of the matrices
+\[
+       T_j=\big(e(\alpha_j m l)\big)_{|m|,|l|\le B_j}.
+\]
+Thus its operator norm is the product of their operator norms,
+by singular value decomposition. The factor $W^K$ in the trivial
+product bound $(3s)^k W^K$ cancels $W^{-K}$ in \eqref{eq:masspowers}.
+To retain a saving of $\exp(c\log N/\lambda^2)$ after taking
+$4s^2$-th roots, we use an interval of indices $j$ for which
+$|\alpha_j|$ is small but
+$|\alpha_j|B_j^2$ is large. Besides
+$\on{T_j}\le 3B_j$ we have, with $\alpha=|\alpha_j|$,
+\begin{equation}\label{eq:phaseblock}
+ \frac{\on{T_j}^2}{B_j^2}\ll \alpha+\frac{\log(2B_j)}{B_j}
+                           +\frac{\log(2B_j)}{\alpha B_j^2}.
+\end{equation}
+The geometric sum bounds each absolute row sum of $T_j T_j^*$ by a constant times
+\[
+    \sum_{|l|\le2B_j}\min\big(B_j,1/\dist(\alpha l,\Z)\big),
+\]
+where a zero distance contributes $B_j$. In each unit interval
+the points $\alpha l$ are spaced by $\alpha$, giving a sum
+$O(B_j+\alpha^{-1}\log(2B_j))$ by ordering their distances from
+the nearer endpoint. There are $O(1+\alpha B_j)$ such intervals.
+This proves \eqref{eq:phaseblock} since the maximum absolute row
+sum bounds the spectral radius.
+
+Take $h=\lceil2\lambda\rceil$. For every $h\le j\le2h$ we have
+$2\lambda\le j\le8\lambda$ and $j\le k$. Hence
+\begin{align*}
+ \alpha&\le N^{\lambda-.99j}\le N^{-.98\lambda},\\
+ \alpha B_j^2&\ge N^{\lambda-.1j-o(\lambda)}\ge N^{.19\lambda}.
+\end{align*}
+Here the factor $(2\pi j)^{-1}$ and the replacement of $n$ by
+$2N$ in the denominator cost only $\exp(O(j))$.
+Also $B_j\ge N^{.89\lambda}$ and $\log(2B_j)\ll\lambda\log N$.
+Thus $\on{T_j}\le B_j N^{-.08\lambda}$ on these $h+1$ coordinates.
+Applying \eqref{eq:masspowers} and the operator norm bound to the
+bilinear form gives
+\[
+  |S|^{4s^2}\le\exp(O(k^3\log k))(3s)^k W^\eta
+                         N^{-.08\lambda(h+1)}\le N^{-.1\lambda^2}.
+\]
+Indeed $k^3\log k=o(\lambda^2\log N)$. Since $s\ll\lambda^2$,
+taking roots saves a factor $\exp(c\log N/\lambda^2)$
+for some $c>0$. The endpoint cost is $O(N^{.91})$ and the Taylor
+remainder contributes $O(1)$ to the original sum. This proves
+the lemma, since $\log|t|\le3L$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{prop:zerofree}]
+For $\exp(100\mathcal Z)\le|t|\le3x^2$ and
+$|\sigma-1|\le c_0(\log L)/\mathcal Z$, with a sufficiently
+small absolute $c_0>0$, we have
+\[
+                     \log(1+|L(\sigma+\ii t,\chi)|)\ll\log L .
+\]
+Indeed truncate \eqref{eq:euler} at $t^2$. The tail and possible
+integral term are bounded. Below $2\exp(100\mathcal Z)$, absolute
+values give a bound polynomial in $L$. On every dyadic interval
+above this cutoff use \cref{lem:logsums} and partial summation.
+Here $q\le N^{1/100}$, and the factor $N^{1-\sigma}$ is absorbed
+by the saving since $(\log N)^2/L^2\ge(\log L)/\mathcal Z$.
+Thus each such interval contributes~$O(1)$.
+
+Take $\delta=c_0(\log L)/(10\mathcal Z)$.
+For $2\exp(100\mathcal Z)\le|t|\le2x^2$,
+apply the disk argument of \cref{lem:local} about $1+\delta+\ii t$
+with radii $5\delta,4\delta,3\delta$. At the center the Euler product
+bounds the modulus below by $1/\zeta(1+\delta)\gg\delta$.
+Thus \eqref{eq:localupper} holds at $1+a+\ii t$, $0<a<\delta$,
+with error $O(\mathcal Z(L))$ when only zeros in the disk of radius $4\delta$
+are retained. This includes any zero at this height with $\beta\ge1-\delta$.
+For smaller $|t|$ the original estimate has error $O(\mathcal Z(L))$.
+
+For moduli supported on $\mathcal P$, the real characters extended
+by zero have common period dividing $8\prod_{p\in\mathcal P} p$.
+Indeed a unit congruent to one modulo this period is a square
+modulo $q$, by the Chinese remainder theorem and lifting roots.
+At odd $p$ use the invertibility of twice the root, and at two add
+$2^{j-1}$ to an odd root to toggle the bit of weight $2^j$ for $j\ge3$.
+
+Each principal function has a pole at one. For a real nonprincipal
+character, $L(1,\chi)\ne0$. Otherwise $\zeta(s)L(s,\chi)$ would be
+holomorphic in $\Re s>0$. Its Dirichlet coefficients
+$\sum_{d\mid n}\chi(d)$ are nonnegative by multiplicativity and at
+least one at squares. Expand at $s=2$ and evaluate the Taylor series
+at $1/2$. Computing derivatives termwise at two and summing the
+resulting nonnegative terms in either order gives the Dirichlet
+series at $1/2$, which diverges already on the squares. This
+contradiction supplies a fixed neighborhood of one free of zeros
+for all real characters under consideration.
+
+For $\sigma=1+a$ the Euler products and
+$3+4\cos u+\cos(2u)=2(1+\cos u)^2$ give
+\[
+      0\le -3\zeta'/\zeta(\sigma)
+       -4\Re L'/L(\sigma+\ii t,\chi)
+       -\Re L'/L(\sigma+2\ii t,\chi^2).
+\]
+At primes dividing $q$ only the first term occurs. If $\beta+\ii t$
+were a zero with $1-\beta\le a/10$, the preceding estimates give
+\[
+                0\le \frac3a-\frac4{a+1-\beta}+O(\mathcal Z(L)).
+\]
+Here any pole contribution from the shifted terms is bounded, since
+it occurs only for a real character, where $|t|$ is bounded below
+for the proposed zero. Taking $a=c/\mathcal Z(L)$ with $c>0$ a sufficiently
+small constant gives a contradiction.
+\end{proof}
+
+\Needspace*{15\baselineskip}
+\subsection{The weighted prime sum}
+
+\begin{proposition}\label{prop:test}
+Let $x\to\infty$ and let $q\le\exp(\mathcal Z)$ be supported on $\mathcal P$.
+Fix $C>0$ and a smooth function $\omega$ of compact support in
+$(0,\infty)$. For some $c=c(C,\mathcal P)>0$, uniformly for $2\le X\le x^C$,
+$|t|\le x^C$ and reduced residues $a$ modulo $q$,
+\[
+ \begin{aligned}
+    &\frac{\vph(q)}X\sum_{p\equiv a\bmod q}
+     (\log p)\omega(p/X)(p/X)^{\ii t}\\
+    &\qquad=\int_0^\infty \omega(y)y^{\ii t}\dd y
+                   +O\left(q L^2\exp\left(-c\,\frac{\log X}{\mathcal Z(L)}\right)\right).
+ \end{aligned}
+\]
+In particular, when $\log(qL)=o((\log X)/\mathcal Z(L))$, any fixed
+relative interval $[a_0X,a_1X]$, $0<a_0<a_1$, contains $\gg X/(\vph(q)\log X)$ such primes.
+\end{proposition}
+
+\begin{proof}
+Including prime powers $p^m$ with weight $\log p$ costs
+$O(q X^{-1/2}\log^2 x)$ by counting their possible roots. Write
+$\Phi(s)=\int_0^\infty\omega(y)y^{s-1}\dd y$. Character orthogonality,
+the Euler product and Mellin inversion give
+\[
+ \sum_{\chi\bmod q}\overline{\chi(a)}
+       \frac1{2\pi\ii}\int_{\Re s=2}
+          -\frac{L'}{L}(s,\chi)X^{s-1}\Phi(s+\ii t)\dd s .
+\]
+Up to heights $x^{C+1}$ move the line to $1-c_0/\mathcal Z(L)$ for
+sufficiently small fixed $c_0>0$. By \cref{prop:zerofree,lem:local}
+the only pole crossed is the principal pole at one, and on the new
+contour $L'/L\ll L^2$. Use the strip through twice this height,
+taking a sufficiently large fixed power of $x$ in \cref{prop:zerofree}
+and leaving half the strip to the left of the contour.
+Repeated integration by parts gives decay of every power in
+$|\Im s+t|$. This handles the tails and horizontal sides. On the new
+vertical line $X^{\Re s-1}=\exp(-c_0(\log X)/\mathcal Z(L))$.
+Summing over the characters gives the claimed error. For the last
+assertion use a smooth nonnegative weight inside the interval.
+\end{proof}

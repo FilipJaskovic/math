@@ -1,0 +1,121 @@
+\Needspace{24\baselineskip}
+\section{Orienting the off-diagonal entries}\label{oppositesec}
+
+For odd $v>1$ the single-packet argument gives $8\ell(v)+O(1)$
+whenever the length $(v-1)/2$ lies outside the exceptional set of
+Theorem~\ref{ordinarymain}. To obtain a uniform bound we use seven
+packet lengths. The board in
+Section~\ref{designsec} had to be filled completely. Here we must omit
+pairs of equal vertices, and on every remaining pair we need to choose
+one of two directions. We separate these tasks.
+
+\subsection{Blocks and opposite signs}
+
+Use $m$ for the odd part in this construction. Take two square
+matrices $V_0,V_1$ with entries $0,\pm1$. An index consists of a vertex
+of $[m]$, a label of $[w]$ and $b$ internal bits. In the application
+of Lemma~\ref{quarticlabel}, a packet of width $2^b$ contributes
+$b-1$ bits within a colour, and a separate bit completes the list
+of $b$. A block fixes the vertices and labels on the two sides.
+Assume that
+\begin{enumerate}
+\item both row Grams are $w(m-1)I$ and $2w$ is a power of four,
+\item blocks at equal vertices vanish, and at each other position
+both blocks are signed permutations with the same triangular support,
+\item on each occupied block $V_1$ equals $V_0$ up to a single sign,
+and this sign is negated on the block in transposed position.
+\end{enumerate}
+The two permutations in opposite blocks need not be inverses. The
+condition on signs is independent of the internal bits.
+
+\begin{lemma}\label{oppositetransfer}
+These data give an amicable pair of order $32(2w)^5 16^b m$.
+\end{lemma}
+\begin{proof}
+Take
+\[
+ Z=\frac12\begin{pmatrix}
+ V_0+V_1& V_0-V_1\\ V_0-V_1& V_0+V_1
+ \end{pmatrix}.
+\]
+This is an orthogonal conjugate of $\operatorname{diag}(V_0,V_1)$
+and has the same scalar Gram. Put the new bit into the labels.
+The half-sum is used when these bits agree and the half-difference
+when they differ. Transposition preserves agreement and reverses the
+relative sign. Thus at unequal vertices exactly one of each pair of
+opposite blocks of $Z$ is a triangular signed permutation, the other
+being zero.
+
+In Lemma~\ref{twosides} we used the same tournament block at
+opposite positions. Here the opposite direction belongs to the
+\emph{reversed} pair of labels. We must therefore select $(j,i)$ at
+the transpose of a position selecting $(i,j)$. To do this we pair
+each ordinary selector with a transposed one. In the notation of
+Section~\ref{maskcert} put $E'_{jl}=A\tr\Pi_j X^{j+l}A$.
+The order-$32$ matrices $D_{ij}=\Pi_i X^{i+j} A$ also satisfy
+\[
+ D_{ij}\tr D_{kl}=\one_{i=k}E'_{jl},\qquad
+ \sum_j E'_{jj}=16I.
+\]
+Indeed $X\Pi_j=\Pi_{1-j}X$ and $A\tr A=16I$. The matrices
+$D_{ji}\tr$ form a selector with the left and right frames exchanged,
+by transposing the intertwining equations. For two label bits use
+\[
+              B_{(i,j),(k,l)}=(D_{il}\otimes D_{kj}\tr)\,J_0 ,
+\]
+where $J_0$ is the permutation interchanging the two tensor factors.
+These matrices satisfy \eqref{mask} with multiplier $16^2$. The
+left frames are combined by \eqref{frameproduct}, and the combined
+right frame is conjugated by $J_0$. Their supports partition the
+square. Transposing interchanges the two labels, since
+$J_0(U\otimes V)J_0=V\otimes U$.
+
+Since $2w$ is a power of four, all the label bits can be taken
+in pairs. Each pair costs order $32^2$ and has multiplier $16^2$.
+Tensoring gives order $(2w)^5$ and multiplier $(2w)^4$. Tensor this further with the selector of
+Lemma~\ref{twopick} on $b$ bits, giving order $k_0=2(2w)^5\cdot16^b$
+and multiplier $k_0/(2w)$. Contract $Z$ as in Lemma~\ref{twosides},
+using both labels and internal bits as the block indices and the
+vertex matrices as entries. At each position the first selector chooses a
+label pair, and at its transpose the reversed pair. In the one occupied
+block the second selector chooses exactly one sign. Thus the contraction
+$U$ is zero at equal vertices and has exactly one sign in every
+opposite pair at unequal vertices. By \eqref{mask},
+\[
+                    UU\tr=k_0(m-1)I/2 .
+\]
+The two frame equations in \eqref{mask} hold under the same contraction.
+The last step of Lemma~\ref{twosides} gives order $16k_0m$.
+\end{proof}
+
+\subsection{Local data sufficient for the two matrices}
+
+Replace each of the $m$ vertices by $h$ copies, called sites, where
+$h$ is a fixed power of two. Join two sites by an undirected edge if and only if
+they are copies of \emph{different} vertices. Each edge represents both orders. We shall partition
+these edges into graphs called pieces. Each site must occur in $h$
+pieces. In this part of the proof we reserve the word label for an
+index in a matrix block.
+
+For each piece we need two weighing matrices on its sites, with $2d$
+labels and $b$ internal bits at each site, where $d=16$. The matrices
+must have row Gram $2d(m-1)I$. Off the edges both matrices vanish.
+At each ordered edge, for each pair of labels, require the same
+triangular support and opposite-sign condition as above.
+
+Apply the same Walsh matrices of order $h$ to the two assemblies in
+Lemma~\ref{localframes}, using the same Walsh column at a site for
+a piece on both sides. Take these choices independently of the
+internal indices. The Gram calculation of that lemma uses only
+incidence counts and the local Grams. Here it gives $2dh^2(m-1)I$.
+As each edge belongs to one piece, the Walsh factors multiply the
+two old blocks by the same sign. The relative sign and its reversal
+therefore survive the assembly. Include
+the copy index and the new Walsh index in the labels. We obtain the
+hypotheses of Lemma~\ref{oppositetransfer} with $w=2dh^2$.
+In particular $2w=64h^2$ is a power of four.
+
+Thus it suffices to construct the pieces at $b\le2\ell(m)+O(1)$ with
+$h$ bounded independently of $m$. We construct the local matrices
+below. Section~\ref{sevensec} supplies their lengths, and
+Section~\ref{namessec} constructs the partition.

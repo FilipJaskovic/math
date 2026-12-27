@@ -1,0 +1,160 @@
+\section{Completing the ordinary and symmetric matrices}\label{designsec}
+
+We next turn the partition of a union of squares into a partition of a
+whole square. We must keep the graph used for this purpose independent of
+the integer $m$ and the eventual choice of primes.
+
+\subsection{From intervals to a fixed graph}
+
+We call a group of consecutive sites an atom. We need only three atom sizes.
+Every row and column set of a port will be a union of atoms. The same will
+be true of the original squares, so the union covered by the bands will be
+a union of whole rectangles of atoms. An individual band need not satisfy
+this last property.
+
+\Needspace{12\baselineskip}
+\begin{lemma}\label{atoms}
+There are a box of ratios as in Lemma~\ref{fiveprime}, an integer $J\ge2$,
+and three independent dyadic linear forms $P_0,P_1,P_2$ in $n,t_1,t_2$,
+positive throughout the box and integral for the prescribed multiples of
+$2^J$, with the following properties.
+\begin{enumerate}
+\item All the required sets admit a common division into atoms of sizes
+$P_i$. The atom list, sizes by type and incidences are fixed in the box.
+\item We have $n=\sum_i w_iP_i$ with fixed positive integers $w_i$.
+\item On both sides and in each type there are atoms in exactly seven
+ports and atoms in exactly ten ports.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Cut both cycles of each source at their respective original group
+boundaries. On rows add the arc endpoints and the ends of the identified
+stretches. On columns add the preimages of the arc endpoints under the
+translations sending a column to the start of each of its parts.
+The column preimages fix the target assignment of every part. They
+alone need not detect where one of the original squares ends. We
+retain the group boundaries on both sides because it is the union
+of those squares that must consist of whole rectangles. Refine the identified
+stretches by the union of the cuts from their preimages. This gives a
+bounded number of intervals on which membership in every required set is
+constant.
+
+All endpoints are dyadic linear forms, taken modulo the relevant period.
+Use half-open intervals throughout, with the reversed orders
+specified in Section~\ref{windowsec}. In particular no constant term
+is introduced at a column cut. For $0<t_1\ll t_2\ll n$ all orders of cuts
+can be fixed. Indeed the periods have positive coefficients of $n$.
+One needs only boundedly many translates by a period to reduce any
+endpoint. Comparisons among this finite list, including differences
+within the identified stretches, use the coefficients in the order
+$n,t_2,t_1$, ignoring exact ties. Every nonempty gap has positive
+first nonzero coefficient in that order.
+
+Clear the dyadic denominators by $2^J$ and put
+\[
+ P_1=t_1/2^J,\qquad P_2=(t_2-Kt_1)/2^J .
+\]
+Choose an integer $K$ so large that every gap with zero coefficient of
+$n$ has nonnegative integer coefficients in $P_1,P_2$. With $K$ fixed,
+put $P_0=n/2^J-B(P_1+P_2)$ and choose a positive integer $B$
+so large that every gap with positive
+coefficient of $n$ has strictly positive integer coefficients in all
+three $P_i$. Take an open box with closure inside the region of these
+comparisons and of positivity of the $P_i$. To do so first make $t_1/t_2$
+small and then $t_2/n$ small. Divide each interval into the indicated
+atoms in a fixed order. The coefficient vector of $n$ in this basis is
+$w=2^J(1,B,B)\tr$.
+
+Each isolated square has private row intervals of positive leading
+length, because all identified stretches have length zero at $t_1=t_2=0$.
+Its column set also has an interval of positive leading length. Sites
+there belong to one original port and $v_1+v_2$ target ports, by the
+arc visits on rows and the distinct parts on columns. Thus the rows of
+\eqref{bandtable} give both ten and seven incidences in every type.
+\end{proof}
+
+Write $p$ for the number of ports after the replications of
+Lemma~\ref{arcrouting}. Their total row length is $\lambda n$ for a fixed
+power of two $\lambda$, by \eqref{bandtotal}. Choose a power of two $a>p$
+and make $a$ disjoint copies of the entire configuration. Index them by a
+binary vector space. Give each port $s$ a different nonzero vector $g_s$,
+and pair its occurrences in copies $x,x+g_s$, using each unordered pair
+once. This introduces the crossed rectangles of the labels. They lie
+between different copies, and the difference of the copies determines
+the port, so there are no collisions.
+
+Let $F$ be the simple bipartite graph on the row atoms and column atoms
+of these $a$ copies. Its edges are exactly the whole rectangles of atoms
+in the resulting union. Write $e_x$ for the number of labels incident
+at atom $x$. Its numbers of neighbours of each opposite type satisfy
+\begin{equation}\label{atomdegree}
+             \deg_j(x)=e_x w_j .
+\end{equation}
+At one site of $x$, count the covered cells first by neighbouring
+atoms and then by incident labels. Since each label contributes $n$
+cells, we get
+\[
+           \sum_j \deg_j(x)P_j=e_x n=e_x\sum_j w_jP_j .
+\]
+This holds on all sufficiently divisible lattice points in an open
+cone, before any prime or packet condition is imposed. We may
+therefore compare coefficients of the independent $P_j$. Also
+$\sum_{x\ {\rm row}} e_x P_{\mathrm{type}(x)}
+=a\lambda n$. Comparing coefficients once more gives the edge counts
+\begin{equation}\label{atomcounts}
+       \#\{\text{edges of row type $i$ and column type $j$}\}
+                  =a\lambda w_i w_j .
+\end{equation}
+
+\subsection{The graph decomposition theorem}\label{decompsec}
+
+We recall the special case of Keevash~\cite[Definition~3.1 and
+Theorems~3.2--3.3]{keevash} that we use. A fixed simple graph $F$ has
+vertices partitioned into types. A complete blowup has, on prescribed
+type classes, all edges of every unordered pair of types occurring in
+$F$, including internal edges when a type is paired with itself. We
+require copies of $F$ to respect types. The divisibility tests on a
+graph $G$ in the blowup are the following.
+\begin{enumerate}
+\item The vector of edge counts by unordered pair of types is an integer
+multiple of the corresponding vector for $F$.
+\item At a vertex of type $i$, the vector of neighbour counts by type
+is in the integer span of such vectors at vertices of type $i$ in $F$.
+\end{enumerate}
+These are the conditions at the empty set and at singletons. The
+condition at an edge is automatic for the allowed types.
+
+Here are the size and density requirements in our applications.
+For a pattern $F$ of order $q_F$, the class sizes must lie between
+$N/2^{50q_F^3}$ and $N$, where we take $N$ to be the largest size
+and sufficiently large in terms of $q_F$. In our construction their
+ratios are fixed by $w$. We may enlarge the power of two $a$ after
+fixing $w$ to meet this ratio bound, since $q_F$ grows with $a$.
+Only then do we take the scale $h$ of the classes sufficiently large.
+
+Under these conditions Theorem~3.3 gives the desired decomposition
+for the complete blowup. In the two applications of Theorem~3.2 we
+delete a graph of bounded maximum degree from a complete simple
+graph. Every type density is $1-O(1/h)$, so we may take the fixed
+lower bound $1/2$. In each class any fixed number of neighbourhoods
+have all but boundedly many vertices in common. Thus their common
+size differs from the class size times the product of the relevant
+densities by a relative $O(1/h)$. The number of neighbourhoods to
+test and the permitted error at this density depend only on $q_F$,
+giving the required typicality for sufficiently large $h$.
+
+For ordinary matrices, keep sides distinct in the type labels and use the
+complete bipartite graph on $hw_i$ atoms of type $i$ on each side.
+Condition one is $a\lambda\mid h^2$ by \eqref{atomcounts}. For condition two
+the required vector is $hw$. In every type we have $7w$ and $10w$
+by \eqref{atomdegree} and Lemma~\ref{atoms}, and $\gcd(7,10)=1$.
+Thus any sufficiently large power of two $h$ works. Expanding each atom
+to its prescribed size gives a partition of the $hn$ by $hn$ board.
+Within each copy choose bijections of its atoms with the corresponding
+sets of sites. Different copies need not use the same order within an
+atom, since they use disjoint rectangles.
+
+We can now impose Lemma~\ref{fiveprime} and use Lemmas~\ref{bandlocal}
+and~\ref{localframes}. The resulting order $2kh^2n$ is $2^e m$ with
+$e\le2\ell(m)+O(1)$. To impose symmetry we change the graph near the
+diagonal and use one more local construction.

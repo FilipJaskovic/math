@@ -1,0 +1,219 @@
+\section{Rearranging column windows}\label{windowsec}
+
+For now we use only the bands, leaving the pairing of ports to
+Section~\ref{designsec}. Each of the first three splittings in
+\eqref{fivelengths} leaves a band of holes of width
+$T_v=v_1t_1+v_2t_2$. Cutting a column of holes into parts of
+lengths $t_1,t_2$ is immediate. The difficulty is to make the
+parts run round cycles of the prescribed periods $M_i=n-t_i$.
+An isolated band contributes a period $L_v=(n+T_v)/2$, with the
+wrong sign of $T_v$. Overlapping four squares will give periods
+$n-T_v$ as well.
+
+\subsection{Four overlapping squares}
+
+In the first three splittings write $T=T_v$, $L=L_v$ and $R=R_v=2f$,
+so $L=2f+T$ and $f>T$. The port covers a band of width $R$, which after a
+column rotation is the complement of $D_L(T)$ in the square. In isolation
+this leaves one band of holes of period $L$. The following operation instead
+leaves two bands of period $2R$ from four ports.
+
+\Needspace{12\baselineskip}
+\begin{lemma}\label{ring}
+Use four squares indexed by $i\bmod 4$, with the ordered sets in each
+square as follows. Parentheses give sizes, and sets with different names
+on the same side are disjoint.
+\[
+\begin{array}{c|cccc}
+  &1&2&3&4\\ \hline
+ \text{rows}&U_i(T)&X_i(f-T)&U_{i+1}(T)&Y_i(f)\\
+ \text{columns}&V_i(T)&Z_i(f)&V_{i+1}(T)&W_i(f-T)
+\end{array}
+\]
+The complements of $D_L(T)$ in the four squares are disjoint. In the union
+of the squares they leave two disjoint copies of $D_{4f}(T)$, dividing
+both the row set and the column set between them.
+\end{lemma}
+\begin{proof}
+On $U_i\times V_i$ the two removed bands are the weak upper triangle and
+the strict lower triangle, so the two active masks cover the overlap once.
+These are the only intersections.
+
+For the first remaining band take rows $U_i,X_i$ successively for
+increasing $i$, and columns $Z_i$ in that order. Row $j$ of $U_i$,
+starting at zero, has holes in the last $T-j$ columns of $Z_{i-1}$ and
+the first $j$ columns of $Z_i$. The window continues one step per row
+throughout $X_i$. For the other band take the rows $Y_i$ for decreasing
+$i$, with columns $V_{i+1},W_i$ in corresponding order. The first row of
+$Y_i$ starts at the first column of $V_{i+1}$. The window advances one
+step at a time into $W_i$ and then into $V_i$, the first column group
+for the next index. This accounts for every hole.
+\end{proof}
+
+\subsection{The period calculation}
+
+Take disjoint copies of isolated squares and of the configuration in
+Lemma~\ref{ring} in the following numbers. In each row $2c^+$ counts
+the isolated ports and $2c^-$ the ports used in fours.
+\begin{equation}\label{bandtable}
+\begin{array}{c|rr|rr}
+ v\tr & \text{isolated squares}&\text{groups of four}& c^+&c^-\\ \hline
+ (2,7)&8&11&4&22\\
+ (7,2)&8&11&4&22\\
+ (3,3)&128&4&64&8
+\end{array}
+\end{equation}
+Put $s_v=c^++c^-$ and $m_v=c^--c^+$. Counting the starts of
+parts requires the first moment in $v$ and a signed second moment.
+The table gives $\sum_v s_v=124$ and
+\[
+ \begin{aligned}
+  \sum_v s_v v&=(450,450)\tr,\\
+  \sum_v m_v vv\tr&=450 I_2 .
+ \end{aligned}
+\]
+In particular the mixed entry vanishes because
+$18\cdot14+18\cdot14-56\cdot9=0$. Thus the number of starts of
+parts of length $t_1$ will be independent of $t_2$, and conversely.
+Call each band of holes a source, indexed by $a$. For each $v$ there
+are $2c^+$ sources of period $L_v$ and $c^-$ of period $2R_v$.
+Write $z_a$ for the period of source $a$ and $v(a)=v$. Split each window of $T_v$ rows
+into $v_1$ successive parts of length $t_1$ followed by $v_2$ parts
+of length $t_2$. For a fixed part its start runs once through the row
+cycle as the column varies. For $i=1,2$ the number of parts of length
+$t_i$, counted with their indices, is
+\begin{equation}\label{balance}
+    \sum_a v_i(a) z_a
+      =\sum_v v_i\big(c^+(n+T_v)+c^-(n-T_v)\big)=450 M_i .
+\end{equation}
+We will use 450 ports of each period $M_i$ and width $t_i$, allowing
+a common replication of all the data by a power of two. Before replication
+the sum of the lengths of the row sets of all ports is
+\begin{equation}\label{bandtotal}
+             \sum_v 2s_v L_v+450(M_1+M_2)=1024 n.
+\end{equation}
+The same holds on the column side.
+
+\subsection{Dividing the source cycles}
+
+The periods in \eqref{balance} are linear forms in the three independent
+variables $n,t_1,t_2$. We use dyadic coefficients, meaning rational numbers
+whose denominators are powers of two. We can increase $J$ and decrease
+the upper bounds on $t_i/n$ finitely many times before using
+Lemma~\ref{fiveprime}.
+
+A cut must move with the start of a window, and the cut positions
+will later be compared as linear forms. To avoid a constant term
+from the inclusive end of a window, reverse both orders in each
+source by $x\mapsto z_a-1-x$ on zero-based indices.
+Write $y'=z_a-1-y$ for the new index of column $y$.
+In the isolated square and the second band of Lemma~\ref{ring}
+the column ends at row $y$ before reversal, so its new start is
+$y'$. In the first band, row $x$ uses columns $x-T,\ldots,x-1$
+modulo $4f$. Hence column $y$ uses rows $y+1,\ldots,y+T$, and
+its new start is $y'-T$. Both translations are now homogeneous
+linear forms. A cut between sites at position $u$ goes to $z_a-u$.
+
+We call the 450 desired cycles of each kind the target cycles $(i,j)$,
+$1\le j\le450$. Cut each source into successive arcs. Each arc $e$ in
+source $a$ will be assigned two subsets $B_i(e)\subseteq\{1,\ldots,450\}$
+of sizes $v_i(a)$. It is to be visited by the targets $(i,j)$ for
+$j\in B_i(e)$.
+
+\begin{lemma}\label{arclengths}
+We can take all arc lengths $p_e$ to be dyadic linear forms positive at
+$(n,t_1,t_2)=(1,0,0)$, with
+\[
+          \sum_{e\in a} p_e=z_a,\qquad
+          \sum_{e:\,j\in B_i(e)}p_e=M_i .
+\]
+The number of arcs in every source and every target can be taken even
+and at least four.
+\end{lemma}
+\begin{proof}
+First take one arc for every allowed pair of subsets in each source.
+At $(1,0,0)$ equal division in each source is a positive rational
+solution by symmetry and \eqref{balance}.
+
+For each of the three coefficients separately, there is a dyadic solution
+with unrestricted signs. Put the entire prescribed coefficient of each
+source on one of its arcs. The discrepancies among the targets have sum
+zero for each $i$ by \eqref{balance}. We can transfer any dyadic amount
+from $j$ to $j'$ while keeping every other total fixed. In one source use
+two arcs whose assignments differ only by exchanging $j$ for $j'$ in
+$B_i$, and subtract and add the same amount. Such arcs exist since
+$0<v_i<450$.
+
+For the coefficient of $n$ we also need positivity. Round the positive
+rational solution to dyadics, correct the source totals on one arc each,
+then correct the target totals by a fixed list of transfers to and from
+the first target of each kind. All corrections tend to zero as the
+precision increases, giving the required positivity. Finally bisect each
+arc, keeping its assignments, and use the halves as the new arcs.
+\end{proof}
+
+\subsection{Joining the arcs}
+
+Choose the ratios small enough that every arc length is greater than
+$D=t_1+t_2$. Fix arbitrary cyclic orders of the assigned arcs in the
+targets. It remains to realize these orders on actual rows, keeping the
+column windows unchanged. A part starting near the end of an arc
+can cross the cut. Since its length is at most $\max(t_1,t_2)$, it
+suffices to give its source and target the same first $D$ rows
+after the cut. We arrange this by matching endpoints.
+
+\Needspace{9\baselineskip}
+\begin{lemma}\label{arcrouting}
+After a fixed dyadic replication, each arc can be given a tail and a head,
+the head being the next tail on its cycle. The tails are distinct within
+each cycle. The two sources of each group of four squares have disjoint
+sets of tails. For each assignment of a source arc to a target, its copies
+can be matched bijectively to the copies of its occurrence in that target,
+with identical ordered endpoints. All arcs in a given target copy can be
+taken from different copies of the original collection.
+\end{lemma}
+\begin{proof}
+Take two disjoint copies of a complete bipartite graph with $b$ vertices
+in each class, where $b$ is a power of two at least half the largest
+arc count. For a cycle with $2u$ arcs, visit the first $u$ vertices
+of each class alternately in order and return to the start. This is
+simple since $u\ge2$. Place the two sources of each group of four
+squares in different copies of the graph.
+
+Label each class by $\mathbb Z/b$. Use all independent translations
+of the two classes, both choices of interchanging the classes, and
+both choices of interchanging the copies, always moving the two
+graphs in parallel. This gives $4b^2$ replicas. For each particular
+arc, every directed edge of the two graphs occurs exactly once among
+its replicas. Match uses by this directed edge.
+
+Take one further common replication by a binary vector space of size at
+least the largest target arc count. Keep the vertex names unchanged. In
+each target give the successive arcs distinct offsets in this space.
+Match a target arc in copy $y$ to the previously matched source arc in
+copy $y$ plus its offset. This preserves bijectivity and the endpoints,
+and separates the source copies within every target.
+\end{proof}
+
+For each graph vertex use a single ordered list of $D$ row sites. Identify the
+first $D$ sites of every source arc having that tail with the list, in
+order. Make no other identifications. No two different rows in any one
+isolated square or group of four have been identified by
+Lemma~\ref{arcrouting}. Different such configurations have disjoint
+columns, so their cell sets remain disjoint.
+
+For each source arc $e$ and each $i$ put the $v_i$ parts of length $t_i$
+in bijection with $B_i(e)$. Send each part, with its original column, to
+the matched target using the arc \emph{containing its start}. Concatenate
+the row arcs on each target. Their total length is $M_i$. No row repeats,
+since the tails are distinct and the remaining portions are private to
+different source copies. A part starting in one arc reaches at most
+$t_i-1$ rows into the next. Those rows are the same in both orders by
+the common head. Thus every part still covers exactly its original cells.
+
+On a target there is one part per row start. Within one arc the part
+index is fixed, so the columns are distinct. Between arcs the columns
+come from different source copies. Place the column of the part starting
+at $x$ at position $x+t_i-1\bmod M_i$ to obtain $D_{M_i}(t_i)$.
+The resulting ports partition
+all holes, completing the union of the original squares.

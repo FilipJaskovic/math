@@ -1,0 +1,102 @@
+\Needspace{10\baselineskip}
+\section{Formal verification and finite checks}\label{verifysec}
+
+Lean~4.33.0 verifies the matrix constructions over the integers using
+only its bundled standard library. For the order bounds the formal proof starts with explicit
+arithmetic and combinatorial data. The existence of such data for
+every sufficiently large target is proved on paper. All theorem
+names below are in the namespace \texttt{Skew}. The Lean files and Python
+programs are available at
+\href{https://github.com/FilipJaskovic/math}{\texttt{github.com/FilipJaskovic/math}}.
+
+\subsection{Single packets and derivations}
+
+In \texttt{Packet b h} the parameter \texttt{b} counts the bits after
+the colour, so the log-width is $b+1$. The formal Gram condition
+tests the coefficients of $V^*V$ against arbitrary integer functions
+on exponents. Point indicators recover the coefficient equations,
+and the converse follows by finite summation.
+The theorem \texttt{packet\_bound} uses only the column support
+condition in Lemma~\ref{evaluate} and positive length. It gives the
+ordinary matrix and the amicable conclusion of
+Theorem~\ref{transfermain}. The more general \texttt{tournament\_transfer}
+requires only the indicated signed tournament blocks and their row
+Gram. To reverse the identity $XX\tr=aI$ for a square matrix, set
+$Q=X\tr X-aI$. Then $XQ=0$, $\operatorname{tr}Q=0$ and $QQ\tr=-aQ$.
+Taking the trace gives a sum of squares equal to zero even when $a=0$.
+
+The theorem \texttt{Derives.sound} realizes every derivation of
+Section~\ref{costsec} with both support conditions and the prescribed
+pairing. In particular \texttt{paired\_step} allows iteration of
+Lemma~\ref{pair}. Given the arithmetic identities \eqref{three}
+or \eqref{two}, the input derivations at cost $u$ and the required
+powers of two, \texttt{Derives.three} and \texttt{Derives.two}
+recover length $4m$ at respective costs $3u+4$ and $2u+5$.
+The final insertion giving exact length $8h+a$ is also verified.
+
+Theorem~\ref{symresult} is formalized in \texttt{Packet.Full.symmetric}
+for the matrix conclusion at power-of-two widths. Lean works directly
+on the cycle. The Laurent polynomial identity and its extension to
+other widths are proved on paper. Theorems \texttt{Derives.triangular}
+and \texttt{Derives.amicable} supply the common ordering of the bits
+and the conclusion of Theorem~\ref{twomain}. The separate theorem
+\texttt{odd\_binary} proves \eqref{binaryformula}, including all larger
+exponents.
+
+\subsection{Several lengths}
+
+The formal proof constructs the quadratic extension of the prime
+field, proves cyclicity of its multiplicative group and identifies
+Frobenius with conjugation. The two results
+\texttt{Singer.binary\_lines} and \texttt{Singer.quartic\_lines}
+derive the character data, ratio permutations and signed shifts
+from the prescribed primes.
+Lean checks both four-square partitions, the identities in
+\texttt{Band.window\_balance} and \texttt{Seven.balance}, the diagonal
+construction of Lemma~\ref{diaglabel} and the two types of piece in
+Section~\ref{quarticsec}. These include the relative signs and
+triangular supports used in Lemma~\ref{oppositetransfer}.
+
+In the two assembly theorems $B\ge1$ is the common log-width
+including the colour, and $2^k$ is the number of copies. Thus
+the packet has $B-1$ bits within each colour. The construction of
+Lemma~\ref{quarticlabel} uses $B$ internal bits after adjoining
+the separate bit. Both theorems assume a partition by embedded pieces. Each piece requires
+a derivation of length $r$ at cost $B$, a period $L\ge r$ and
+an identification with one of the specified supports.
+\begin{itemize}
+\item \texttt{Band.prime\_orders} takes a partition of the complete
+ordered square on $2^k n$ sites, where $n=2^j m$ and $m>0$.
+Here $L+r=n$ and $2L-1$ is prime congruent to $3\bmod4$.
+The supports are the symmetrized labels or the diagonal labels
+of Section~\ref{diagsec}. It gives
+a symmetric and an ordinary Hadamard matrix of order $2^e m$ for
+every $e\ge B+2k+j+8$.
+\item \texttt{Fitting.prime\_pairs} takes a partition of the pairs
+of sites over distinct vertices, with $2^k$ copies of each of $v$
+vertices and $v>1$ odd. Here $aL+r=v$ for a positive odd $a$,
+and $L-1$ is prime congruent to $5\bmod8$. Each support is
+of the form in \eqref{quarticmatrix} or \eqref{quarticdouble}.
+It gives an amicable pair of order $2^t v$
+for every $t\ge4B+10k+35$.
+\end{itemize}
+Both proofs derive the incidence counts by summing squared entries
+in a row, construct the Walsh frames and verify the final assembly.
+The analytic estimates, the existence of the representations and
+simultaneous primes, the routing of windows, the refinement into
+atoms, the graph decompositions and the counting theorem are proved
+on paper. In particular the asymptotic assertions of
+Theorems~\ref{ordersmain}--\ref{count} are outside the formalization.
+
+The accompanying Python programs reconstruct the finite matrices,
+compare the printed and formal data and test instances of the
+constructions. The exhaustive calculation in Appendix~\ref{minsec}
+is used only for the local minimality assertion there. None of the
+existence results depends on that calculation.
+
+\section*{Acknowledgements}
+The two-sided expansion in Section~\ref{symsec} arose in part from counting
+the Hadamard orders obtained by Miyamoto's constructions~\cite{miyamoto}.
+OpenAI Codex was used extensively in developing the
+arguments, writing the manuscript, formalizing the matrix constructions
+and checking the proofs.

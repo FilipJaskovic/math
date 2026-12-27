@@ -1,0 +1,178 @@
+\subsection{Matching a prescribed residue}\label{residues}
+
+From now through Section~\ref{top}, $Y$ denotes a final product as in
+\eqref{free}. Its support can be sparse. We first show that the
+product of two independently chosen lengths, with one shifted,
+can match any prescribed odd residue.
+
+\begin{lemma}\label{res}
+For every $D\ge1$ each odd residue modulo $2^D$ has a positive
+representative $Z<2^{10^8 D}$ with a packet of length $2^e Z$ at
+cost $\ell(D)+O(1)$ and $0\le e\le D-1$.
+\end{lemma}
+
+\begin{proof}
+For large $D$ take $X=2^{10^7D}$ and independent products $Y,Y'$ at
+scale $X$. We show that $Z=Y(1+2Y')$ hits every unit residue.
+The roles of the factors differ. The high moment controls a sum over
+characters of $Y$, while the shift in $1+2Y'$ supplies decay in each
+large conductor. For each nonprincipal character modulo $2^D$ use its primitive character
+$\chi$ of conductor $f$. The values of $Y,Y'$ are odd. By independence
+and \eqref{U},
+\[
+             |\E\chi(Y)|\le U_\chi(0).
+\]
+For $f<P^{\xi/8}$ the sum of these bounds is $o(1)$ by
+Lemma~\ref{moment}. For $f\ge P^{\xi/8}$, expand $\chi(1+2a)$
+in characters on the units modulo $f$.
+The calculation in \eqref{jacobi} applies also to this even
+conductor with $W=1$ and $c=2$. Since $(2,f)=2$, each coefficient
+has modulus at most $\sqrt{2f}/\varphi(f)=O(f^{-1/2})$. Applying the discrete estimate
+of Lemma~\ref{moment} to the primitive characters inducing those
+modulo $f$ gives
+\[
+                 |\E\chi(1+2Y')|\ll f^{-1/2+1/100}.
+\]
+The same estimate for the sum of $U_\chi(0)$ shows that
+$\sum_{\chi\ne1}|\E\chi(Z)|=o(1)$, summing over powers of two
+up to $2^D\le X^\xi$. Orthogonality proves the assertion. The
+size bound follows from \eqref{free}. A packet for $1+2Y'$ with
+excess $r-1$ comes from inserting the packet of length $2^{r-1}Y'$
+around a packet of length $2^{r-1}$. One product gives $Z$ at
+excess $2r-1=o(D)$ and cost $\ell(D)+O(1)$.
+For the bounded initial range take the least positive representative
+and an exact packet, increasing the absolute cost constant.
+\end{proof}
+
+The difficulty with Lemma~\ref{res} is the excess. In a correction
+$1+2^i Z$ we can use at most $i-1$ excess powers of two, since the
+insertion itself supplies the last one. Matching the first $j$ digits
+makes $i\ge j$ available for the next correction. We double the
+precision as in Kolpakov~\cite[Section~4.1]{kol}, then increase
+it exponentially. For this two-pass argument see
+Puniru~\cite[Part I, Section~4]{puniru}. Both precision schedules
+below occur in Young~\cite[Section~6]{young}.
+
+\begin{lemma}\label{match}
+The same conclusion holds with size bound $2^{10^{10}D}$ and
+excess at most $\ell(D)+3$.
+\end{lemma}
+
+\begin{proof}
+First aim at size $2^{10^9D}$ and excess at most
+$\lceil\log_2 D\rceil$. Given the target $a$, begin with
+$P_0=1$, $j=1$. While $j<D$, put $j'=\min(D,2j)$. If $a/P_0$
+is already one modulo $2^{j'}$, advance to $j'$ without changing
+$P_0$. Otherwise write
+\[
+          a/P_0\equiv 1+2^i u\pmod {2^{j'}}
+\]
+with $j\le i<j'$ and $u$ odd. Division here is by an odd unit. Use Lemma~\ref{res} for $u$ at
+precision $j'-i\le j$. Its representative $Z$ has excess at most
+$j-1\le i-1$. Double up to $2^{i-1}Z$ and insert around one,
+obtaining an exact packet for $1+2^i Z$. Multiply $P_0$ by this
+factor and replace $j$ by $j'$. Precision $j'$ is attained.
+At most $\lceil\log_2 D\rceil$ packet products suffice and their
+cost is the maximum of the individual costs. Each new factor has
+logarithm to base two at most $(10^8+2)j'$, and
+$\sum j'\le 3D$, giving the stated first bounds.
+
+Repeat the procedure from scratch with $j'=\min(D,j+2^{j-1})$.
+The first procedure now supplies $Z$ since $j'-i\le 2^{j-1}$
+gives excess at most $j-1$. The untruncated steps at least double
+and satisfy $j'-1\ge2^{j-1}$. After two such steps $j-1\ge2$.
+Thus at most $\ell(D)+3$ steps suffice, and $\sum j'\le3D$
+again. The same calculation gives the size bound.
+Both procedures use cost $\ell(D)+O(1)$.
+\end{proof}
+
+\subsection{An odd coefficient with few divisors}
+
+We use the same odd coefficient $b$ in the quotient $n=(m-b)/2^R$
+and in the summand $bW$. Thus $(b,n)=(b,m)$. For the major-arc
+denominators $q$ of Lemma~\ref{arith}, this gcd controls the overlap
+of $(q,b)$ with $(q,n)$, while the divisor count of $b$ limits the
+number of possible values of $(q,b)$.
+
+\begin{proposition}\label{correct}
+Let $\tau$ denote the divisor function. For all sufficiently
+large odd $m$ put $R=\lceil10^{-40}\log_2 m\rceil$.
+There exists a positive odd $b$ with
+\[
+ \begin{gathered}
+ b\equiv m\pmod {2^R},\qquad b\le 2^{10^{11}R},\\
+ (b,m),\ \tau(b)\le(\log m)^{1/2}.
+ \end{gathered}
+\]
+There is an exact packet of length $2b$ at cost $\ell(m)+O(1)$.
+\end{proposition}
+
+\begin{proof}
+Put $k=\ell(R)+8$. Match the first $k$ bits with a factor $B$, then
+use a second factor $b'\equiv1\bmod 2^k$ for the remaining bits.
+This leaves room for the excess in Lemma~\ref{match}. All uncontrolled
+prime factors will be confined to $B$.
+
+We need an odd $B\equiv m\bmod 2^k$ of size at most $2^{10^{11}k}$
+with exact cost at most $\ell(R)+O(1)$.
+Set $h=\lfloor k/4\rfloor$ and take the least positive
+$a\equiv m\bmod 2^h$. Its binary expansion gives exact cost
+at most $2h+1$ by doubling or inserting around one.
+If $a$ already matches, use $B=a$. Otherwise write
+$m-a=2^v u$ with $h\le v<k$ and $u$ odd. Use Lemma~\ref{match}
+to obtain $Z\equiv u\bmod 2^{k-v}$ with excess at most
+$\ell(k)+3\le h-1$. Take $B=a+2^v Z$ by one insertion after
+doubling. This costs at most $2h+\ell(k)+O(1)\le\ell(R)+O(1)$
+and satisfies the size bound.
+
+If $B$ matches all $R$ bits, take $b=B$, $b'=1$ and double
+the packet for $B$. Otherwise write
+\[
+          m/B\equiv1+2^i u\pmod {2^R}
+\]
+with $k\le i<R$ and $u$ odd. Choose $T\equiv u\bmod 2^{R-i}$ by Lemma~\ref{match}. Put $A=2^iT$
+and take a final product $Y$ at scale $X=2^R$. Consider
+\[
+             b=B\,b',\qquad b'=1+A(1+2^R Y).
+\]
+The term $2^R Y$ gives room to sieve $b'$ without disturbing its
+prescribed digits. The bound on $b$ and the required residue hold
+for every draw.
+A packet for $Y$ has excess at most $R-1$, so $1+2^R Y$ has an
+exact packet by insertion. Its product with $T$ has excess at most
+$\ell(R)+4\le i-1$. Another insertion gives an exact packet for
+$b'$. The product with $B$ now gives $2b$ with the stated cost.
+
+We arrange $(b',m)=1$ and that $b'$ has no prime divisor below
+$X^\kappa$. For odd primes $p<X^\kappa$
+not dividing $A(1+A)$, divisibility $p\mid b'$ selects a single
+unit residue of $Y$ modulo $p$. On squarefree products $d\le X^\Delta$
+of these primes we have
+\[
+       \sum_d|\Pr(d\mid b')-1/\varphi(d)|\ll P^{-\xi/100}.
+\]
+Indeed expand the unit residue in characters modulo $d$. The principal
+term costs $O(rP^{-\kappa/3}\sum_d 1/\varphi(d))$ in error by
+\eqref{exclude}. A primitive character of conductor $f>1$ contributes
+at most $U_\chi(0)$ times $O((\log X)^2/f)$ on summing over multiples
+of $f$. Sum dyadically by the discrete bound of Lemma~\ref{moment},
+using exponential decay below $P^{\xi/8}$. The finite sieve of
+Section~\ref{finitesieve} therefore leaves probability
+$\gg(\log X)^{-30}$ avoiding all these primes.
+
+Primes dividing $A$ do not divide $b'$. A prime dividing $1+A$
+divides $b'$ only if it divides $Y$. The probability of any common
+prime factor of $Y$ and $m(1+A)$ is
+$O(r(\log X)P^{2\nu-\kappa/2})$ by the counting in \eqref{exclude}.
+For each remaining $p\mid m$ with $p\ge X^\kappa$, one residue of
+$Y$ is forbidden. By \eqref{atom} and $Y\le X^{1+\nu}$, its
+probability is $O(X^{-\kappa+3\nu})$. The sum of all these
+losses is $o((\log X)^{-30})$ since $\log m=O(\log X)$.
+Here $\log(1+A)=O(\log X)$ by the size bound in Lemma~\ref{match}.
+Thus we can choose $b'$ coprime to $m$ with no prime below $X^\kappa$.
+Its number of prime factors with multiplicity is bounded by an absolute
+constant since $b'\le X^{10^{11}}$. This holds also when $b'=1$.
+Consequently $(b,m)\le B$ and $\tau(b)\le\tau(B)\tau(b')\ll B$.
+Both are at most $(\log m)^{1/2}$ for large $m$ since
+$B\le 2^{10^{11}(\ell(R)+8)}$.
+\end{proof}

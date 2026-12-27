@@ -1,0 +1,43 @@
+\subsection{Conventions and basic constructions}\label{sec:conventions}
+
+Logarithms are natural unless otherwise indicated. We write $A\ll B$
+for $A=O(B)$. Constants and rates of convergence may depend on fixed
+parameters and test functions. Subscripts emphasize such dependencies.
+Estimates are uniform in the indicated indices, characters and residue classes. We write $[P]$ for the indicator of a condition,
+$\E$ for expectation, $\vph$ for Euler's totient and $\ii=\sqrt{-1}$.
+
+Write $I_m$ for the identity of order $m$, $\one_m$ for the column of $m$ ones,
+$e_m=\one_m/\sqrt m$ and $J_{a,b}=\one_a\one_b\T$, with $J_m=J_{m,m}$.
+We omit subscripts when the dimensions are clear. For a real matrix $M$
+the row and column Gram matrices are $MM\T$ and $M\T M$. We use the
+Euclidean norm $\norm{\cdot}$ on vectors, its induced operator norm
+$\on{\cdot}$ and the unnormalized Frobenius norm $\fn{\cdot}$.
+
+A Hadamard matrix $H_m$ of order $m$ is a sign matrix satisfying
+$H_mH_m\T=mI_m$. Take $H_1=[1]$. Tensor products multiply Hadamard orders. At a \emph{dyadic}
+order $m=2^h$ we use the Walsh matrix
+$((-1)^{x\cdot y})_{x,y\in\FF_2^h}$. Mixing by $H_m$ means
+multiplication by $H_m/\sqrt m$ or its transpose.
+
+The roots of $X^{p^a}-X$ in a splitting field in characteristic $p$
+are distinct and form $\FF_{p^a}$ by the Frobenius identity.
+Its multiplicative group is cyclic. Indeed its exponent $d$ is
+attained by multiplying elements of the maximal prime-power orders,
+and $X^d-1$ has at most $d$ roots. The trace
+$\tr(x)=\sum_{j=0}^{a-1}x^{p^j}$ to $\FF_p$ is nonzero by degree,
+so $\tr(xy)$ is a nonsingular pairing. We use the additive characters
+$\exp(2\pi\ii\tr(xy)/p)$ indexed by $y$. More generally a common
+eigenbasis for the translations on a finite abelian group consists,
+up to scalars, of characters, by evaluation at the identity.
+A nontrivial character sums to zero by translation.
+
+For a prime power $q\equiv3\bmod4$, write $\chi$ for the quadratic
+character on $\FF_q$, extended by zero. The matrix $B_{ij}=\chi(i-j)$
+satisfies $B\T=-B$, $B\one=0$ and $BB\T=qI-J$. Indeed, for $i\ne j$
+the ratio $(i-t)/(j-t)$ runs once through $\FF_q\setminus\{1\}$ as
+$t$ runs through $\FF_q\setminus\{j\}$. The inner product of the
+two rows is therefore $-1$. Thus
+\[
+           I_{q+1}+\begin{pmatrix}B&\one\\-\one\T&0\end{pmatrix}
+\]
+is a Hadamard matrix of order $q+1$ \cite{Paley}.

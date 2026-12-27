@@ -1,0 +1,58 @@
+checks/anticodes.py
+Simplex lists through length 100 41534 feasible length-weight pairs 9108
+Binary odd lift choices 256 sharp 6
+Binary odd lift choices 32768 sharp 24
+Field 2 length limits by rank [12, 12, 12, 10, 8] multisets 71986 of largest dimension 54
+Field 3 length limits by rank [12, 12, 9] multisets 28145 of largest dimension 7
+Field 5 length limits by rank [12, 10, 7] multisets 55375 of largest dimension 7
+checks/characters.py
+Balanced and Gram bounds including equality at slopes 8, 16, 32 through rank four 177232
+180 signed integer systems and the first three simplex sums passed
+checks/frames.py
+Possible (rank, discriminant exponent) of the nonzero perpendicular [(7, 6), (8, 8), (11, 10), (12, 10), (12, 12), (13, 12)]
+Rank 8 classes by minimum norm [(0, 1), (2, 120), (4, 135)]
+Rank 12 classes by minimum norm [(0, 1), (2, 132), (3, 1024), (4, 991), (5, 1024), (6, 924)]
+Rank 14 classes by minimum norm [(0, 1), (2, 126), (3, 1568), (4, 4095), (5, 4032), (6, 3970), (7, 2592)]
+checks/gaps.py
+X20 minimum, count, shortest shadow count 4 5 160
+X20 syndrome counts by distance [1, 20, 175, 440, 335, 52, 1]
+Nonzero functionals by incidence on the 28 triples [(12, 63), (16, 63), (28, 1)]
+X42 minimum, count, shortest shadow count 6 112 53760
+X42 syndrome counts by distance [1, 42, 861, 10360, 78022, 312544, 646746, 646746, 312102, 77980, 10801, 903, 43, 1]
+Rank-five array, minimum incidence on 4095 nonzero forms 16
+One shortening and one tripling checked separately at all 22 Golay positions
+P6 syndrome counts by distance [1, 1]
+J_p checked for p from 2 through 13
+checks/golay.py
+2048 graph words, 2048 shadow words and all 127 nonzero functionals checked.
+Coset minimum weights [(0, 1), (1, 22), (2, 231), (3, 770), (4, 770), (5, 231), (6, 22), (7, 1)]
+All 40320 quotient isometries covered by GL(4,2) and one target swap.
+All 276 pairs of deleted coordinates give the predicted two enumerators.
+checks/gram.py
+Both rational bias bounds and the remaining impossible parameters checked
+Explicit minimizing arrays, rank at most 11 1588 excluded triples 172
+Normalized signed arrays 242040 equality on the two lines 18 15
+checks/isolation.py
+Flat bound two, rank 4 excluded 165 candidates at gap one, survivors at gap two 27
+Flat bound two, rank 5 excluded 230230 candidates at gap one, survivors at gap two 40
+Exceptional lifts in dimension 2 4
+Exceptional lifts in dimension 3 56
+Shared-line and distinct-column examples for t = 2 through 7
+checks/qary.py
+Field 3 rank two, spanning tables 9963 sharp at E <= 2 63 laws at E = 2 315
+Field 4 rank two, spanning tables 759304 sharp at E <= 2 176 laws at E = 2 736
+Field 5 rank two, spanning tables 46625 sharp at E <= 2 400 laws at E = 2 375
+Ternary rank three, homogeneous and shifted systems [8035, 374426] sharp [352, 9152]
+Field 3 rank-three projective sets 8035 minimum and next lengths checked
+Field 4 rank-three projective sets 2096584 minimum and next lengths checked
+Ternary six-point laws with a two-valued basis, ranks 2 to 4 passed
+Quaternary trace constructions, ranks 2 to 8 passed
+Binary normalized laws after quotient through rank four 78 outside the mixtures 25
+Ordinary orbit counts over five fields through rank twelve passed
+checks/refinements.py
+Orthogonal 7 by 7 matrices by total triple incidence [(105, 40320), (121, 1411200)]
+Five-cycle code, coset minima [(0, 1), (1, 20), (2, 175), (3, 440), (4, 335), (5, 52), (6, 1)]
+Cap proof, maximal positive contributions for 1, 2, 3 blocks 0, 25/448, 13/216
+Spanning caps containing the coordinate basis, ranks 1 to 5 [1, 1, 2, 17, 2289]
+checks/self_orthogonal.py
+All labeled self-orthogonal codes by length, 0 to 9 [1, 1, 2, 4, 11, 31, 122, 514, 2981, 19381]

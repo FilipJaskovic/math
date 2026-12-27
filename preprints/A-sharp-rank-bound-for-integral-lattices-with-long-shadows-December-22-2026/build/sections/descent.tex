@@ -1,0 +1,294 @@
+\section{Two descents and an interpolation inequality}\label{sec:descent}
+
+The loss $u$ can persist on a much smaller part. The first step is to
+bound the norm of the smallest such part in terms of the loss on its
+complement. Doing this twice will produce exactly the partition that
+Theorem~\ref{thm:two} requires.
+
+We minimize over parts of \emph{all} shortest lifts of the class.
+The whole lift is always a candidate, corresponding to a zero complement.
+
+\begin{theorem}\label{thm:descent}
+Let $c$ have smallest norm among parts with $u(c)=r=u(\omega)$.
+For every partition $\omega=b\oplus f$ with $u(b)=r$,
+\[
+                 \ell(c)\le3r-u(f).
+\]
+In particular this holds on taking $b=c$.
+\end{theorem}
+\begin{proof}
+\emph{Counting two parts.}
+The order $\sigma$ is defined by a signed sum. To control cancellation
+we count \emph{pairs} of lifts, so that the first surviving coefficient
+is a sum of squares. For a class $d$ of norm $A=\ell(d)$ consider
+\[
+   H_d(X,Y)=\sum_{x,y\in X_d} X^{(x-y)^2/4}Y^{(x+y)^2/4}.
+\]
+The half difference $p=(x-y)/2$ and half sum $q=(x+y)/2$ are
+orthogonal lattice vectors with $p+q=x$. Conversely a partition
+$x=p+q$ determines $y=q-p\in X_d$. Thus $H_d$ counts all ordered
+two-part partitions, and it is homogeneous of degree $A$.
+
+We claim that over $\R[S]$ the polynomial $H_d(X,S-X)$ has degree exactly $2u(d)$
+in $X$, with leading coefficient $\gamma_d S^{\sigma(d)}$, $\gamma_d>0$.
+Write $S_{d,j}$ for the homogeneous term of degree $j$ in $S_d$ and
+give monomials $z^\alpha$ the orthogonal Fischer norm with squared
+length $\alpha!$. The identities $q^2-p^2=x\cdot y$ and
+$(-1)^{p^2}=\epsilon(x)\epsilon(y)$ give
+\[
+ \begin{aligned}
+ H_d(-\ee^{-t},\ee^t)
+   &=\sum_{x,y\in X_d}\epsilon(x)\epsilon(y)\ee^{t x\cdot y}\\
+   &=\sum_{j\ge0}t^j\sum_{|\alpha|=j}\frac1{\alpha!}
+           \Big(\sum_{x\in X_d}\epsilon(x)x^\alpha\Big)^2
+     =\sum_{j\ge0}\norm{S_{d,j}}_{\rm F}^2 t^j .
+ \end{aligned}
+\]
+This series starts in degree $\sigma(d)$ with positive coefficient.
+In the homogeneous expansion
+\[
+              H_d(X,Y)=\sum_{i=0}^A h_i X^{A-i}(X+Y)^i
+\]
+the substitution sends $X$ to $-1$ at $t=0$ and $X+Y$ to
+$2\sinh t$. The first nonzero $h_i$ must therefore have $i=\sigma(d)$.
+Since $A-i=2u(d)$ is even, $h_i$ is positive. This proves the claim.
+
+\emph{Counting four parts.}
+To restrict to decompositions $\omega=b\oplus f$ with $u(b)=r$, we will extract the
+coefficient of degree $2r$ from $H_b$ at fixed sum. We also need a degree bound for $H_f$.
+Thus we split \emph{both} $b$ and $f$ in two and exploit the symmetry among the resulting
+four parts. Count ordered orthogonal partitions, including zeros, by
+\[
+      A(U,V,X,Y)=
+        \sum_{\substack{p,q,d,f\in L\ \text{pairwise orthogonal}\\
+                                     p+q+d+f\in X_\omega}}
+                    U^{p^2}V^{q^2}X^{d^2}Y^{f^2}.
+\]
+Vary any two variables with their sum and the other two variables fixed.
+The resulting polynomial has degree at most $2r$. Indeed, after fixing the other
+two parts, the remaining polynomial counts all two-part partitions of the
+complementary class. All its shortest lifts can be substituted, and its loss
+is at most $r$ by Lemma~\ref{lem:order}.
+
+Set $Z=U+V+X+Y$ and put
+\[
+           G(Z,X,Y)=[V^{2r}]A(Z-V-X-Y,V,X,Y).
+\]
+We claim that $G$ has degree at most $r$ in each of $X,Y$. Fix $Z,Y$ and consider a
+homogeneous piece of degree $j>2r$ in $V,X$ before coefficient extraction. Its degree in
+$X$ is at most $2r$ both at fixed $V$ and at fixed $V+X$, by varying the pairs $U,X$ and
+$V,X$ respectively. In the first coordinates each monomial has a factor $V^{j-2r}$ and in
+the second a factor $(V+X)^{j-2r}$. The factors are coprime, so the piece is divisible by
+their product, of degree $2(j-2r)$ in $V$. At fixed $X$ the pair $U,V$ bounds this degree
+by $2r$ for a nonzero piece, so $j\le3r$. Extracting $[V^{2r}]$ leaves $X$-degree at most
+$r$, and the same holds for $Y$ by symmetry.
+
+\emph{Reading off the smallest part.}
+Group the first two parts by the class $b$ of their sum and the last
+two by the class $f$ of theirs. Since $X_b\perp X_f$, all combinations
+occur, giving
+\[
+         A(U,V,X,Y)=\sum_{\omega=b\oplus f} H_b(U,V)H_f(X,Y).
+\]
+With $U+V=Z-X-Y$ fixed, only the terms with $u(b)=r$ can contribute to
+$[V^{2r}]$. We obtain
+\[
+ G(Z,X,Y)=\sum_{\substack{\omega=b\oplus f\\u(b)=r}}
+                \gamma_b (Z-X-Y)^{\sigma(b)}H_f(X,Y).
+\]
+For $u(b)=r$ we have $\sigma(b)=\ell(b)-2r$, so the least exponent of $Z-X-Y$ is
+$h=\sigma(c)$. There is no cancellation at this power, since the $\gamma_b$ are positive
+and the $H_f$ have nonnegative coefficients. In particular $G\ne0$. To use the separate
+degree bounds, divide by $(Z-X-Y)^h$ \emph{before} fixing $X+Y$. The divisor has degree
+$h$ in each of $X,Y$, so the quotient has degree at most $r-h$ in each. Now set $Y=1-X$
+and $Z=T+1$. The quotient becomes
+\[
+   \sum_{\substack{\omega=b\oplus f\\u(b)=r}}
+       \gamma_b T^{\sigma(b)-h}H_f(X,1-X),
+\]
+of $X$-degree at most $2(r-h)$ over $\R[T]$. At a fixed power of
+$T$ the largest terms in $X$ cannot cancel, since the leading
+coefficient of each $H_f(X,1-X)$ is positive. Thus every summand
+gives
+\[
+         2u(f)\le2(r-h),\qquad\text{hence}\qquad
+         \ell(c)=2r+h\le3r-u(f).\qedhere
+\]
+\end{proof}
+
+\begin{proof}[The inequality in Theorem~\ref{thm:all} from Theorem~\ref{thm:two}]
+Let $W$ have no unit part and put $r_0=u(W)$. Take a smallest part
+$a$ retaining $r_0$, then a smallest part $b$ retaining the value
+$r_1$ on the complement. The second choice may require a different shortest lift of the
+complement. Substitution keeps it perpendicular to $a$ and gives a single
+shortest lift $W=a+b+w$. Thus, writing $r=u(w)$, we have
+\[
+               r_0=u(a)\ge r_1=u(b+w)=u(b)\ge r.
+\]
+The two applications of Theorem~\ref{thm:descent} give $a^2\le3r_0-r_1$ and
+$b^2\le3r_1-r$. Since $u(a)\le u(a+w)\le u(W)=u(a)$, both $a,b$ are external for $w$. Also
+$w$ has no unit part by substitution. Applying Theorem~\ref{thm:two} with the trivial
+character gives $w^2\le3r+r_1/2$. Thus
+\[
+ \begin{aligned}
+ W^2&=a^2+b^2+w^2\\
+    &\le(3r_0-r_1)+(3r_1-r)+(3r+\tfrac12r_1)\\
+    &=3r_0+\tfrac52 r_1+2r\le\tfrac{15}2r_0 .
+ \end{aligned}
+\]
+Equality forces $r_0=r_1=r$ and equality in all three norm bounds.
+These are the initial conditions for Section~\ref{sec:equality}.
+\end{proof}
+
+\subsection{Interpolation on two faces}
+
+The term $R_\xi(b+w)$ in~\eqref{eq:two} must control the effect of the
+same twist on each of the two parts. We measure the twist by the degree
+needed to represent it. For this estimate $\xi$ may be any character of
+$L$ with values on the unit circle, and we allow unit parts. Define
+$\rho_\xi,R_\xi$ as for sign characters. For a shortest lift $a$, let
+$d_\xi(a)$ be the least degree of a complex polynomial agreeing with
+$\xi((a-x)/2)$ on $X_a$. Changing $a$ within $X_a$ changes the function
+only by a constant factor.
+
+\begin{theorem}\label{thm:interpolate}
+For an orthogonal partition $a+b$ of a shortest lift,
+\begin{equation}\label{eq:interpolate}
+ |2u(a)-R_\xi(a)|\le d_\xi(a)\le R_\xi(a+b)-R_\xi(b).
+\end{equation}
+In particular,
+\begin{equation}\label{eq:twofaces}
+                        u(a)+u(b)\le R_\xi(a+b).
+\end{equation}
+\end{theorem}
+\begin{proof}
+Multiplication by a polynomial representing the character converts a
+nonvanishing twisted moment on $X_a$ into an ordinary one. Conjugate
+the representing polynomial to go in the opposite direction. Thus
+\[
+       |2u(a)-R_\xi(a)|=|\rho_\xi(a)-\sigma(a)|\le d_\xi(a).
+\]
+
+\emph{Summing over parallel faces.}
+The upper bound follows from a degree estimate that we shall also use for
+general weights. Let $\mu$ be a nonzero complex weighting on $X_{a+b}$ and
+$\rho=\ord(\mu)$ the least degree of a polynomial with nonzero sum against
+$\mu$. Write $\mathcal F_j(a)$ for the restrictions to $X_a$ of polynomials
+of degree at most $j$, zero for $j<0$. Put $A=a^2$. With ordinary signs
+$\epsilon_a$ of reference $a$, let $E_a=\operatorname{diag}(\epsilon_a)$
+and form the matrix $M_{xy}=\mu(x+y)$ for $x\in X_a$, $y\in X_b$.
+We claim that summation over $x+X_b$ followed by this sign change satisfies
+\[
+                 E_aM\mathcal F_j(b)\subseteq\mathcal F_{A+j-\rho}(a).
+\]
+
+Take $Q\in\mathcal F_j(b)$ and extend a representing polynomial of degree
+at most $j$ on $U_b$ by orthogonal projection. Suppose $E_aMQ$ lies outside
+$\mathcal F_{A+j-\rho}(a)$. Choose complex weights $\nu$ on $X_a$ annihilating
+that space but pairing nontrivially with $E_aMQ$. The polynomial
+\[
+ G(Z)=\sum_{x\in X_a,\ v\in X_{a+b}}
+          \nu(x)\epsilon_a(x)\mu(v)Q(v)Z^{(A-v\cdot x)/2}
+\]
+has precisely this pairing as its constant term. Indeed the exponents are
+integers in $[0,A]$ by parity and comparison with $v\pm2x$, and exponent
+zero selects $v=x+y$ with $y\in X_b$. Then $Q(x+y)=Q(y)$ since
+$U_a\perp U_b$.
+
+The two vanishing conditions on $\mu$ and $\nu$ act at opposite points.
+At $Z=1$, summation over $v$ gives order at least $\rho-j$, since each
+differentiation inserts an affine factor in $v$. At $Z=-1$, write $x=a-2p$
+and $v=a+b-2q$. Since $p$ is a part of $a$ and $p\perp b$,
+\[
+                 (A-v\cdot x)/2=p^2+q\cdot a-2q\cdot p .
+\]
+The resulting parity factor $\epsilon_a(x)(-1)^{q\cdot a}$ cancels the
+ordinary sign at $x$. The exponent is affine in $x$ for fixed $v$, so
+summation over $x$ gives order at least $A+j-\rho+1$. Thus
+\[
+            A+1\le\ord_{-1}G+\ord_1G\le\deg G\le A ,
+\]
+a contradiction even when one lower estimate for the order is negative.
+This proves the inclusion.
+
+\emph{Specializing to a character.}
+Take $\mu$ to be the twisted signs with reference $a+b$ and choose $Q$
+of degree $j=\rho_\xi(b)$ detecting the twisted signs on $X_b$.
+On $x+X_b$ the twisted signs factor, so
+\[
+          (E_a M Q)(x)=\xi((a-x)/2)
+                        \sum_{y\in X_b}\epsilon_\xi(y)Q(y).
+\]
+The sum is a nonzero scalar. The inclusion therefore gives
+\[
+       d_\xi(a)\le A+\rho_\xi(b)-\rho_\xi(a+b)
+                 =R_\xi(a+b)-R_\xi(b).
+\]
+Finally, add the two inequalities
+\[
+ \begin{aligned}
+  2u(a)&\le R_\xi(a)+R_\xi(a+b)-R_\xi(b),\\
+  2u(b)&\le R_\xi(b)+R_\xi(a+b)-R_\xi(a)
+ \end{aligned}
+\]
+and divide by two to get~\eqref{eq:twofaces}.
+\end{proof}
+
+\subsection{Weights on the two faces}
+
+For general weights the same degree estimate applies in both directions
+between $X_a$ and $X_b$. Composing the two maps gives a trace bound. For
+weights of modulus one on $X_a+X_b$ this recovers~\eqref{eq:twofaces}
+without a character law. We shall also need the degree estimate when the
+weights can vanish, in Section~\ref{sec:gap}.
+
+\begin{proposition}\label{prop:trace}
+Let $a+b$ be an orthogonal partition of a shortest lift. For complex
+weightings $\mu,\nu$ on $X_{a+b}$ define
+\[
+  \tau(x,y)=\epsilon_a(x)\epsilon_b(y)\mu(x+y)\nu(x+y)
+                       \qquad(x\in X_a,\ y\in X_b),
+\]
+where the subscripts denote ordinary signs on the two classes.
+If $\tau$ is not identically zero, then
+\[
+       \ord(\mu)+\ord(\nu)\le a^2+b^2+\ord(\tau).
+\]
+In particular if $|\mu|=1$ on $X_a+X_b$ then
+$(a+b)^2-\ord(\mu)\ge u(a)+u(b)$.
+\end{proposition}
+
+\begin{proof}
+Use the matrices of the preceding proof for $\mu$ and write
+$N_{xy}=\nu(x+y)$. The maps $E_aM$ and $E_bN^{\mathsf T}$ on the two
+degree filtrations have shifts at most $a^2-\ord(\mu)$ and
+$b^2-\ord(\nu)$, respectively.
+
+Take a product of polynomials of total degree $\ord(\tau)$ detecting
+$\tau$, possible by expanding in monomials. Let $P_a,P_b$ multiply
+by the two factors. The operator
+\[
+                 P_a E_a M P_b E_b N^{\mathsf T}
+\]
+has trace equal to the nonzero detecting sum. Its net degree shift is at
+most $a^2+b^2-\ord(\mu)-\ord(\nu)+\ord(\tau)$. A negative shift would force
+nilpotence, since the finite degree filtration exhausts the function space.
+This proves the first inequality.
+
+For the second take $\nu=\overline\mu$. The order of the product
+of the ordinary signs on $X_a\times X_b$ is $\sigma(a)+\sigma(b)$
+by separation of monomials, and $\ord(\overline\mu)=\ord(\mu)$.
+\end{proof}
+
+For $b=0$ and $|\mu|=1$ throughout $X_a$, the bound $a^2-\ord(\mu)\ge u(a)$
+has a direct proof that anticipates the next polynomial. Choose a
+polynomial $Q$ of degree $\sigma(a)$ with nonzero ordinary signed sum.
+Then
+\[
+          \sum_{x,y\in X_a}
+             \epsilon(x)\overline{\mu(x)}Q(x)\mu(y) Z^{(x-y)^2/4}
+\]
+has that sum as constant coefficient. Its orders at $1$ and $-1$ are at least $\ord(\mu)$
+and $\ord(\mu)-\sigma(a)$, since $(-1)^{(x-y)^2/4}=\epsilon(x)\epsilon(y)$. Their sum is
+at most the degree, hence at most $a^2$. Section~\ref{sec:pairs} sharpens the degree
+estimate for sign characters by modifying the exponents.

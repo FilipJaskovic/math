@@ -1,0 +1,189 @@
+\subsection{The major-arc integral}\label{princsec}
+
+Put $s=n/N$. Changing variables on each major arc gives
+\[
+ NM(n)=\sum_{q\le Q}\ps_{a\bmod q}\e(-an/q)
+  \int_{\R}w(\lambda/Q)\e(-s\lambda)
+                        \mathcal F(a/q+\lambda/N)\dd\lambda .
+\]
+The star on $a$ selects units. Let
+\[
+   \Phi(\mathbf v)=
+    \begin{cases}
+       v_1+v_2+v_3&\text{in case I},\\
+       v_1+v_2v_3&\text{in case II}.
+    \end{cases}
+\]
+On the support of the cutoffs, $F(W,U,V)/N$ equals $\Phi$ in
+case I and $\Phi+v_2/(2X_3)$ in case II. In the real phase we may
+delete the latter extra term at a cost
+$O(A_1A_2A_3 Q^4N^{-1/2})=o(1)$ across all fractions and integrals.
+The rational phase must retain $cU$, which affects the congruences
+even though $cU/N$ is small here. To separate the real phase from the
+character averages, define
+\[
+ K(\lambda,\mathbf t)=\frac{1}{(2\pi)^3}
+   \int_{(0,\infty)^3}\e(\lambda\Phi(\mathbf v))
+          \prod_{i=1}^3 \theta(v_i)v_i^{-it_i}\frac{\dd v_i}{v_i}.
+\]
+Fourier inversion in the logarithms gives the new integrand factor as
+\[
+     A_1A_2A_3\int_{\R^3}K(\lambda,\mathbf t) B(a,q,\mathbf t)\dd\mathbf t .
+\]
+For $|\lambda|\le2Q$ truncate to $\max_i|t_i|\le Q^2$ with error
+$O_j(Q^{-j})$ for any fixed $j$, by repeated integration by parts in
+the coordinate of largest frequency. Each derivative costs $O(Q)$
+on the compact support. After integration in $\lambda$ and summation
+over the $O(Q^2)$ fractions the error is still $o(1)$.
+
+\subsection{An oscillatory integral}
+
+The conductor estimate in Lemma~\ref{arith} gives no decay in the
+three real frequencies. We obtain this decay by integrating in the
+arc variable $\lambda$ before taking absolute values. Uniformly
+for $s\in[1,2]$ we have
+\begin{equation}\label{joint}
+ \mathcal I_s(\mathbf t):=\int_{\R} w(\lambda/Q)\e(-s\lambda)
+                                    K(\lambda,\mathbf t)\dd\lambda
+          \ll (1+\max_i|t_i|)^{-1/2}.
+\end{equation}
+We use the Fourier transform with phase $\e(-x\lambda)$. Write
+$g_t(v)=\theta(v)v^{-1-it}$ on the positive half-line, zero elsewhere.
+In case I the integral is $(2\pi)^{-3}$ times the convolution at
+$s$ of $g_{t_1},g_{t_2},g_{t_3}$ and the Fourier transform of
+$w(\cdot/Q)$. The last factor has bounded $L^1$ norm. Permute the
+indices to make $|t_1|$ largest and estimate the sup norm of
+$g_{t_1}*g_{t_2}$.
+
+For any smooth amplitudes supported in a fixed compact subinterval
+of $(0,\infty)$, the convolution of their products with $v^{-iu}$
+and $v^{-it}$ has phase $-u\log v-t\log(z-v)$ at output $z$.
+Write $T=\max(|u|,|t|)$ and assume $T\ge1$. For opposite signs or a
+zero frequency the first derivative has magnitude $\gg T$ and the
+second derivative is $O(T)$. For like signs the second derivative has
+magnitude $\gg T$, so the interval where the first derivative is below
+$\sqrt T$ in magnitude has length $O(T^{-1/2})$. Integrating by parts
+on the remaining intervals, using monotonicity in the second case,
+gives $O(T^{-1/2})$ times the product of the $C^1$ norms of the
+amplitudes. This proves \eqref{joint} in case I.
+
+In case~II the real phase sees only $v_1$ and the product $v_2v_3$.
+Put $x=v_2$, $y=v_2v_3$. The measure
+$\dd v_2\,\dd v_3/(v_2v_3)$ becomes $\dd x\,\dd y/(xy)$ and the
+power factors become $x^{-i(t_2-t_3)}y^{-it_3}$. Write
+\[
+    G_\gamma(y)=\int_0^\infty\theta(x)\theta(y/x)x^{-i\gamma}\frac{\dd x}{x},
+                     \qquad \gamma=t_2-t_3 .
+\]
+This function has compact support away from zero. By integration by
+parts in $\log x$, all fixed derivatives are $O_j((1+|\gamma|)^{-j})$
+for every fixed $j$. The convolution now uses $g_{t_1}$,
+$y\mapsto G_\gamma(y)y^{-1-it_3}$ and the same Fourier transform.
+The previous bound gives
+$O((1+|\gamma|)^{-1}(1+\max(|t_1|,|t_3|))^{-1/2})$,
+which suffices even when $|t_2|$ is largest.
+
+\subsection{Discarding the tails}
+
+Group $q$ and $\max(1,\max_i|t_i|)$ into dyadic intervals
+$[D,2D)$ and $[T,2T)$. Use Lemma~\ref{expansion}, sum over $a$,
+then apply Lemma~\ref{arith} and \eqref{joint}. Extending each
+character sum and integral to $f_i\le2D$, $|t_i|\le2T$ permits
+three applications of Lemma~\ref{moment}, since $Q^2\le X_i^{2\Delta}$.
+Each factor $A_i$ is absorbed by the $\sqrt{r_i}\,\sigma_i$ on the
+left of \eqref{momentestimate}. The contribution is
+\[
+     \ll(\log N)^2 D^{-1/8}T^{-1/2}(2DT)^{3/100}
+     \ll(\log N)^2 (DT)^{-0.09}.
+\]
+For $L$ the least power of two above $(\log N)^{100}$,
+the boxes with $D\ge L$ or $T\ge L$ cost $o(1)$ in total.
+When $q<L$, all three products are units modulo $q$,
+since $P_i^{\kappa/2}>L$. As $2L^2<P_i^{\xi/4}$, the exponential
+saving in Lemma~\ref{moment} for any $f_i>1$ makes the corresponding terms
+negligible as well.
+
+\subsection{The principal characters}
+
+For $q<L$ only the principal characters remain to be evaluated.
+Their coefficient is obtained by averaging the rational phase over
+independent uniform units.
+In case II the change $(U,V)\mapsto(U,UV)$ permutes pairs of units,
+so in both cases this gives a product of three Ramanujan averages.
+The coefficient of the trivial triple in Lemma~\ref{expansion} equals
+\[
+ \left(\prod_{j=1}^3 \frac{\mu(q/(q,a_j))}{\varphi(q/(q,a_j))}\right)
+                 \prod_{i=1}^3 S_{i,1}(t_i)^{r_i},
+\]
+where $S_{i,1}$ denotes the trivial-character function \eqref{U} at
+scale $X_i$. Indeed reduction onto the units modulo $q/(q,a_j)$
+has equal fibres, and the sum of $\e(u/d)$ over units modulo $d$
+is $\mu(d)$ by inclusion--exclusion. Writing
+$C_q(n)=\ps_{a\bmod q}\e(-an/q)$, we get
+\begin{align}
+ NM(n)&=J_N(s)\sum_{q<L} C_q(n)
+          \prod_{j=1}^3\frac{\mu(q/(q,a_j))}{\varphi(q/(q,a_j))}
+                +o(1),\label{principal}\\
+ J_N(s)&=\int_{(-L,L)^3}\mathcal I_s(\mathbf t)
+                      \prod_i A_i S_{i,1}(t_i)^{r_i}\dd t_i.\notag
+\end{align}
+
+Each of the three complex measures
+$A_iS_{i,1}(t_i)^{r_i}\dd t_i$ on $(-L,L)$ concentrates at zero with
+limiting mass $2\pi$ and bounded total variation. Indeed
+$Z_i=\log(y_i/P_i)$ is centred and $Z_i/\sigma_i$ is uniformly bounded,
+so $S_{i,1}(u/\sigma_i)=1-u^2/2+O(|u|^3)$. Substitute
+$t_i=u/(\sigma_i\sqrt{r_i})$. On $|t_i|\le P_i^{-19\epsilon}$,
+\eqref{gap} gives Gaussian domination, and the interval in $u$ tends
+to the whole line since $r_i\ge P_i^{10^{-42}}$. Hence the limiting
+mass there is $\sqrt{2\pi}\int_\R\exp(-u^2/2)\dd u=2\pi$.
+On the rest up to $L$, \eqref{gap} gives exponential decay
+$\exp(-r_iP_i^{-\beta})$, enough even after multiplication by $A_i L$.
+
+On bounded boxes in $\mathbf t$, $\mathcal I_s$ converges uniformly
+to the integral with $w$ replaced by one. Indeed $K$ decays rapidly
+in $\lambda$ there by integration by parts in $v_1$. The three limiting
+masses cancel the factor $(2\pi)^{-3}$ in $K$. With $g(y)=G_0(y)/y$
+for $y>0$ and zero otherwise, \eqref{joint}, concentration and
+Fourier inversion give, uniformly on $[1,2]$,
+\[
+ J_N(s)=
+ \begin{cases}
+ (g_0*g_0*g_0)(s)+o(1)&\text{in case I},\\
+ (g_0*g)(s)+o(1)&\text{in case II}.
+ \end{cases}
+\]
+The limits are bounded below by
+a positive constant. Use the neighbourhoods of $v_i=s/3$ in case I,
+and of $v_1=s/2$, $v_2=v_3=\sqrt{s/2}$ in case II.
+We keep $J_N(s)$ as a common factor in \eqref{principal}. Its positive
+lower bound will suffice, so the error in this limit need not be
+summed over the denominators.
+
+The arithmetic coefficients are multiplicative and vanish off the
+squarefree integers, because $\gcd(a_1,a_2,a_3)=1$. The Euler factor at two
+is two by the parity condition. At odd $p$ it equals
+\[
+ \begin{cases}
+       1-C_p(n)/(p-1)^3,&p\nmid b,\\
+       1+C_p(n)/(p-1)^2,&p\mid b.
+ \end{cases}
+\]
+Here $C_p(n)$ is $p-1$ if $p\mid n$ and $-1$ otherwise.
+In particular, at $p\mid b$ with $p\nmid n$ the deviation from one
+has size $1/(p-1)^2$. Taking absolute values before the numerator
+sum would give only $1/(p-1)$.
+Thus each factor is at least $1-1/(p-1)^2$, and the deviation from
+one is at most $1/(p-1)^2$ except for $p\mid d=(b,n)$, where it
+is $1/(p-1)$. For $q\ge L$ insert the majorant $(q/L)^{1/2}$ in
+the absolute sum. The cost of completing the arithmetic sum is at most
+\[
+    2(1+\sqrt2)L^{-1/2}
+    \prod_{p>2}\left(1+\frac{\sqrt p}{(p-1)^2}\right)
+    \prod_{p\mid d}\left(1+\frac{\sqrt p}{p-1}\right)
+       \ll L^{-1/2}d=o(1).
+\]
+The full product is bounded below by a positive constant since
+$\sum_{p>2}(p-1)^{-2}$ converges. Thus $M(n)\gg 1/N$, as required.
+The minor-arc estimates of Section~\ref{minorsec} finish the proof of
+Proposition~\ref{circleprop}.

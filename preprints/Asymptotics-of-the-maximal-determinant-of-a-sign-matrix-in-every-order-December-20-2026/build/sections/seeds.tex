@@ -1,0 +1,573 @@
+\section{Bordered matrices for the three other classes}\label{sec:seeds}
+
+For $j=1,2,3$ we start with a matrix of order $D+m$,
+\begin{equation}\label{eq:seed}
+           \cC=\begin{pmatrix}0&Y\T\\X&W/\sqrt m\end{pmatrix}.
+\end{equation}
+Here $D\equiv j\bmod4$, $4\mid m$, $W$ is a sign matrix of order $m$,
+and $X,Y$ are $m$ by $D$ with entries of modulus $1/\sqrt m$.
+In \cref{sec:enlargement} we enlarge the square of order $m$ to order
+$v-D$, keeping the border size $D=v^{o(1)}$. The final sign matrix is
+normalized by $\sqrt{v-D}$. Passing to the denominator $(v-j)^v$ thus
+subtracts $v\log((v-j)/(v-D))=D-j+O(D^2/v)$ from the log determinant
+of the normalized Gram matrix. This explains why we seek
+$\log\det(\cC\cC\T)-(D-j)$ close to $\log C_j$.
+The interior $W$ can be singular. For the exact plane lift we need
+it to be a sum of Hadamard matrices. The next lemma identifies the
+obstruction when a Hadamard matrix of this order exists. Its bound on
+the number of terms is useful for fixed $m$ but too large for the
+growing orders in \cref{sec:short}.
+
+\begin{lemma}\label{lem:sum}
+Suppose $4\mid a$ and a Hadamard matrix of order $a$ exists.
+An integer matrix $W$ of order $a$ is a sum of Hadamard matrices
+if and only if its entries have one parity, its row sums agree
+modulo four and its column sums agree modulo four. At most
+\[
+             8a-2+\sum_i\max_j |W_{ij}|
+\]
+summands suffice. For a sign matrix the conditions say that the row
+products are constant and the column products are constant. In this
+case at most
+\[
+               4a-3+2\min\{a,\sqrt{a\log(4a)}\}
+\]
+summands suffice. In each bound we may use signed permutations of
+any one Hadamard matrix of order $a$.
+\end{lemma}
+
+\begin{proof}
+We extend the additive construction of \cite[Lemma~5]{Kawakami}.
+A sign row with $h$ negative entries has sum $a-2h$ and product
+$(-1)^h$. Orthogonal sign rows differ in $a/2$ places and therefore
+have the same product. Applying this also to columns gives necessity.
+
+\proofstep{Two row operations}
+Let $x,y$ be sign rows with equal products. We can put $x-y$ in
+a specified row and $y-x$ in another, with zeros elsewhere, using
+four Hadamard summands. Indeed both the agreement and disagreement
+sets have even size. Choose $z$ equal to $x$ on half of each set
+and to $-x$ on the rest. Then $z$ is orthogonal to both $x$ and $y$.
+Any ordered pair of orthogonal sign rows occurs in the two specified
+positions after permuting and signing the columns of a Hadamard
+matrix. Place $x,z$ there and subtract the copy with those rows
+interchanged. Repeat with $z,y$ and add. In particular we may
+transfer twice any ternary vector of even support in this way.
+
+We may also put $4w$ in a single row for any ternary vector $w$,
+using four summands. Write $2w$ as the sum of two sign rows.
+For each one, place it in the desired position and subtract the
+copy with that row negated. Thus a row divisible by four costs at
+most its maximum absolute entry in summands, by removing successive
+layers with entries in $\{0,4,-4\}$.
+
+\proofstep{Sign matrices}
+Fix a Hadamard matrix $H$. Signing a column toggles all row products
+without changing any column product, and conversely. We may therefore
+match the products of $H$ to those of $W$. Start with $H$ and apply
+the first operation to each of the first $a-1$ rows, using the last
+as the second row. The last row still to be added is
+$\one\T(W-H)$. Its entries are multiples of four by the column
+condition, each of modulus at most $2a$. This gives $6a-3$ summands.
+
+For the sharper estimate, sign the rows of $W$ and $H$ independently
+and uniformly, undoing the signs of $W$ on every summand at the end.
+The row products still match. The column products match with
+probability $1/2$, when the products of the two lists of signs agree.
+Before conditioning, each entry of the last correction is a sum of
+$2a$ independent uniform signs. For $t>0$ the probability of modulus
+strictly greater than $t$ is strictly less than $2\exp(-t^2/(4a))$,
+by the exponential moment bound $\cosh x\le\exp(x^2/2)$.
+At $t=2\sqrt{a\log(4a)}$ the probability of any such entry is
+strictly less than $1/2$. Thus the column condition and the desired
+bound hold simultaneously.
+
+\proofstep{Integer matrices}
+If the entries are even, first subtract $H$. In the resulting
+odd matrix, replace every entry by the unique sign congruent to it
+modulo four. The sign matrix so obtained still satisfies both line
+conditions. Use the bound $6a-3$ for its representation. The remainder
+is divisible by four, and row $i$ costs at most $2+\max_j|W_{ij}|$
+by the second operation. This proves the claimed bound.
+\end{proof}
+
+For a sign matrix the number of summands is odd. We may add a canceling
+pair to have at least three terms.
+
+\subsection{Two fixed inputs}
+
+For $j=2$ take $m=4$, $D=2$ and set
+\[
+ W=\begin{pmatrix}J_2&-J_2\\J_2&J_2\end{pmatrix}
+ \quad\text{and}\quad
+ X=Y=\frac12\begin{pmatrix}1&1\\-1&-1\\1&-1\\-1&1\end{pmatrix}.
+\]
+Direct multiplication gives $Y\T Y=I_2$, $WY=0$ and
+\[
+             \cC\cC\T=I_2\oplus\left(I_4+\tfrac12 I_2\otimes J_2\right).
+\]
+In particular $\det(\cC\cC\T)=4$.
+
+For $j=3$ we want the seven equal blocks of \cref{lem:seven}.
+We adapt the bordered Paley construction of Orrick, Solomon,
+Dowdeswell and Smith \cite{OSDS}. For the general family see
+\cite[Proposition~31]{BEHO}. At $q=7$ our interior is Kawakami's
+\cite[(4)]{Kawakami}.
+
+\begin{lemma}\label{lem:skewseed}
+Let $P$ be a skew-symmetric matrix of order $q$ with off-diagonal
+signs, $P\one=0$ and $PP\T=qI-J$. Let $K$ be a Hadamard matrix of
+order $b$ with constant row and column sums. Let $F$ consist of the
+other columns of a Hadamard matrix of order $b$ whose first column
+is all ones. Set $m=bq$ and $D=b-1$. Take $X=Y=(\one_q\otimes F)/\sqrt m$
+and define
+\[
+ W=I_q\otimes J_b+P\otimes K.
+\]
+Then the matrix in \eqref{eq:seed} satisfies
+\begin{align*}
+ \cC\cC\T&=I_D\oplus\left(I_m+
+             \frac{b I_q\otimes J_b-J_m}{m}\right),\\
+ \det(\cC\cC\T)&=(1+b/q)^{q-1}b/q .
+\end{align*}
+\end{lemma}
+
+\begin{proof}
+We have $Y\T Y=I_D$ and $WY=0$. The cross terms in $WW\T$
+cancel by skewness and the constant margins. Thus
+\begin{align*}
+ WW\T&=mI_m+bI_q\otimes J_b-bJ_q\otimes I_b,\\
+ m XX\T&=J_q\otimes(bI_b-J_b).
+\end{align*}
+This proves the Gram identity. Only the $q$ group indicators
+contribute nonunit eigenvalues. On their span the lower block
+acts as $(1+b/q)I_q-J_q/q$.
+\end{proof}
+
+Take $b=4$, $K=J_4-2I_4$ and the three balanced Walsh columns
+for $F$. The determinant in \cref{lem:skewseed} is $\Psi_q(1)$.
+At $q=7$ take $P_{ij}=\chi(i-j)$ over $\FF_7$ as in
+\cref{sec:conventions}. This gives $m=28$, $D=3$ and
+$\det(\cC\cC\T)=4\cdot11^6/7^7$.
+
+In both examples the row and column products are positive. Thus
+\cref{lem:sum} applies, using Paley's construction over $\FF_{27}$
+for order $28$. In fact very short sums suffice.
+
+\subsection{An exact lift and two short sums}\label{sec:finiteplane}
+
+We adapt Kawakami's lift \cite[Lemma~4]{Kawakami} to keep the number of
+summands fixed through successive enlargements. We use only the incidence
+properties of the plane.
+
+\begin{lemma}\label{lem:exactplane}
+Suppose $W=\sum_{i=1}^r A_i$ in \eqref{eq:seed}, with each $A_i$
+Hadamard. Let an affine plane of even order $q\ge r-1$ be given.
+There is a matrix of the form \eqref{eq:seed} with $m$ replaced by
+$q^2m$, the same $D$ and again $r$ Hadamard summands. In orthonormal
+coordinates the new matrix is $\cC\oplus U$ for an orthogonal $U$.
+If $WY=0$ and $Y\T Y=I_D$, the zero corner of either matrix
+can be filled arbitrarily without changing the determinant.
+\end{lemma}
+
+\begin{proof}
+Number the parallel classes by $1,\ldots,q+1$ and write $L_i(x,y)=1$
+if $x,y$ lie on a common line of class $i$, and zero otherwise.
+Then $L_i^2=qL_i$, $L_iL_j=J$ for $i\ne j$ and $\sum L_i=qI+J$.
+Thus $L_i/q$ is an orthogonal projection. Off the constants these
+projections have pairwise orthogonal images and sum to the identity.
+Pad the list by pairs $H,-H$ of order $m$ to obtain $q+1$ terms,
+where $H=A_1$. With $e_{q^2}=\one_{q^2}/q$, take the new border matrices
+$\widetilde X=e_{q^2}\otimes X$ and $\widetilde Y=e_{q^2}\otimes Y$. The new core is
+\[
+   \widetilde W=\sum_{i=1}^{q+1}L_i\otimes A_i.
+\]
+Each diagonal block is $W$ and each other block is one summand.
+The normalized core acts by $W/\sqrt m$ on the constants and by
+$A_i/\sqrt m$ on the other images, giving the decomposition.
+To fill the corner by $B$, add the remaining columns times $YB$ to
+the first $D$ columns. After the lift use $\widetilde YB$ instead.
+
+To keep the sum short, form an $r$ by $q+1$ array of Hadamard matrices.
+In its first $r$ columns put $A_i$ on the diagonal and
+$\sigma_{j-i}H$ off it, where the signs on the nonzero residues
+modulo $r$ sum to zero. Fill each remaining pair of columns by
+$\epsilon_i H,-\epsilon_i H$ in row $i$, with $\sum_i\epsilon_i=1$.
+The row sums are the $A_i$ and the column sums form the padded list.
+The plane construction on the rows now gives $r$ Hadamard matrices
+summing to $\widetilde W$.
+\end{proof}
+
+\begin{proposition}\label{prop:shortsums}
+For $j=2,3$ put $m_2=4$ and $m_3=28$. The respective cores above
+are sums of three and nine Hadamard matrices. Consequently, for
+each power of two $q\ge1$ in class two and $q\ge8$ in class three,
+there is a sign matrix $A$ of order $v=m_jq^2+j$ with
+\[
+                 (\det A)^2=C_j(v-j)^v .
+\]
+\end{proposition}
+
+\begin{proof}
+In order four number the entries from zero in row order. For each of
+the three hexadecimal integers
+$\mathtt{c993},\mathtt{1248},\mathtt{2424}$, negate the entries of $W$
+whose bits are set, starting at the least significant bit. The masks
+partition the entries, and any two rows of each result differ in
+two places.
+
+In order $28$ Kawakami \cite[Appendix~A]{Kawakami} gives an
+eleven-term sum. The following nine-term certificate uses the cyclic
+symmetry on the seven groups. Each line gives four hexadecimal
+integers $u_0,\ldots,u_3$ for one matrix. Its entry in row $(a,i)$
+and column $(c,j)$ is negative exactly when bit
+$7j+((a-c)\bmod 7)$ of $u_i$ is set, with $0\le i,j<4$.
+\[
+\begin{array}{cccc}
+\mathtt{d1a3477}&\mathtt{b0813ac}&\mathtt{ee6b2f4}&\mathtt{9d45058}\\
+\mathtt{db53006}&\mathtt{bd139e9}&\mathtt{3182d12}&\mathtt{e5f36d0}\\
+\mathtt{24acf98}&\mathtt{4a24603}&\mathtt{c13c8ad}&\mathtt{0c0f56d}\\
+\mathtt{0258b23}&\mathtt{d1f8b5c}&\mathtt{16d25fd}&\mathtt{172dfac}\\
+\mathtt{fda74dc}&\mathtt{47eec72}&\mathtt{e92da02}&\mathtt{e8d2053}\\
+\mathtt{177e2c6}&\mathtt{16e7bb9}&\mathtt{10d344b}&\mathtt{1789d04}\\
+\mathtt{e881d39}&\mathtt{e918446}&\mathtt{de5d768}&\mathtt{e8762fb}\\
+\mathtt{168138d}&\mathtt{02e5772}&\mathtt{1676c08}&\mathtt{63a082e}\\
+\mathtt{e97ec72}&\mathtt{fd1a88d}&\mathtt{e9893f7}&\mathtt{3abafa3}
+\end{array}
+\]
+Here are explicit checks for the table. Let $\rho$ rotate each of the
+four seven-bit groups one place cyclically. In each line the Hamming
+distance between $u_i$ and $\rho^h u_j$ is $14$ for $0\le h<7$,
+except for distance zero when $i=j$ and $h=0$. Down column $i$, bit
+$7j+t$ occurs
+\[
+       4+\tfrac12\bigl(1-[t=0]-\chi(t)(1-2[i=j])\bigr)
+\]
+times, for $0\le t<7$. The distance test gives orthogonality of the
+rows of each matrix. For $t=a-c$ in $\FF_7$, subtracting twice the
+bit count from nine gives $[t=0]+\chi(t)(1-2[i=j])$, precisely the
+entry of $W$ in row $(a,i)$ and column $(c,j)$.
+
+Use the plane over $\FF_q$ in \cref{lem:exactplane}, or just the
+original matrix if $q=1$. Both inputs have $WY=0$ and $Y\T Y=I$.
+Fill the corner by signs divided by $q\sqrt{m_j}$, then multiply
+the whole matrix by $q\sqrt{m_j}$.
+\end{proof}
+
+\subsection{A Barba design from a skew matrix}\label{sec:barbadesign}
+
+In classes one and two we will vary the initial order. A matrix
+attaining Barba's bound supplies the exceptional direction in class
+one. Tensoring with $H_2$ supplies two such directions in class two.
+We use a balanced splitting from a skew Hadamard matrix, as in
+Kharaghani and Suda
+\cite[Theorem~3.8]{KS}, and a completion of the type in
+\cite[Section~5.1]{BEHO}. For odd prime powers the design goes back
+to Brouwer \cite{Brouwer}. Whiteman \cite[pp.~24--25]{Whiteman}
+used Brouwer's design to obtain determinant constructions.
+We give the entries since the deletion below depends on their indexing.
+
+For even $P$ put $q=P-1$, $v_0=2qP+1$. Take a skew-symmetric matrix $L$ of order $P$
+with off-diagonal signs and Gram $qI$. We will use matrices whose last
+two steps are doublings. For any such skew matrix $L'$ of order $n$
+the doubling is
+\begin{equation}\label{eq:skewdouble}
+ L'\otimes\begin{pmatrix}1&1\\1&-1\end{pmatrix}
+              +I_n\otimes\begin{pmatrix}0&1\\-1&0\end{pmatrix}.
+\end{equation}
+The small factors anticommute, giving the required Gram $(2n-1)I$.
+Index from zero and write $\infty=P-1$.
+Conjugate by the diagonal of $\alpha_i=L_{i,\infty}$ for
+$i\ne\infty$ and $\alpha_\infty=1$. The result has the form
+\[
+ C=\begin{pmatrix}B&\one\\-\one\T&0\end{pmatrix}.
+\]
+Set $A=B-I_q$ and let $F$ be $A$ with a final row $\one\T$ appended.
+Every row and column of $A$ sums to $-1$. Both Gram matrices of $A$ are
+$PI_q-J_q$, and $FF\T=PI_P-J_P$.
+
+The matrix $I_P\otimes J_q+C\otimes A$ is Hadamard of order $qP$.
+The supports are disjoint, and the cross terms cancel by skewness
+and the equal constant margins. Remove the last $q$ columns and
+transpose. In the resulting matrix $R$, group the columns, originally
+rows $(i,x)$, by finite $x$ with finite $i$, followed by a group
+of all rows $(\infty,i)$ with finite $i$. With these column labels,
+\[
+ R_{(j,y),(x,i)}
+    =\begin{cases}
+     [i=j]+C_{ij}A_{xy},&x\ne\infty,\\
+     -A_{iy},&x=\infty .
+     \end{cases}
+\]
+Every row sums to one in each group, by the zero column sums
+of $B$ and the column sums of $A$. Set $T=I_P\otimes J_{P,q}$ and $Z=C\otimes F$.
+We obtain the sign matrix
+\[
+  \mathcal M=\begin{pmatrix}
+           -\one_{q^2}&R&R\\
+            \one_{P^2}&T+Z&T-Z
+           \end{pmatrix}.
+\]
+The identities $RR\T=qP I$, $RT\T=J$ and $TT\T+ZZ\T=qP I$ give
+\begin{equation}\label{eq:barba}
+ \begin{aligned}
+ \mathcal M\mathcal M\T&=(v_0-1)I+J,\\
+ \mathcal M\one&=(2q+1)\one.
+ \end{aligned}
+\end{equation}
+Invertibility gives the same identities for the transpose. All row
+and column products are $-1$, since each line has $q^2$ negative
+entries.
+
+\subsection{Deleting sets with exact products}\label{sec:deletion}
+
+We use the selected rows and columns as the border. Since every
+line of $\mathcal M$ has product $-1$, a product of $-1$ on the
+selected rows in \emph{every} column leaves product $+1$ on the
+retained rows, independently of which columns are selected.
+The transposed condition then gives both product requirements of
+\cref{lem:sum} on the interior.
+
+\begin{lemma}\label{lem:delete}
+Suppose $L$ ends in at least two doublings as in \eqref{eq:skewdouble}.
+Let $P\ge16$ and $0\le D\le v_0$. There are $D$ rows of $\mathcal M$
+with entrywise product $-\one\T$ and $D$ columns with entrywise product
+$-\one$ if and only if $D$ is odd, $D\ge9$ and $v_0-D\notin\{2,6,10\}$.
+For $D\equiv1\bmod4$ the sole restriction is $D\ge9$.
+The necessary conditions hold for the columns alone, even without
+the two doublings.
+\end{lemma}
+
+\begin{proof}
+Write $P=2m$. In $A$ the product of rows $2i,2i+1$ equals row
+$P-2$ for every $0\le i<m-1$. Indeed the off-diagonal paired
+blocks for $i,j<m-1$ are
+\[
+         C'_{ij}\begin{pmatrix}1&-1\\-1&-1\end{pmatrix},
+\]
+where $C'$ is the preceding normalized skew matrix, of order $m$.
+The diagonal paired blocks are
+$\left(\begin{smallmatrix}-1&-1\\1&-1\end{smallmatrix}\right)$.
+The last column contains $(1,-1)\T$ in each pair and ends in $-1$.
+These blocks follow from $\alpha_{2i+\delta}=(-1)^\delta\alpha'_i$
+for $i<m-1$ and the two final multipliers both one.
+They prove the row identity. Moreover the odd columns $2j+1$
+are the columns of the transpose of the preceding core $A'$ with
+each row repeated twice and a final row of ones. Applying the row
+identity at the preceding order, the product of columns $4i+1,4i+3$
+of $A$ equals column $P-3$ for $0\le i<P/4-1$.
+
+It follows that any size $3\bmod4$ up to $P/4$ is available for a
+set of rows with positive product, or for such a set of columns.
+Take the common product line and an odd number of the disjoint pairs.
+First take $D=9$. Choose a set $U$ of three rows of $A$ with
+positive product and sets $V,V_0$ of three and seven columns with
+positive product. The three pairs needed for $V_0$ exist since
+$P/4-1\ge3$.
+
+For the row deletion choose a fixed finite $j$ and the top rows
+$(j,y)$ for $y\in V_0$, together with the bottom rows
+$(\infty,j)$ and $(\infty,\infty)$. In an ordinary column $(x,i)$
+with $x$ finite the top product is $C_{ij}$ for $i\ne j$ and one for
+$i=j$. The bottom product in either half is $A_{ji}$, so their product
+is $-1$. At $x=\infty$ the top product is $-1$ and both bottom entries
+are one. The first column also gives $-1$.
+
+For the column deletion take the columns $(x,i)\in U\times V$ in the
+first ordinary half. In a top row $(j,y)$ the factors involving
+$A_{xy}$ cancel for each $i\ne j$. The product left is
+$\prod_{i\in V,\ i\ne j} C_{ij}=-1$ by skewness,
+$A_{jj}=-1$ and $\prod_{i\in V}A_{ji}=1$.
+In a bottom row $(b,c)$ the factors $F_{ci}$ cancel over $V$.
+The remaining product $\prod_{x\in U,\ x\ne b} C_{bx}$ is $-1$
+by the same argument with the positive row product on $U$,
+also for $b=\infty$ since $|U|$ is odd.
+
+\proofstep{The other sizes}
+For each orientation we construct negative sets of sizes nine and
+eleven and a positive set of size fourteen. Here a set is called
+positive or negative according to its constant product.
+
+The rows of $F$ split into pairs of common product, since its last
+pair consists of row $P-2$ of $A$ and the all-positive row.
+Consequently any two pairs in one bottom group $b$ give a positive
+quadruple of rows. In the nine-row construction choose $j=0$.
+Taking the symmetric difference with the quadruple from the first
+two pairs at $b=\infty$ gives eleven rows. For a disjoint negative
+set of five rows use $j=P-2$ and $V$ in place of $V_0$. Replace the
+last pair at $b=\infty$ by the pair indexed by $2,3$, which has the
+same product. The union of the sets of nine and five is positive.
+
+For the columns, first take $V_4$ to be the union of two of the
+column pairs of $A$ above. Its product is positive. The twelve
+columns $U\times V_4$ in the first half have positive product.
+Indeed the top product is $\prod_{i\in V_4}(-A_{ji})=1$, and in
+every bottom row the product for each $x\in U$ is one.
+To increase either the nine or the twelve by two, take the
+symmetric difference with both copies of $(x,i)$ and $(x,i')$,
+where $x\in U$, $i$ belongs to the chosen set and $i'$ does not.
+This quadruple has positive product since the two copies of any
+$(x,i)$ have product one at the top and, in a bottom row, one if
+$b=x$ and minus one otherwise.
+
+All bottom groups with $b$ finite remain available for disjoint
+positive quadruples of rows, covering $qP$ rows. For the columns
+take $x\notin U$ and pair off all but one of the $q$ indices $i$
+in each such group. This covers $(P-3)(2P-4)\ge qP$ columns.
+For each integer $0\le t\le qP/4$, adding $t$ quadruples gives the sizes
+$9+4t$ and $11+4t$. Taking complements of positive sets gives the further
+sizes $v_0-4t$ and $v_0-14-4t$. These ranges cover all the stated sizes.
+
+\proofstep{Necessity}
+Here we may start with any $L$ as above of order $P\ge16$.
+Indeed $I+L$ is Hadamard, so $4\mid P$. Consider only the columns.
+The product over all rows forces
+$D$ odd. Taking complements when needed, we must exclude negative
+sets of size at most seven and positive sets of size $2,6,10$.
+Consider any such set with product sign $s$. Group its ordinary
+columns by $x$, counting both halves with multiplicity. There is
+an unused group since $P\ge16$. At a bottom row $(b,c)$ with
+unused $b$, the product of the selected factors $F_{ci}$ is
+independent of $c$, hence one by the last row of $F$. Taking
+$b=x$ gives the same conclusion for each group separately.
+Thus no group is a singleton, since all columns of $F$ sum to zero.
+There are at most five occupied groups.
+
+Let $\eta_x$ be the product of the half signs in group $x$ and $E$
+the set of finite $x$ of odd multiplicity. The off-diagonal entries
+in each column of $C$ have product one. Indeed each finite column
+has $P/2$ negative entries and column $\infty$ has none. Multiplying
+the bottom products at $c=\infty$ over all $b$ therefore gives
+$\prod_x\eta_x=s^P=1$. At every unused $b$ we have
+\[
+                         s=\prod_{x\in E}C_{bx}.
+\]
+Here $|E|\le3$ since each odd group has size at least three. Neither
+one nor two finite columns of $C$ can have constant product on the unused
+rows. These comprise more than half the rows, and the finite column
+sums are $-1$ while distinct columns are orthogonal. If $|E|=3$,
+at least nine columns were used, so $s=1$, and group $\infty$
+must be unused. Its row gives $s=-1$, a contradiction.
+
+It follows that $E$ is empty and $s=1$. Comparing at $b=x$ gives
+$\eta_x=1$ for every $x$. A group of size two would have to contain
+both copies of the same index by orthogonality of the columns of $F$,
+contradicting $\eta_x=1$. For each $x$ let $N_x$ be the indices $i$
+of odd multiplicity in that group. Choose a top group $j$ outside
+all $N_x$, possible since $q>10$. In its rows $(j,y)$ the only
+dependence on $y$ comes from group $\infty$, through
+$\prod_{i\in N_\infty} A_{iy}$. But
+$\prod_{i\in N_\infty}A_{yi}=1$, so by skewness off the diagonal
+the former product is $(-1)^{|N_\infty|-[y\in N_\infty]}$.
+Thus $N_\infty$ is empty. Now for any $j$ the product
+$\prod_{x:\,j\in N_x}A_{xy}$ must be constant in $y$. It contains
+at most two rows since every occupied finite group has size at
+least four. No such nonempty product is constant, by the margins
+and Gram matrix of $A$. Hence every ordinary index occurs in pairs.
+Because $\prod_x\eta_x=1$ the number of pairs is even. The first
+column cannot be present since the selected size is even. This
+forces a multiple of four, completing the proof.
+\end{proof}
+
+\subsection{The cost of zeroing a corner}\label{sec:cornercost}
+
+We first give an estimate for any rectangle. The linear lower bound
+will be sharp even for a single entry.
+
+\begin{lemma}\label{lem:cornercost}
+Suppose a sign matrix $M$ of order $v_0>1$ has
+$MM\T=aI+J$ and $M\one=s\one$, with $a=v_0-1$ and $s>0$.
+Let $M'$ be obtained by zeroing a $k$ by $\ell$ submatrix $A$.
+Write $R=\det M'/\det M$ and let $\Sigma A$ denote the sum of the entries
+of $A$. Set
+\[
+ b=\frac{k\ell}{a}\left(1+\frac1s\right),\qquad
+ t=\frac{k\ell-\Sigma A/s}{a}.
+\]
+If $b<1$, then $R\ge1-b$ and
+\begin{align*}
+     |R-(1-t)|&\le \frac{b^2}{1-b},\\
+     |\log R+t|&\le -b-\log(1-b).
+\end{align*}
+The lower bound and the logarithmic estimate are attained when
+$A$ consists of minus ones.
+\end{lemma}
+
+\begin{proof}
+Permute the rows and columns to put $A$ first and set $Z=(A\T-J_{\ell,k}/s)A/a$.
+Since $M^{-1}=(M\T-J/s)/a$, Sylvester's determinant identity gives
+\[
+            R=\det(I_\ell-Z).
+\]
+We have $\tr Z=t$ and $|Z_{ij}|\le b/\ell$, assuming $\ell>0$.
+More generally, if $|Z_{ij}|\le u_i w_j$ for nonnegative vectors
+with $w\T u=b<1$, then $|Z^h|\le b^{h-1}uw\T$ entrywise for $h\ge1$.
+Consequently $Z$ has spectral radius less than one and
+$|\tr Z^h|\le b^h$. For $0\le x\le1$ the determinant of $I-xZ$ is
+positive by continuity. In
+\[
+              \log\det(I-xZ)=-\sum_{h\ge1}\frac{x^h}{h}\tr Z^h
+\]
+the sum at $x=1$ is at least $\log(1-b)$, and the terms after
+the first have absolute sum at most $-b-\log(1-b)$. Exponentiation
+bounds each coefficient of the determinant in modulus by the
+corresponding coefficient of $(1-bx)^{-1}$. This gives the remaining
+estimate. For $A=-J_{k,\ell}$ one has $Z=(b/\ell)J_\ell$.
+\end{proof}
+
+\begin{proposition}\label{prop:barba}
+Under the hypotheses of \cref{lem:delete} suppose $9\le D\le P$
+and $D\equiv1\bmod4$. Put $m=2P(P-1)+1-D$. There is a matrix
+\eqref{eq:seed} in class one with positive row and column products
+of $W$ and, for $e=\binom{0_D}{e_m}$,
+\begin{align*}
+ \fn{\cC\cC\T-I-ee\T}^2
+   &=\frac{3D^2+1}{m}
+         +O\left(\frac{D^2}{m^{3/2}}+\frac{D^4}{m^2}\right),\\
+ \log\det(\cC\cC\T)&=D-1+\log 2-\frac{3D^2}{2m}
+                   +O\left(\frac{D^2}{m^{3/2}}+\frac{D^4}{m^2}\right).
+\end{align*}
+The estimates hold more generally on zeroing any $D$ by $D$ corner of
+a sign matrix $M$ of order $v_0=m+D$ with both Gram matrices
+$(v_0-1)I+J$ and all line sums $s=\sqrt{2v_0-1}$, then dividing by
+$\sqrt m$, if $1\le D\le c\sqrt m$ for fixed $0<c<1$ and $m$
+sufficiently large. The constants may depend on $c$.
+\end{proposition}
+
+\begin{proof}
+Move the chosen lines to the front, then zero the corner $A$ and
+divide by $\sqrt m$. The square $W$ has positive row and column
+products by \cref{lem:delete} and the full products of $\mathcal M$.
+
+For the general Gram estimate put $E=m(\cC\cC\T-I-ee\T)$.
+Write $T$ for the first $D$ columns of $M$ and $x_i$ for the sum
+of row $i$ of $A$. The last principal block of $E$ is $(D-1)I_m$.
+Each of the first $D$ rows of $E$ is the corresponding row of
+\[
+           H=(D-1)I+J-TT\T .
+\]
+This row has squared norm $m(D-1)+(s-x_i)^2$. Indeed its diagonal
+vanishes, and row $i$ of $TT\T$ has sum $sx_i$ and squared norm
+$(v_0-1)D+x_i^2$ by $T\T T=(v_0-1)I+J$. Adding the first rows and
+columns and subtracting their intersection once gives
+\[
+ \fn{E}^2=m(3D^2+1)+4D^2-2D-4s\sum_i x_i+2\sum_i x_i^2
+                      -\fn{(D-1)I_D+J_D-AA\T}^2 .
+\]
+Since $|x_i|\le D$ and the final square is $O(D^4)$, the first
+estimate follows.
+
+For the determinant apply \cref{lem:cornercost} with $k=\ell=D$.
+We have $b\le c^2+o(1)$ and hence $\log R=-t+O_c(b^2)$.
+Using $\det(MM\T)=(v_0-1)^{v_0-1}(2v_0-1)$ gives
+\begin{align*}
+ \log\det(\cC\cC\T)
+   &=(v_0-1)\log(1+(D-1)/m)+\log(2+(2D-1)/m)\\
+   &\quad -2\frac{D^2-\sum_{i,j}A_{ij}/s}{v_0-1}
+            +O_c(D^4/m^2).
+\end{align*}
+The first line equals $D-1+\log 2+D^2/(2m)+O(D^3/m^2)$,
+giving the stated expansion. For the specified deletions $P\ge16$
+and $D\le P$ give $(1+1/s)D^2/(v_0-1)<3/5$, so the same proof
+applies throughout this range.
+\end{proof}

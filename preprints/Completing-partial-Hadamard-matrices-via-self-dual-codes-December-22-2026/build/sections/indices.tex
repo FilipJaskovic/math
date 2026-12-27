@@ -1,0 +1,361 @@
+\subsection{How far can prescribed rows be from a code?}\label{subsec:indices}
+
+We first maximize the cost of a single prescription $F$, allowing
+the starting code to depend on $F$. We then bound the loss from
+using one start $B$ for all prescriptions at once, including those
+unrelated to the two widths used in its construction.
+As before, $n=4m$, $r=n/2-1$ and $V$ is the split module of
+rank $2r$. Denote the image of a code $E$ in $V$ by $\bar E$.
+
+For a normalized partial matrix $F$ with $k$ rows besides $\One$,
+let $A_F\subset V$ be the span of their incidence classes.
+Write $I_E(F)$ for the least index from $E$ to a code counting
+$F$. By~\eqref{eq:adjoin},
+\[
+                   I_E(F)=|A_F|/|A_F\cap\bar E|.
+\]
+For $\pi^e\Vert m$ list the elementary divisors of the $\pi$-part
+of $A_F$ as $\pi^{a_1},\ldots,\pi^{a_{2r}}$, with
+$e\ge a_1\ge\cdots\ge a_{2r}\ge0$, allowing trivial factors.
+Keep the largest half at each prime, putting
+\begin{equation}\label{eq:price}
+                 M(F)=\prod_{\pi^e\Vert m}\pi^{a_1+\cdots+a_r}.
+\end{equation}
+
+\begin{proposition}\label{prop:price}
+For fixed $F$ the largest possible $I_E(F)$ is $M(F)$. In fact
+every $I_E(F)$ divides $M(F)$. At all sufficiently large widths
+a free code counting only $\One$ can attain this maximum.
+
+Simultaneously for \emph{all} $F$ one may take the one-line
+start $B$ of Theorem~\ref{thm:allorders} so that with
+$L=\log(M(F)/I_B(F))$ and $s=\min(k,r)$,
+\begin{equation}\label{eq:lossprice}
+         (r-s-\tfrac12)L+\frac{L^2}{2\log m}
+             \le \left(nk-\frac{k(k+1)}2\right)\log2+O(\log^2 n).
+\end{equation}
+In fact $L=O(k)$ uniformly, and for some absolute constant $C$,
+\begin{equation}\label{eq:fours}
+       M(F)/I_B(F)<4^k\qquad (1\le k\le r-Cn/\log n).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+\emph{The upper endpoint.} Work first over $\Z/\pi^e\Z$.
+Write $A$ for the primary part of $A_F$ and $T$ for that of
+$\bar E$. To see why the smaller half of the elementary divisors
+drops out of the cost, truncate at the middle exponent $u=a_r$.
+Use brackets $[\pi^u]$ for elements killed by $\pi^u$. Then
+\[
+ |A[\pi^u]|=\pi^{ru+\sum_{j>r}a_j},\qquad
+ |T[\pi^u]|\ge\pi^{ru}.
+\]
+Indeed $|T|=\pi^{er}$ and truncating each exponent $b$ at $u$
+keeps at least $bu/e$, even if $T$ is not free. Both subgroups lie
+in $V[\pi^u]$ of order $\pi^{2ru}$. Thus their intersection has
+order at least $\pi^{\sum_{j>r}a_j}$, proving the divisibility.
+
+By elementary divisors, the subgroup of $A$ formed by the first
+$r$ factors lies in a free direct summand of rank $r$. We want
+a maximal totally singular subspace modulo $\pi$ disjoint from
+the reduction $W$ of this summand. In a split quadratic space
+of dimension $2j$ over $\F_\pi$, choose a uniform singular line,
+pass to its perpendicular modulo that line and repeat. The
+quotient is split by the argument above. Hence all complete
+singular flags are equiprobable. Thus the final space is uniform, as every
+such space has the same number of complete flags.
+
+For $j\ge2$ choose the line outside both the current $j$-space
+$W$ and $W^\perp$. The probability is at least
+$1-2/(\pi^{j-1}+1)$, since the number of nonzero singular
+vectors is $(\pi^j-1)(\pi^{j-1}+1)$ by counting pairs of
+orthogonal $j$-tuples. Intersect $W$ with the perpendicular
+of the line and project. Its dimension drops to $j-1$ and
+disjointness there suffices. At $j=1$ the probability is at
+least half. The product has an absolute positive lower bound,
+by comparison with the product at two. Lifting a chosen space
+as in the hyperbolic basis construction preserves disjointness.
+Indeed the two bases together give a matrix invertible modulo
+$\pi$, hence also modulo $\pi^e$. Combining the primes
+attains~\eqref{eq:price}.
+
+We can impose the one-line condition as well at large $n$.
+Take independent uniform singular spaces as above and lift
+each by a uniform alternating graph with all entries divisible
+by $\pi$, in a lifted hyperbolic basis adapted to the space.
+The probability of containing a given primitive singular vector
+is at most
+\[
+            \frac{\pi^{-(e-1)(r-1)}}{\pi^{r-1}+1}.
+\]
+The denominator is the reciprocal probability modulo $\pi$,
+since the quotient by any singular line is split. Conditional on
+containment modulo $\pi$, a unit coordinate in the domain
+determines $r-1$ entries of the lifted graph matrix. Each balanced incidence class is primitive at
+all primes. Thus the probability of any such class is at most
+$2^n m^{1-r}$, whereas simultaneous disjointness has probability
+at least an absolute positive constant to the power $\Omega(m)$.
+The latter is at worst polynomially small since $\Omega(m)\le\log_2 m$.
+
+\smallskip\noindent\emph{The simultaneous estimate.}
+Return to the random graph $B$ used in the theorem.
+For each fixed $F$ and prime choose a free summand $W$ of
+rank $s$ containing the nontrivial factors retained
+in~\eqref{eq:price}. There are at most $s$ such factors since
+$A_F$ has $k$ generators. Their image modulo $\bar B$ has order at
+least their product divided by $|W\cap\bar B|$ at this prime.
+The logarithm of the product of these intersection sizes therefore
+bounds the loss $L$. We count possible subgroups of a fixed size
+and type, then estimate the probability that the random alternating
+graph contains any one of them.
+
+For a subgroup $H$ of $W$ let $d_i$ count its cyclic factors
+of order at least $\pi^i$, $1\le i\le e$. Set
+$b=\#\{i:d_i>0\}$. We claim
+\begin{align}
+  \#\{H\text{ of this type}\}
+       &\le4^b\pi^{\sum_i d_i(s-d_i)},\label{eq:subcount}\\
+  \Pr(H\subseteq\bar B)
+       &\le\pi^{-\sum_i d_i(r-(d_i+1)/2)}.\label{eq:skewprob}
+\end{align}
+For~\eqref{eq:subcount}, a special case of the subgroup count
+of Birkhoff~\cite{birkhoff}, the trivial group needs no choices.
+Otherwise choose $\pi H$ first by induction
+in $\pi W$. The space $H[\pi]$ must contain $(\pi H)[\pi]$.
+This gives at most $4\pi^{(d_1-d_2)(s-d_1)}$ choices by
+counting bases in the quotient, with $d_{e+1}=0$. Here
+$\prod_{j\ge1}(1-2^{-j})\ge(1/2)(3/4)(1-\sum_{j\ge3}2^{-j})>1/4$. Lift $d_2$ generators
+of $\pi H$, each in at most $\pi^{s-d_1}$ ways modulo $H[\pi]$.
+These choices generate $H$ with $H[\pi]$, proving the first bound.
+
+For~\eqref{eq:skewprob}, projection onto the domain of the graph
+must be injective on $H$. Diagonalize the projected subgroup by
+a basis change, using the dual change on the other half. This
+preserves the uniform alternating distribution. If the diagonal
+generators have orders $\pi^{b_j}$ in decreasing order, their
+images prescribe column $j$ of the alternating matrix modulo
+$\pi^{b_j}$. The entries strictly below its diagonal are
+independent. Hence the probability is at most
+$\pi^{-\sum_j b_j(r-j)}$. Grouping by the layers of the cyclic
+factors gives
+\[
+  \sum_j b_j(r-j)=\sum_{i=1}^e\sum_{j=1}^{d_i}(r-j)
+                =\sum_i d_i\big(r-(d_i+1)/2\big).
+\]
+
+For a list of types at all primes, put $x=\sum_{\pi,i}d_i\log\pi$.
+The quadratic term in the product of the bounds involves
+$\sum_{\pi,i}d_i^2\log\pi\ge x^2/\log m$ by Cauchy--Schwarz.
+Thus the probability that the intersections contain subgroups
+of these types is at most
+\[
+             4^{\Omega(m)}
+          \exp\left(-(r-s-\tfrac12)x-\frac{x^2}{2\log m}\right).
+\]
+There are at most $(r+1)^{\Omega(m)}$ lists. Let $P_k$ be the
+number of ordered normalized partial matrices with $k$ rows after
+the first. For the actual intersections $0\le L\le x$, and the
+left side of~\eqref{eq:lossprice} is convex and zero at zero. Thus
+if it exceeds a positive threshold at $L$, it exceeds it at $x$,
+even in the case $s=r$ when the linear coefficient is negative.
+It follows that, simultaneously whenever $P_k>0$,
+\begin{equation}\label{eq:countprice}
+          (r-s-\tfrac12)L+\frac{L^2}{2\log m}
+                  \le\log P_k+2\log^2 n
+\end{equation}
+except with probability at most
+$n(2n)^{\Omega(m)}\exp(-2\log^2 n)=o(1)$.
+Indeed take a union bound over $k,F$ and the lists.
+After $j$ rows the next sign lies in a space of dimension $n-j$
+and is determined on that many coordinates. This gives
+$P_k\le 2^{nk-k(k+1)/2}$ and proves~\eqref{eq:lossprice}.
+
+\smallskip\noindent\emph{Small prescriptions.}
+For $1\le k\le n/256$ we prove~\eqref{eq:fours} directly.
+Here $A_F$ itself lies in a free summand $W$ of rank $k$.
+By~\eqref{eq:subcount} and~\eqref{eq:skewprob} the probability
+that $W\cap\bar B$ contains a subgroup of order $h$ with given
+types is at most $4^{\Omega(h)}h^{k-r}$. Indeed the exponent at
+each prime is at most $\sum_i d_i(k-r)$ after removing the
+factor $4^b$. There are at most $2^{\Omega(h)}$ type lists,
+by counting compositions of the prime exponents. Thus for each
+$F$ the probability of failure is at most
+\[
+           \sum_{h\ge4^k} h^{k+3-r}
+                   \le 2(4^k)^{k+4-r},
+\]
+by comparison with an integral. For fixed $k$ the bound works
+even for any $k$ balanced lines without mutual orthogonality.
+Multiplying by $\binom n{n/2}^{\!k}=O_k(2^{nk}n^{-k/2})$
+gives $|A_F\cap\bar B|<4^k$ for every such list with probability
+$1-O_k(n^{-k/2})$, using the same incidence span.
+
+For growing $k$ the bound $2^{nk}$ on $P_k$ would cancel the main
+decay $4^{-kr}$ in the preceding estimate. We obtain the needed
+saving by a weighted version of the Fourier argument of Ferber,
+Jain and Zhao~\cite{fjz}. Let $U$ be the first $j$ rows, with columns
+$u_i$, so $UU^\top=nI_j$. To factor a torus integral we want to
+average over bases with equal inclusion probabilities for the
+columns. Give a column basis $S$ probability
+$\det(U_S)^2/n^j$. By Cauchy--Binet these probabilities sum to
+one, and each column is included with probability $j/n$ since
+$\det(nI_j-u_i u_i^\top)=n^j(1-j/n)$. For a uniform random sign
+$x$, Fourier inversion gives
+\[
+ \Pr(Ux=0)
+ \le\int_{[0,1]^j}\prod_i|\cos(2\pi u_i^\top y)|\,dy
+ \le\left(\int_0^1|\cos(2\pi z)|^{n/j}\,dz\right)^j
+ \le\left(\frac{2j}{\pi n}\right)^{j/2}.
+\]
+For the middle inequality the integrand is the weighted geometric
+mean of the products over $S$ with each factor raised to $n/j$.
+Take the arithmetic mean instead. Every $U_S^\top$ preserves
+uniform measure on the torus, since it is an onto homomorphism.
+The last inequality follows by integrating $\cos t\le e^{-t^2/2}$
+on $[0,\pi/2]$. Thus $P_k\le 2^{nk}(2k/(\pi n))^{k(k+1)/4}$.
+The total failure probability at $k$ is at most
+\[
+             2\cdot4^{k(k+5)}(2k/(\pi n))^{k(k+1)/4}.
+\]
+It tends to zero for fixed $k$ and is dominated by a summable
+sequence since $2k/(\pi n)\le1/(128\pi)<1/256$.
+This proves the assertion simultaneously up to $n/256$.
+
+\smallskip\noindent\emph{Larger prescriptions.}
+For the rest use Blackthorn's count of labelled partial Hadamard
+matrices~\cite[Theorem~4.4(3)]{blackthorn}. Applied at height
+$k+1\le n$ it gives $\log P_k=O(n^2/\log n)$ whenever $P_k>0$.
+Then~\eqref{eq:countprice} gives $L=O(n)$ even for $s=r$, which
+is $O(k)$ for $k>n/256$. If also $r-k\ge Cn/\log n$, the linear
+term alone gives $L<k\log4$ for a sufficiently large absolute $C$.
+The empty prescription has $L=0$.
+\end{proof}
+
+\Needspace{11\baselineskip}
+\subsection{The least index of a gain}\label{subsec:firststep}
+Write $N_0=\tfrac12\binom n{n/2}$ for the number of balanced
+sign lines and $u=\max\{j\in\{1,2,3\}:j\mid m\}$.
+
+\begin{proposition}\label{prop:firststep}
+The start $B$ can be chosen so the least index of a gain is
+$m/u$. Each balanced line has its own nearest code, which adds
+only that line. For $l=2,3$ dividing $m$, the number of these
+codes at index $m/l$ is
+\[
+                       (1+o(1))N_0\,l^{1-r}.
+\]
+All the others have index $m$. A positive first move exists
+exactly when $m/u$ is prime. Every such move gains one row.
+\end{proposition}
+\begin{proof}
+The order of each incidence class modulo $\bar B$ is $m$,
+$m/2$ or $m/3$ by the one-line estimate above. Two distinct
+balanced lines give all four binary pairs of entries between
+them. Their incidence classes thus span a free copy of
+$(\Z/m\Z)^2$ modulo constants. The estimate for arbitrary balanced
+lines in the proof of Proposition~\ref{prop:price} with $k=2$
+gives image size at least
+$m^2/15>m$ modulo $\bar B$. So the cyclic image of one cannot
+contain the other. The nearest code for each line is unique
+by Proposition~\ref{prop:short}, and even along any shortest
+sequence to it no other line can appear. The prescribed line
+first appears on the last step. If its order is $t$, there are
+$\Omega(t)!/\prod_{\pi\mid t}v_\pi(t)!$ such sequences by the
+cyclic quotient.
+
+Choose one orientation per balanced line. For $l=2,3$ dividing
+$m$, count the resulting classes in the graph modulo $l$. This is precisely the test for the order to
+divide $m/l$. Of the $N_0$ classes, at most $2^{r+1}$ have zero
+projection to the graph domain, by counting binary vectors in
+the preimage of a space of dimension $r$. Each other class
+is singular and has probability $l^{1-r}$ of belonging. In an
+adapted basis it prescribes one column whose diagonal entry
+vanishes by singularity. Thus the mean count is
+asymptotic to $N_0 l^{1-r}$ and grows exponentially for both primes.
+
+For two distinct lines the classes modulo $l$ are independent.
+Both can belong only if their domain projections are independent
+and their mutual product vanishes. In that case the probability
+is $l^{3-2r}$, since two compatible columns prescribe $2r-3$
+independent entries even in characteristic two. For a fixed balanced
+line the fraction of others with zero product is $1/l+o(1)$.
+Indeed among oriented incidence vectors the intersection sizes
+have probabilities
+$\binom{n/2}j^2/\binom n{n/2}$. These are unimodal with maximum
+$O(n^{-1/2})$, so the sums in the residue classes modulo $l$
+differ by $O(n^{-1/2})$ by summing consecutive differences.
+Changing either orientation preserves a zero product.
+Thus the fraction $1/l+o(1)$ compensates for the factor $l$ in
+$l^{3-2r}/(l^{1-r})^2$. The diagonal contributes only the mean,
+so the second moment is at most $1+o(1)$ times the squared mean.
+This gives both counts simultaneously with
+probability $1-o(1)$. The order classification makes the two
+counts disjoint and exact as tests for the respective indices.
+For large $m$ only the least of the occurring orders can be prime.
+\end{proof}
+
+\subsection{Reaching the largest row sets}
+Let $\eta=\prod_{\pi^e\Vert m}\pi^{\lceil e/2\rceil}$, the least
+positive integer whose square is divisible by $m$. There is an
+unconditional lower bound on the index from the same $B$ to
+\emph{every} code with $R(n)$ rows and to \emph{every} code
+of minimum deficit. In either case
+\begin{equation}\label{eq:distant}
+             \log\ind(B,E)\ge r\log\eta-O(n).
+\end{equation}
+In particular the index is at least $m^{n/4-o(n)}$, and at least
+$m^{n/2-o(n)}$ when $m$ is squarefree. These statements concern
+the endpoints even if rows can be lost along a path.
+
+Indeed for a deficit minimizer, \eqref{eq:bounds}
+and~\eqref{eq:prescribed} give
+\[
+         n-t(E)\le23d_*\le\tfrac{23}8(n-R(n)).
+\]
+By Young's bound either target counts $k+1=n-O(n^{3/4})$ rows.
+Use them as $F$. A nonzero
+minor of the $k+1$ incidence rows, starting with $\One$, has
+absolute determinant at most $(k+1)^{(k+1)/2}/2^k$ by converting
+back to signs. The kernel of the coefficient map modulo $m$
+has order at most that determinant by elementary divisors.
+Removing the constant factor gives
+\[
+              |A_F|\ge \frac{m^k 2^k}{(k+1)^{(k+1)/2}}
+                           \ge \tfrac12 m^{(k-1)/2}.
+\]
+At each $\pi$ at most $r$ exponents $a_i$ exceed $\lfloor e/2\rfloor$.
+Indeed the corresponding primitive basis vectors, after multiplication
+by powers of $\pi$ with exponents strictly less than $e/2$,
+belong to $A_F$. Thus modulo $\pi$ these basis vectors span
+a totally isotropic space for the nonsingular pairing.
+Thus at most $\pi^{r\lfloor e/2\rfloor}$ is lost on dropping the
+smaller half at this prime. Consequently $M(F)\ge |A_F|(\eta/m)^r$, so
+$\log M(F)\ge r\log\eta-O(n^{3/4}\log n)$.
+Proposition~\ref{prop:price} gives $L=O(n)$, proving~\eqref{eq:distant}.
+The elementary estimate~\eqref{eq:lossprice} alone gives the same
+leading powers with error $O(n\sqrt{\log n})$ in the logarithm.
+
+Both leading coefficients are best possible. Every index is at most
+$m^r$. For $m=2^e$ use the Sylvester matrix of order $n=2^{e+2}$.
+Its integer elementary divisors are $2^j$ with multiplicities
+$\binom{e+2}j$, by taking tensor powers of the order-two
+diagonalization. Subtract the first row and clear the first
+column and row. For the incidence matrix the initial unit
+remains and the remaining block is divided by two. Thus the
+$2r$ exponents in $A_F$ are $e+1-j$ with multiplicities
+$\binom{e+2}j$ for $1\le j\le e+1$. Put $a=e+2$. The largest
+$r$ have sum
+\begin{align*}
+ \log_2 M(F)
+ &=re/2+\sum_{1\le j<a/2}\binom aj(a/2-j)\\
+ &=re/2+\frac a2\left(\binom{a-1}{\lfloor(a-1)/2\rfloor}-1\right)
+   =re/2+(1+o(1))n\sqrt{a/(8\pi)} .
+\end{align*}
+The second line follows by telescoping adjacent binomial coefficients
+and applying Stirling's formula. From \emph{any} start one can
+therefore reach a complete matrix at index at most
+$m^{n/4+O(n/\sqrt{\log n})}$. For the particular $B$ even the
+second term above holds for $\log_2 I_B(F)$, since the loss is
+$O(n)$. For prime $m$ and for powers of two
+the logarithm to the respective prime base is also the number of
+moves on a shortest unrestricted sequence.

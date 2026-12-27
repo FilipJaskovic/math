@@ -1,0 +1,199 @@
+\subsection{Quadratic and quartic conference matrices}\label{quarticsec}
+
+Put $a\ge3$ odd, $t=a-1$. We use $2^t$ slots indexed by the binary
+$t$-cube. Two slots are adjacent when they differ in one bit. In a
+splitting
+\begin{equation}\label{qsplit}
+ \begin{gathered}
+ m=aL+r,\qquad 0<r<L,\\
+ p=L-1\text{ prime},\qquad p\equiv5\bmod8,
+ \end{gathered}
+\end{equation}
+take a port of period $L$ and width $r$ in each slot. Write $X_j,Y_j$
+for its two ordered sets in slot $j$. Within the piece all these sets
+are disjoint.
+
+\begin{lemma}\label{quarticlabel}
+Given a triangular packet of length $r$ and width $2^b$, the following
+edges support a piece with the matrices of Section~\ref{oppositesec}.
+\begin{enumerate}
+\item Inside each $X_j$ and each $Y_j$ take a clique, omitting the diagonal.
+\item Between adjacent slots take all edges on like sides, that is,
+$X_j$ to $X_l$ and $Y_j$ to $Y_l$ for $j,l$ adjacent.
+\item Take the band $D_L(r)$ from $X_j$ to $Y_j$ as undirected edges.
+\end{enumerate}
+\end{lemma}
+
+The degree is $(L-1)+tL+r=m-1$. We need the Gram of this
+support twice, with a relative sign that reverses direction.
+The congruence $p\equiv5\bmod8$ makes the quadratic character
+even and a quartic character odd. This supplies the two transpose
+laws on distinct sites. A real representation allows both character
+matrices to commute with the respective shifts used on the band.
+
+\subsection{The signed shifts}
+
+As in Section~\ref{bandsec} take a primitive element $\gamma$ of
+$\mathbb F_{p^2}$ and use the plane over $\mathbb F_p$. This time use
+all $L$ representatives $u_j=\gamma^j$, $0\le j<L$, and put
+$g=\gamma^L$. Define multiplicative characters by
+$\chi_0(g)=-1,\ \chi_1(g)=\mathrm i$, with $\mathrm i^2=-1$, and extend by
+zero at zero. Put
+\[
+           (C_s)_{xy}=\chi_s(\det(u_x,u_y)),\qquad s=0,1 .
+\]
+Here star on a complex matrix denotes conjugate transpose.
+As in Lemma~\ref{bandlocal}, the projective ratio runs through
+all values once for two distinct rows. Summing the nontrivial
+character on the nonzero finite values gives $C_s C_s^*=pI$.
+As $(p-1)/2\equiv2\bmod4$, we have $C_s\tr=(-1)^s C_s$.
+
+Use the real matrices
+\[
+\begin{gathered}
+ P=\begin{pmatrix}1&1\\1&1\end{pmatrix},\quad
+ Q=\begin{pmatrix}1&-1\\-1&1\end{pmatrix},\quad
+ H=\begin{pmatrix}1&1\\1&-1\end{pmatrix},\\
+ J=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\quad
+ Z=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\quad
+ F=\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\end{gathered}
+\]
+On eight complex coordinates use
+\[
+\begin{aligned}
+ T&=(1+\mathrm i)\begin{pmatrix}P&Q\\ Q&\mathrm iP\end{pmatrix}
+                  \otimes H,&
+ D&=(1+\mathrm i)\begin{pmatrix}P&Q\\ \mathrm i Q&P\end{pmatrix}
+                  \otimes JH,\\
+ U_0&=\mathrm i I_8,& U_1&=\begin{pmatrix}0&I_4\\ \mathrm i I_4&0\end{pmatrix}.
+\end{aligned}
+\]
+Take real and imaginary parts to give $d=16$ coordinates. Let $G_s$
+be the real matrix of the antilinear map
+\[
+                    z\longmapsto(C_s\otimes T)\bar z.
+\]
+We also use $D$ for its ordinary real matrix, with identity on the
+site coordinate. Entries of $D$ within each site and of $G_s$ between
+distinct sites are signs, since the nonzero complex entries have
+both parts equal to $\pm1$. In real coordinates,
+\begin{equation}\label{qreal}
+ \begin{aligned}
+ G_s\tr&=(-1)^s G_s,& G_s G_s\tr&=dpI,\\
+ DD\tr&=dI,& D G_s&=-G_s D\tr .
+ \end{aligned}
+\end{equation}
+Indeed, in complex coordinates $T=T\tr$, $TT^*=DD^*=dI$ and
+$DT=-TD\tr$. These follow from $PQ=QP=0$, $P^2=2P$, $Q^2=2Q$
+and $J\tr=-J$. The real adjoint of $z\mapsto B\bar z$ is $z\mapsto B\tr\bar z$.
+In particular the transpose law for $C_s$ passes to the real
+matrix $G_s$, whereas the norm calculation uses $C_s C_s^*$.
+
+Direct multiplication gives $U_s T U_s\tr=\chi_s(g)T$ and
+$U_sD=DU_s$. Move site $j$ forward to $j+1\bmod L$ acting on its
+coordinates by $U_s$, with an additional factor $\chi_s(g)^{-1}$
+on the wrap. This is a real signed permutation. It commutes with
+$G_s$ because multiplying both representatives by $\gamma$ multiplies
+the determinant by $g$ and each wrap divides one representative by $g$.
+In detail, conjugation of the real antilinear block at $x,y$ gives
+the factor $\chi_s(g)$ from $U_s T U_s\tr$ and one inverse factor
+for each wrap, as required at $x+1,y+1$. The permutation commutes
+also with $D$. Denote its inverse by $S_s$, so the occupied block
+in row $j$ of $S_s$ is in column $j+1\bmod L$.
+
+To cancel the mixed Gram with the band we will need a second
+copy of the same support after conjugating by $D/\sqrt d$.
+Orthogonality alone would allow the entries to change in modulus.
+In complex coordinates, omitting the identity on sites,
+\[
+  D^2/d=\mathrm i\operatorname{diag}\big((P+\mathrm i Q)/2,
+                                     (P+\mathrm i Q)/2\big)\otimes I_2.
+\]
+By \eqref{qreal}, $D\tr G_sD/d=-G_sD^2/d$. In the antilinear map,
+right composition uses the conjugate of $D^2/d$. Since $P/2,Q/2$
+are complementary projections, this multiplies each $P$ or $Q$ block
+of $T$ by a fourth root of unity. Thus $D\tr G_sD/d$ still has signs
+at all positions between different sites and is zero within a site.
+
+\subsection{The cube of slots}
+
+For $1\le i\le t$ put
+\[
+ J_i=Z^{\otimes(i-1)}\otimes J\otimes I_2^{\otimes(t-i)},\qquad
+ F_i=Z^{\otimes(i-1)}\otimes F\otimes I_2^{\otimes(t-i)} .
+\]
+These $2t$ matrices pairwise anticommute, since for different
+indices only the earlier active slot contributes a minus sign.
+As $t=a-1$ is even we may choose signs $\eta_i$ of sum zero.
+Put $A=I+\sum_i J_i$ and take
+\[
+             B_0=\sum_i F_i,\qquad B_1=\sum_i\eta_i J_i.
+\]
+Then $AA\tr=aI$, $B_sB_s\tr=tI$, $B_s\tr=(-1)^s B_s$ and
+$A B_s\tr=(-1)^s B_s A\tr$. For the last identity both $B_s$
+anticommute with $\sum_i J_i$, using $\sum\eta_i=0$ for $B_1$.
+Set
+\[
+  M_s=A\otimes G_s+B_s\otimes D,\qquad
+  M'_s=(I\otimes D\tr)M_s\tr(I\otimes D)/d .
+\]
+Both have row Gram $d(aL-1)I$. For $M_s$ the cross terms cancel since
+$G_s D\tr=(-1)^{s+1}D G_s\tr$, and the scalar is $d(ap+t)$.
+In $M_s$ the first term fills the pairs of different site coordinates in
+the same or adjacent slots. The second fills the equal coordinates
+in adjacent slots. On the first support the relative sign of $M_0,M_1$
+changes under transposition by the opposite symmetries of $G_0,G_1$.
+On the second this follows from $B_0,B_1$ and the common $D$.
+The same assertions hold for the primed pair. The two conjugated field
+matrices preserve their signs in modulus and their symmetries, and the
+second term now uses the common $D\tr$.
+
+\begin{proof}[Proof of Lemma~\ref{quarticlabel}]
+Write $k=2^b$ and $V$ for the packet. Supply a separate bit and the
+packet index. Extend $M_s,M'_s$ by tensoring with $H\otimes I_k$,
+giving $\widehat M_s,\widehat M'_s$. In each slot put
+\[
+                          N_s=V(S_s) D ,
+\]
+using identity on the separate bit. Here $V(S_s)$ means
+$\sum_{j=0}^{r-1} S_s^j\otimes V_j$ with the other factors understood.
+It has row Gram $2rI$, as $S_s$ is orthogonal. Thus $N_s$ has row Gram
+$2drI$. The matrix $V(S_s)$ commutes with $\widehat M_s$ by the signed
+shift calculation and the separate factors. Consequently
+$\widehat M_s N_s=N_s(\widehat M'_s)\tr$. The required matrices are
+\begin{equation}\label{quarticmatrix}
+ W_s=\begin{pmatrix}
+       \widehat M_s & N_s\\
+       (-1)^s N_s\tr & -(-1)^s\widehat M'_s
+     \end{pmatrix}.
+\end{equation}
+The off-diagonal Gram is $(-1)^s$ times
+$\widehat M_s N_s-N_s(\widehat M'_s)\tr$, hence vanishes. The scalar is
+$2d(aL-1+r)=2d(m-1)$.
+
+To keep the packet colour determined even on the band, use as
+a label the $d$-index and the sum modulo two of the separate
+bit and packet colour. Within a label put the separate bit first and
+then the $b-1$ internal bits of the packet. In a diagonal half the
+packet index passes unchanged, so the first bit changes by the sum of
+the two label colours. In a band the first bit passes unchanged,
+determining both packet colours once its value is specified. We get a
+triangular permutation in each case, the same for $s=0,1$.
+In the band every site pair has a unique shift exponent, and its
+signed permutation on the $d$ coordinates is multiplied by the full
+sign matrix $D$ at that site. The relative sign is independent of
+the packet indices and the separate bit. The factor $(-1)^s$ on the
+lower band makes this sign reverse under transposition. On the two
+diagonal halves we already checked the same rule.
+\end{proof}
+
+We will also use a piece between disjoint copies of the row and
+column sets of \eqref{quarticmatrix}, with matrices
+\begin{equation}\label{quarticdouble}
+                 \begin{pmatrix}0&W_s\\(-1)^sW_s\tr&0\end{pmatrix}.
+\end{equation}
+These have the same scalar Gram and the same rule for opposite
+signs. The row and column sets of $W_s$ can be placed independently
+in this case. This distinction will allow us to reserve
+\eqref{quarticmatrix} itself for the final treatment of the diagonal.

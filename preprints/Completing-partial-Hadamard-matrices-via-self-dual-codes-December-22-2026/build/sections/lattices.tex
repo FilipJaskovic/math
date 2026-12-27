@@ -1,0 +1,303 @@
+\section{A lattice with the same rows and indices}\label{sec:lattices}
+
+The same lattice will measure both the number of missing rows and
+the cost of recovering them. Its unit lines are the counted rows, so
+its reduced rank is exactly the number missing. Its characteristic
+minimum records the deficit, and its intersection indices are the
+code indices. Later we will split this lattice as an orthogonal sum
+and measure changes one summand at a time, even at composite moduli.
+
+\subsection{The construction}
+All lattices are positive definite. In a unimodular integral lattice $L$,
+a vector $w$ is \emph{characteristic} if its pairing with every $x\in L$
+agrees modulo two with the norm of $x$. Here a lattice norm means the
+squared length in its indicated pairing. Norm modulo two is additive,
+so by unimodularity the characteristic vectors form one coset of $2L$.
+Its half is the shadow. Write $s(L)$ for the least characteristic norm.
+Distinct unit lines are orthogonal and split off integrally. Removing
+all of them gives $L_{\red}$. Characteristic minima add under orthogonal
+sums and $s(\Z)=1$. In particular the quantity
+$\rank L-s(L)$ is unchanged by reduction.
+
+A sign has ordinary squared length $n$, so we scale the pairing
+to make it a unit. On $\R^n$ write
+\[
+             \langle x,y\rangle_n=\frac{x\cdot y}{n},
+                \qquad \|x\|_n^2=\frac{x^2}{n}.
+\]
+A balanced sign $x=2c_x-\One$ should belong to the lattice precisely
+when $c_x\in\Lambda_E$. We can therefore start with $\One$ and doubles
+of lifts. We restrict their sums so that the doubles have integral mean
+and even norm, excluding any extra units among them. Put
+\[
+  D_E=\{b\in\Lambda_E:\One^\top b\equiv0\bmod2m\}.
+\]
+It has index two in $\Lambda_E$, with other coset $me_1+D_E$.
+All $b\in D_E$ have $b^2/m$ even, by type~II if $m$ is even
+and by $b^2\equiv\One^\top b\bmod2$ otherwise. Define
+\begin{equation}\label{eq:lattice}
+      L(E)=\Z\One+2D_E=\Z\One\perp K(E),\qquad
+                  K(E)=L(E)\cap\One^\perp .
+\end{equation}
+The mean of each vector of $L(E)$ is integral, giving the splitting.
+
+\begin{lemma}\label{lem:lattice}
+Both lattices in~\eqref{eq:lattice} are integral unimodular in their
+spans, and
+\begin{equation}\label{eq:indices}
+ [K(E):K(E)\cap K(F)]=[L(E):L(E)\cap L(F)]=\ind(E,F).
+\end{equation}
+For odd $m$ reduction modulo $m$ maps each lattice onto $E$.
+The unit lines of $L(E)$ are precisely $\lin E$. Each $ne_j$ is
+characteristic in $L(E)$, and
+\begin{equation}\label{eq:minimum}
+      s(L(E))=1+s(K(E))=\frac{4\mu(E)}m=n-8d(E),\qquad
+      \rank L(E)_{\red}=r(E).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\emph{The full interval.}
+Let $P$ consist of integral vectors with constant parity and integral
+mean. Write $x=c\One+2b\in P$ with $c,b$ integral. Then
+$2m\mid\One^\top b$. The map
+\[
+   \pi:P\longrightarrow\One^\perp/\langle\One\rangle
+       \quad\text{over }\Z/m\Z,\qquad x\longmapsto[b]
+\]
+is well defined, since changing $c$ changes $b$ only by a constant.
+Subtracting the constant and halving over $\Z$ is essential at even $m$,
+where reduction of $2b$ alone can lose information. The map is onto,
+since we can adjust a lift $b$ by
+$me_1$ to make its sum divisible by $2m$. With $y=d\One+2a\in P$,
+\[
+                     \langle x,y\rangle_n\equiv b\cdot a/m\bmod1 .
+\]
+In fact $S=\ker\pi$ has dual $S^\#=P$. The congruence gives one
+inclusion. Conversely $\One$, $ne_j$ and $(ne_i-ne_j)/2$ belong to
+$S$, forcing integral mean, integrality and constant parity on $S^\#$.
+
+Thus for every submodule $\langle\One\rangle\le C\le\One^\perp$,
+putting $M(C)=\pi^{-1}(C/\langle\One\rangle)$ identifies the entire
+interval of submodules with the lattices between $S$ and $P$.
+It preserves sums, intersections and indices, and
+$M(C)^\#=M(C^\perp)$. Since $L(E)=M(E)$, we obtain unimodularity
+and~\eqref{eq:indices}, also after splitting off $\One$.
+
+When $m$ is odd, $L(E)=P\cap\Lambda_E$ by invertibility of two.
+Even $K(E)$ maps onto $E$ modulo $m$. Lift a residue to an even
+vector, then correct its sum to zero by a multiple of $2m$ in
+one coordinate.
+
+\emph{Units and characteristics.}
+The even-coordinate part $2D_E$ of $L(E)$ has even norms. An
+odd-coordinate unit must be a sign, either $\pm\One$ or balanced
+since its mean is integral. For a balanced sign $x$, membership is
+equivalent to $c_x\in D_E$, by adding $\One$ and halving.
+This proves the assertion on units. Since $ne_j$ pairs with a
+vector to its $j$th coordinate, it is characteristic on $2D_E$
+and on $\One$, hence on $L(E)$.
+
+For every $a\in me_1+D_E$, the vector $4a$ belongs to
+$ne_1+2L(E)$ and has norm $4a^2/m$. Conversely a shortest
+characteristic has the form
+\[
+                 w=ne_1+2j\One+4b,\qquad b\in D_E .
+\]
+In the orthogonal splitting~\eqref{eq:lattice} the coefficient of $\One$
+is odd, hence $\pm1$ by minimality. Reflection in $\One^\perp$ preserves the
+characteristic coset and subtracts $\pm2\,\One$, changing the parity of $j$. For
+even $j$ we have $w=4a$ with $a\in me_1+D_E$. This proves
+\eqref{eq:minimum}. It also pairs the shortest characteristics,
+one per pair arising from a minimizing lift.
+\end{proof}
+
+In particular the number of minimizing lifts is $2^{t(E)-1}$ times
+the number of shortest characteristics of the reduction. This
+counts both signs, with the single zero vector counted once in an
+even reduction.
+
+\subsection{How the shadow bounds the missing rows}
+In this normalization the minimum norm in the shadow of $L(E)$ is
+$s(L(E))/4=\mu(E)/m$. Its distance in norm from the value $n/4$
+for $\Z^n$ is exactly $2d(E)$. The rank theorem
+\cite[Theorem~A]{sharp} applies because $L(E)$ is positive definite
+integral of rank $n$. With~\eqref{eq:minimum} it gives
+\[
+ \boxed{\displaystyle
+  8d(E)=n-s(L(E))\ \le\ \rank L(E)_{\red}=r(E)
+          \ \le\ \frac{23}{8}\big(n-s(L(E))\big)=23d(E).}
+\]
+Equality on the right holds precisely when $L(E)_{\red}$ is an
+orthogonal sum of $d(E)$ shorter Leech lattices, allowing the empty
+sum. The implication $d(E)=0\Rightarrow r(E)=0$ also follows from
+Elkies's characterization of $\Z^n$~\cite{elk-char}.
+
+For example, at width $28$ the five-line code will have $\mu=35$.
+Thus its shadow minimum is $35/7=5$ and the characteristic minimum
+is $20$. There are $28-5=23$ missing rows, exactly
+$23(28-20)/8$. In \Sec{paley} we will see the rank-$23$ lattice
+directly, without invoking the equality classification.
+
+\subsection{Recognition and characteristic frames}
+So far the code has come first. In the constructions we will often
+know the lattice and its unit lines first. The following converse
+avoids a new rank calculation modulo $m$ for each such lattice.
+
+\begin{lemma}\label{lem:recognize}
+Let $U\subseteq\Z^n$ be full rank, integral unimodular for
+$\langle\, ,\,\rangle_n$, containing $\One$. Then $U=L(E)$
+for a unique code if and only if all $ne_j$ are characteristic
+in $U$. For odd $m$ it is enough that every vector in $U$ have
+constant parity, and $E=U\bmod m$.
+\end{lemma}
+\begin{proof}
+The characteristic condition implies constant parity. Pairing with
+$\One$ gives integral mean, so $U\subseteq P$. Duality gives
+$S\subseteq U$, hence $U=M(E)$ for a unique self-dual $E$. Each
+$b\in\Lambda_E$ becomes an element of $D_E$ after adding $me_1$
+if necessary. On $D_E$, $b^2/m$ is even by the characteristic
+condition on $2b$. At even $m$ the adjustment preserves this parity,
+giving type~II. At odd $m$ there is no further condition on $E$,
+so constant parity alone suffices.
+\end{proof}
+
+In particular $d_F$ in~\eqref{eq:prescribed} is independent of
+the prescribed row used to normalize $F$. The change of column signs
+takes the corresponding lattices bijectively to one another by the
+recognition lemma, preserving characteristic minima and indices.
+
+Return to orthonormal coordinates in a Euclidean space.
+A \emph{characteristic frame} here consists of the columns $h_j$ of a
+square matrix $M$ with $M^\top M=nI$, all characteristic in the same
+integral unimodular lattice $U$ of rank $n$. We normalize it at a unit
+$e\in U$ by requiring $e\cdot h_j=1$ for every $j$.
+
+\begin{lemma}\label{lem:frame}
+A normalized characteristic frame determines a unique code $E$.
+The map $M^\top$ identifies $U$ isometrically with $L(E)$ in the
+scaled pairing and its unit lines with $\lin E$. For odd $m$,
+$E=M^\top U\bmod m$. In either parity
+\begin{equation}\label{eq:transfer}
+ \mu(E)=m s(U)/4,\qquad d(E)=(n-s(U))/8,\qquad
+ r(E)=\rank U_{\red}.
+\end{equation}
+Conversely, for a fixed real $H$ with $H^\top H=nI$ and first row
+$\One^\top$, every code $E$ arises from a unique such lattice
+with frame $H$ and unit $e_1$. It is
+\begin{equation}\label{eq:inverse}
+       U_H(E)=H L(E)/n=\Z e_1+H D_E/(2m).
+\end{equation}
+For two codes in the same frame the lattice index is their code index.
+\end{lemma}
+\begin{proof}
+Since $MM^\top=nI$, $M^\top$ is an isometry to the scaled space.
+Its image on $U$ is integral in coordinates, with
+$M^\top e=\One$ and $M^\top h_j=ne_j$. Apply
+Lemmas~\ref{lem:recognize} and~\ref{lem:lattice}. Conversely
+$H/n$ takes $\One$ to $e_1$ and the characteristic vectors $ne_j$
+to the columns of $H$. This forces~\eqref{eq:inverse}
+by~\eqref{eq:lattice}. The index follows from~\eqref{eq:indices}.
+\end{proof}
+
+No sign condition is imposed on the other rows of $H$, so such an $H$
+always exists by orthogonal extension. At odd $m$, if $M$ is integral
+and $2\Z^n\subseteq U\subseteq\tfrac12\Z^n$, then $E$ is simply the
+row span of $M$ modulo $m$, since two is invertible. At every $m$,
+\[
+           M D_E\subseteq2mU,\qquad M\Lambda_E\subseteq mU
+\]
+by~\eqref{eq:lattice} and $\Lambda_E=D_E+\Z me_1$. For any balanced
+sign $x$ we also have
+\begin{equation}\label{eq:four}
+          Mx=ne-2\sum_{x_j=-1}h_j\in4U ,
+\end{equation}
+since the $n/2$ terms are congruent modulo $2U$ and $n/2$ is even.
+
+\subsection{Shortest paths preserve the frame}
+Fix the same normalized frame $H$ at both ends of a path. Even
+allowing arbitrary integral unimodular lattices between them gives
+exactly the same shortest sequences of prime-index changes. Indeed
+the index divisibility~\eqref{eq:triangle} applies to lattices, and
+the unrestricted code sequences already attain the resulting length bound.
+For an intermediate lattice $M$ on a shortest path from $U$ to $U'$,
+equality in the two divisibilities again gives
+\[
+             U\cap U'\subseteq M,\qquad
+             M=(U\cap M)+(U'\cap M).
+\]
+Thus $M$ contains the common unit and every column $w$ of the frame.
+The homomorphism $x\mapsto w\cdot x-x^2\bmod2$ vanishes on both
+summands, hence on $M$. The frame is characteristic there too, so
+Lemma~\ref{lem:frame} recovers a code at each step. The argument
+also preserves every common unit line.
+
+\subsection{Two consequences}
+The general seven-row theorem of Verheiden
+\cite[Theorem~4.5, pp.~22--23]{verheiden} permits arbitrary orders
+divisible by four. In our setting we can find every missing row in
+the given code. We include the short argument to keep the later
+finite checks independent of the sharp rank theorem.
+
+\begin{lemma}\label{lem:seven}
+If $r(E)\le7$, then $r(E)=0$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:lattice}, the reduction of $L(E)$ is integral
+unimodular of rank $r(E)$. Blichfeldt's argument~\cite{blichfeldt} excludes
+a unit-free integral unimodular lattice of rank $1\le r\le7$.
+For any $k>0$ points $z_i$ of a translate inside the open unit ball,
+\[
+          k\sum_i z_i^2-\Big(\sum_i z_i\Big)^2
+            =\sum_{i<j}(z_i-z_j)^2\ge 2\binom{k}{2}.
+\]
+Thus $\sum_i(1-z_i^2)\le1$. Averaging over a fundamental region
+of volume one and writing $V_r$ for the volume of the unit ball gives
+\[
+          1\ge\int_{z^2<1}(1-z^2)\,dz
+             =rV_r\int_0^1(1-t^2)t^{r-1}\,dt=\frac{2V_r}{r+2}.
+\]
+But $2V_r>r+2$ throughout $1\le r\le7$, by $V_1=2$, $V_2=\pi$
+and $V_r=2\pi V_{r-2}/r$ for $r\ge3$.
+\end{proof}
+
+A second consequence measures the cost of losing old lines. We
+state it for any two integral unimodular lattices $L,L'$ in the same
+Euclidean space, with $J=L\cap L'$ of finite index $I$ in each.
+An acquired unit is a unit of $L'$ outside $L$. Group the acquired
+lines by their nonzero classes in $L'/J$ up to sign. Two lines in a
+group give a root in $J$ by subtraction after orientation. In an
+order-two class their sum gives a second root. Write $q_+$
+for the number of groups, omitting every order-two class containing
+at least two lines. Define $q_-$ similarly for lost lines.
+Let $b,b'$ be the dimensions of the spans of the roots (norm-two
+vectors) in $L_{\red}\cap J$ and $L'_{\red}\cap J$, respectively.
+
+\begin{lemma}\label{lem:loss}
+If $k$ lines are acquired and $l$ lost, then
+\[
+           k-l=q_+-q_-+b-b',\qquad
+           q_+\le\frac{I+|(L'/J)[2]|-2}{2}.
+\]
+In particular, at odd index with $L_{\red}$ rootless,
+\[
+                 2(k-l)+1+2\,\mathbf1_{\{l>0\}}\le I .
+\]
+This applies to $L(E),L(E')$ with $I=\ind(E,E')$.
+\end{lemma}
+\begin{proof}
+Compute the rank of the roots of $J$ perpendicular to the shared
+unit lines. In the splitting of $L'$ into unit axes and reduction,
+each such root lies either in the reduction or on two acquired
+axes with coefficients $\pm1$, since the reduction has no units.
+The latter roots join precisely lines in the same group. Orient
+a group of size $u$ in a single class. If the class has order
+greater than two, only differences belong to $J$ and their span
+has dimension $u-1$. In order two the sums also belong to $J$,
+giving dimension $u$ when $u\ge2$ and zero otherwise. The total
+rank is $k-q_++b'$. Computing it in $L$ gives $l-q_-+b$.
+
+Counting nonzero classes up to sign gives the bound on $q_+$,
+since only elements killed by two are fixed by negation. At odd
+index a loss always contributes at least one group to $q_-$.
+\end{proof}

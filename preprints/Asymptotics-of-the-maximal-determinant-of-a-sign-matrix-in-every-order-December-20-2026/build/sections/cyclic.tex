@@ -1,0 +1,163 @@
+\section{Skew matrices with cyclic blocks}\label{sec:cyclic}
+
+The size of the Barba design must be adjustable. We also want to compare
+its entries with those of the packet Hadamards from \cref{sec:lengths}.
+We achieve both by encoding the coefficients of a polynomial matrix in
+a skew matrix. For the related construction of amicable Hadamard pairs
+from scalar masks, see Verma \cite[Lemma~3.2 and Theorem~3.5]{Verma}. Here
+we use matrix coefficients and keep track of the entry sequence at each
+pair of internal labels. For packet width $Q$ there are $16Q^{12}$ labels.
+We call the other index the time.
+
+\begin{lemma}\label{lem:cyclic}
+Let $\nu=2l+1\ge3$ and $Q=2^b$ with $b\ge1$. Suppose
+$U(z)$ of order $Q$ has sign coefficients at times $0,\ldots,l-1$,
+no other coefficients and $UU^*=QlI$. Put $G=16^{3b+1}$. There is a skew matrix of order
+$G\nu$ with signs off the diagonal and Gram $(G\nu-1)I$, indexed by
+a label and a time modulo $\nu$. For fixed labels its entries depend
+only on the time difference. On differences $1,\ldots,l$ they give
+the coefficients of a single entry of $U$ up to sign.
+On differences $-1,\ldots,-l$, in that order, the same assertion
+holds with possibly a different entry. In particular a packet of
+length $l$ and width $Q$ gives such a matrix with packet reads
+up to sign on the two half-cycles.
+\end{lemma}
+
+\subsection{Encoding a binary index}
+
+For a single row bit and column bit we seek four matrices that
+become matrix units with a common multiplicity after separate
+orthogonal changes of the row and column bases. This will give
+the Gram identity. In the original coordinates a common left factor
+must give the four matrices disjoint supports. The resulting
+polynomial matrix must also anticommute with the skew matrix used
+before the last tensor step.
+
+Up to simultaneous conjugation by a signed permutation matrix,
+$(K,C,R,M)$ below are $(-U,F\T,P,C)$ in Verma's notation
+\cite[Table~3.1 and Lemma~3.1]{Verma}. Here $+$ and $-$ denote $1$ and $-1$.
+We record the identities from direct multiplication, including
+the commutator needed for the support calculation.
+The matrix $K$ is skew-symmetric with $K^2=-15I$.
+The symmetric matrices $R$ and $M$ commute and satisfy $R^2=M^2=16I$.
+The matrix $C$ commutes with $R$ and has square zero. Writing
+$\{U,V\}=UV+VU$, we obtain
+\begin{align*}
+ \{C,C\T\}&=32I,\\
+ C\T C-CC\T&=-2RM.
+\end{align*}
+Finally $K$ anticommutes with $R$, $M$ and $C$, and $M$ anticommutes with $C$.
+\begin{center}
+% The four matrices and their separators occupy 73 monospaced characters.
+\ttfamily
+\begin{minipage}{73\fontdimen2\font}
+\begin{verbatim}
+       K                  C                  R                  M
+0+--+++++----+++   ++++++++++++++++   ++----+++-++---+   +-++---+--++++--
+-0-+-+-++-++-+--   +-+-+-+--+-+-+-+   +--+-++---+--+++   --+--++++--+-++-
+++0++--+--+-++-+   ++--++----++--++   ----++++--+-+---   +++-+-++----++++
++--0++--+++----+   +--++--+-++--++-   -+-++-+-+-+++++-   +-----+--+-++-+-
+-+--0----+---+--   ++++--------++++   --++--+++++-+-++   --+-+-----++--++
+--+-+0-+-+++-+++   +-+--+-+-+-++-+-   -++--++--+++++-+   -+-----+-++--++-
+-+++++0----+---+   ++----++++----++   ++++++++-+++--+-   -+++--+---------
+---++-+0++-+++-+   +--+-++--++-+--+   +-+-+-+-+++--+--   +++--+--+-+-+-+-
+--+-+++-0-+-++--   -+++++-++-+++++-   +--++--+-+++++-+   -+-----++--++--+
++++---+-+0++-+-+   --+-+------+-+--   ----++++++-+-+++   ---+-+------++++
++---+-++--0+----   -+--+++-+-++---+   +++++++++---++-+   +---++-+--------
++-+++---+--0-++-   ---++-+++++--+--   +--+-++-++-++---   ++-++---+--+-++-
+++-++++--+++0++-   -+++--+-+---++-+   --++++--+-++---+   +-++---+++----++
+---+--+---+--0++   --+--+++++-++---   -+-+-+-++++--+--   +++--+---+-+-+-+
+-++++-+++++---0-   -+-----++-----+-   -+-++-+--+-----+   -+++++-+-+-++-+-
+-+--+---+-+++-+0   ---+-+----+-+---   ++--++--+++-+-++   --+-+---++--++--
+\end{verbatim}
+\end{minipage}
+\end{center}
+\medskip
+\noindent Put $T=R/4$. Denote the normalized sum $(C+C\T)/\sqrt{32}$
+by $X$ and the normalized difference $(C-C\T)/\sqrt{32}$ by $J$.
+Since $C^2=0$, we have $JX=-XJ$ and
+\[
+ Z=XJ=\frac{C\T C-CC\T}{32}=-\frac{RM}{16}.
+\]
+Both $x=TX$ and $j=TJ$ commute with $K$ and $R$. The matrix $x$ is symmetric
+with $x^2=I$, whereas $j$ is skew-symmetric with $j^2=-I$. Since $T$ commutes
+with $X,J$ and $T^2=I$,
+\[
+                         xj=-jx=Z.
+\]
+
+Put $p=(I-Z)/2$, $q=(I+Z)/2$ and $e=(x+j)/2$. Then $p,e,e\T,q$ are the
+matrix units $E_{00},E_{01},E_{10},E_{11}$ with a common multiplicity
+of eight. Indeed $e^2=0$, $ee\T=p$, $e\T e=q$ and $p+q=I$.
+Thus $e$ maps the range of $q$ isometrically onto the range of $p$,
+and these ranges are orthogonal complements. Define the four blocks by
+\[
+ \begin{pmatrix}D_{00}&D_{01}\\D_{10}&D_{11}\end{pmatrix}
+ =
+ \begin{pmatrix}
+ p\otimes x\otimes I & e\otimes j\otimes x\\
+ -e\T\otimes j\otimes j & q\otimes x\otimes Z
+ \end{pmatrix}.
+\]
+
+These four matrices are simultaneously of the form
+$U(E_{ij}\otimes I_{2048})V\T$ for fixed orthogonal $U,V$.
+Use a common basis for the first tensor factor as above. Write $F_{ij}$
+for the other two factors, including the minus sign. They are orthogonal,
+and $F_{10}=F_{11}F_{01}\T F_{00}$ since $xj\T x=j$ and $Zx=-j$.
+Thus $F_{ij}=F_{i0}F_{00}\T F_{0j}$, giving separate orthogonal
+changes depending on the row and column bits.
+
+The four matrices $R^{\otimes3}D_{ij}$ have disjoint supports covering
+the square, with nonzero entries of modulus $\sqrt2$. Indeed, $RZ=-M$, so
+\[
+ \begin{aligned}
+ Rp&=(R+M)/2,        & Rq&=(R-M)/2,\\
+ Re&=C/\sqrt2,       & Re\T&=C\T/\sqrt2,\\
+ Rx&=(C+C\T)/\sqrt2, & Rj&=(C-C\T)/\sqrt2.
+ \end{aligned}
+\]
+The second tensor slot distinguishes the diagonal and off-diagonal
+pairs by the complementary supports of $Rx,Rj$. For the diagonal
+pair the first slot then distinguishes $Rp,Rq$. For the off-diagonal
+pair the third slot distinguishes $Rx,Rj$. The nonzero moduli are
+respectively $1\cdot\sqrt2\cdot1$ and
+$(1/\sqrt2)\cdot\sqrt2\cdot\sqrt2$.
+
+\subsection{Filling the two half-cycles}
+
+\begin{proof}[Proof of \cref{lem:cyclic}]
+In the packet case mix the columns within each color as in
+\cref{sec:lengths} to obtain $U(z)$. Put $d=3b$, $k=16^d$,
+$A=R^{\otimes d}$ and
+\[
+ K_d=\sum_{i=1}^d I_{16}^{\otimes(i-1)}\otimes K\otimes R^{\otimes(d-i)} .
+\]
+Its terms anticommute. The first differing index selects a single term
+off the diagonal, so $K_d$ is skew with off-diagonal signs and
+$K_d^2=-(k-1)I$. Also $K_d A=-A K_d$. For $s,t$ written in $b$ bits set
+\[
+ B(z)=\frac{A}{\sqrt Q}\sum_{s,t}U_{st}(z)
+                     \bigotimes_{\lambda=1}^b D_{s_\lambda t_\lambda}.
+\]
+The sum is $U(z)\otimes I_{k/Q}$ up to fixed orthogonal changes at the
+two ends and a reordering of the factors. Thus $BB^*=B^*B=klI$.
+Every entry of $B$ is a single signed entry of $U$ by the support
+calculation and $(\sqrt2)^b=\sqrt Q$. Each tensor in the sum commutes
+with $K_d$, since all its factors commute with both $K$ and $R$.
+Thus $B$ anticommutes with $K_d$.
+
+The next tensor step gives $K_{d+1}=K_d\otimes R+I_k\otimes K$.
+Set $Y=z B(z)\otimes C$ and form
+\[
+                         L=K_{d+1}+Y-Y^*.
+\]
+The relations above give $Y^2=0$, $YY^*+Y^*Y=32klI$ and
+$K_{d+1}Y+YK_{d+1}=0$. Consequently $L^*=-L$ and
+$L^2=-(G\nu-1)I$. Evaluating at the cyclic shift of order $\nu$
+places the coefficients at the disjoint differences $-l,\ldots,l$.
+At difference zero we have $K_{d+1}$. At positive differences
+each entry uses one signed coefficient sequence of $U$, hence in
+the packet case a read by \cref{sec:lengths}, and negative differences use the
+negative transpose. This proves all assertions.
+\end{proof}

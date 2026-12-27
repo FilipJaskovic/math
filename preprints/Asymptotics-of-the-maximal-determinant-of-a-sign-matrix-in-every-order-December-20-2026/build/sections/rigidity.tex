@@ -1,0 +1,549 @@
+\section{Determinant deficit under local changes}\label{sec:rigidity}
+
+We prove \cref{thm:rigidity}. The sign matrix $S$ of order $v$ will share a large
+submatrix with a random Hadamard matrix $H$ of order $N>v$. Here and throughout
+this section $N$ denotes the larger order, and $k$ denotes the parameter
+in the deletion bound. The gap $N-v$ determines the scale of
+the determinant deficit. We first construct $S$ and $H$ together. We then show
+that a small sample of rows and columns suffices to predict any change that
+substantially reduces the Gram error. The remaining randomness in $H$ rules
+out all these predictions simultaneously. All estimates are uniform
+in the range of $\alpha$ in \cref{thm:rigidity}, with $\alpha_*$
+a sufficiently small absolute constant.
+
+\subsection{Independent signs in the outer array}\label{sec:random}
+
+Set $\tau=10^{-3}$ and write $v^\gamma=\sqrt{v\alpha}$,
+so $3/8\le\gamma\le1/2$. Use the construction of
+\cref{sec:ordinary} at $n=v$, with $4\mathsf h(v)\le m<8\mathsf h(v)$ dyadic.
+We modify only the first, outermost array. Keep $x=v^{1/(4m+16)}$, $b,c\asymp x$
+and $z=v/(bc)$, but take
+\[
+                          L=\frac{v^\gamma}{\tau^4 bc}.
+\]
+Since $\gamma(4m+16)-2>3m/2+3$, this choice of $L$ exceeds
+$x^{3m/2+3}$ for large $v$. Define $t$ and the margins as before
+with the new $L$. Set $B=\lceil\tau b\rceil$ and $C=\lceil\tau c\rceil$.
+In each row put both reservations in columns $1,\ldots,C$, and in each column
+put both in rows $1,\ldots,B$. The five-slice rule still works. Partition
+cyclically by index modulo five and cycle through the allowed initial
+segment of the selected slice. This gives $O_\tau(1)$ reservations
+incident with any row or column and avoids $(1,1)$ as before.
+
+Throughout the rectangle $i>B$, $j>C$ use one order $de$, where
+$d,e$ are multiples of $Q$ both asymptotic to $\sqrt z$.
+For $y=(v+v^\gamma)/(bc Q^2)$ put $l=\lceil\sqrt y\rceil$ and
+$h=\lfloor\sqrt{l^2-y}\rfloor$. We need $bcde-v\ge v^\gamma$ even when $\rho$ is arbitrarily close
+to $1/2$. Choose $d=Q(l+h)$ and $e=Q(l-h)$ so that $l^2-h^2$
+approximates $y$ from above.
+Since $l^2-h^2-y=O(y^{1/4})$, we have
+\[
+        0\le bcde-v-v^\gamma\ll (bcQ^2)^{3/4}v^{1/4}=o(v^\gamma).
+\]
+Here $1/4+3/(2(4m+16))<3/8\le\gamma$. Thus the increment $de-t$
+in each of these cells is $(1+\tau^4+o(1))L$.
+
+The prescribed row sums are $(1+o(1))cL$, and the column sums
+$(1+o(1))bL$. In a row $i>B$ there are just its two reservations,
+both in the first $C$ cells. Subtract the increments in the $c-C$ cells of
+the rectangle and divide the remaining demand evenly up to $Q$ among the $C-2$
+free cells. With $\lambda=(\tau^{-1}-1)\tau^4$, the increment per free cell
+is $(1-\lambda+o(1))L$. Do the same in each column $j>C$, with the same
+limiting ratio.
+
+In the $B$ by $C$ corner remove the reservations and $(1,1)$. The remaining
+demands are multiples of $Q$. With $\mu=1+(\tau^{-1}-1)\lambda$ they have
+size $(\mu+o(1))CL$ on rows and $(\mu+o(1))BL$ on columns. Indeed only
+$O_\tau(1)$ cells per line are exceptional, each costing $O(L)$. The same cut argument
+as in \cref{sec:ordinary} applies with $B,C,\mu L$ in place of
+$b,c,L$. The squared error in \eqref{eq:ordinarycost} is bounded
+by a constant times
+\[
+             bcL^2/z=\tau^{-8}v^{2\gamma-1}=\tau^{-8}\alpha.
+\]
+The remaining squared errors are $o(\alpha)$ by our choice of $m$
+and the last estimate of \cref{sec:ordinary}.
+The bound at the first step has an absolute constant, since the ratios
+of the cell increments to $L$ are bounded absolutely.
+
+\proofstep{The independent signs}
+In each cell of the rectangle use a real instance of the construction
+of Di\c{t}\u{a} \cite{Dita}. For $1\le u,u'\le d$ and $1\le a,a'\le e$
+put
+\begin{equation}\label{eq:randomcell}
+      H_{ij}((u,a),(a',u'))=H_d(u,u')H_e(a,a')\xi_{ijua'},
+\end{equation}
+where the signs $\xi_{ijua'}$ are independent and uniform.
+On grouping rows by $a$ the $(a,a')$ block is $H_e(a,a')$ times
+$H_d$ with its rows signed according to $a'$. This is Hadamard by
+summing first over $u'$ and then over $a'$.
+Use lexicographic order in both displayed pairs. All the other choices,
+including the signs in the extra square, are deterministic. For every
+outcome the original error estimates hold, giving the first two
+bounds on $S$ in \cref{thm:rigidity}. In particular
+\begin{equation}\label{eq:randomgram}
+                         \fn{SS\T-vI}^2=\fn{S\T S-vI}^2\ll v^2\alpha.
+\end{equation}
+For sufficiently small $\alpha_*$ this implies $\on S\le2\sqrt v$.
+
+\proofstep{A common rectangle}
+There is a Hadamard matrix $H$ of order $N=bcde$ with
+\begin{equation}\label{eq:commonorder}
+                    N-v\sim v^\gamma
+\end{equation}
+which agrees with $S$ on a submatrix of size
+$(1-\tau+o(1))v$ by $(1-\tau+o(1))v$.
+
+Indeed, use cells of order $de$ everywhere,
+keeping \eqref{eq:randomcell} unchanged on the rectangle and using
+any Hadamards elsewhere. Mix all indices as ordinary. The original
+normalization $\sqrt{bc}$ gives signs throughout and $HH\T=NI$.
+In both matrices take every output row of each $H_c$ mix with $i>B$
+and local index at most $t$, and every output column of each $H_b$
+mix with $j>C$ and local index at most $t$. These give $(b-B)ct$
+rows and $(c-C)bt$ columns, respectively. Their entries agree because
+both mixes use the same local indices and the same two factors on
+every cell of the rectangle. No extra-index mix changes these entries.
+
+In $H$ split rows by $(i,u)$ and columns by $(j,a')$, giving parts
+of size $ce$ and $bd$ respectively, both $O(\sqrt v)$. The entries
+on each pair of parts with $i>B,j>C$ are a fixed rank-one sign
+matrix times the corresponding $\xi$. Indeed, if $w,y'$ denote the
+output labels of the $H_c,H_b$ mixes then the fixed sign factors as
+\[
+             \big(H_c(w,j)H_e(a,a')\big)
+             \big(H_b(y',i)H_d(u,u')\big)
+\]
+for fixed $i,j,u,a'$. There are at most $N$ independent signs.
+
+Expose the signs for which $u$ labels any extra row or $a'$ any
+extra column in \eqref{eq:randomcell}. This determines the extra
+strips of $S$. The proportions of such labels on the two sides are
+at most $(de-t)/(de)+1/d$ and $(de-t)/(de)+1/e$, both $o(1)$.
+Thus the unexposed signs act on a rectangle common to $H$ and $S$,
+omitting at most $2\tau v$ rows and $2\tau v$ columns of each.
+
+Every entry outside this rectangle in either matrix is determined.
+Within it, observing a row requires revealing only the signs of
+its row part, and similarly for columns. The same description
+holds after transposition.
+
+\subsection{The cost of deleting entries}
+
+For short rows the number of entries that cannot be erased determines
+the size of the Gram error. The following bounds hold for an arbitrary
+sign rectangle. We use $v$ only as the upper bound on the diagonal.
+
+\begin{proposition}\label{prop:erasure}
+Let $T$ be a sign matrix of size $r\times s$, with $r,s\ge1$, $v\ge s$.
+For $B\ge0$ put $u=(rs-\lfloor B\rfloor)_+$ and let $\mathcal E$
+be the minimum of $\fn{XX\T-D}^2$ over integer matrices $X$ with
+$\fn{X-T}^2\le B$ and real diagonal matrices $D\preceq vI_r$. Then
+\[
+        \frac{u(u-s^2)_+}{s}\le\mathcal E\le
+        \frac{u^2}{s}\max\left\{1-\frac1r,
+                             \frac{\on T^2-s}{r}\right\}.
+\]
+The lower bound is exact when $B=0$ and the columns of $T$ are orthogonal.
+\end{proposition}
+\begin{proof}
+Put $F=X-T$. For every row,
+\begin{equation}\label{eq:integerrows}
+          s-\norm{F_i}^2\le\norm{X_i}^2\le s+3\norm{F_i}^2
+\end{equation}
+since $F$ is integral and $T$ has sign entries. Shorten every row of
+$X$ of length greater than $\sqrt s$ to length $\sqrt s$, keeping
+its direction. For the resulting real matrix $X_0$,
+\[
+           A=\fn{X_0}^2=\sum_i\min\{s,\norm{X_i}^2\}\ge u
+\]
+by \eqref{eq:integerrows} and integrality. Shortening does not
+increase the absolute inner product of any two rows. By Cauchy--Schwarz
+on the diagonal of $X_0\T X_0$,
+\[
+ \fn{X_0X_0\T}^2=\fn{X_0\T X_0}^2\ge A^2/s .
+\]
+The diagonal of $X_0X_0\T$ contributes at most $sA$. This gives
+the lower bound for $u\ge s^2$, and the asserted equality follows
+by taking $X=T$, $D=sI_r$.
+
+For the upper bound keep a uniform set of $u$ entries of $T$, zero
+the rest and take $D$ equal to the diagonal of $XX\T$. For $j=2,4$
+write $p_j$ for the probability of retaining $j$ specified distinct
+entries, taking zero if $j>rs$. Then $p_j\le(u/(rs))^j$.
+Expanding the squares of the inner products between distinct rows,
+the terms using two different columns have probability $p_4$ and
+the others have probability $p_2$. Hence
+\begin{align*}
+ \E\fn{XX\T-D}^2
+   &=p_4\big(\fn{TT\T}^2-rs^2\big)+(p_2-p_4)r(r-1)s\\
+   &\le p_2rs\max\{\on T^2-s,r-1\}.
+\end{align*}
+Here we used $\fn{TT\T}^2\le\on T^2rs$ and $0\le p_4\le p_2$.
+Substituting the bound on $p_2$ proves the claim.
+\end{proof}
+
+\subsection{Recovering changes from a small sample}
+
+We prove part~\textup{(\ref{it:gram})} of \cref{thm:rigidity} first.
+Consider any restriction $T$ of $S$ or $S\T$ to $r=v-\ell$ rows and
+$s=v-m'$ columns. Take $1\le k\le K_0:=\eps\sqrt v/\log v$ and
+$\ell\le\eps v/k$, where $\eps>0$ will be small in terms of $\tau$
+alone. Put $F=X-T$, so $\fn F^2\le kv$. With $B=kv$ the upper
+bound in \cref{prop:erasure} is at most $2u^2/s$. Indeed
+$\on T^2\le\on S^2\le(1+O(\sqrt\alpha))v$ by \eqref{eq:randomgram}
+and $r\ge(1-\eps)v$.
+
+\proofstep{Short rows}
+For $s<v/5$ and $u\ge v\sqrt{\alpha s}$ we have $s^2\le u/2$.
+Indeed if $s\ge2k$ then $u\ge2vs/5$. If $s<2k$ then
+$s^2/u\le s^{3/2}/(v\sqrt\alpha)=o(1)$ since $\alpha\ge v^{-1/4}$
+and $s\ll\sqrt v$. Thus the off-diagonal terms alone contribute at least
+$u(u-s^2)/s\ge v^2\alpha/2$ by the proof of \cref{prop:erasure}.
+In particular this estimate holds for every diagonal $D$.
+
+\proofstep{Few columns can be missing}
+Now $s\ge v/5$. Let $D_X$ be the diagonal of $XX\T$ and
+$\Delta=XX\T-D_X$. It suffices to treat the case
+$\fn\Delta^2\le v^2\alpha$, since this is the error for the best
+diagonal without restrictions.
+
+Let $Z$ be the $m'$ omitted columns on the retained rows.
+Since $\fn X^2\ge rs-kv\ge v^2/6$ by \eqref{eq:integerrows}, we have
+\[
+ \fn{X\T Z}^2=m'\fn X^2+\tr(Z\T\Delta Z)
+       \ge m'(v^2/6-rv\sqrt\alpha)\ge m'v^2/12 .
+\]
+On the other hand
+\begin{equation}\label{eq:cross-gram}
+ \begin{aligned}
+       \fn{T\T Z}^2&\le O(v^2\alpha)+8v\ell m',\\
+       \fn{F\T Z}^2&\le4kv^2.
+ \end{aligned}
+\end{equation}
+Indeed, $T\T Z$ is an off-diagonal block of the full column Gram
+matrix minus the contribution from the $\ell$ deleted rows. The
+latter is a product of matrices with operator norm at most
+$2\sqrt v$ and Frobenius norm $\sqrt{\ell m'}$, respectively.
+Use \eqref{eq:randomgram} and $\on Z\le2\sqrt v$.
+Since $\ell\le\eps v/k$, comparison gives $m'\ll k$.
+
+\proofstep{The prediction identity}
+Write $G$ for the principal submatrix of $SS\T-vI$ on the retained
+rows, using the transposed convention if necessary. Then
+$TT\T=vI_r+G-ZZ\T$, so direct expansion gives
+\begin{equation}\label{eq:prediction}
+ F+\frac{TF\T T}v
+    =F(I_s-X\T T/v)+(\Delta-G)T/v
+        +(D_X-vI_r)T/v+ZZ\T T/v .
+\end{equation}
+We show that its right side is smaller than $1/8$ in modulus outside
+at most $2\tau v$ rows and $2\tau v$ columns.
+
+The column Gram matrix $T\T T$ is a principal block of the full one
+minus a positive semidefinite matrix of rank at most $\ell$ and norm
+at most $4v$. Thus
+\[
+      \fn{I_s-X\T T/v}^2\ll \alpha+\ell+k
+\]
+by \eqref{eq:randomgram} and $\fn{F\T T/v}^2\le4k$. Outside $\tau v$
+columns the squared column norms are $O_\tau(\eps/k+k/v)$.
+Outside $\tau v$ rows we have $\norm{F_i}^2\le k/\tau$. The first
+term of \eqref{eq:prediction} is therefore
+$O_\tau(\sqrt\eps+k/\sqrt v)$ there. On the same rows the third
+term is at most $(m'+3k/\tau)/v=o(1)$ in modulus.
+The second term has squared Frobenius norm $O(v\alpha)$, so after
+discarding another $\tau v$ rows its entries are $O_\tau(\sqrt\alpha)$.
+Finally \eqref{eq:cross-gram} gives
+$\fn{Z\T T/v}^2\ll\alpha+\eps$. Outside another $\tau v$ columns
+the last term has entries $O_\tau(\sqrt{m'(\alpha+\eps)/v})=o(1)$
+since every row of $Z$ has norm $\sqrt{m'}$.
+Choosing $\eps,\alpha_*$ sufficiently small proves the claim.
+Since $F$ is integral, an approximation to $TF\T T/v$ within
+$3/8$ on the remaining rectangle determines $F$ there by rounding.
+
+For fixed $S,T,X$ as above we will find a short record of sampled
+rows, column sets and changes that approximates $TF\T T/v$ within
+$1/4$ after excluding at most another $\tau v$ rows and $\tau v$
+columns. Negating and rounding then recovers $F$ there.
+
+In the probability estimate we fix an arbitrary record in advance.
+Its prediction reads only the named parts of $S$. Conditioning on
+its success could reveal other signs. We bound the probability of
+a low eigenvalue count for each fixed record and sum over all records.
+
+\proofstep{Sampling columns}
+In the chosen orientation partition the columns of $S$ into $O(\sqrt v)$ sets of size
+$O(\sqrt v)$, keeping each unexposed column part as one set and
+grouping the already determined columns arbitrarily within the size
+bound. All parts have size at most $3\sqrt v$ for large $v$ since
+$b,c\in[x,3x]$ and $d,e\sim\sqrt z$. Put $U=F\T T/v$, so
+$\fn U^2\le4k$. Outside at most $\tau v$ columns $l$ we have
+$\sum_j U_{jl}^2\le4k/(\tau v)$.
+Intersect the sets with the retained columns. At every row $i$ and
+such column $l$, let $z_g=\sum_{j\in g}T_{ij}U_{jl}$ for these
+sets $g$. Then
+\[
+                   \sum_g |z_g|^2\le12k/(\tau\sqrt v)
+\]
+by Cauchy--Schwarz on each set.
+
+Select the sets independently with probability $p=\tau$.
+Let $P$ be the diagonal projection onto the selected retained columns.
+For a Bernoulli selector $\zeta$ with mean $p$ and an independent copy
+$\zeta'$, Jensen's inequality gives
+\[
+     \E\exp(u(\zeta-p))\le\E\exp(u(\zeta-\zeta'))\le\exp(u^2/2)
+\]
+by symmetry and $\cosh u\le\exp(u^2/2)$. Consequently the probability
+that the $(i,l)$ entries of $TPU/p$ and $TU$ differ by more than
+$1/8$ is at most
+\[
+             2\exp\left(-\frac{p^2}{128\sum_g |z_g|^2}\right),
+\]
+with zero probability when the denominator vanishes. This follows by
+applying the exponential bound to the independent weighted sum and
+optimizing $u$. The exponent in absolute value is at least
+$\tau^3\sqrt v/(1536k)\ge\tau^3\log v/(1536\eps)$.
+For sufficiently small $\eps$ the union bound gives simultaneous
+success with probability $1-o(1)$. Since the expected number of
+selected columns before intersection is $pv$, we may require at most $4pv$ by Markov's
+inequality.
+
+\proofstep{Sampling rows}
+Write $T_i,F_i$ for the rows of $T,F$. For a uniform index $j$
+among the $r$ retained rows use the sample
+\[
+                       \frac r{vp}(T_i P F_j\T) T_{jl}
+\]
+at position $(i,l)$. Its mean is $(TPU/p)_{il}$. Since $T_{jl}^2=1$ and $r\le v$,
+its second moment is
+$r\norm{T_iPF\T}^2/(v^2p^2)\le V_i=\norm{T_iPF\T}^2/(vp^2)$.
+Now
+\[
+      \sum_i V_i\le\on T^2\fn F^2/(vp^2)\le4vk/\tau^2,
+\]
+so outside at most $\tau v$ rows we have $V_i\le4k/\tau^3$.
+On those rows the mean of $a_0=\lceil4096 K_0/\tau^3\rceil$
+independent samples, using the same sampled indices at all positions,
+deviates from its expectation by more than
+$1/8$ with probability at most $1/16$ by Chebyshev's inequality.
+Use the entrywise median of $h_0$ independent such batches for
+the least odd $h_0\ge8\log v$.
+The failure probability at any required position is at most
+$2^{h_0}16^{-h_0/2}$ by summing over sets of failing batches.
+Hence all required estimates hold simultaneously with probability
+$1-o(1)$.
+
+The expected number of nonzero entries of $F$ on the sampled rows,
+counted with multiplicity, is at most $a_0h_0kv/r$ by integrality.
+Since $r>v/2$, Markov's inequality permits at most $8a_0h_0 k$
+such entries along with simultaneous success. Negate the medians and
+round to the nearest integer with a fixed tie rule. The three errors
+total less than $1/2$. The exceptional sets together cover at most
+$3\tau v$ rows and $3\tau v$ columns. On the remaining
+rectangle the prediction recovers $F$ exactly.
+
+\proofstep{The information used}
+Guess $r$, the selected column sets, the ordered list of sampled
+original row indices and the positions and values of the nonzero
+changes on those rows. Use the bounds of $4pv$ selected columns and
+$8a_0h_0 K_0$ nonzero changes. Each value has modulus at most $v$.
+The choices of column sets use $O(\sqrt v)$ bits,
+and each row index, position and value uses $O(\log v)$ bits.
+Thus the logarithm of the number of guesses is at most
+\[
+       C_\tau\big(\sqrt v+K_0^2\log^2 v\big)
+                     \le C_\tau\eps^2 v+o(v),
+\]
+since $a_0h_0=O_\tau(K_0\log v)$.
+The same list works for all real $k$ in the given range.
+For each guess predict a full square of changes using $S$ in
+the sample formula with the original indices. In the successful
+record each sampled row $F_j$ is extended by zeros on omitted
+columns to a row $\widetilde F_j$. If $\widetilde P$ projects onto
+the full selected sets, then at retained indices
+\[
+           (S_i\widetilde P\widetilde F_j\T) S_{jl}
+                 =(T_i P F_j\T)T_{jl}.
+\]
+Thus every sample agrees on the retained rectangle. Neither
+deletion set has to be guessed.
+
+Only selected columns and sampled rows of $S$ are read. They expose
+at most $4\tau v$ columns in their parts and at most
+$3a_0 h_0\sqrt v=O_\tau(\eps v)$ rows in theirs, in
+addition to the initial exposures. In this last estimate choose
+$\eps$ small enough that the bound including its constant is at most
+$\tau v$. For a fixed guess the unexposed signs remain independent
+and uniform.
+
+\subsection{Reversing the remaining signs}
+
+Fix an arbitrary guess and condition only on the signs it exposes.
+We make no assumption that the prediction succeeds. Put the predicted
+changes on the common rectangle of $H$ in the corresponding positions
+and zeros elsewhere, obtaining a fixed matrix $R$ of order $N$.
+Write $H=H(\xi)$ as a function of the remaining signs and set $Y(\xi)=H(\xi)+R$.
+Average $H(\xi)$ with the matrix obtained by reversing those signs, setting
+\[
+                    K=\tfrac12\big(H(\xi)+H(-\xi)\big).
+\]
+The matrix $K$ vanishes except on at most $(2+1)\tau v$ rows and
+$(2+4)\tau v$ columns, including the initial exposures. Hence
+$\operatorname{rank} K\le9\tau v$.
+
+For a matrix $Y$ let $f(Y)$ count the eigenvalues of $YY\T$
+strictly greater than $v+(N-v)/2$, with multiplicities. Equivalently
+$f(Y)$ is the least codimension of a subspace on which the Rayleigh
+quotient is everywhere at most this threshold. On the kernel of $K\T$
+the average of the two quadratic forms for $Y(\xi)$ and $Y(-\xi)$
+equals that of $NI_N+RR\T$, since both Hadamards have Gram $NI_N$.
+Consequently
+\[
+           f(Y(\xi))+f(Y(-\xi))\ge N-\operatorname{rank} K.
+\]
+Otherwise the two subspaces in the codimension description would have
+a common nonzero vector in that kernel, which is impossible since $N>v$.
+Changing a matrix by rank $d_0$ changes $f$ by at most $d_0$, by
+intersecting with the kernel of the transposed difference. In particular
+one sign change in $\xi$ changes $f$ by at most one.
+
+\begin{lemma}\label{lem:reversal}
+Let $F$ be real-valued on the uniform sign cube of dimension $n$.
+Suppose changing bit $i$ changes $F$ by at most $d_i$ and
+$F(\xi)+F(-\xi)\ge2m+g$ everywhere. Then for any $q>1$,
+\[
+   q^g\Pr\{F\le m\}^2\le
+   \E q^F\,\E q^{-F}\le
+            \prod_{i=1}^n\frac{(1+q^{d_i})^2}{4q^{d_i}}.
+\]
+\end{lemma}
+\begin{proof}
+The first inequality follows by restricting the second expectation
+to $\{F\le m\}$ and the first to its reflection. For the other,
+let $a,b$ be the two conditional expectations of $q^F$ given the
+first bit, and $c,d$ those of $q^{-F}$ in the same order. Put
+$r=q^{d_1}$. The ratios $a/b,c/d$ lie in $[1/r,r]$ by pairing equal
+values of all remaining bits. Thus
+\[
+   (r+1)^2(ac+bd)-2r(a+b)(c+d)
+       =(rb-a)(rd-c)+(ra-b)(rc-d)\ge0 .
+\]
+This bounds the product of expectations by $(r+1)^2/(4r)$ times
+the average of $ac$ and $bd$. Induction from dimension zero proves
+the lemma.
+\end{proof}
+
+\proofstep{A simultaneous choice of the signs}
+Apply \cref{lem:reversal} to $F(\xi)=f(Y(\xi))$ with
+$m=v/3$, $g=v/4$, $q=4/3$ and all $d_i=1$.
+Indeed $N-9\tau v>2m+g$ and $n\le N\le2v$. Since
+$(49/48)^8<(4/3)(99/100)^8$, we obtain
+\[
+                \Pr\{f(Y)\le v/3\}\le(99/100)^v .
+\]
+Choose $\eps$ small enough that $C_\tau\eps^2<1/200$.
+Summing over guesses and both orientations shows that, with probability
+$1-\exp(-\Omega(v))$, we have $f(Y)>v/3$ for every guess.
+
+\proofstep{Transferring the bound to the restriction}
+For a successful guess embed $X$ in order $N$ by the correspondences
+of the common rectangle on the retained indices, completing the two
+injections arbitrarily and padding by zeros. Outside the rectangle
+we lose at most $2\tau v$ lines on each side, plus at most
+$\ell+m'\le 2\tau v$ deleted lines. Prediction exceptions cost at
+most $6\tau v$ further lines. Thus the difference between the padded
+matrix and $Y$ has rank at most $12\tau v$. Padding adds only zero
+singular values. Delete also the at most $v/16$ rows on which the prescribed
+diagonal $D$ exceeds $v+\rho v^\gamma$. Write $X_0$ for the remaining
+matrix and $D_0$ for the corresponding principal submatrix of $D$.
+Since $1/3-12\tau-1/16>1/4$, at least $v/4$ eigenvalues of
+$X_0X_0\T$ exceed $v+(N-v)/2$. Each associated unit eigenvector $u$ satisfies
+\[
+     \norm{(X_0X_0\T-D_0)u}
+       \ge (N-v)/2-\rho v^\gamma\ge (1/2-\rho)v^\gamma,
+\]
+by the one-sided rounding of $de$. Summing the squares over orthonormal
+eigenvectors gives
+\[
+       \fn{XX\T-D}^2\ge\fn{X_0X_0\T-D_0}^2
+       \ge \tfrac14(\tfrac12-\rho)^2v^2\alpha .
+\]
+
+\proofstep{From Gram error to determinant deficit}
+Let $X$ be a square sign matrix differing from $S$ in at most
+$\eps v^{3/2}/(4\log v)$ entries. Each change costs four, so we may take
+$k=K_0$ with no deletions. If the determinant deficit is less than
+$\alpha/64$, the eigenvalues $t_i$ of $XX\T/v$ are positive. Since
+$\sum_i t_i=v$,
+\[
+        \sum_i(t_i-1-\log t_i)< -\log(1-\alpha/64)\le\alpha/48 .
+\]
+For $\alpha_*$ sufficiently small this forces every $t_i$ into
+$[1/2,3/2]$, where $t_i-1-\log t_i\ge(t_i-1)^2/3$ by integration.
+Thus $\fn{XX\T-vI_v}^2<\alpha v^2/16$, contrary to the bound just
+proved with $\rho=0$. This gives both local conclusions with
+$c_*\le\min(\eps/4,1/64)$.
+
+\subsection{Separation up to equivalence}
+
+Fix the initially exposed signs in \cref{sec:random}. There remain
+$M=(1-\tau)^2v+o(v)$ independent signs, each controlling a disjoint
+rectangle of $bcde=N$ entries of $S$. The probability estimate above
+holds conditionally on every initial exposure. Thus at least half the
+$2^M$ assignments work. We show that even after signing and permuting
+rows and columns, and allowing transposition, very few assignments
+can lie close to a given one.
+
+Fix a matrix $A$ from the family. By \eqref{eq:randomgram}, taking
+$\alpha_*$ smaller if necessary, the $2v$ signed rows of $A$ have
+pairwise Hamming distances at least $v/3$. The same holds for columns.
+Suppose that $S$ differs in at most $\theta v^2$ entries from some
+signed row and column permutation of $A$, for a small absolute
+$\theta>0$. We treat $A\T$ separately in the same way.
+
+For each such $S$, fix a signed permutation of $A$ on each side
+giving a matrix $A_S$ within $\theta v^2$ entries of $S$. Sample
+$4l$ column indices independently and uniformly with replacement,
+where $l=\lceil 500\log v\rceil$. For a given pair of distinct signed
+rows of $A_S$, let $Z$ count their disagreements in the sample.
+Then
+\[
+  \Pr(Z<l)\le (3/2)^l\E(2/3)^Z
+      \le (3/2)^l(8/9)^{4l}=(2048/2187)^l .
+\]
+The sum over all pairs is $o(1)$. The expected number of sampled
+disagreements between $S$ and $A_S$ is at most $4l\theta v$.
+We may therefore choose the sample so that all pairs differ at least
+$l$ times and there are at most $16l\theta v$ disagreements with $S$.
+
+Record the sampled indices, their corresponding signed column indices
+in $A$, and the entries of the sampled columns of $S$. Each column
+depends on only $O(\sqrt v)$ independent signs. The record thus takes
+$O(l\log v+l\sqrt v)=o(v)$ bits. Make a second record by interchanging
+rows and columns.
+
+Suppose $S$ and $S'$ give the same two records. In each row where the
+assigned signed rows of $A$ differ, $A_S$ and $A_{S'}$ disagree at
+least $l$ times in the column sample, since the signed column indices
+are the same. But $S$ and $S'$ agree on the sample, so the two error
+counts together allow at most $32\theta v$ such rows. The same holds
+for columns. Thus $A_S$ and $A_{S'}$ differ in at most $64\theta v^2$
+entries, and $S,S'$ in at most $66\theta v^2$.
+
+Each changed sign variable accounts for $N$ of these entries.
+For sufficiently small $\theta$ the assignments sharing both records
+therefore lie in a binary ball of radius $M/8$ about any one of them.
+If $Z$ now denotes the distance of a uniform assignment from the
+center, then
+\[
+       \Pr(Z\le M/8)\le 2^{M/8}\E 2^{-Z}
+              =2^{M/8}(3/4)^M\le(5/6)^M.
+\]
+There are only $\exp(o(v))$ pairs of records, also when the two
+orientations are counted together. Thus for each fixed $A$ at most
+an exponentially small fraction of all assignments are close to
+an equivalent matrix. Since at least half the assignments work,
+choosing them greedily gives the required family after decreasing
+$c_*$.\hfill\qedsymbol

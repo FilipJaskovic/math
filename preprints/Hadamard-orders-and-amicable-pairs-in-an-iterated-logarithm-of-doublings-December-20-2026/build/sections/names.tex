@@ -1,0 +1,247 @@
+\section{Assembling the amicable pair}\label{namessec}
+
+In Section~\ref{designsec} we classified atoms by size. Now two
+sites must be joined precisely when they represent different
+vertices of $[m]$. We give each set of vertices a name and use
+names as the classes in the decomposition theorem. Two sites
+represent the same vertex exactly when their atoms have the same
+name and their positions within the atoms agree.
+
+\subsection{Assigning the vertices}
+
+For each type $i$ take $w_i$ names. A name of type $i$ stands for
+one set of $P_i$ vertices, and these sets partition $[m]$. Atoms
+assigned the same name are copies of that set, identified with it in
+a common order. In each slot of the $(a-1)$-cube take a copy of the
+collection $\mathcal P$ of Section~\ref{sevensec}. Assign names of
+the correct types to the atoms, subject to the following rules.
+\begin{enumerate}
+\item Partition the names of each type into four nearly equal pools by
+side and slot parity, using these same pools throughout the cube.
+\item Within each side of each port in each slot the names are distinct.
+\end{enumerate}
+Here parity is the sum of the slot bits modulo two. Thus opposite
+sides have disjoint names, as do like sides in adjacent slots.
+Only within a single side and slot can equal vertices require
+the removal of a matching.
+
+In each slot
+first give distinct names to atoms on shared stretches. For the other
+atoms use a greedy choice. By Lemma~\ref{manyatoms} fewer than
+$w_i/100$ names of type $i$ are needed on shared stretches. Each
+other atom lies in at most $231$ sets requiring distinct names, each
+with at most $w_i/a$ atoms of type $i$. Thus the pool suffices since
+\[
+             w_i/100+231w_i/a+4<\floor{w_i/4}.
+\]
+The same proof permits prescribing two alternative names for one atom,
+or for each of two atoms on opposite sides in a common slot. Require
+the prescribed names within each type to be distinct. Put them into the
+correct pools in advance and reserve them, making all other choices
+independent of which alternative is used. We may also prescribe just
+one choice at either atom.
+
+\subsection{Ordinary and distinguished placements}
+
+Let $p_0=|\mathcal P|$ and take a binary vector space of size $c>p_0$.
+In each slot use $c$ copies indexed by this space, retaining the names.
+Choose distinct nonzero shifts $g_\pi$ for the ports $\pi\in\mathcal P$.
+For a fixed port $\pi$ write $X_x,Y_x$ for its row and column sides in
+copy $x$, gathered over the slots. For each unordered pair
+$\{x,x'\}$ with $x'=x+g_\pi$ use \eqref{quarticdouble}. For $s=0,1$
+place the rows of $W_s$ on $X_x,Y_{x'}$ and its columns on
+$X_{x'},Y_x$. The copies of each side have identical orders.
+
+The bands and their reverses now occur within each copy and slot.
+The other edges join copies differing by $g_\pi$, between like sides in
+equal or adjacent slots. Alternatively we may distinguish one port
+by giving it shift zero and using \eqref{quarticmatrix} within each
+copy for this port alone. It puts the additional edges on like sides
+within a copy.
+
+Record a graph with one vertex per atom. In this graph an ordinary
+edge stands for the entire rectangle of sites between the two atoms,
+with the following convention. When the names are the same, omit the
+matching of equal vertices of $[m]$. A loop stands for the entire
+square of one atom with its diagonal omitted.
+
+\begin{lemma}\label{namedgraph}
+The pieces just described partition the edges represented by this
+graph. Without a distinguished port the graph on atoms is simple.
+Let $e_x$ be the port incidence count of an atom $x$. Counting a
+loop once, $x$ has $w_i e_x$ neighbours of type $i$ and $e_x$
+neighbours of its own name. The sum of $e_x$ over atoms of type $i$
+is $\Lambda w_i$, where $\Lambda=2c2^{a-1}\lambda$.
+\end{lemma}
+\begin{proof}
+The bands partition the prescribed union of complete rectangles
+between the two sides. There are no equal names across the sides.
+The other edges have their port specified by the difference of the
+copies, and cannot meet any band. In adjacent slots the names are
+disjoint by parity. In the same slot two copies of a port side use
+each of its names once, in the same order. Thus the missing entries
+in Lemma~\ref{quarticlabel} are precisely the matching of equal
+vertices. For the distinguished port they are the missing diagonals
+of the loops. This also shows that each incidence supplies exactly
+one neighbour of the same name.
+
+To count neighbouring atoms we temporarily restore the matching
+on each same-name edge, counting a loop as a full square. This
+changes the site count per incidence from $m-1$ to $aL+r=m$
+without changing the graph on atoms. Compare coefficients of the independent
+$P_i$ as in \eqref{atomdegree}. Summing lengths with multiplicities
+on both sides over copies and slots gives the last identity.
+\end{proof}
+
+For a fixed naming the ordered edge counts between any two names
+are unchanged on distinguishing any single port. Indeed, the new
+edges use the same pairs of roles in the slots, changing only the
+matching of the $c$ copies. In the disjoint union over all possible
+distinguished ports, each atom role contributes one loop for each
+of its $e_x$ incidences.
+
+\subsection{Equalizing the counts between names}
+
+The type counts in Lemma~\ref{namedgraph} suffice for the sizes of
+the rectangles. For decomposition by names we need two finer facts.
+We first equalize the edge counts for all pairs of names. Then we
+check the integer span of the degree vectors at a single name.
+
+Count edges in both orders and loops once. For an ordinary placement
+let $E_{\alpha\beta}$ count ordered edges from name $\alpha$ to name $\beta$, and put
+$z_\alpha=\sum_{x\ {\rm named}\ \alpha}e_x$. Then
+\begin{equation}\label{namedcounts}
+ \begin{aligned}
+ E_{\alpha\alpha}&=z_\alpha,\\
+ \sum_{\beta\text{ of type }i} E_{\alpha\beta}&=w_i z_\alpha,\\
+ \sum_{\alpha\text{ of type }j}z_\alpha&=\Lambda w_j .
+ \end{aligned}
+\end{equation}
+
+\begin{lemma}\label{dyadicnames}
+There is a disjoint union $F$ of a power of two ordinary placements,
+including every allowed naming, with the same ordered edge count
+$B$ between all pairs of names. The integer $B$ is a power of two.
+\end{lemma}
+\begin{proof}
+Use first the uniform distribution on the finite nonempty set of
+namings, allowing all choices of the pools. Permutations within
+each type preserve the distribution. By \eqref{namedcounts} every
+$z_\alpha$ has mean $\Lambda$. Thus every $E_{\alpha\beta}$ has mean $\Lambda$,
+also for the off-diagonal entries within a type by subtracting
+the diagonal first.
+
+Uniform averaging may introduce odd denominators, whereas our
+number of copies must be a power of two. We first allow negative
+weights, keeping their sum one. Start with unit mass on any naming
+and add dyadic multiples of differences of namings.
+
+Recolouring one atom
+of one slot in all $c$ copies transfers $ce_x$ units of $z$ between
+two arbitrary names of its type. In an isolated square for each $y$
+there is a private interval of every type with $e_x=1+c_y$.
+The first two such values differ by eight, so the gcd over
+all $y$ is a power of two. As $c$ is also a power of
+two, B\'ezout's identity gives a unit transfer of $z$ with dyadic
+coefficients. The discrepancies have sum zero in each type.
+We can therefore set all $z_\alpha$ to $\Lambda$.
+
+By \eqref{namedcounts}, the discrepancies $E_{\alpha\beta}-\Lambda$ now
+have zero diagonal and zero row and column sums in each type
+block. For two distinct types such arrays are generated by
+\[
+       (\mathbf e_\alpha-\mathbf e_{\alpha'})(\mathbf e_\beta-\mathbf e_{\beta'})\tr
+\]
+within that block, with the transpose in the opposite block. This
+follows by elimination with a last row and a last column. Within
+one type use the symmetric sum of such an array and its transpose
+with all four names distinct. Indeed, the unordered entries avoiding
+one fixed last name determine the other entries by the row sums.
+Their total is zero. A transfer between two edges sharing an endpoint
+and avoiding the last name lifts to the indicated four-cycle using
+the last name. Any two edges of the smaller complete graph can be
+joined by transfers of this kind.
+
+To realize a generator, use the four namings obtained from the two
+independent choices $(\alpha,\alpha')$ and $(\beta,\beta')$.
+Take a row atom and a column atom of the prescribed types
+in one isolated square of one slot. Reserve the indicated names as above. Give weights $+1$ to
+$(\alpha,\beta),(\alpha',\beta')$ and $-1$ to
+$(\alpha,\beta'),(\alpha',\beta)$. Only edges between the two selected
+roles contribute, and there is exactly one such edge per copy.
+The result is $c$ times the generator, including the transposed
+entries. The correction leaves all $z_\alpha$ unchanged, and division
+by $c$ is allowed in the dyadics.
+
+Finally, the difference between the positive uniform solution and
+our signed solution lies in the kernel of the count equations and
+the total mass equation. As in Section~\ref{sevensec}, this kernel
+has a real basis of integer vectors. Approximate the coordinates
+of the difference by dyadics and add the resulting kernel vector
+to the signed solution. All equations still hold, and sufficiently
+close approximation makes every weight positive. Clear denominators by a power of two. This gives
+$F$, with $B$ the same power of two times $\Lambda$.
+\end{proof}
+
+\subsection{The remaining divisibility tests}
+
+For a name $\alpha$ consider the integer span of the degree vectors of
+vertices of name $\alpha$ in $F$, with one coordinate per name. It contains
+the difference of the unit vectors of any two names of the same type
+other than $\alpha$. Indeed use a row atom with prescribed name $\alpha$
+and change the name of a column atom in the same isolated square
+of one slot. The global change affects $c$ copies, but the row atom in a
+\emph{fixed} copy has just one neighbour in the changed role, in
+that same copy. We get a unit difference without division by $c$,
+since both namings are present by Lemma~\ref{dyadicnames}.
+
+The span consequently contains $h\mathbf1$ for every sufficiently
+divisible power of two $h$. First combine the degree vectors with
+$e_x=1+c_y$ to obtain own coordinate $h$, using the gcd calculation.
+This gives the correct sums $w_i h$ in each type by
+Lemma~\ref{namedgraph}. Then use the differences just proved.
+The span also contains every degree vector with name $\alpha$ from a
+distinguished version. It has the same own coordinate and type
+sums as the corresponding ordinary vector, so the same differences
+suffice.
+
+\begin{proof}[Proof of Theorem~\ref{amicablemain}]
+Make $F_*$ by replacing each placement in $F$ by the disjoint union
+of its $p_0$ distinguished versions. Its ordered edge counts are
+$p_0B$ between every pair of names. Its number of loops at each
+name is $B$ by \eqref{namedcounts} and the observation after
+Lemma~\ref{namedgraph}.
+
+Take the complete graph including loops on $h$ copies of each name,
+where $h$ is a sufficiently large power of two. Put $h/B$ copies
+of $F_*$ on it by the placement of Section~\ref{diagplace},
+with names in place of types. Each layer has $B$ roots of each name, and the same distinct
+shifts for the nonroots give edge-disjoint copies. This covers
+all loops, removing only bounded degree at each vertex. The remaining simple graph has
+ordered edge counts $h^2-hp_0$, divisible by $B$. Halving the counts
+for internal edges on both sides gives the same multiplier for
+unordered counts. The singleton test follows from the span calculation,
+since the original degree vector at each vertex is $h\mathbf1$ and
+each deleted vector belongs to the span. All name classes have the
+same size. Theorem~3.2 of~\cite{keevash} applies exactly as in
+Section~\ref{decompsec} and supplies a decomposition into copies of $F$.
+
+Expand each name into its vertices of $[m]$, with $h$ copies of
+each vertex. Use a common order of the vertices of each name throughout
+an entire placement, since several bands may partition one rectangle
+of atoms. Lemma~\ref{namedgraph} gives every desired edge exactly once
+and omits all pairs of copies of an equal vertex. Each site has
+$h$ incidences by its degree at its own name. All graph choices
+were made for fixed $q$ before taking $m$ large. Take the periods
+and packets of Lemma~\ref{sevenprime} in the box of Lemma~\ref{manyatoms}.
+By Lemma~\ref{quarticlabel} and the assembly of Section~\ref{oppositesec},
+Lemma~\ref{oppositetransfer} now gives an amicable order
+\[
+              32(4dh^2)^5 16^b m,\qquad b\le2\ell(m)+O(1).
+\]
+With $d=16$ the exponent is $4b+10\log_2 h+35$. For each of
+the four choices of $q$ the copy count $h$ is fixed, so this gives
+$8\ell(m)+O(1)$ uniformly.
+For the remaining finite set use Section~\ref{seedsec}. Finally
+Lemma~\ref{double} supplies every larger exponent.
+\end{proof}

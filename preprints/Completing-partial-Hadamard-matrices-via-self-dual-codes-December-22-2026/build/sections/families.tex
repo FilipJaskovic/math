@@ -1,0 +1,326 @@
+\section{Prescribing the exact row set at every large order}\label{sec:families}
+
+Young~\cite[Theorem~1]{young} proves $R(n)\ge n-O(n^{3/4})$ for
+all multiples of four. Kline~\cite[Theorem~1 and Section~8]{kline}
+sharpens the error term. In particular, for each $\epsilon>0$
+and all sufficiently large multiples of four,
+\[
+                 8d_*\le n-R(n)\le n^{2/3}(\log n)^\epsilon
+\]
+by~\eqref{eq:prescribed}. This leaves open whether $d_*$ always
+vanishes.
+
+Here we want a code that counts a chosen set of lines
+\emph{and no others}. We apply Young's bound at two widths close
+to $n/2$ and join their rows in pairs. One random alternating
+matrix then supplies the complementary generators for every
+subset containing the first row. We will exclude unwanted lines from a
+module containing all these codes, so the exclusion holds even on
+shortest sequences between nested sets.
+
+\begin{mainthm}\label{thm:allorders}
+For every sufficiently large $n=4m$, there exist orthogonal signs
+$h_1=\One,h_2,\ldots,h_K$ and codes $E_I$ for all
+$1\in I\subseteq\{1,\ldots,K\}$, with
+\[
+ \begin{aligned}
+   K&\ge n/2-(\log2+o(1))\,n/\log n,\\
+   \lin{E_I}&=\{\langle h_i\rangle:i\in I\},&
+       \ind(E_I,E_J)&=m^{|I\triangle J|}.
+ \end{aligned}
+\]
+For $I\subseteq J$, every shortest unrestricted neighbor sequence
+from $E_I$ to $E_J$ retains the rows at each step. Writing
+$k=|J\setminus I|$, its length is $k\Omega(m)$. For prime $m$
+there are exactly $k!$ positive paths. For composite $m$ and
+$k>0$ there is none.
+
+Every change retaining the rows of an $E_I$ and adding at least
+one line has index greater than $(\log n)^2/3$, whether or not
+its endpoint is in the family. From $B=E_{\{1\}}$ the least
+index of a gain is $m/u$, where $u$ is the largest divisor
+of $m$ at most three. A positive first move exists exactly when
+$m/u$ is prime. Every such move gains one row.
+
+Every code counting $R(n)$ rows and every code of minimum
+deficit has index at least $m^{n/4-o(n)}$ from $B$. For
+squarefree $m$ the bound is $m^{n/2-o(n)}$. Both leading
+coefficients are best possible.
+\end{mainthm}
+
+We prove a tradeoff between the number of rows and the least
+index of any change retaining these rows and gaining a new one.
+For $g=n/2-K$ put
+\[
+ T=\sqrt n/(\log n)^2,\qquad
+ U_g=\exp\left(\frac{n\log2+6\log n}{g-1}\right).
+\]
+Let $\rho$ be the least positive integer whose square is divisible
+by $m/\gcd(m,2)$. For all sufficiently large $n$ the construction
+works uniformly for odd $K\ge3$ with $g>1$ and $U_g\le T^2$.
+The index $L$ of every such change
+satisfies
+\begin{equation}\label{eq:escape}
+              L>\min\{m/U_g,\ \rho/\sqrt{U_g}\}.
+\end{equation}
+Indeed $U_g\le T^2$ requires
+$g-1\ge(n\log2+6\log n)/\log(T^2)$. At the largest eligible $K$ this
+gives $g=(\log2+o(1))n/\log n$. Since $\rho\ge\sqrt{m/2}$, the two
+terms in~\eqref{eq:escape} are at least $(\log n)^4/4$ and
+$(\log n)^2/\sqrt8$, respectively.
+Taking instead $g\sim n/\sqrt{\log n}$ still gives $K\sim n/2$,
+and the least index is at least $n^{1/2-o(1)}$, or $n^{1-o(1)}$
+for squarefree $m$. Here and below logarithms are natural.
+
+\subsection{Two nearly equal widths}
+For a combination of incidence vectors we want either half to
+determine the coefficients modulo $m$. Together the two halves
+should prevent a perpendicular sign from having small order modulo
+the prescribed span. The first requirement
+uses coprimality, the second a small difference of widths.
+Write $m=a+b$ with $a,b$ coprime to $m$ and
+\[
+ b-a=
+ \begin{cases}
+ 1&m\text{ odd},\\
+ 2&m\equiv0\bmod4,\\
+ 4&m\equiv2\bmod4 .
+ \end{cases}
+\]
+Set $n_-=4a$ and $n_+=4b$. By Young's theorem take
+$n_\pm-O(n^{3/4})$ orthogonal sign rows at the respective widths,
+normalizing the first row to ones in each. There are at least $K$
+rows on each side because $g\gg n/\log n$. Use the first $K$ rows
+as $F_\pm$, writing $G_\pm$ for all remaining rows of these two
+partial matrices. Concatenate $F=(F_-\ F_+)$ to get the $h_i$.
+The rows of $G_\pm$ will be useful in counting residue classes.
+
+Write $C_I$ for the incidence span of the indicated rows modulo
+$m$, and $C$ for the full incidence span. These are free
+direct summands of ranks $|I|$ and $K$ even on restriction to
+the first block.
+Indeed, modulo an odd prime dividing $m$, on the first block we
+can pass to the sign rows with Gram matrix $4aI$. Modulo two when
+$m$ is even, the last $K-1$ incidence rows on this block have
+Gram matrix $a(I+J)$, invertible since $a,K$ are odd. They are
+orthogonal to $\One$, which therefore adds an independent row.
+Independence modulo each residue prime gives the assertion by
+lifting an invertible minor locally and combining by the Chinese
+remainder theorem.
+
+\begin{lemma}\label{lem:twowidths}
+Suppose $x$ is a sign perpendicular to the rows indexed by $I$
+and let $t$ be the order of $c_x$ modulo $C_I$. Then
+\[
+                            m/\gcd(m,2)\mid t^2 .
+\]
+\end{lemma}
+\begin{proof}
+Put $l=m/t$ and restrict $F,F_\pm$ to the rows of $I$ in this
+proof. By the direct summand property, $c_x$ belongs to the incidence
+span modulo $l$. Thus $x=F^\top v+2lz$ for integral $v,z$, by
+doubling and using the first row. Since $Fx=0$, $Fz=-2tv$.
+The two parts $z_\pm$ therefore have sums of the same parity.
+Project each block of $x$ off its respective rows and multiply
+the residual squared length by the block width. On subtraction
+the terms involving $F_\pm x_\pm$ then cancel because $Fx=0$.
+
+Put $M_\pm=n_\pm I-F_\pm^\top F_\pm$. These matrices annihilate
+$F_\pm^\top$. With $D=(F_-x_-)^2=(F_+x_+)^2$ we have
+\[
+         n_\pm^2-D=x_\pm^\top M_\pm x_\pm
+                          =4l^2 z_\pm^\top M_\pm z_\pm .
+\]
+The two quadratic values on $z_\pm$ agree modulo four, since each
+is $-|I|$ times the squared coordinate sum modulo four. Subtracting
+gives $16l^2\mid n_+^2-n_-^2=16(b-a)m$, or $m\mid(b-a)t^2$.
+The three choices of $b-a$ give the claim.
+\end{proof}
+
+In particular $C$ itself supplies no further balanced sign. Indeed
+any such sign would be perpendicular to the $K$ rows by isotropy,
+and the lemma excludes $t=1$.
+
+\subsection{A random complement}
+To allow the nonconstant prescribed rows to enter independently, we
+extend their incidence classes to one side of a hyperbolic basis. The quadratic
+form also enforces type~II at two. On
+\[
+              V=\One^\perp/\langle\One\rangle
+                         \quad\text{over }R=\Z/m\Z
+\]
+take $Q(y)=y^2/2\bmod m$. At odd $m$ divide in $R$. At even $m$
+take half the integral square of any lift. The sum is even and
+adding $mz$ or an integer multiple of $\One$ does not change $Q$.
+The polar form is the dot product. The module is free of rank
+$n-2$ with nonsingular pairing, as seen by eliminating the last
+coordinate by the sum and setting the first coordinate to zero
+modulo the constant vectors. Codes correspond to self-dual submodules
+of $V$ on which $Q$ vanishes.
+
+There is a hyperbolic basis $e_1,\ldots,e_r,f_1,\ldots,f_r$,
+$r=n/2-1$, with $Q(\sum u_i e_i+v_i f_i)=\sum u_i v_i$, whose
+first $K-1$ vectors are the classes of $c_{h_2},\ldots,c_{h_K}$.
+Here are details also covering powers of two.
+\begin{itemize}
+\item Modulo an odd residue prime, the full dot product space is
+split by the self-dual two-row construction of \Sec{moves} on
+each block of four. Splitting off an isotropic vector and a dual
+isotropic mate leaves a split space. Indeed a half-dimensional
+totally isotropic subspace, intersected with the vector's
+perpendicular and projected modulo the vector, has half the new
+dimension, whether or not it contained that vector. Apply this
+first to $\One$. At two, $V$ reduces to the even-weight space
+modulo $\One$ with quadratic form half the weight modulo two.
+The binary graph $(I_4\mid J-I_4)$ on each eight coordinates
+gives a doubly even self-dual subspace containing $\One$, so the
+quotient is split here too.
+\item Over a residue field take the given independent isotropic
+vectors successively, splitting off a dual mate at each step.
+The mate can be made isotropic by subtracting its quadratic value
+times the given vector. Choose its pairings with the other given
+vectors to be zero. The preceding dimension argument completes
+the basis in the remaining space.
+\item Lift modulo each prime power, keeping the given vectors
+fixed. From modulus $\pi^j$ to $\pi^{j+1}$ change each free basis
+vector $y$ by $\pi^j z_y$. The corrections to its quadratic value
+and to the pairings, divided by $\pi^j$ modulo $\pi$, are
+$y\cdot z_y$ and $y\cdot z_w+w\cdot z_y$. Prescribe the diagonal
+and assign each off-diagonal correction to one free end. Fixed
+pairs need none. The pairing is nonsingular so all prescriptions
+are possible. Combine the local bases.
+\end{itemize}
+
+Choose a uniform alternating $r$ by $r$ matrix $S$ over $R$
+(skew with zero diagonal). Set $g_i=f_i+\sum_j S_{ji}e_j$.
+The zero diagonal gives $Q(g_i)=0$ and skew symmetry makes the $g_i$
+pairwise perpendicular. Thus replacing $f_i$ by $g_i$ preserves
+the hyperbolic basis relations. For every $I$ take the code
+$E_I$ given by choosing $e_i$ at indices with $i+1\in I$, and
+$g_i$ at all remaining indices. This gives the intersection formula
+since each changed choice contributes a factor $m$.
+Write $B=E_{\{1\}}$ and $D=B+C$. The advantage of using the same
+$S$ for every $I$ is that the single sum $D$ controls the whole
+family. In fact
+\[
+                     E_I\subseteq D,\qquad E_I\cap C=C_I .
+\]
+
+For any fixed $y\in\One^\perp$ of order $t$ modulo $C$,
+\begin{equation}\label{eq:random}
+                           \Pr(y\in D)\le t^{1-g}.
+\end{equation}
+Indeed, writing its class in the original basis as $(u,v)$, we
+need $u_i=(Sv)_i$ in the last $g$ coordinates. If possible, $v$
+has order $t$, since its order then kills these coordinates of
+$u$ as well. At each prime power dividing $m$ choose one coordinate
+of $v$ of largest order there. Expose all entries of $S$ away
+from its row and column. Apart from the equation at that coordinate
+itself, each of the
+last $g$ equations uses a distinct uniform entry multiplied by
+that coordinate. These entries are independent, and each product
+is uniform on the cyclic subgroup of order the local part of $t$.
+Multiplication of the local bounds proves~\eqref{eq:random}.
+
+For a balanced sign $x$ put $t=\operatorname{ord}(c_x+C)$. For
+each fixed $t<m$ there are at most $2^{n/2}$ such signs. Indeed
+$c_x$ belongs to the incidence span modulo $m/t>1$. Its first
+block determines the coefficients uniquely by the direct summand
+property on that block. This determines all entries, which are
+zero or one, and $n_-<n/2$.
+
+The saving from $2^n$ to $2^{n/2}$ for smaller orders lets us halve
+the logarithm of the cutoff. With probability $1-o(1)$ we have
+simultaneously for all balanced $x$ and all $j\mid m$
+\begin{equation}\label{eq:twoorders}
+   jc_x\in D\quad\Longrightarrow\quad
+      s=\operatorname{ord}(jc_x+C)<
+        \begin{cases}
+           U_g & t=m,\\
+           \sqrt{U_g} & t<m .
+        \end{cases}
+\end{equation}
+Indeed, by~\eqref{eq:random} the two failure probabilities are at
+most $m2^n U_g^{1-g}$ and $m^2 2^{n/2}U_g^{(1-g)/2}$.
+
+For a change as in~\eqref{eq:escape}, let $x$ be an acquired sign.
+We need the order $j$ of $c_x$ modulo the starting code $E_I$,
+whereas~\eqref{eq:twoorders} concerns orders modulo $C$. The index
+gives $j\mid L$, and $jc_x\in E_I\subseteq D$. If $t=m$ we have
+$s=m/j$, so
+$j>m/U_g$. Otherwise $sjc_x\in C\cap E_I=C_I$. The sign is
+perpendicular to the rows of $I$ by retention. Hence
+$\rho\mid sj$ by Lemma~\ref{lem:twowidths}, giving
+$j>\rho/\sqrt{U_g}$.
+
+For $B$ alone the exponent $1-g$ in~\eqref{eq:random} becomes $1-r$
+using order modulo $\langle\One\rangle$. Every balanced $c_x$ has
+order $m$ there since it takes both values zero and one. For each
+divisor $j$ of $m$, the probability that some balanced line has
+$(m/j)c_x\in B$ is at most $\binom{n}{n/2} j^{1-r}$. At $j=4$
+this is $O(n^{-1/2})$, and summing over $j\ge5$ gives $o(1)$.
+Thus the order of every balanced line from $B$ is $m$, $m/2$
+or $m/3$, using its incidence vector. Adjoining any one designated
+row attains $m$.
+
+\subsection{Keeping the intermediate codes free of extra lines}
+It remains to show that with high probability even $D$ contains
+no other balanced incidence vector. Equation~\eqref{eq:twoorders}
+with $j=1$ excludes $t=m$ since $U_g\le T^2<m$, and then excludes
+all $t\ge T$. We bound the number of \emph{classes} modulo $C$
+represented by signs of order $1<t<T$.
+
+We record the products of a sign with the available orthogonal rows,
+including the unused rows $G_\pm$. At small $t$ these products,
+suitably divided, are sparse. Including $G_\pm$ makes the part left
+unmeasured on each side have dimension only $O(n^{3/4})$.
+
+Put $l=m/t$. As in Lemma~\ref{lem:twowidths},
+$x\equiv F^\top v\bmod 2l$. Record $t$ and the three vectors
+$Fx/(2l)$ and $G_\pm x_\pm/(2l)$. These are integral by orthogonality
+and have Euclidean length $O(t)$ by Bessel's inequality. Each has
+$O(t^2)$ nonzero entries. Record also the two residual vectors
+\[
+ z_\pm=\frac{(n_\pm I-F_\pm^\top F_\pm-G_\pm^\top G_\pm)x_\pm}{2l}.
+\]
+These are integral because the numerator matrix kills $F_\pm^\top$. They lie in spaces of dimension $O(n^{3/4})$,
+being perpendicular to all the selected rows on their respective
+sides. Thus each is determined by $O(n^{3/4})$ fixed coordinates,
+all polynomially bounded in $n$. Record also $\One^\top x_-\bmod4$.
+
+We check that the record determines the incidence class, which is all
+that matters for membership in $D$ since $C\subseteq D$. Two signs
+with the same records differ by $y$ with
+$Fy=0$, $G_\pm y_\pm=0$ and $F_\pm^\top F_\pm y_\pm=n_\pm y_\pm$.
+The coordinate sums of both halves of $y$ are divisible by four
+by balance and the last record. Since $y$ is even in every
+coordinate, $w=F_-y_-/4=-F_+y_+/4$ is integral. Now
+\[
+              F_-^\top w=a y_-,\qquad F_+^\top w=-b y_+ .
+\]
+Reducing the first identity modulo two shows that $w$ has even sum.
+Choose an integer $c$ with
+$ca\equiv1\bmod m$. Then $F^\top(cw)\equiv y\bmod 2m$, since
+$-b\equiv a\bmod m$ and $y$ is even. Halving this congruence
+shows $y/2\bmod m\in C$, by the even sum of $cw$ and $\One\in C$.
+
+Even allowing $m$ choices of $t$, the number of recorded classes is at most
+\[
+       \exp\big(O((T^2+n^{3/4})\log n)\big)=\exp(o(g)).
+\]
+By~\eqref{eq:random} each occurs in $D$ with probability at most
+$2^{1-g}$, since its order is at least two. Their union has
+probability $o(1)$, as required.
+
+It follows from $E_I\cap C=C_I$ and independence that the counted
+lines of $E_I$ are precisely the prescribed ones. Finally, every
+intermediate code on a shortest sequence for
+$I\subseteq J$ lies in $E_I+E_J\subseteq D$. Its only counted
+lines can therefore be among the designated ones. By the displayed
+basis, just those in $J$ have incidence vectors in $E_I+E_J$.
+Proposition~\ref{prop:short} proves retention. The quotient over
+the intersection is $(\Z/m\Z)^k$. At prime $m$ a positive path
+must add one of the $k$ new axes at each step, giving precisely
+their $k!$ orders. At composite $m$ the length exceeds $k$ when
+$k>0$, so no positive path is possible. We prove the
+assertions on $B$ next.

@@ -1,0 +1,370 @@
+\section{Minimum support at fixed Gram rank}\label{app:gram}
+
+For the signed integer sums of Section~\ref{sec:characters} prescribe the rank $r$,
+negative minimum $E$ and Gram rank $g=2m+\delta$, with $\delta\in\{0,1\}$. Write $N=|A|$.
+Theorem~\ref{thm:gram} reserves $m$ steps of size at most two and $\delta$ steps of size
+one for the Gram rank. The remaining dimension and number of steps in its equality case
+are
+\[
+                        R=r-g,\qquad e=E-m-\delta .
+\]
+Both are nonnegative, and $R$ is the radical dimension. For $R\ge3e$ with $e>0$ one can
+balance these remaining steps in dimensions at least three. As $R$ decreases, the bound
+$N+2E+m\ge3r$ becomes relevant. Write
+\[
+                         h=N+2E+m-3r
+\]
+for its slack.
+
+\begin{theorem}\label{thm:minimum}
+Let $r,E\ge1$ and $0\le g\le r$ be integers. A system exists except when $e<0$, when
+$e=0<R$, or when $r<3$, $g\le1$ and $E\not\equiv g\pmod2$. In all other cases the minimum
+of $N$ is as follows.
+\begin{enumerate}
+\item For $R\ge3e$ it is $3m+\delta+F(R,e)$, with $F(0,0)=0$.
+\item For $e<R<3e$, write $R-e=2z+\epsilon$, $\epsilon\in\{0,1\}$. Then the minimum is
+\[
+       3r-2E-m+\epsilon+
+        \left\lceil\frac{\max(0,e-z-\epsilon-m)}2\right\rceil .
+\]
+\item For $R\le e$ it is
+\[
+     r+\max\left\{u,r-E,\frac{2r-g-E+v}2\right\},
+\quad
+(u,v)=
+\begin{cases}
+ (0,0)&E\equiv g\pmod2,\\
+ (1,1)&E\not\equiv g\pmod2,\ g\ge2,\\
+ (4-g,3)&E\not\equiv g\pmod2,\ g\le1.
+\end{cases}
+\]
+\end{enumerate}
+\end{theorem}
+
+The first case and the restrictions on $e$ follow from Theorem~\ref{thm:gram} and the
+discussion after it. We use four small systems, each on its own span. Write $I,T,H$ for a
+singleton, a triangle and a punctured three-space with coefficients one, and $Q$ for a
+circuit of size four with three positive signs and one negative. A character may multiply
+the coefficients on any block. We use $2T$, for example, to mean doubling the
+coefficients on a single triangle. Direct sums add $r,E,g,N$. The values of $h$ in the
+following table add as long as at most one summand has odd Gram rank.
+\[
+\begin{array}{c|rrrrrr}
+ & I&T&H&Q&2T&2I\\ \hline
+ r&1&2&3&3&2&1\\
+ E&1&1&1&2&2&2\\
+ g&1&2&0&2&0&0\\
+ N&1&3&7&4&3&1\\
+ h&0&0&0&0&1&2
+\end{array}
+\]
+
+\subsection{Two supporting inequalities}
+When $e<R<3e$, a parity obstruction can preclude $h=0$. A second inequality is stronger
+when too few planes are available to attain the first. We shall also need to exclude
+slack one in this second inequality.
+
+\begin{lemma}\label{lem:middle}
+We have $h=0$ precisely for sums of $\delta$ blocks $I$, $m$ blocks chosen from $T,Q$ and
+any number of blocks $H$.
+\end{lemma}
+
+\begin{proof}
+A step with $d=1,2,3$ contributes at least $0,-1,0$, respectively, to $N+2E-3r$. A larger
+step contributes strictly more than zero. At $d=2$ a drop of two in $g$ supplies the
+missing unit of $m$. Otherwise~\eqref{eq:gramstep} forces even pivot magnitude or at
+least two offsets, supplying at least two units. Hence equality forces unit pivots, an
+$E$ drop of one and minimal support losses throughout. Every step of size at least two
+splits off $T$ or $H$.
+
+Consider a step of size one. Its Gram rank drops by at most one since $m$ did not drop.
+In coordinates starting with the pivot its matrix is
+\[
+            \begin{pmatrix}\alpha&y^{\mathsf T}\\y&M(b)\end{pmatrix}.
+\]
+Thus $y\in\operatorname{im}M(b)$, since otherwise a vector in $\ker M(b)$ pairing
+nontrivially with $y$ gives a drop of two. Choose $t$ with $M(b)t=y$. Adding $t^{\mathsf
+T}x$ times the pivot to the representative of $x$ kills the cross term and changes $b$ by
+at most a character. Make the pivot positive. Each child label $x$ lifts just once, with
+pivot bit $f(x)$ and coefficient $(-1)^{f(x)}b(x)$. By induction the child has the
+indicated form. In each block the labels marked by $f=1$ sum to zero by the vanishing
+cross term.
+
+There are no marks on a singleton. On $Q$ all or none are marked, in either case by a
+linear form. On $T$ or $H$ the marks are a linear form or its complement. Indeed on $H$
+the subsets summing to zero are the empty set, triangles and their complements, and the
+whole set. Absorb the linear parts in a further change of complement. Testing the
+opposite pivot sign now negates precisely the fully marked blocks. The pivot term
+increases by two, so the negative minimum of the child can increase by at most two.
+Negation raises the block parameter $E$ from one to three on $T$ and from one to seven on
+$H$. Thus either all lifts are linear, or just one triangle remains marked. In the first
+case $I$ splits off, and $g$ was odd since $m$ did not change. In the second the triangle
+and pivot form $Q$, with sign product $-1$. The table proves the converse.
+\end{proof}
+
+\begin{lemma}\label{lem:eleven}
+The integer
+\[
+           b(a)=4N+5E+7m+2\delta-11r
+               =4h-3e+R+2m
+\]
+is nonnegative and never equals one. It vanishes precisely for direct sums of $H,2T,Q$
+and at most one $I$.
+\end{lemma}
+
+\begin{proof}
+Induct on $r$, including rank zero. Suppose $b(a)\le1$. Call the decrease of $b(a)$ under
+restriction its \emph{cost}. Losing one point, one unit of $E$ or one dimension
+contributes $4,5,-11$, respectively. A decrease of Gram rank contributes at least two,
+and a decrease by two contributes seven. Over several restrictions we can compute this
+last contribution from the endpoint ranks.
+
+A singleton step can cost $4+5-11=-2$. To compensate for such steps we restrict along a
+shortest circuit until its remaining points form a triangle. The next restriction must
+then combine or cancel terms. For long circuits we shall instead estimate $E$ by a biased
+average.
+
+\smallskip\noindent\emph{Triangles.}
+Join labels belonging to a common triangle. In any nonsingleton connected component we
+may choose a pivot maximizing $\dim H_v$ within that component. Lemma~\ref{lem:split}
+still applies. Indeed every $w\in A\setminus H_v$ belongs to the triangle $v,w,v+w$, so
+the dimension comparison in Lemma~\ref{lem:excess} is available for every $w$ used in the
+proof.
+
+If $d=1$ the pivot and at least one further point disappear, costing at least $8+5-11=2$.
+If $d=2$ and there are at least two offsets, the pivot and at least four more points
+disappear, costing at least $20+5-22=3$. For $d\ge3$ the cost is at least
+$4(2^d-1)+5-11d$, which is zero at three and greater than one thereafter. The only
+possibilities by induction are therefore a split $H$ at $d=3$, or a split triangle at
+$d=2$. A split triangle of magnitude $l$ costs $5l-10$ plus seven for odd $l$, so only
+$2T$ is possible. Both permitted steps have cost zero. With no triangle, any label of
+magnitude at least two gives $d=1$ and costs at least $4+10-11=3$. We can henceforth
+assume all coefficients are signs and the support has no triangle.
+
+\smallskip\noindent\emph{Circuits of size four.}
+Choose any such circuit and prescribe the favorable sign at any one of its points. The
+rank and support size each drop by one, and every remaining label has just one lift. This
+step costs at least $-2$. In the projection the other three points form a triangle. Apply
+the preceding rule to its connected component. By induction the combined cost is at most
+one. Since the second cost is nonnegative, the first step loses exactly one unit of $E$
+(another would cost five), and the second step can cost at most three. We claim that this
+component must be a split $T$.
+
+At $d=1$ the only possibility is one pair besides the pivot, combining to a single
+coefficient of magnitude two. The cost is at least two, and the result has exactly one
+coefficient of magnitude two, impossible by the induction hypothesis for $b\le1$. At
+$d\ge3$ only a split $H$ can occur. To exclude it, switch the first prescribed sign. On
+each projected label $x$ this multiplies the coefficient by $(-1)^{f(x)}$, where $f$ is
+its bit of lift. The sum of the bits on each projected triangle is one, since originally
+there was no triangle. Thus on $H$ the bits are one plus a linear form. Indeed $f+1$
+extends by zero to an additive function. Switching thus raises the negative minimum on
+$H$ from one to seven. On the other labels it cannot decrease. Removing $H$ leaves a
+system with $b\le3$, and a decrease would save at least five at fixed support and Gram
+rank, contrary to induction. The gain of six exceeds the cost of two at the first pivot.
+This contradicts the exact $E$ drop of one there.
+
+The remaining alternative to a split $T$ is $d=2$ with two offsets $0,z$ and cost exactly
+three. By~\eqref{eq:pivot} the second step removes a punctured three-space with the point
+$z$ omitted, restoring that point in the child. Indeed the six points off the line of $z$
+have character signs. Losing only five points requires the restricted coefficient at $z$
+in~\eqref{eq:pivot} to cancel the term at $z$, so the child consists of unit
+coefficients. Its cost parameter is zero by induction and the combined cost bound.
+
+On the six points the bits of lift are again one plus a linear form. To see this, choose
+a basis with sum $z$, so all pair sums are present. After the switch we can therefore
+make all six terms negative, fixing one value at $z$. The only overlap of their span with
+the child space is the line of $z$. On the child without $z$, even with this value fixed
+and arbitrary signs, we can gain at least $E_{\rm child}-1$ in the negative sum. In fact
+the block containing $z$ is $I,H$ or $Q$ by induction. For $I,H$ use averaging on its
+other labels. For $Q$ any two of the other three prescriptions are independent together
+with that at $z$, giving at least one. Each remaining $I$ or $H$ has an odd number of
+terms and mean zero, so contributes at least one. On $Q$ we can satisfy any three terms,
+giving at least two.
+
+Thus the switched sum gains at least $6+E_{\rm child}-1$ away from the first pivot,
+against $1+E_{\rm child}$ before the switch. Again this exceeds the cost of switching.
+
+We have proved the claim. It applies whichever point of the circuit we prescribe.
+Therefore the original circuit splits off. Any vector common to its span and the span of
+the other labels would lie in each of its four lines, by projection, and so would vanish.
+The circuit has Gram rank two and negative minimum two or four, giving cost zero or ten.
+Thus it is $Q$, and induction applies.
+
+\smallskip\noindent\emph{Circuits of size five and six.}
+Let the shortest circuit have size $l=5$ or $6$. For $l=6$ suppose first that some
+six-circuit has inconsistent favorable prescriptions and choose one such circuit. At five
+choose any shortest circuit. Prescribe favorable signs on any $l-3$ of its labels. Up to
+this point there is no collision, since one would give a shorter dependency. Each step
+costs at least $-2$. In the projection all triangles are disjoint. Each lifts to a
+circuit using all prescribed points, and two such circuits sharing one more point would
+have symmetric difference of size at most four.
+
+If the remaining triangle splits off for every choice, then the original circuit splits
+off. As above, the intersection with the remaining span lies in every span of $l-3$
+prescribed points, hence is zero by considering just subsets of a circuit basis. Both
+circuits have Gram rank four, by writing the last column as the sum of the others. Even
+with negative minimum $l-2$ the cost is then at least three, impossible. Thus choose a
+projection where the triangle does not split. Maximize $\dim H_v$ among the three points
+of this isolated triangle. The resulting pivot must have $d=1$, since $d\ge2$ in
+Lemma~\ref{lem:split} would give a split triangle or more than one triangle through the
+pivot.
+
+At five with inconsistent prescriptions, prescribing the pivot favorably forces the two
+other terms on the triangle to have opposite values. Their cancellation gives cost at
+least $12+5-11=6$, more than enough to cover the first two steps. At five with consistent
+prescriptions, prescribe all four basis values favorably. All five terms now contribute
+negatively. The other points project distinctly and remain nonzero modulo the circuit
+span, since every vector of that span uses at most two of the five points. Thus the total
+cost is at least $20+25-44=1$. Equality requires unchanged Gram rank and a projected
+system with $b=0$. Its coefficients are signs. Write the lifts of the projected labels
+$x$ as $(f(x),x)$ with first coordinate in the circuit span. Since the Gram rank did not
+change, every column of the cross matrix on the child side lies in the image of the child
+Gram matrix. A shear kills them all, just as in Lemma~\ref{lem:middle}. Thus $\sum
+f(x)x^{\mathsf T}=0$ on every independent block. On a block $H$ each bit of $f$ is
+affine, since the four-dimensional space of functions with zero vector sum consists of
+the constants and linear forms and their sums. The four points of an affine plane
+avoiding zero would still sum to zero upstairs. This contradicts the shortest circuit
+size, so there is no $H$.
+
+At six the inconsistent pair cancels on the fourth prescription. There is just one such
+pair since the triangle was isolated. The total cost is at least $24+20-44=0$. Hence
+again the Gram rank does not drop and the child has $b=0$ by induction. A block $H$ in
+the child is impossible here too. Each of its seven triangles lifts to a triple summing
+to a vector of weight at least three in the four prescribed directions. There are only
+five such vectors, but two equal sums would give a four-circuit upstairs, since any two
+triangles of $H$ meet in one point.
+
+In both remaining cases the child therefore consists of $Q$ and possibly $I$. It has
+$N'=2r'-g$. This is impossible since $r'=r-4$ and $N'=N-l$, whereas $N\ge2r-g$ for any
+unit system. Indeed its row code has radical dimension $r-g$, at most the dual dimension
+$N-r$.
+
+\smallskip\noindent\emph{Longer inconsistent circuits.}
+It remains to consider systems in which all circuits have size at least six and all
+inconsistent ones have size at least seven. If there is no inconsistent circuit, then
+$E=N$ by prescribing a basis. In this case $b\ge 7r-11m-7\delta$ by $N\ge2r-g$, leaving
+only the single block $I$ in positive rank.
+
+Otherwise the labels satisfied at a minimizing character span the space. If not, a linear
+form vanishing on them and nonzero on any one unsatisfied label would improve the sum.
+Take a satisfied basis and independently retain or reverse each sign, with mean
+multiplier $x\in[0,1]$. Each unsatisfied label uses at least $k=6$ basis elements by its
+inconsistent fundamental circuit. Other satisfied labels contribute nonnegatively to the
+expected negative sum. Hence
+\begin{equation}\label{eq:biasgram}
+                E\ge rx-\tfrac12(N-E)x^k .
+\end{equation}
+Put $j=N-2r+g\ge0$. If $j\ge1$, substituting $x=3/4$ and $N=2r-g+j$
+in~\eqref{eq:biasgram} gives
+\[
+ b\ge \frac{1041r-173g/2+26207j}{7463}-\frac32\delta>1 .
+\]
+If $j=0$ the dual row code equals the radical, since their dimensions agree. It is
+self-orthogonal, so every dependency is even. Each inconsistent circuit has size at least
+eight and we may take $k=7$. Substituting $x=4/5$ gives $b\ge(29r+8g)/100-3\delta/2$,
+which suffices for $r\ge9$ or $\delta=0$, since an inconsistent circuit now requires
+$r\ge7$. For $r=7,8$ and $\delta=1$ the only remaining possibility is $b=1$. Use
+$b=5E-3r-m-2$, $E\equiv N\pmod2$ and $0\le m\le3$. They leave only $r=7,m=1,N=11$. But
+the dual would have dimension four and minimum weight at least six. Its total weight
+would be at least $15\cdot6>11\cdot8$, impossible.
+
+This completes the induction. The table gives the converse, since two odd-rank blocks
+together contribute three extra units to $b$.
+\end{proof}
+
+The parameters determine the equality system in each of Lemmas~\ref{lem:middle}
+and~\ref{lem:eleven} up to change of basis and multiplication by a character. Indeed $H$
+occurs $(R-e)/2$ times, $I$ occurs $\delta$ times, and the table then fixes all other
+counts. On $Q$ the product of the signs suffices, since any three labels are independent.
+Uniqueness fails for general minima in Theorem~\ref{thm:minimum}. For $(r,E,g)=(2,3,2)$
+the three arrays $(-1,1,1),(1,1,3),(3,3,3)$ on a triangle are inequivalent minima.
+
+\subsection{The middle range}
+Suppose $e<R<3e$ and set $j=\max(0,e-z-\epsilon-m)$ in the notation of
+Theorem~\ref{thm:minimum}. We claim that
+\[
+                        \min h=\epsilon+\lceil j/2\rceil .
+\]
+Indeed $h\ge\epsilon$ by Lemma~\ref{lem:middle}, since $R-e$ is even on its equality
+blocks. For $j>0$ we have $b=4h-2j-\epsilon$. Nonnegativity gives the claim except when
+both $j$ and $\epsilon$ are odd, where exclusion of $b=1$ gives the missing unit.
+
+Each copy of $H$ supplies two units of $R-e$, so take $z$ of them. Use $\delta$ copies of
+$I$ and $m$ blocks of which $e-z-\epsilon-j$ are $Q$ and the rest $T$. The choice of $j$
+uses as many $Q$ as possible while reserving $\epsilon$ units of $e$. Add $\lfloor
+j/2\rfloor$ copies of $2T$, each supplying two units of $e$ at cost one in $h$. This
+leaves the following parameters to be supplied. The last two columns give the number of
+copies and the cost per copy.
+\[
+ \begin{array}{c|rrrr|cc}
+     &r&E&g&N&\text{number}&\Delta h\\ \hline
+     X&1&1&0&2&j\bmod2&1\\
+     Y&2&1&0&5&\epsilon&1
+ \end{array}
+\]
+The rows are only numerical, so we realize them together with other blocks. If both are
+needed, $2H$ has their combined parameters. If just $X$ is needed then $z\ge1$. Replace
+$X$ and one $H$ by two copies of $H$ meeting in a plane. Give them characters differing
+on this plane. Two coefficients cancel and one doubles, leaving nine points of rank four,
+Gram rank zero and negative minimum two. Indeed a testing character on the common plane
+extends on each side to one different from its sign character.
+
+If only $Y$ is needed, use any one of the following replacements.
+\begin{itemize}
+\item With one block $H,T$ or $Q$, let a new $H$ meet that block in a line, giving the
+common point opposite signs. The two coefficients cancel. Both minima can be attained
+together since either sign may be prescribed at the common point on $H$. Its Gram
+contribution is zero even after embedding.
+\item With $I$, use $H$ with one point deleted. With $2T$, use $H$ and $2I$ in direct
+sum.
+\end{itemize}
+If no block is available then $r=2$, $E=1$ and $g=0$, one of the excluded triples. This
+proves attainment throughout the middle range.
+
+\subsection{Large values of the negative minimum}
+In this range $R\le e$, or equivalently $E\ge r-m$. To combine the bound $N+E\ge2r$ with
+the Gram constraint, separate the odd coefficients. Let $O$ be their labels, $U=\spn O$
+and $t=\dim U$. The row code on $O$ has radical of dimension $t-g$, so $|O|\ge2t-g$.
+Write $A_0=A\cap U$, $A_1=A\setminus U$ and let $E_0$ be the negative minimum on $A_0$.
+Lemma~\ref{lem:excess} gives $|A_0|+E_0\ge2t$. Take a character attaining this minimum,
+extend it arbitrarily to $\chi$ on $V$, and on each nonzero coset $y$ of $U$ form the
+integer
+\[
+                    a_1(y)=\tfrac12\sum_{x\in y}\chi(x)a(x).
+\]
+Let $t_1,N_1,E_1$ be the rank, support size and negative minimum of $a_1$. Testing all
+extensions of the chosen character gives $E\ge E_0+2E_1$. Each of the $c$ occupied
+nonzero cosets with vanishing sum uses at least two points and contributes at most one
+dimension. Hence $|A_1|\ge N_1+2c$ and $t_1+c\ge r-t$. Applying Lemma~\ref{lem:excess} to
+$a_1$ gives $|A_1|+E_1\ge2(r-t)$. Thus
+\[
+  2N+E+g\ge (|O|+g)+(|A_0|+E_0)+2(|A_1|+E_1)\ge4r .
+\]
+
+In fact $2N+E+g\ge4r+v$ and $N\ge r+u$. For mismatched parity $|O|\equiv E_0\equiv
+E\pmod2$ gives $|O|\ge2t-g+1$ and hence $N\ge r+t-g+1$. If $g\le1$ then $t\ge3$, since in
+dimension two a spanning set of distinct nonzero labels has Gram rank two, and dimensions
+zero and one have matching parity. This explains the remaining exclusions. Also
+$E_0\ge1+g$ here by parity and nonemptiness, giving $2|A_0|+E_0+g-4t\ge2-g+E_0\ge3$. When
+$g\ge2$ the improvement by one follows from parity alone. Together with $N+E\ge2r$ this
+is the asserted bound.
+
+For attainment take direct sums of the following blocks. The counts are nonnegative by
+$E\ge r-m$ and the condition in each case.
+\begin{itemize}
+\item If $E\le g$, the active bound is $N\ge2r-E$. Take $g-E$ copies of $T$, $r-g$ copies
+of $Q$ and $2E+g-2r$ copies of $I$.
+\item If $E\ge g$ with matching parity and $E\le2r-g$, set $c=(2r-g-E)/2$,
+$x=\max(0,r-E)$. We need $N-r=c$. Take $x$ copies of $Q$, $c-x$ of $2T$, $g-2x$ of $I$
+and $E-r+x$ of $2I$. The first two kinds each contribute one to $N-r$. For $E\ge2r-g$
+with matching parity take $g$ odd and $r-g$ even singletons, increasing one magnitude by
+the necessary even amount.
+\item For $E>g$ with mismatched parity take one $T$ if $g\ge2$. For $g=0,1$ take $H$ with
+$g$ points deleted. These initial blocks have $(r,E,g)$ equal to $(2,1,2)$ or
+$(3,1+g,g)$, respectively. They supply exactly the corrections $u,v$ to $N-r$ and
+$2N+E+g-4r$, respectively. The remaining parameters are in the preceding matching case.
+If the remaining rank is zero, increase one magnitude on the initial block by the unused
+even amount. In each block a minimizing character can make any one chosen term negative,
+so this increases $E$ by just that amount.
+\end{itemize}
+In each case this gives the minimum in Theorem~\ref{thm:minimum}.

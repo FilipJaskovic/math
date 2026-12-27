@@ -1,0 +1,135 @@
+\section{Fifteen coordinates for four dimensions}\label{sec:flats}
+
+In this section assume $C=C^\perp$ and write $n=2m$. Then $r=m-w$ and $\ell=m+r$. The
+binary simplex code of dimension four has as columns all fifteen nonzero vectors of
+$\F^4$. Every nonzero linear form is one on eight of them. A sum of these codes therefore
+has maximum weight $2r$ and length $15r/4$. We show that this is the greatest possible
+ratio $\ell/r$ under the weight bound of Lemma~\ref{lem:short}.
+
+\subsection{Independent flats}
+Let $A$ be the set of distinct columns of a generator matrix of $D$. They are nonzero by
+full support and span $\F^r$. An \emph{independent flat} is an independent set
+$B\subseteq A$ with $A\cap\spn B=B$. Let $t$ be its largest possible size. For $n=0$ the
+assertions are immediate. For $n>0$ full support and $w\le n/2$ give $r,t>0$.
+
+Independence lets us prescribe ones on $B$, and flatness leaves all other columns
+unbiased. Indeed take a largest such $B$ and a uniform random linear functional $\lambda$
+taking the value one on $B$. Each column outside $B$ lies outside its span. If the
+columns of $B$ occur $b$ times in all, the resulting codeword $v_\lambda$ satisfies
+\[
+    2r\ \ge\ {\mathbb E}\,\wt(v_\lambda)
+          =b+\frac{\ell-b}{2}\ \ge\ \frac{\ell+t}{2}.
+\]
+Thus the weight bound, in which multiplicities count, gives
+\begin{equation}\label{eq:t}
+                              t\le4r-\ell.
+\end{equation}
+For a lower bound on $|A|$ we use only distinct columns. The simple binary matroid on $A$
+has rank $r$ and no independent flat of size $t+1$. Theorem~1 of Nelson and
+Norin~\cite{nelson} gives
+\begin{equation}\label{eq:nn}
+ |A|\ \ge\ \min\left\{\sum_{i=1}^{t}(2^{d_i}-1):
+     d_i\in\Z_{\ge0},\ \sum_{i=1}^{t}d_i=r\right\}.
+\end{equation}
+Moving a unit from a larger part to a smaller one lowers the sum whenever they differ by
+at least two. To retain equality for the four-dimensional simplex, use the line through
+the values at three and four,
+\[
+                 2^d-1\ge8d-17\qquad(d\in\Z_{\ge0}),
+\]
+with equality only at those two integers. Summing over the parts and using~\eqref{eq:t}
+gives
+\begin{equation}\label{eq:flatline}
+  8r\le |A|+17t\le\ell+17(4r-\ell)=68r-16\ell.
+\end{equation}
+
+\subsection{Returning to the original length}
+Thus $4\ell\le15r$. Since $\ell=m+r$ and $r=m-w$,
+\begin{equation}\label{eq:length}
+       n=2(\ell-r)\le\tfrac{11}{2}r
+         =\tfrac{11}{2}(n/2-w).
+\end{equation}
+This is $22w\le7n$ for every coset. In the shadow of Theorem~\ref{thm:main} we also have
+$r\le4k$, giving $n\le22k$.
+
+Suppose equality holds in~\eqref{eq:length}. Then $4\ell=15r$, so we can write $r=4k$ and
+$\ell=15k$. In particular $n=22k$ and $w=7k$. Every inequality in~\eqref{eq:flatline} is
+tight, giving $t=k$ and $|A|=\ell$. There are no repeated columns. The equality clause
+of~\cite[Theorem~1]{nelson} applies since $r\ge2t$. It gives $k$ matroid components of
+rank four and size 15. Their spans are in direct sum and each component fills its span
+apart from zero. Choosing a basis in each span gives
+\begin{equation}\label{eq:simplex}
+        D=D_1\oplus\cdots\oplus D_k,\qquad
+        D_i\text{ a binary }[15,4,8]\text{ simplex code}.
+\end{equation}
+At this point the shortening has split. The graph map $\pi$ still takes values in a
+single space of dimension $7k$. Section~\ref{sec:lift} shows how this space splits too.
+
+\subsection{Why the coefficient is seventeen}
+The same estimate follows by successive projections, following~\cite[proof of
+Theorem~1]{crowston} and~\cite[Lemma~4]{nelson}. This proof also describes the fibers
+needed for the next possible support size in Appendix~\ref{app:isolation}. Project modulo
+the span of an inclusion-maximal independent flat and keep the distinct nonzero images.
+Each surviving point had at least two preimages. A singleton fiber would allow us to add
+its sole member to the flat.
+
+An independent flat in the projection lifts by choosing one preimage per point. Indeed
+the chosen columns are independent even after projection. Their span therefore meets the
+kernel only at zero, and each point of the projected span has a unique lift in that span.
+Any original column there must be one of the chosen columns.
+
+Repeat until the rank is zero. Write $b_i$ for the successive flat sizes, starting at
+$i=1$ and setting missing terms to zero. Projection drops the rank by $b_i$, and lifting
+shows $b_i\le t$. Counting the preimages at each step gives
+\[
+  r=\sum_i b_i,\qquad |A|\ge b_1+2b_2+4b_3+8b_4+\cdots .
+\]
+From the fourth step on, each unit of rank costs at least eight columns. The entire
+shortfall satisfies
+\[
+                   8r-|A|\le7b_1+6b_2+4b_3\le17t.
+\]
+In fact this recovers~\eqref{eq:nn}. For fixed $\sum b_i$ and $0\le b_i\le t$ the
+cheapest choice fills the first layers to capacity and then a possible partial layer.
+Reading the resulting columns vertically gives the $t$ balanced parts of~\eqref{eq:nn}.
+
+\subsection{Equality by projection}
+For equality in~\eqref{eq:nn} the pairs in these fibers must fit together across the
+projection. Below twice the flat size there is more freedom. A circuit is a minimally
+dependent set.
+
+When $t\le r\le2t$, equality means that $A$ consists of a basis and $r-t$ further points.
+Write the latter in this basis. Their supports are disjoint. Otherwise delete one basis
+coordinate shared by two of them and one coordinate from each remaining support. The
+undeleted basis vectors form an independent flat of size at least $t+1$. Thus $A$ is a
+direct sum of singletons and $r-t$ circuits. Conversely an independent flat in a circuit
+of rank $d$ can have size $d-1$ and no larger, proving equality for these sums. At $r=2t$
+all the circuits are triangles and there are no singletons.
+
+For $r>2t$ project by a largest independent flat $B$. Each nonzero fiber is a pair and
+the image has equality with rank $r-t$ and largest flat size $t$. Indeed the first step
+of the preceding count must be exact. Fewer than $t$ parts in the remaining minimum would
+increase it strictly, since $r-t>t$. By induction the image is either a sum of singletons
+and circuits as above or a sum of punctured spaces of balanced dimensions.
+
+Every largest independent flat $J$ downstairs gives a restriction upstairs to the
+preimage of $\spn J$ of rank $2t$ and size $3t$, with largest independent flat size $t$.
+Thus it is a sum of triangles. The flat $B$ meets each triangle once. Consequently the
+two points over each label in $J$ differ by an element of $B$, different for each label.
+Every label belongs to some such $J$. A circuit of size at least four downstairs is
+impossible. In a circuit of rank $a\ge3$ any two points extend to a flat of size $a-1$ in
+the circuit, hence to a largest flat $J$ in the image. All $a+1$ points would therefore
+require different elements of $B$, leaving too few for the other summands, which use
+$t-(a-1)$ more. Thus the image consists of $t$ punctured spaces, including possible
+singletons. Each space uses just one difference $s\in B$, since labels from different
+spaces can occur together.
+
+On any one of these spaces the lifts are additive modulo $\spn s$. Indeed the sum of
+three lifts of a triangle belongs to $\spn B$. If its expansion uses $s'\ne s$, choose
+the lifts so the sum also uses $s$. These lifts and $B\setminus\{s,s'\}$ would form an
+independent flat of size $t+1$. Their span meets $\spn B$ in the span of the retained
+points and the sum, containing neither $s$ nor $s'$. Thus it contains no second point
+over the three labels, and the projected plane has no other nonzero label. This proves
+additivity modulo $\spn s$. Lifting a basis of each punctured space now gives all its
+lifts by addition and translation by $s$. Restoring the distinct differences gives a
+direct sum of punctured spaces, each one dimension larger, as required.

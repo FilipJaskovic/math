@@ -1,0 +1,161 @@
+\section{How far can a coset be from the code?}\label{sec:short}
+
+The binary repetition code $\{00,11\}$ has just one other coset, $\{01,10\}$. Take $m$
+copies of this coset on disjoint pairs of coordinates. Every word has weight exactly half
+the length, and the coset is the \emph{shadow} of the corresponding code. Elkies asked
+how much of a binary self-dual code can remain after removing such pairs if the shadow
+minimum is close to half the length~\cite[p.~650]{elkies}.
+
+\subsection{Two sharp bounds}
+Let $C\subseteq\F^n$ be a self-orthogonal linear code of dimension $h$, with
+perpendicular taken for the usual dot product. Its defect
+\[
+                      q=\dim(C^\perp/C)=n-2h
+\]
+vanishes precisely when $C$ is self-dual. Every word has even weight, and
+$\wt(c)/2\bmod2$ is linear on $C$ since two supports intersect in an even number of
+positions. Extending this functional to $\F^n$ gives a nonempty coset of $C^\perp$, the
+\emph{shadow}
+\[
+      S(C)=\{x\in\F^n:x\cdot c=\wt(c)/2\bmod2\ \text{for all }c\in C\}.
+\]
+Write $s(C)$ for the minimum weight in $S(C)$.
+
+A word $e_i+e_j\in C$ forces coordinates $i,j$ to agree on every word of $C$. Subtracting
+that word when necessary splits off a repetition pair. Distinct pairs are disjoint by
+orthogonality. Removing them all leaves the \emph{reduction} $C_{\red}$, of length $n_0$.
+This preserves $q$. Shadows respect direct sums, with one unit of weight per pair. Thus
+\begin{equation}\label{eq:reduction}
+               n_0-2s(C_{\red})=n-2s(C).
+\end{equation}
+We allow the code of length zero, with minimum shadow weight zero.
+
+\begin{mainthm}\label{thm:main}
+For every binary self-orthogonal code,
+\[
+                     4n_0+3q\le 11\bigl(n-2s(C)\bigr).
+\]
+Equality holds precisely when $C_{\red}$ is a direct sum of shorter binary Golay codes,
+up to a permutation of coordinates. In particular, if $s(C)\ge(n-8k)/2$ for a nonnegative
+integer $k$, then $n_0\le22k$, with equality precisely for $k$ such blocks after
+reduction.
+\end{mainthm}
+
+The shorter binary Golay code has length 22, dimension 11 and minimum weight six. It is
+obtained from the extended binary Golay code by retaining words that agree in two fixed
+positions and deleting those positions. We recover this description from the equality
+case in Section~\ref{sec:lift}.
+
+For self-dual codes Elkies proved the assertion for $k=1$~\cite[Theorem~1A and the
+discussion after (27)]{elkies}. Bachoc and Gaborit identified the sum of two shorter
+Golay codes as the unique $s$-extremal code of length 44 and minimum weight
+six~\cite[Theorem~5.2 and Corollary~5.3]{bachoc}. For arbitrary $k$, Chen proved
+$n_0\le10163k/370$ and noted that the Golay sums give $n_0=22k$%
+~\cite[Theorem~10.1 and the paragraph after its proof]{chen}. Theorem~\ref{thm:main} closes this gap and determines
+all cases of equality. In fact the bound on the shadow follows from a bound on
+\emph{every} coset.
+
+The distance of a word $x$ from $C^\perp$ is the least weight in $x+C^\perp$. The largest
+such distance is the covering radius $R(C^\perp)$.
+
+\begin{mainthm}\label{thm:radius}
+For every reduced binary self-orthogonal code $C$ of length $n$,
+\[
+                          22R(C^\perp)+3q\le7n.
+\]
+Equality holds precisely for direct sums of shorter binary Golay codes and repetition
+codes of length four, in any numbers. There is then a unique farthest coset. Its factors
+are the Golay shadows and the odd cosets of the even-weight codes of length four.
+\end{mainthm}
+
+In particular the coefficient of $q$ is sharp for covering radius. A repetition block of
+length four has $q=2$ and dual covering radius one, but its shadow contains zero. Since
+each removed pair contributes one to the covering radius as well,
+Theorem~\ref{thm:radius} gives
+\[
+          4n_0+3q+22s(C)\le4n_0+3q+22R(C^\perp)\le11n.
+\]
+Thus equality for the shadow rules out all length-four blocks.
+
+After reduction, both bounds come from a shortening. A minimum word of weight $w$ in a coset determines a
+code on the other $n-w$ coordinates whose \emph{maximum} weight is at most $n-2w$. In the
+self-dual case the independent flats of its generator matrix suffice to bound its length
+(Section~\ref{sec:flats}). For general $C$ the shortening retains the defect $q$ as the
+rank of its Gram matrix. We estimate the length by tracking this rank as we restrict a
+character sum (Section~\ref{sec:characters}).
+
+At equality the shortening splits into simplex codes. Recovering the deleted positions is
+a separate problem. A simplex of length fifteen contributes seven dimensions to the image
+on those positions, but the image might use more than seven coordinates. In
+Section~\ref{sec:lift} we count the images of the 35 words of weight three in its dual.
+This forces the seven positions of each block and completes both proofs.
+
+For codes of full support without repetition pairs the next values of $7n-22w-3q$ are six
+and eight (Section~\ref{sec:gap}). At six there are several farthest cosets. At eight the
+self-dual graphs of lengths 20 and 42 account for the next possible reduced length in
+Theorem~\ref{thm:main}. The proofs for distinct columns occupy
+Appendices~\ref{app:proj}--\ref{app:models}. Section~\ref{sec:distance} strengthens the
+bound at minimum distance eight. Section~\ref{sec:roots} and Appendix~\ref{app:frames}
+apply the shadow bound to lattices with orthogonal roots.
+
+The maximum-weight problem also makes sense without a prescribed Gram rank.
+Theorem~\ref{thm:alllengths} in Section~\ref{sec:parameters} gives all parameters of
+full-support linear anticodes over every finite field and another proof of the self-dual
+bound. For integer character sums Appendix~\ref{app:gram} gives the least support at
+fixed rank, minimum and binary Gram rank. Appendix~\ref{app:isolation} determines the
+next support size when only rank and minimum are fixed. For affine equations over finite
+fields the least support is attained on balanced projective spaces, but the next size has
+exceptions over the fields of three and four elements (Appendix~\ref{app:qary}).
+Appendix~\ref{app:twolaw} classifies the systems with minimum $-2$.
+
+\subsection{Shortening on a minimum word}
+Assume henceforth that $C$ is reduced. Let $x$ be a \emph{leader}, a word of least weight
+$w$ in its coset modulo $C^\perp$. Write $W=\supp(x)$ and $P=W^c$. In the order $P,W$
+we have $x=(0,\one)$. For a minimum shadow word of a self-dual code, Chen uses
+injectivity off $W$ to choose an information set in $P$~\cite[Section~10]{chen}.
+We keep all of $P$ and shorten $C^\perp$ on $W$. Write
+\[
+           D=\{v\in\F^P:(v,0)\in C^\perp\},\qquad H=D\cap D^\perp .
+\]
+The length and dimension of $D$ will be $\ell=n-w$ and $r=n-h-w$, respectively.
+The complement of $x$ vanishes on $W$, so adding a large word of $D$ to it gives a
+small word in the original coset.
+
+\begin{lemma}\label{lem:short}
+The code $D$ has full support, dimension $r$ and maximum weight at most $n-2w=2r-q$. Its
+radical $H$ has dimension $r-q$. There is a surjection $\pi:D^\perp\to\F^W$ with kernel
+$H$ such that
+\[
+     C=\{(v,\pi v):v\in D^\perp\},\qquad
+     \wt(\pi v)\le\min_{z\in D}\wt(v+z).
+\]
+The induced map $D^\perp/H\to\F^W$ preserves dot products. The word $x$ belongs to $S(C)$
+if and only if
+\begin{equation}\label{eq:metric}
+              \wt(\pi v)\equiv\wt(v)\pmod4\quad(v\in D^\perp).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $C$ is even, $\one\in C^\perp$. Comparing $x$ with $x+\one+(z,0)$ for $z\in D$
+gives $w\le\ell-\wt(z)$.
+
+No nonzero word of $C^\perp$ is supported on $W$, since it would decrease the weight of
+$x$. Thus projection to $P$ is injective on $C^\perp$. By duality the projection of $C$
+to $W$ is surjective, and so is that of $C^\perp$. The latter gives $\dim D=n-h-w=r$. The
+projection of $C$ to $P$ lies in $D^\perp$ and fills it by dimension, giving the graph of
+$\pi$. If $v\in H$, subtracting $(v,0)$ from $(v,\pi v)$ gives a word of $C^\perp$ on
+$W$, so $\pi v=0$. The converse follows from $C\subseteq C^\perp$. Thus $H=\ker\pi$ has
+dimension $h-w=r-q$. For $v\in D^\perp$ and $z\in D$, add $(v+z,\pi v)\in C^\perp$ to
+$x$. This gives $w\le w+\wt(v+z)-\wt(\pi v)$. Orthogonality of the graph gives $u\cdot
+v=\pi u\cdot\pi v$, in particular preservation of parity.
+
+Reduction enters in proving full support. A missing coordinate of $D$ would give $e_i\in
+D^\perp$, and parity and the weight bound would force $\wt(\pi e_i)=1$, giving a pair in
+$C$. The shadow condition is $\wt(\pi v)\equiv(\wt(v)+\wt(\pi v))/2\bmod2$, equivalent
+to~\eqref{eq:metric}.
+\end{proof}
+
+For $q=0$ we have $D=H$. At $n=22$ and $w=7$ its length is 15, its dimension four and its
+maximum weight at most eight. These are precisely the parameters suggested by the binary
+simplex code.

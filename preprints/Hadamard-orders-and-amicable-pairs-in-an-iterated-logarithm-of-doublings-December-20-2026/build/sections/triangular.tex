@@ -1,0 +1,269 @@
+\Needspace{12\baselineskip}
+\section{Four doublings per internal bit}\label{trisec}
+
+A derivation of a packet supplies more information than an arbitrary
+signed tournament array. We use its support to reduce the coefficient
+of the log-width from five to four.
+
+\begin{theorem}\label{twomain}
+Suppose $h$ has a derivation of cost $b$ by the paired rules of
+Section~\ref{costsec}. There is an amicable pair of order $2^t(2h+1)$
+for every integer
+\[
+                        t\ge\min\{5b+4,4b+6\}.
+\]
+\end{theorem}
+
+This assertion uses the paired rules themselves. The extra lengths
+admitted in Section~\ref{relax} serve only for the counting estimates.
+
+In Lemma~\ref{twosides} every auxiliary position chooses a single
+block of the input array. A packet contains many zeros before the
+Walsh expansion in Lemma~\ref{evaluate}. We will choose several
+positions at once so that exactly one of them is occupied. This
+requires controlling the support throughout the construction.
+
+\subsection{Ordering the internal bits}
+
+A permutation on $n$ ordered bits is \emph{triangular} if it has the form
+\[
+        y_j=x_j+f_j(x_1,\ldots,x_{j-1}),\qquad 1\le j\le n,
+\]
+with arithmetic in $\mathbb F_2$. Successive solution gives an inverse
+of the same form. Substitution proves closure under composition.
+The empty list is allowed. Call a packet of log-width $b$ triangular
+if its indices within each colour can be labelled by $b-1$ ordered bits
+so that every colour block at every time is a signed permutation with
+triangular support. The labels must be common to all times.
+The functions $f_j$ may depend on the time and both colours.
+
+\begin{lemma}\label{trirules}
+Every derivation in Theorem~\ref{twomain} has a triangular realization
+at its stated log-width. At paired stages the last internal bit can
+serve as the pair bit.
+\end{lemma}
+
+\begin{proof}
+The seed has no internal bits. To raise the width put the direct-sum
+index before the old bits. It passes through unchanged. To introduce
+pairing put the copy bit last. In fact whenever there is at least one
+internal bit the last bit already pairs the indices, since changing
+it changes just the last output bit. Forgetting the pairing leaves the
+order unchanged. In a product match the ordered bits of the two inputs
+after raising their widths. The time fixes the intermediate colour.
+Each new colour block composes the two old permutations.
+
+For insertion in \eqref{rules} choose the length-one factor $C$ of
+Section~\ref{matrixsec} to be the order-two seed acting on the colour
+and the identity on the internal bits. Take the sum of the two tensor
+colours as the new colour. Within this colour put the outside block
+bit first, then the first tensor colour, then the internal bits of
+the first and second factors in that order. The block bit flips just
+on the middle interval. On either outer interval the second tensor
+factor is inactive, so the first tensor colour changes by the sum of
+the two new colours. On the middle interval the first tensor colour
+is fixed. All tensor colours are now determined. On the two outer
+intervals the first internal list undergoes a triangular permutation
+and the second is fixed. In the middle only the second list is active.
+The lower blocks use inverse permutations at reflected times with
+interchanged colours, preserving the order.
+
+In the paired step \eqref{lift}, write the old bits as $(g,p)$ with
+$p$ last. Within the new colour $c+p$ use the outside block bit,
+then $g$, then $p$. Off the centre the block bit is fixed. In the
+upper block the vectors in $h_u h_v\tr\otimes M_{i,u,v}$ have full
+support. Thus fixing the new colours leaves exactly the permutation
+of $M_{i,u,v}$ on $(g,p)$. In the lower block first take the transpose
+at the reflected time. Its support is triangular, so for each $g$
+there is one image of $g$ and a signed permutation on $p$. Conjugation
+by $H/\sqrt2$ preserves these signed permutations by
+Lemma~\ref{pair}. It can change only the last-bit rule. At the centre
+the outside bit flips and $g$ and the old colour are preserved.
+Hence $p$ changes by the sum of the two new colours.
+\end{proof}
+
+\subsection{Selecting a point on a graph}
+
+For a finite set of labels take two frames of order $d$ and matrices
+$B_{ij}$ of that order, one for each ordered pair of labels. We call
+these a selector with multiplier $\lambda$ if
+\begin{equation}\label{mask}
+\begin{aligned}
+ H_LB_{ij}&=-B_{ij}H_R, & T_LB_{ij}&=B_{ij}T_R,\\
+ B_{ij}B_{kl}\tr&=\one_{j=l}E_{ik}, & \sum_iE_{ii}&=\lambda I_d .
+\end{aligned}
+\end{equation}
+The first line gives exactly the two relations used at the end of
+Lemma~\ref{twosides}. The second turns a row Gram $\alpha I$ of
+a block matrix $(W_{ij})$ into $\alpha\lambda I$ for
+$\sum_{i,j}B_{ij}\otimes W_{ij}$, by summing over the common
+column label. These identities are preserved on taking tensor products of the
+matrices and using \eqref{frameproduct} on both pairs of frames, as
+in Lemma~\ref{twosides}. Orders and multipliers multiply. For the colour
+use $D_{ij}$ from Section~\ref{maskcert}, with $d=32$ and $\lambda=16$.
+
+For the remaining bits we will use a different condition on the
+supports. We allow a position to belong to several matrices. We
+only require a unique occurrence among the matrices on a given
+triangular graph.
+
+\begin{lemma}\label{twopick}
+For the $m$-bit labels there is a selector of order and multiplier
+$d=2\cdot16^m$, with entries in $\{0,\pm1\}$. For every triangular
+permutation $\pi$ and every matrix position, exactly one of the
+matrices $B_{i,\pi(i)}$ has a sign at that position.
+\end{lemma}
+
+\begin{proof}
+We maintain two orthogonal matrices $U,V$ of order $d$. Conjugating
+the left frame by $U$ and the right frame by $V$ must give frames
+again. For each $A=B_{ij}$ require the four matrices
+\begin{equation}\label{fourchanges}
+             A,\qquad UAV\tr,\qquad UA/\sqrt2,\qquad AV\tr/\sqrt2
+\end{equation}
+to have entries $0,\pm1$ and to satisfy, entry by entry,
+\begin{equation}\label{hit}
+          |UAV\tr|=|A|=|UA/\sqrt2|+|AV\tr/\sqrt2|.
+\end{equation}
+For a fixed prefix, a triangular permutation either preserves
+or flips the last bit. In the first case we will use $A$ and
+$UAV\tr$ on complementary outer supports. In the second we will
+use both outer supports in full and let the last two matrices in
+\eqref{fourchanges} divide the inner support. To iterate, the same
+two alternatives must remain available after adding the bit.
+
+For $m=0$ use the frame $(J,W_2)$ of Section~\ref{maskcert} on both
+sides and the single matrix $A=W_2$. Then $E_{\emptyset,\emptyset}=2I$.
+Let $X$ interchange the two coordinates and set
+$U=W_2/\sqrt2$, $V=XW_2/\sqrt2$. The new frames are $(-J,W_2)$ and
+$(J,XW_2X)$. The last three matrices in \eqref{fourchanges} are
+$W_2X,I,X$, as required.
+
+\smallskip\noindent\emph{Adding one bit.}
+Put $U_0=V_0=I_d$, $U_1=U$, $V_1=V$. On the left take the two frames
+$(H_s,T_s)=(U_sH_LU_s\tr,U_sT_LU_s\tr)$, and on the right do the
+same with $V_t$ and the right frame. On each side form
+\begin{equation}\label{growthframe}
+ \begin{aligned}
+ \widehat H&=K\otimes I_d+P\otimes H_0+Q\otimes H_1,\\
+ \widehat T&=P\otimes T_0+Q\otimes T_1.
+ \end{aligned}
+\end{equation}
+These are frames by \eqref{joined}, applied to $(H_0,T_0)$ and
+$(H_1,-T_1)$. The plus sign in $\widehat T$ is needed here to
+intertwine the two choices without changing sign. Append bits $s,t$ to $i,j$ and put
+\[
+ B'_{(i,s),(j,t)}=J_{st}\otimes U_s A V_t\tr,\qquad
+ (J_{st})_{s,t}=\begin{pmatrix}P&C/\sqrt2\\ C\tr/\sqrt2&Q\end{pmatrix}.
+\]
+Thus the four new matrices for $A=B_{ij}$ are
+\begin{equation}\label{twoedge}
+ \begin{pmatrix}
+  P\otimes A& C\otimes(AV\tr/\sqrt2)\\
+  C\tr\otimes(UA/\sqrt2)& Q\otimes(UAV\tr)
+ \end{pmatrix}.
+\end{equation}
+All entries are $0,\pm1$ by \eqref{fourchanges}. Put $P_0=P$, $P_1=Q$.
+By \eqref{firstfactor},
+\[
+ P_{1-s}J_{st}=J_{st}P_{1-t}=0,\qquad P_sJ_{st}=J_{st}P_t.
+\]
+Each $J_{st}$ anticommutes with $K$. Thus when multiplying by the
+frames only the components with labels $s,t$ survive alongside
+the $K$ term. Multiplying the first line of \eqref{mask} by $U_s$
+on the left and $V_t\tr$ on the right proves it for $B'$.
+
+For the second line, $J_{st}J_{av}\tr=\one_{t=v} L_{sa}$, where
+\[
+ \begin{gathered}
+ L_{00}=P^2=CC\tr/2,\qquad L_{11}=Q^2=C\tr C/2,\\
+ L_{01}=L_{10}\tr=PC/\sqrt2=CQ/\sqrt2 .
+ \end{gathered}
+\]
+Indeed $P^2/16,Q^2/16$ are complementary projections by
+\eqref{firstfactor}. Multiplying $CC\tr+C\tr C=32I$ on the left by
+each gives the diagonal identities, since $QC=CP=0$. The other
+products follow from \eqref{firstfactor} and $C^2=0$.
+For $t=v$ the inner factors accompanying $J_{st}$ and $J_{av}$
+have product with transpose
+\[
+  (U_sB_{ij}V_t\tr)(U_aB_{kl}V_v\tr)\tr
+                  =\one_{j=l}U_s E_{ik}U_a\tr.
+\]
+Consequently
+\[
+ E'_{(i,s),(k,a)}=L_{sa}\otimes U_s E_{ik}U_a\tr,\qquad
+ \sum_{i,s} E'_{(i,s),(i,s)}=(P^2+Q^2)\otimes dI_d=16dI_{16d}.
+\]
+
+A triangular permutation on $m+1$ bits has the form
+$j=\pi(i)$, $t=s+\eta(i)$. Fix the outer and inner matrix positions.
+At the inner position the induction hypothesis selects one $i$.
+For any other $i$ all four inner entries of \eqref{twoedge} vanish
+by \eqref{hit}. If $\eta(i)=0$ for the selected $i$, the two diagonal
+inner entries are signs and the supports of $P,Q$ are complementary.
+If $\eta(i)=1$, both $C,C\tr$ have signs everywhere and exactly one
+of the two off-diagonal inner entries is a sign. This proves unique
+selection in both cases.
+
+\par\Needspace{13\baselineskip}
+\smallskip\noindent\emph{Restoring the support identities.}
+Every matrix in \eqref{twoedge} is a simple tensor. It therefore
+suffices to change basis on the outer factor alone. Here are the
+numbered rows of a matrix $F$ of order $16$. The characters
+\texttt{N}, \texttt{-}, \texttt{.}, \texttt{+}, \texttt{P} represent
+$-2,-1,0,1,2$ respectively.
+\SeedTable[0.625\linewidth]{gauge}
+Obtain $G$ from $F$ by interchanging the rows in the pairs
+\[
+ (0,10),\ (1,13),\ (2,15),\ (3,8),\ (4,9),\ (5,14),\ (6,12),\ (7,11).
+\]
+These tables give the following checks by integer multiplication.
+For $W=F,G$ we have $WW\tr=8I$. The matrix $WKW\tr/8$ has signs
+off its diagonal. Both $WRW\tr/8$ and $WMW\tr/8$ have signs everywhere.
+For each of $Z=P,Q,C,C\tr$, the entries of $FZG\tr/8$, $FZ/4$ and
+$ZG\tr/4$ belong to $\{0,\pm1\}$, and
+\[
+           |FZG\tr/8|=|Z|=|FZ/4|+|ZG\tr/4| .
+\]
+Take $U'=(F/\sqrt8)\otimes I_d$, $V'=(G/\sqrt8)\otimes I_d$.
+Conjugation in \eqref{growthframe} preserves the algebraic identities
+by orthogonality. The conjugates of $P,Q$ still divide the square
+into complementary supports with signs, since they are the half-sum
+and half-difference of the conjugates of $R,M$. Thus the frame
+entries have the correct signs. The last displayed identity, tensored
+with the absolute value of the inner factor, restores \eqref{hit}
+as well as the entry restriction in \eqref{fourchanges}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{twomain}]
+Theorem~\ref{transfermain} gives the threshold $5b+4$. For the other
+threshold, take the realization of Lemma~\ref{trirules} and transpose
+its coefficient matrices, calling the resulting polynomial $X$. Its
+support is still triangular by inversion, and $XX^*=2hI$.
+The colour selector has multiplier half its order. On the $b-1$
+internal bits Lemma~\ref{twopick} gives a multiplier equal to the
+order. Tensoring these selectors gives a family $\mathcal B$ of
+order $k=32\cdot2\cdot16^{b-1}$ and multiplier $\lambda=k/2$.
+For packet indices $x,y$ including the colour, set
+\[
+                  Y(z)=z\sum_{x,y}\mathcal B_{xy}X_{xy}(z).
+\]
+Fix a matrix position and a time. The colour selector chooses one
+pair of colours. In that block of the coefficient of $X$,
+Lemma~\ref{twopick} selects exactly one sign on the triangular graph.
+Thus every coefficient of $Y$ at $1,\ldots,h$ is a sign matrix.
+The other coefficients vanish.
+
+Contracting the common column in \eqref{mask} gives $YY^*=2h\lambda I=khI$.
+Evaluate at the cyclic shift of order $2h+1$ to obtain $U$. At equal
+vertex indices $U$ is zero. At unequal vertex indices exactly one
+of the two opposite entries is a sign, since all the signs occur at
+the same positive shifts independently of the auxiliary indices.
+No symmetry of the selector supports is needed. The first line of
+\eqref{mask} persists under evaluation, with the frames tensored by
+$I_{2h+1}$. Apply the final construction in Lemma~\ref{twosides}
+to this $U$, now with the minus sign in $N$ in \eqref{joined}.
+The resulting order is $16k(2h+1)=2^{4b+6}(2h+1)$.
+Lemma~\ref{double} supplies all larger exponents.
+\end{proof}

@@ -1,0 +1,182 @@
+\section{Lattices with orthogonal roots}\label{sec:roots}
+
+In a positive definite integral lattice $L$ of rank $n$, call a vector of squared length
+two a \emph{root} and one of squared length one a
+\emph{unit}. Removing the mutually orthogonal unit lines gives $L_{\red}$.
+A characteristic covector is a vector $y\in L^*$ with $y\cdot v\equiv v^2\bmod2$ for all
+$v\in L$, where $v^2=v\cdot v$. Write $s(L)$ for its least possible squared length and
+$\det L$ for the Gram determinant. A full frame of roots puts $L$ in the coordinates of a
+binary code. Its defect measures the determinant, and its shadow prescribes the parities
+of the characteristic covectors.
+
+\begin{corollary}\label{cor:roots}
+If $L$ has a frame of $n$ mutually orthogonal roots, then
+\[
+  4\operatorname{rk}L_{\red}+3\log_2\det L\le 11\bigl(n-s(L)\bigr).
+\]
+Equality holds precisely when $L_{\red}$ is an orthogonal sum of Construction~A lattices
+of the shorter binary Golay code. In particular $s(L)\ge n-8k$ implies
+$\operatorname{rk}L_{\red}\le22k$, with equality precisely for $k$ such blocks after
+reduction.
+\end{corollary}
+
+\begin{proof}
+Use orthonormal coordinates in which the roots are $\sqrt2\,e_j$. Integrality gives
+$\sqrt2\,\Z^n\subseteq L\subseteq 2^{-1/2}\Z^n$. Thus for a binary linear code $C$ we
+have
+\[
+          L=2^{-1/2}\{z\in\Z^n:z\bmod2\in C\}.
+\]
+This is Construction~A. Replacing $C$ by $C^\perp$ gives $L^*$. Thus $C$ is
+self-orthogonal and $L^*/L\simeq C^\perp/C$ has order $\det L=2^q$.
+
+A characteristic covector pairs evenly with the roots, so has the form $y=\sqrt2\,w$ with
+$w\in\Z^n$. For $z/\sqrt2\in L$ the remaining condition is
+\[
+       w\cdot z\equiv z^2/2\equiv \wt(z\bmod2)/2\pmod2,
+\]
+precisely $w\bmod2\in S(C)$. Minimizing coordinatewise yields $s(L)=2s(C)$. A unit
+requires $z^2=2$, hence a word of weight two. On a repetition pair the two lines
+represented by $(e_i+e_j)/\sqrt2$ and $(e_i-e_j)/\sqrt2$ split off. This identifies
+$L_{\red}$ with Construction~A on $C_{\red}$. Apply Theorem~\ref{thm:main}. Conversely
+the indicated lattice sum is unimodular and has characteristic minimum $14$ per rank-22
+block. Adding unit lines preserves equality.
+\end{proof}
+
+In these coordinates $2L^*$ consists of the vectors $\sqrt2\,w$ with $w\bmod2\in
+C^\perp$. Thus the largest minimum squared length in the classes $\sqrt2\,z+2L^*$,
+$z\in\Z^n$, is $2R(C^\perp)$ by the same coordinatewise calculation. It can replace
+$s(L)$ in the bound. Theorem~\ref{thm:radius} gives exactly one additional type of
+equality block, from the length-four repetition code.
+
+\subsection{How many roots suffice?}
+Without a frame the sharp coefficient for integral lattices is
+$23/8$, with the shorter Leech lattice in the equality case%
+~\cite[Theorem~A]{sharp}. In the unimodular case the last six
+directions of a frame can be recovered.
+
+\begin{proposition}\label{prop:frame}
+In a reduced unimodular lattice of rank $n$, any set of at least $n-6$ mutually
+orthogonal roots extends to a frame. The number six is best possible.
+\end{proposition}
+
+\begin{proof}
+Extend the given set to a maximal one. Let $K$ be the intersection of $L$ with its real
+span and $N$ the perpendicular in $L$, of rank $m\le6$. If $m>0$ the minimum squared
+length in $N$ is at least three. Since $K,N$ are primitive, a functional on either
+extends to $L$ by extending a basis. Thus the projections of $L=L^*$ are $K^*,N^*$.
+Projection identifies $L/(K\perp N)$ with each discriminant group, since a vector
+projecting into $K$ on the first factor lies in $K\perp N$, and similarly for the second.
+
+The frame description of $K$ makes both discriminant groups elementary abelian of order
+$2^q$, say. We use both $N$ and the rescaled dual $N'=\sqrt2\,N^*$ of determinant
+$2^{m-q}$. The determinants multiply to $2^m$ independently of $q$. Since $2N^*\subseteq
+N$, the lattice $N'$ is integral. A unit of $N'$ would give a root in $2N^*$, so its
+minimum is at least two.
+
+Blichfeldt's estimate~\cite{blichfeldt} for the minimum squared length $\lambda$ in rank
+$m$ and Gram determinant $D$ is
+\[
+   \lambda\le b_m D^{1/m},\qquad
+   b_m=\frac2\pi\Gamma(2+m/2)^{2/m}.
+\]
+Indeed the translates of $\max(0,1-2x^2/\lambda)$ by lattice vectors sum to at most one.
+For $j$ contributing points the sum of their pairwise squared distances is at least
+$j(j-1)\lambda/2$ and at most $j$ times the sum of their squared norms. Integrating over
+a fundamental domain gives $(\pi\lambda/2)^{m/2}/\Gamma(2+m/2)\le\sqrt D$.
+
+For $1\le m\le5$ we have $b_m<\sqrt3$, whereas multiplying the estimates for $N,N'$ gives
+$6\le2b_m^2$. At $m=6$ the separate bounds $2^q\ge(3/b_6)^6>16$
+and $2^{6-q}\ge(2/b_6)^6>1$ force $q=5$. The numerical bounds here and below
+use $\pi>3.14$. Both $N'$ and a root line have determinant two. For either lattice
+$T$, duality $T^{**}=T$ makes the pairing $x\cdot y\bmod\Z$ on $T^*/T$
+nondegenerate. Thus in each group the nonzero class has square $1/2$ modulo one. Adjoining the
+sum of representatives of the two classes gives an integral unimodular lattice of
+rank seven. Since $b_j<2$ for $1\le
+j\le7$, successive splitting of units identifies it with $\Z^7$. But the perpendicular of
+a root there contains a unit, whereas that perpendicular is $N'$. Thus $m=0$.
+
+For sharpness let $M$ be the perpendicular of a root in
+\[
+ E_8=D_8\cup\bigl(D_8+(\tfrac12,\ldots,\tfrac12)\bigr),\qquad
+ D_8=\{x\in\Z^8:\textstyle\sum x_i\equiv0\bmod2\}.
+\]
+This lattice $E_8$ is even unimodular by direct inspection and index. Thus $M$ has
+determinant two, and $M^*$ is the projection of $E_8$. Adjusting a lift along the root
+makes its pairing with the root $0$ or $\pm1$, so $M^*$ has minimum at least $3/2$.
+Consequently $N=\sqrt2\,M^*$ is integral without roots and has determinant $64$.
+
+Take for $K$ the Construction~A lattice of the length-eight repetition code. Both
+discriminant groups have order $64$ and exponent two. All norms in $N^*=M/\sqrt2$ and in
+$K^*$ are integral, the latter because the dual code is even. Thus on each discriminant
+group $2(x\cdot y)\bmod 2$ gives a nondegenerate alternating form over $\F$. The forms
+are isometric by successively splitting off paired basis vectors. Taking the preimage of the
+graph of any isometry in $K^*\perp N^*$ gives an integral lattice of index $64$ over
+$K\perp N$, hence a unimodular lattice of rank fifteen. It is reduced, as every new
+vector has two nonzero components of integral norm. The eight specified roots in $K$
+cannot be extended since their perpendicular is $N$.
+\end{proof}
+
+Even if $L$ has units, a root pairing nontrivially with a unit is the sum of two
+orthogonal units. Thus a set of $n-6$ orthogonal roots leaves at most six missing
+directions in $L_{\red}$. For unimodular $L$ the bound and equality statement of
+Corollary~\ref{cor:roots} still follow, since splitting units preserves $n-s(L)$.
+
+\subsection{The bound without completing the frame}
+For the rank inequality an incomplete frame suffices if the improvement from the defect
+and the shadow gap covers the contribution of the perpendicular. This allows thirteen
+missing directions.
+
+\begin{theorem}\label{thm:partial}
+Let $L$ be a unimodular lattice of rank $n$ with at least $n-13$ mutually orthogonal
+roots. Then
+\[
+             4\operatorname{rk}L_{\red}\le 11\bigl(n-s(L)\bigr).
+\]
+Equality holds precisely for the reductions in Corollary~\ref{cor:roots}. If $L$ is
+reduced and the specified roots cannot be extended to a frame, the inequality is strict.
+\end{theorem}
+
+Use the primitive sections $K,N$ of Proposition~\ref{prop:frame} for a maximal orthogonal
+set of roots in a reduced $L$. Put $t=\operatorname{rk}K$, $m=\operatorname{rk}N$ and
+$\det N=2^q$. A characteristic covector chosen on $K$ constrains the class of its
+extension on $N$. We therefore need a bound uniform in this class. Let $M_N$ be the
+largest minimum squared norm of a class modulo $2N$ of characteristic covectors of $N$.
+
+\begin{lemma}\label{lem:complements}
+If $1\le m\le13$, then $M_N\le m$ and the possibilities for $m,q$ and the binary code $C$
+of $K$ are restricted as follows.
+\[
+\begin{array}{c|c|c}
+ m&q&\one\in C\\ \hline
+ 7&6&\text{yes}\\
+ 8&8&\text{yes}\\
+ 11&10&\text{no}\\
+ 12&10,\ 12&\text{no}\\
+ 13&12&\text{no}
+\end{array}
+\]
+\end{lemma}
+
+The proof in Appendix~\ref{app:frames} uses a second moment of the roots and the shortest
+characteristic vectors of an auxiliary unimodular lattice. In particular it does not
+require the classification of unimodular lattices in small ranks.
+
+\begin{proof}[Proof of Theorem~\ref{thm:partial}]
+First remove units as after Proposition~\ref{prop:frame} and use $n$ for the remaining
+rank. Extend the prescribed roots maximally. For $m=0$ use Corollary~\ref{cor:roots}.
+Otherwise a shortest characteristic covector of $K$ extends to one of $L$, by completing
+a basis of $K$ and prescribing pairings of the required parity. Its component on $N$ can
+be adjusted by $2N$ without changing the component on $K$, so $s(L)\le2s(C)+M_N$. Since
+$n=t+m$ and $\Lambda=7t-22s(C)-3q$, this gives
+\begin{equation}\label{eq:tail}
+   11(n-s(L))-4n\ge3q+\Lambda-4m+11(m-M_N).
+\end{equation}
+
+In the first two rows of Lemma~\ref{lem:complements}, $C$ has full support and
+$\Lambda\ge10$ by Theorem~\ref{thm:gap} and parity. Thus $3q+\Lambda\ge4m$, strictly in
+the second row. In the first row $n=t+7$ is odd, ruling out equality since $n-s(L)$ is
+divisible by eight, as recalled in Appendix~\ref{app:frames}. In the other rows $t$ is
+even since $t\equiv q\bmod2$. Corollary~\ref{cor:adjoin} gives $\Lambda\ge20$ for $q=10$
+and $\Lambda\ge18$ for $q=12$. In each case $3q+\Lambda>4m$, as required.
+\end{proof}

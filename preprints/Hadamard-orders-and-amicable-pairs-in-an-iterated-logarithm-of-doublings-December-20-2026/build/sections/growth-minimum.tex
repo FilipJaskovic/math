@@ -1,0 +1,118 @@
+\section{Minimum outer order in the triangular step}\label{outermin}
+
+The outer factor in \eqref{growthframe} has order $16$. We show
+that this is sharp for the stated splitting, independently of the
+choice of bases in \eqref{fourchanges}. We do not assume that the
+order is a power of two.
+
+\begin{proposition}\label{balanced}
+Let $K$ be a skew-symmetric matrix of order $r\ge2$ with signs off the diagonal
+and $K^2=(1-r)I$. Let $P,Q$ have entries in $\{0,\pm1\}$ with supports
+partitioning the square. Suppose
+\[
+ \begin{gathered}
+  PQ\tr=0,\qquad PP\tr+QQ\tr=rI,\\
+  V=PP\tr,\\
+  KV=VK,\qquad \operatorname{tr}V=r^2/2 .
+ \end{gathered}
+\]
+Then $8\mid r$ and $r\ge16$.
+\end{proposition}
+
+\begin{proof}
+Put $A=P+Q$. Then $AA\tr=rI$, $PA\tr=V$ and $V^2=rV$.
+The range of $V$ has dimension $s=r/2$ and is preserved by $K$.
+An invertible skew-symmetric operator has even dimension, so $4\mid r$.
+
+Suppose $s/2$ is odd. Since $r-1\equiv3\bmod4$, some prime $p$
+occurs in $r-1$ to an odd power. We restrict $K$ to the range of
+$V$ in a real basis of integer vectors whose Gram determinant
+is prime to $p$, so that this odd valuation survives the restriction. The principal minors of $V$ of
+size $s$ sum to $r^s$, by the characteristic polynomial. Take the
+$s$ columns $X$ corresponding to a minor prime to $p$. As $V^2=rV$,
+the Gram $X\tr X$ is $r$ times that principal submatrix. Its
+determinant is prime to $p$, and the columns span the range of $V$.
+On this range the eigenvalues of $K$ are $i\sqrt{r-1}$ and
+$-i\sqrt{r-1}$ with equal multiplicities. Hence
+\[
+              \det(X\tr KX)=(r-1)^{s/2}\det(X\tr X).
+\]
+Indeed $KX=XU$ for the matrix $U$ of the restriction in this basis.
+The left side is a square by the Pfaffian identity, whereas the
+right side has odd $p$-adic valuation. Thus $8\mid r$.
+
+It remains to exclude $r=8$. Put $n_i=V_{ii}$, the number of signs
+in row $i$ of $P$. From $V=PA\tr$ we have $V_{ij}\equiv n_i\bmod2$
+for every $j$. For any symmetric integer matrix $B$ commuting with
+$K$, the matrix $BK$ is skew-symmetric, so
+\[
+          0=(BK)_{ii}\equiv\sum_{j\ne i}B_{ij}\pmod2 .
+\]
+Taking $B=V$ shows $n_i$ and hence all entries of $V$ are even.
+Taking $B=V/2$ gives $B_{ii}\equiv(B^2)_{ii}=4B_{ii}\bmod2$.
+Thus every $n_i$ is $0,4$ or $8$. The two extremes cannot coexist.
+Indeed $\sum_{j\ne i} V_{ij}^2=n_i(8-n_i)$, so their coordinate
+vectors would belong to distinct eigenspaces of $V$ preserved by
+$K$, contradicting the nonzero entry between them. The mean is
+four, forcing $n_i=4$ throughout.
+
+Now $Y=(V-4I)/2$ is symmetric integral with zero diagonal,
+$Y^2=4I$ and $YK=KY$. An entry of modulus two would exhaust
+its row, contradicting $(YK)_{ii}=0$. The support graph of $Y$
+therefore has degree four. Orthogonality implies even numbers of
+common neighbours. Its cubic complement has the same parity
+property. In fact if two vertices have $c$ common neighbours
+in the complement and adjacency indicator $e$ there, the original
+count is $c+2e$.
+
+If the complement has a triangle, each pair on it has two common
+neighbours and thus the same closed neighbourhood. This yields
+a component $K_4$ and hence two copies of $K_4$. Otherwise take
+a vertex with neighbours $a,b,c$ in the complement. They are
+independent and each pair has just one further common neighbour.
+Each remaining vertex sees zero or two of $a,b,c$, by the same
+parity condition. The three further neighbours are thus distinct.
+The last vertex must join all three, giving the cube.
+
+For the cube the original graph consists of two cliques of order
+four and a matching. The principal block $F$ of $Y$ on one clique
+is symmetric with zero diagonal, signs off it and $F^2=3I$ by
+the matching. Conjugate by diagonal signs to make the first row
+positive off the diagonal. Orthogonality to that row forces
+each vertex of the remaining triangle to see exactly one positive
+edge, which is impossible.
+
+In the remaining case the support graph is $K_{4,4}$. Write
+\[
+  Y=\begin{pmatrix}0&F\\ F\tr&0\end{pmatrix},\qquad
+  K=\begin{pmatrix}A_0&B\\-B\tr&D\end{pmatrix}.
+\]
+Here $FF\tr=4I$ and $F,B$ have signs everywhere. Commutation gives
+$A_0F=FD$ and $BF\tr$ skew-symmetric. Each row of $BF\tr$ has squared norm
+$16$ and at most three nonzero, even entries. It has a single
+entry $\pm4$. Hence $J=BF\tr/4$ is a skew-symmetric monomial matrix and $B=JF$.
+The upper right block of $K^2$ gives $A_0B+BD=0$, so $A_0J+JA_0=0$.
+This makes $A_0J$ skew-symmetric, yet its diagonal consists of signs.
+\end{proof}
+
+In \eqref{growthframe}, $P,Q$ are symmetric and anticommute with $K$,
+so $V=P^2$ commutes with $K$. The equalities $2P^2=CC\tr$ and
+$2Q^2=C\tr C$ give equal traces. The other hypotheses follow from
+\eqref{firstfactor}. Thus the seed of Section~\ref{seedsec} attains
+the minimum outer order.
+
+The same lower bound applies to a one-bit selector \eqref{mask}
+with ternary entries and the unique occurrence property of
+Lemma~\ref{twopick}, even without symmetry of the supports.
+Take $P=B_{00}$, $Q=B_{11}$, $K=H_L$. The identity permutation
+gives the partition. The product law gives $PQ\tr=0$ and
+$AA\tr=\lambda I$ for $A=P+Q$, so $\lambda=r$ by the diagonal.
+Intertwining gives $KV=VK$. Finally $E_{10}=E_{01}\tr$ and
+\[
+ r\operatorname{tr}E_{00}=\norm{B_{01}A\tr}_F^2
+   =\norm{E_{01}}_F^2=\norm{E_{10}}_F^2
+   =\norm{B_{10}A\tr}_F^2=r\operatorname{tr}E_{11}
+\]
+in Frobenius norm. This proves the trace condition. The argument
+does not determine the minimum order of a one-bit selector or the
+best possible rate for processing several bits at once.

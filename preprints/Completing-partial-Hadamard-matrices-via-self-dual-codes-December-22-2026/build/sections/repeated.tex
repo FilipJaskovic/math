@@ -1,0 +1,240 @@
+\subsection{When the local prime divides the multiplier}\label{subsec:repeat}
+Suppose $s\ge2$ and $v_p(a)=1$, so $v_p(b)=1$. Even if the
+index is a power of $p$, a denominator $p$ may remain in~\eqref{eq:half}.
+We show that the components must all be multiples of one local sign.
+For one move a nonintegral multiple already costs too much. For larger
+powers we choose the last cores to rule it out. There is no restriction
+on $D$.
+
+\begin{proposition}\label{prop:repeat}
+With arbitrary earlier steps, a choice of two opposite cores at
+the last step gives maximum retained gain $G_h(j)$ from $E_D$
+under $\ind\mid p^j$
+simultaneously for all $D$ and $0\le j\le cd$.
+With \emph{any} cores a positive move of index $p$ from a product
+retaining the initial lines is local.
+\end{proposition}
+
+\begin{proof}
+Under either index condition every half-difference has denominator
+dividing $p$, since it divides both $b$ and twice a power of $p$.
+We use its square to bound the number of distinct columns $x_z$,
+then apply~\eqref{eq:scale}.
+
+\smallskip\noindent\emph{Distances.}
+For a nonzero half-difference let $c=pv$. Since
+$Y_s^\top c/p$ is ternary, its weight is $b c^2/p^2$. Thus
+$p\mid c^2$ since $v_p(b)=1$. Write $c^2=pk$. Then
+$1\le k\le p$ by~\eqref{eq:half}, since $ph/q<p+1$.
+We claim $k\ge4$. Reduce the ternary vector modulo two.
+Up to an overall complement its support is the binary sum of the
+rows of $X_s$ selected by the odd entries of $c$.
+By~\eqref{eq:grow}, each such row is a row of $Y_{s-1}$ in
+one last slot. The slot consists of the $hu/q$ columns with a given
+last index, so the row misses just $u/q$ entries there. Replacing
+the selected rows by full
+supports in their slots changes the weight by at most $c^2u/q$.
+The number of filled slots after replacement is even. Indeed
+before the possible complement its parity is $c^2\bmod2$, and the
+complement is taken just for odd $c^2$, with $q$ odd. Dividing by
+$u/q$ gives
+\[
+           \operatorname{dist}(q^2 k/p,2h\Z)\le pk .
+\]
+For $k=1,2,3$ the distances multiplied by $p$ are $39,78,83$
+at five and $55,110,165$ at seven, all too large.
+
+Consequently two distinct columns $x_z$ in~\eqref{eq:coordinates}
+differ in a fraction $qk/(hp)$ of their entries. At five this
+is at least $19/25>2/3$, excluding three columns since the three
+distances sum to at most twice the length.
+
+\smallskip\noindent\emph{The extra case at seven.}
+List the distinct columns as $x_i$ with corresponding $g_i$
+in~\eqref{eq:coordinates}. Write $n_i,t_i$ for their multiplicities
+overall and within one fixed $S_B$ in~\eqref{eq:mean}, respectively.
+Put $\beta=2t-n$, here using $n$ for the multiplicity vector.
+Let $G$ be the Gram matrix of the $x_i$ times $49/N$, with
+$G[y]=y^\top Gy$. We have
+\[
+ \begin{aligned}
+ \sum t_i x_i&=14\Gamma,&
+ \sum\beta_i x_i&=\Gamma-Y_s^\top\gamma,\\
+ G[t]&=7G[\beta],& 2t^\top G\beta&=G[\beta].
+ \end{aligned}
+\]
+Subtracting $\sum_i n_i x_i=q\Gamma+Y_s^\top\gamma$ from twice
+the first identity gives the second. Now $X_s^\top\gamma=\Gamma$
+and $Y_s^\top\gamma$ are orthogonal,
+with squared lengths in ratio $1:q$ by~\eqref{eq:outer}. This gives
+both Gram equations.
+Label a pair by its integer $k_{ij}=k$ above.
+Classify $x_i$ by the parity of $k_{i1}$, putting $k_{11}=0$.
+Since squared length modulo two is additive on integral vectors
+$p(g_i-g_j)/2$, odd $k_{ij}$ occur precisely across the classes. Expansion gives
+\[
+ G[y]=27\left(2\sum y_i^2-\sum_{i<j}(k_{ij}-4)y_iy_j\right)
+                                -5\left(\sum y_i\right)^2 .
+\]
+Modulo two the parenthesis is the product of the two class sums of
+$y$. It is even for $\beta$ since $\sum\beta_i=1$.
+For $t$ it is odd by $G[t]=7G[\beta]$ and $\sum t_i=14$.
+Thus the total $t_i$ on either class is odd, in particular both
+classes occur.
+
+Suppose there are at least three types. A triangle has label sum
+at most $2hp/q<15$. This excludes seven, and excludes six by
+taking a third vertex in the other class. Thus the labels are
+four within classes and five across. Five types meeting both
+classes would have $G$-square of their sum at most
+$54\cdot5-5\cdot25-27\cdot4=37$, whereas an odd sum of signs
+gives at least $49$. Hence there are three or four types.
+
+\finite Split the types into two nonempty classes. List weak
+compositions of $14$ and $13$ as $t$ and $n-t$, requiring each
+$n_i>0$, the first class total in $t$ odd and at most seven,
+and $t_i$ nonincreasing within classes. Testing the two Gram
+equations in \file{repeated.py} leaves only
+\[
+                     t=(3\mid6,4,1),\qquad n=(7\mid12,7,1).
+\]
+Put $c_i=7(g_i-g_1)/2$. Eliminate $g_1$ from
+$\sum_i t_i g_i=0$ and $\sum_i n_i g_i=\gamma$ to obtain
+\[
+  49\gamma=\sum_i(14n_i-27t_i)c_i=6c_2-10c_3-13c_4 .
+\]
+At any coordinate orient by the entry of $x_1$ and write $u_i$ for
+the oriented entry of $X_s^\top c_i$, $a_i$ for the indicator that
+$x_i$ agrees there with $x_1$. For $i=2,3,4$ we have $c_i^2=35$
+and $Y_s^\top c_i/7=(x_i-x_1)/2$. Thus complementarity modulo two
+gives $u_i\equiv a_i\bmod2$.
+Applying $X_s^\top$ and using $14\Gamma=\sum t_i x_i$ gives
+\[
+             6u_2-10u_3-13u_4=7(-4+6a_2+4a_3+a_4).
+\]
+Trying $[-2,2]^3$ gives no solution of square at most four.
+But the mean of $u_2^2+u_3^2+u_4^2$ over all coordinates is
+$3\cdot35/28<5$ by $X_sX_s^\top=uI$.
+This proves the two-column assertion.
+
+\smallskip\noindent\emph{Locality.}
+Lemma~\ref{lem:two} gives $pw$ integral and $r\mid p$.
+For $r=p$ the square $hp^2/(q+p^2)$ of $pw$ is nonintegral.
+Thus $r=1$. We have a single sign $f$ with $f^{(i)}=w_i f$,
+where $w^2=1$ and both $X_s^\top w$ and $Y_s^\top w$ are integral.
+By~\eqref{eq:cost}, using only this factorization, the index is a
+multiple of $p$ times the denominator of $w$. A move of index $p$
+therefore forces $w$ to be a signed axis.
+
+At index $p^k$ with $k\ge2$ this cost alone no longer suffices.
+We choose the last cores so that the two integral transforms force
+all slices of $pw$ to agree modulo $p$. Put~$K=\ker Y_{s-1}^\top$
+modulo $p$.
+This is the half-dimensional isotropic column space of $Y_{s-1}$
+by the elementary divisor argument in \Sec{bases}. Take a row
+basis of that matrix and the complementary basis. Let $D_0$ be
+diagonal with $+1$ on the first basis and $-1$ on the second.
+Then $K\cap D_0K=0$, since the two coordinate projections of a
+vector in this intersection belong to $K$ but are supported on
+independent rows.
+
+Use a fixed core $Q$ on the first basis and $-Q$ on the second
+in the row variant. Reduce the last slices $y_i$ of $pw$ modulo
+$p$. Since $X_s=Y_{s-1}\otimes I$ and $X_s^\top(pw)$ vanishes modulo
+$p$, we have $y_i\in K$.
+The $Y_s$ transform gives
+\[
+       X_{s-1}^\top\sum_i y_i+
+       Y_{s-1}^\top D_0\sum_i Q_{ij}y_i=0
+                                      \qquad\text{for all }j .
+\]
+Summing over $j$ kills the second term and $p\nmid q$.
+It follows that each $\sum_i Q_{ij}y_i$ lies in $K\cap D_0K$,
+so is zero. By the core Gram identity all slices agree modulo
+$p$. If nonzero, every integral slice has positive square divisible
+by $p$, giving total square at least $qp>p^2$. Thus $w$ is integral
+and is a signed axis. Proposition~\ref{prop:profile} finishes the
+proof.
+\end{proof}
+
+In particular the positive paths and greedy counts hold at width
+28 also for $a=7$, $s\ge2$, and the greedy assertion holds at
+width 20 for $a=5$, $s\ge2$, by Proposition~\ref{prop:necessary}.
+Neither conclusion requires the special last step.
+
+\input{sections/initial}
+
+We can now include every level and every multiplier
+in~\eqref{eq:parameters} in the path assertions of
+Theorem~\ref{thm:linear}. At width 28 the prime three has
+already been excluded, so at $a=7$ every positive path consists
+of local moves. At width 20 and $a=5$,
+Proposition~\ref{prop:necessary} again forces the prime five
+at each greedy step, since at most one position has started
+without finishing. Locality gives the same interleavings as
+under separation.
+
+\subsection{Which greedy terminals are maximal?}
+A terminal choice is \emph{uniform} if all selected positions
+have the same local greedy final line set. We do not require the
+local paths to lift to a single global greedy path.
+
+\Needspace{8\baselineskip}
+\begin{proposition}\label{prop:terminal}
+At width $28$ every uniform terminal is uncompletable, for all
+outer pairs with odd multiplier and all nonempty $D$. Of the 57 local choices, 52
+always give maximal row sets. For~\eqref{eq:base} with full $D$
+the other five always admit more rows, at every positive level.
+With that seed and full $D$, at least $2^{N/4}$ distinct greedy
+terminals admit a common further sign.
+
+At order 756 a greedy path from 112 rows stops at 364 rows with
+9828 further sign lines available. The maximum extension has
+376 rows. A first further gain requires index divisible by 63
+and takes at least three moves, of which the first two have zero
+gain. Exactly $29484$ such shortest paths exist. One maximum
+extension has index $63^{12}$ from the stopped code, and every
+shortest unrestricted path to it retains rows.
+\end{proposition}
+
+Here a path to a first gain retains the stopped rows throughout.
+For the 364-row example take the following three local batches at
+every position, in the mask notation of \App{paths}.
+{\small
+\begin{verbatim}
+72971f0 7ff1600 e46b4d4 / 0f25bd4 658fa26 f32991a / 351275e bacc256 d646f82
+\end{verbatim}
+}
+All three gains are locally best, so interleaving gives 84 greedy
+steps. The proof in \App{terminal} counts the possible sign columns
+and identifies the 9828 extra lines with ternary words of weight
+seven up to sign.
+
+\subsection{A positive move can increase the deficit}
+At width 20 the greedy rule succeeds under the hypotheses above.
+Allowing smaller positive gains can change even the direction in
+which the deficit moves.
+
+\begin{proposition}\label{prop:switch}
+With~\eqref{eq:base} at order 380 there is a positive path
+\[
+ \begin{array}{c|ccc}
+       &\text{start}&\text{after eleven moves}&\text{after one more}\\ \hline
+   t   &182&223&225\\
+   d   &11&11&13
+ \end{array}
+\]
+The eleven moves are local of index five. The last move is nonlocal
+of index nineteen.
+
+At width $20$ and every level $s\ge2$ ending in a row variant, for every starting
+pair and all earlier choices of cores, one may take any
+$1\le j\le N/19$ disjoint copies. Starting with $|D|=11j$, one
+can first gain $41j$ rows at constant deficit and then gain two
+rows and increase the deficit by two at each of $j$ successive moves.
+\end{proposition}
+
+The proof in \App{switch} changes two entries in one row of a
+core. This produces a sign whose local components have denominator
+nineteen. Its interaction with one other sign determines the exact
+gain.

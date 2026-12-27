@@ -1,0 +1,166 @@
+\section{When the minimum distance is at least eight}\label{sec:distance}
+
+Every nonzero equality block in Theorem~\ref{thm:radius} contains a word of weight at
+most six. At minimum distance eight we obtain a uniform improvement by using the absence
+of triples in the dual of the shortening.
+
+\begin{theorem}\label{thm:cap}
+Suppose every nonzero word of the binary self-orthogonal code $C$ has weight at least
+eight, and $n>0$. Then
+\[
+              46R(C^\perp)+5q<14n .
+\]
+In particular a self-dual code of minimum distance at least eight has $R(C)<7n/23$. If
+$s(C)\ge(n-8k)/2$, then $9n+5q<184k$. More precisely, if $C\ne0$ has minimum distance at
+least $2a$ for an even integer $a\ge4$, then
+\[
+              46R(C^\perp)+5q\le14n-(a-2).
+\]
+\end{theorem}
+
+A \emph{cap} in a binary vector space is a set of nonzero vectors containing no three
+distinct points summing to zero. The columns of the shortening will form such a cap.
+Prescribing negative signs on independent points of the cap gives a gain of one per
+point. A positive contribution to the conditional mean can come only from the sum of an
+even number of these points, at least four. Thus we can prescribe up to three signs in
+each of the spaces produced by restriction, provided we control sums that use several
+spaces.
+
+\begin{lemma}\label{lem:cap}
+Let $A$ be a cap of rank $r>0$ with coefficients one, with no dependency of size less
+than an even integer $a\ge4$. Its negative minimum in Lemma~\ref{lem:excess} satisfies
+\[
+                      |A|+37E\ge20r+2\min(r,a-2).
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{Choosing representatives.}
+Restrictions may create triangles even though the original support is a cap. We use them
+to choose points of the \emph{original} cap. Keep the successive spaces of
+Lemma~\ref{lem:excess} as subspaces of the original span. At a step of rank drop $d$,
+choose support representatives of a basis of $V/H$. They span a space $W$ of dimension
+$d-1$. As in the proof of Lemma~\ref{lem:split}, all nonzero vectors of $\spn v\oplus W$
+belong to the current support. This holds also for $d=1$, when only the pivot is needed.
+Take a complement of $\spn v$ in $H$ as the next space. It complements $\spn v\oplus W$.
+
+This splits the original space into ordered summands $\spn{v_i}\oplus W_i$ of dimensions
+$d_i$, $1\le i\le j\le E$. For every nonzero vector in each summand, designate one point
+of the original $A$ differing from it only by earlier pivots $v_l$, $l<i$. This is
+possible since every surviving term has at least one preimage in the preceding support,
+differing by at most that pivot. The designated points are distinct by their last nonzero
+summand. There are $c=|A|-\sum_i(2^{d_i}-1)$ other points.
+
+\smallskip\noindent\emph{Choosing directions.}
+We shall bound the expected positive contribution of each of the $c$ other points by
+$1/16$. Since $j\le E$, it will then suffice to prove $|A|+16E\ge20r-21j+2\min(r,a-2)$.
+For the term $20d_i-21$ we can use the $2^{d_i}-1$ designated points and sixteen times
+the expected number selected. At $d_i=4$ this calls for $(59-15)/16=11/4$ selections.
+Always selecting three makes our estimate for two such blocks too large. We therefore mix
+lists of lengths two and three with this mean.
+
+In $W_i$ take a uniform ordered independent list of length $m_i$. Normally
+$m_i=\min(3,d_i-1)$. When $d_i=4$ take three with probability $3/4$ and two otherwise.
+For each listed $u$ choose with equal probabilities the designated point for $u$ or for
+$u+v_i$. Make all choices independently between blocks and all the choices of lifts
+independently within them. The selected points are independent by projection to
+$\bigoplus W_i$.
+
+Prescribe a character to be $-1$ on every selected point and extend it uniformly. The
+conditional mean at a point outside their span is zero. In the span its sign is the
+parity sign of the number of summands. For a positive sign at a point of $A$ at least
+four summands are needed by the cap condition. No designated point can contribute
+positively, since its projection uses at most three directions in one block.
+
+\smallskip\noindent\emph{Bounding the other points.}
+Fix one of the $c$ other points. Say its projection has nonzero components in $t$ spaces
+$W_i$. In the projected lists its expansion, if it exists, is unique. Conditional on the
+lists, the chance that this sum of lifts equals the point is at most $2^{-t}$. Indeed
+leave one used lift in each occupied block undecided. The two options differ by $v_i$
+plus earlier pivots. These $t$ differences are independent, so at most one assignment of
+the undecided bits works.
+
+For $t\le1$ a positive contribution is impossible and for $t\ge4$ the lift bound alone
+gives at most $1/16$. For $t=3$, conditional on the lengths and on existence of the
+expansion, each block has the coefficient vector of a uniform nonzero binary word of
+length $m_i$, independently. This follows by an invertible change of basis in the list.
+Each parity sign has negative mean, so the probability of even total weight is less than
+$1/2$. Again the bound is $1/16$.
+
+The remaining case $t=2$ needs the probability of an even expansion of weight at least
+four to be at most $1/4$. For a fixed nonzero projection in one block let $p_b$ be the
+unconditional probability of an expansion of weight $b$. By symmetry $p_b=\mathbb
+E\binom{m_i}{b}/(2^{d_i-1}-1)$, since each $b$-subset of a list gives a different sum.
+For example, always selecting three in two blocks of dimension four would give
+$(3,3,1)/7$ in each and probability $(3+9+3+1)/49>1/4$. With our choice the vectors
+$p=(p_1,p_2,p_3)$ for $d_i=2,3,4$ and $d_i\ge5$, respectively, are
+\[
+       (1,0,0),\qquad (2,1,0)/3,\qquad
+       (11,10,3)/28,\qquad (3,3,1)/(2^{d_i-1}-1).
+\]
+For two such vectors $p,p'$ the probability of even total weight at least four is
+\[
+      p_1p'_3+p_2p'_2+p_3p'_1+p_3p'_3\le25/112<1/4,
+\]
+by substitution, with the maximum at $d_i=d_{i'}=4$. The lift bound gives at most $1/16$
+once more.
+
+\smallskip\noindent\emph{Summing.}
+The selected points give $E\ge\sum_i\mathbb E m_i-c/16$. Thus
+\[
+ |A|+16E\ge\sum_i(2^{d_i}-1+16\mathbb E m_i).
+\]
+The summand is $20d_i-21$ for $d_i=2,3,4,5$, is larger for $d_i\ge6$ by first
+differences, and exceeds it by two for $d_i=1$.
+
+It remains to show that the first $\min(r,a-2)$ steps have size one. At the start of step
+$i\le a-2$ the remaining original labels project distinctly and nontrivially modulo the
+earlier pivots. A collision would give a dependency of size at most $i+1<a$. Thus each
+previous pivot was the image of a single original point, on which the prescribed
+character was negative.
+
+A cancellation at this step would require a triangle through the current pivot. Its three
+labels lift to a relation using at most $i-1$ earlier pivots. This is possible only at
+$i=a-2$, with all $a-3$ earlier pivots present. The product of the three coefficient
+signs is then $(-1)^{a-3}=-1$ by the previous prescriptions. Consequently the two
+nonpivot terms reinforce each other under restriction at $v$ and again nothing cancels. The surviving
+images span the full quotient. This proves the assertion by induction. Summing now gives
+$|A|+16E\ge20r-21j+2\min(r,a-2)$, and $j\le E$ finishes the proof.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cap}]
+In Lemma~\ref{lem:short}, every nonzero $v\in D^\perp$ lifts to a word of $C$ of weight
+at most $2\wt(v)$. Hence $D^\perp$ has no words of weights one, two or three. The columns
+of $D$ are distinct and form a cap. They have positive rank since $w\le n/2$ and $D$ has
+full support. Taking a farthest coset and using $E=2B-\ell\le n-3w$ gives
+\[
+        n-w+37(n-3w)\ge20\bigl((n+q)/2-w\bigr)+2.
+\]
+This gives $46w+5q\le14n-1$. More generally if $C\ne0$ and its minimum distance is at
+least $2a$, the code $D^\perp$ has dimension $\dim C>0$ and minimum distance at least
+$a$. Thus $r\ge a-1$ by a minimal dependency among the columns of $D$. The lemma supplies
+$2(a-2)$ in place of two, proving the last assertion.
+\end{proof}
+
+A separate bound is useful in small ranks. For a cap of size $N>1$ with coefficients one
+put $X=\sum_{u\in A}(-1)^{\lambda(u)}$ for uniform $\lambda$. Its first and third moments
+vanish by the cap condition, and its second moment is $N$. The nonnegative factor $X+E$
+lets us test the lower bound $X\ge-E$ against a square. Minimizing over the center gives
+\[
+ 0\le\mathbb E[(X+E)(X-N/E)^2]=EN-N^2/E .
+\]
+Equality would give $E^2=N$ and $X=\pm E$, impossible for the trivial character. Hence
+$(n-3w)^2>n-w$ when the shortening has length greater than one.
+
+For larger distances one can use the size of the first possible positive contribution
+directly. Let $a\ge4$ be even and assume the minimum distance is at least $2a$. It
+suffices that $D^\perp$ for a farthest leader has no odd word of weight less than $a$.
+Then for every $0\le z\le1$,
+\begin{equation}\label{eq:bias}
+      2(3-z)R(C^\perp)+(z+z^a)q\le(2-z+z^a)n .
+\end{equation}
+Indeed, prescribe independent signs of mean $-z$ on a basis of the columns. Every
+nonbasis column with even expansion length uses at least $a$ basis columns, since
+together they support an odd word of $D^\perp$. Odd expansions have nonpositive mean.
+Thus $n-3w\ge E\ge rz-(\ell-r)z^a$. In particular, along any sequence with minimum
+distance tending to infinity, taking $z=1-(\log a)/a$ yields $4R(C^\perp)+q\le n+o(n)$.

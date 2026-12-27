@@ -1,0 +1,375 @@
+\section{A short sum for the Barba design}\label{sec:short}
+
+The product conditions in \cref{sec:deletion} guarantee a sum by
+\cref{lem:sum} once a Hadamard matrix of the interior order is
+available. The bound there grows linearly with that order. We need
+a bound uniform in the cyclic length $\nu$, which can be a large
+power of $t$. We compare the whole design with a single Hadamard
+matrix, using the cyclic entries of \cref{lem:cyclic} to handle
+many positions at once.
+
+Take $t,V,Q$ as in \cref{sec:lift}. Choose an odd integer
+$h=(\log t)^{1/200}+O(1)$. In this section $K=2^h$ denotes the number of
+low strings in the design. Thus $K=t^{o(1)}$ dominates each fixed power
+of $Q\log V$. Put $G=16^{3\log_2 Q+1}$. Take
+any odd $\nu\ge3$ bounded by a fixed power of $V$, and set
+$P=KG\nu$.
+Use \cref{lem:cyclic} followed by $h$ doublings in
+\eqref{eq:skewdouble}. Take $D=K+1$ and $m=2P(P-1)-K$.
+Thus $K\mid m$, giving room for the packet widths in the comparisons,
+and $D\equiv1\bmod4$, as required in \cref{prop:barba}.
+
+\begin{proposition}\label{prop:short}
+For these choices the sign matrix $W$ in \cref{prop:barba}
+is a sum of $t^{o(1)}$ Hadamard matrices of order $m$. With $a=1$
+and $T=m$ in \cref{sec:truncation}, every summand has parameter
+at most $K$ and the packet widths have a common bound $t^{o(1)}$.
+The bounds are uniform over $\nu$ in the indicated range.
+\end{proposition}
+
+\subsection{Comparisons on pairs}
+
+Take \cref{lem:spot} with $T=m$ and $\Omega$ a sufficiently large
+fixed power of $Q$. Its $B_0,B_1$ are bounded by fixed powers of
+$Q\log V$ by the construction. Thus $B_0\mid K$, $B_1\le K$ and
+$B_1\nu^2=o(m)$. For $\nu$ matched blocks of $\nu$ times each, the usual choice
+$\mu=w=\nu$ in \cref{lem:spot} would require $m\ge B_1\nu^3$.
+We arrange one pair per time in each block. This lets us take
+$\mu=1$, reducing the requirement to $m\ge B_1\nu^2$. Its
+variables $h,n$ are local to each comparison.
+We allow signed row and column permutations of
+\[
+                  H=Z(m/K)\otimes H_{K/Q}
+\]
+and of the matrices from \cref{lem:spot}. These satisfy the parameter
+and width requirements, since only the packet labels affect the reads
+up to sign. Say that a correction is available if it is a sum of
+$t^{o(1)}$ such matrices. A correction extended by zero to the whole
+square can be used after any independent relabeling of rows and columns.
+
+We compare two tables on ordered pairs of rows and columns. A table
+entry stands for a two by two square of that value. We want their
+difference on the specified pairs and zero elsewhere. Endpoint signs
+are permitted in a table. Whenever comparing a read with its negative
+is available, we may change its endpoint signs separately by making
+that comparison on the rows or columns whose signs change. The
+alternating signs in \eqref{eq:spot} are removable by endpoint signs.
+
+\proofstep{One rectangle}
+Put $n=m/K$. Suppose a table has entries $F(u_i-v_j)$ for an allowed
+window of radius $n$ and two lists of distinct times in $[0,n)$.
+It can be compared with the table of a periodic read of $Z(n)$ with
+any other two such lists. With unchanged lists use \cref{lem:spot}
+with $w=h=1$. To change the lists of the periodic read, extend the
+bijections to permutations of all $n$ times. Use the rounds of swaps
+in \cref{sec:permutation}, splitting by direction within each round.
+At each step we compare two reads with a fixed offset on a subset.
+Periodic extension supplies the necessary windows. These comparisons
+are available since $B_1n\le m$.
+
+For clarity, we describe the windows needed here. A fixed number of
+reads may be concatenated as a prefix, by insertion from right to left
+in \cref{lem:operations}. At each join we can interchange row colors in
+either input to put its designated row in color zero.
+Each insertion counts the outer length twice and the middle length
+once. The total is at most twice the sum of the lengths. To reverse
+the coefficients, replace
+$A(z)$ of length $l$ by $z^{l-1}A(z^{-1})$. For fixed labels in
+\cref{lem:cyclic}, fill a possible zero at difference zero with a sign.
+On $-\nu<d<\nu$ the result is a concatenation of four half-cycle
+reads and a sign. Indeed the negative differences give one cycle
+without its zero and so do the positive differences. We can use either
+orientation, and can sign each read. These windows have packet lengths
+$O(\nu)$ and widths bounded by fixed powers of $Q$.
+
+The product of two such reads in successive time coordinates also
+fits one window. Let the packet lengths be $l_1,l_2$, with centers
+$c_1,c_2$. Use the product operation with separate idle indices as in
+\cref{sec:twotimes}. At time
+\[
+                   2l_2(c_1+d_1)+c_2+d_2
+\]
+the joining color is zero, giving the desired product. The lists of
+row and column times use $2l_2 u_1+u_2$ with $0\le u_i<\nu$, hence
+are injective in the two coordinates. A one-sided coordinate can be
+handled by fixing the other end to time zero. We may even introduce
+an unused coordinate this way, compensating the read by a sign at
+the variable end. All these times and packet lengths are $O(\nu^2)=o(n)$.
+Insertion between two intervals of length $n$ gives an allowed window
+on $|s|<n$ centered at the indicated time shifted by $n$.
+
+\proofstep{Matched rectangles}
+Now suppose only matching labels $i=j$ are to be changed, with
+$0\le i,j<\nu$ and at most one pair per time $0\le u,v<\nu$
+for each label on each side. Each table may use a single cyclic
+read as above, common to all labels, or the constant one. Endpoint
+signs may depend on the label and time.
+For two reads take $w=\nu$, $\mu=h=1$ in \cref{lem:spot} with
+radius $\nu$. A long constant word need not itself be a read, so
+we compare the constant table in stages.
+
+For each dyadic $d\le\nu$ take a fixed periodic read of $Z(d)$ at
+$u-v$, starting with the constant one at $d=1$. To compare levels
+$d$ and $2d$ split each end by the bit of weight $d$ and use the
+time modulo $d$. The level $2d$ has a fixed offset on each part.
+There are at most $\mu=\lceil\nu/d\rceil$ copies per label and time.
+Apply \cref{lem:spot} with $w=\nu$, $h=1$ and radius $d$, since
+$\mu\le w$ and $w\mu d\le2\nu^2$. The last dyadic period is greater
+than $\nu/2$, so a bounded number of repetitions gives a comparison
+with the desired read at radius $\nu$. This proves the assertion by
+telescoping, including a change to any endpoint signs.
+
+\subsection{Disjoint stars and sparse corrections}
+
+We give a second consequence of \cref{lem:spot}. In this paragraph
+we work in units of two, so each signed rectangle on two rows and
+two columns of the form
+\[
+                   (e_i'\pm e_j')(e_k'\pm e_l')\T
+\]
+and its negative are allowed, where $e_i'$ denotes a coordinate vector.
+Indeed use reads $1,-1$ at radius one. We can do $w$ such rectangles
+at once on disjoint row pairs and disjoint column pairs for
+$B_1w\le m$, by taking $\mu=h=1$. We can also use $b$ disjoint
+column pairs per row pair, with arbitrary column signs, provided
+$B_1wb\le m$, by taking $\mu=1$, $h=b$. The transpose is available
+with the multiplicities interchanged.
+
+A row star has a center row and a set of distinct column leaves, each
+entry carrying a sign. Consider stars on distinct rows with disjoint
+leaf sets. Their sum admits an available correction up to entries on
+$t^{o(1)}$ entire rows or columns. We use the same assertion with the
+two sides interchanged.
+
+\proofstep{Even degrees}
+First let every star have the same even number $b$ of leaves. A star
+with $b>m/B_1$ may be left on its row, since there are at most $B_1$
+such rows. Otherwise split into batches of $w$ stars with $B_1wb\le m$.
+Taking the largest permitted batch size gives $O(B_1+1)$ batches as
+there are at most $m$ leaves. Split batch sizes further into powers of
+two by binary expansion. Pair the centers in each batch. Transfer
+all entries of the first row of each pair to the second, pairing the
+leaves arbitrarily and using opposite row signs. This takes one
+simultaneous comparison by the preceding paragraph. There are now
+half as many stars, each twice as large, with disjoint leaves.
+Repeat until each batch has one center. The product of the number of
+centers and their common degree stays fixed, so all these comparisons
+fit. This leaves $O((B_1+1)\log m)$ rows for the given degree.
+
+For arbitrary degrees split each leaf set according to the binary
+expansion of its size and process each power of two separately.
+
+\proofstep{Singletons and sparse supports}
+The stars of degree one form a matching. Split it into $O(B_1)$ even
+batches of size at most $m/(4B_1)$, leaving at most one single entry.
+Pair the edges in each batch. For each pair choose a distinct auxiliary
+row and a distinct auxiliary column outside the endpoints of the batch.
+For an edge at $(i,k)$ with sign $z$ and auxiliary indices $j,l$,
+subtract
+\[
+                  z(e_i'+\epsilon e_j')(e_k'+\delta e_l')\T.
+\]
+Use opposite values of $z\epsilon\delta$ on the two edges, so the
+auxiliary intersection cancels. All first edges and then all second
+edges can be processed simultaneously within a batch. We are left
+with a family of two-leaf row stars and a family of two-leaf column
+stars, already covered.
+
+Finally any ternary support of maximum
+degree $t^{o(1)}$ at both ends is a union of $t^{o(1)}$ matchings
+by greedy edge coloring. Entries bounded by $t^{o(1)}$ can be split
+into that many ternary layers. This gives the same conclusion for
+all such sparse corrections.
+
+\subsection{Decomposing the surviving square}
+
+\begin{proof}[Proof of \cref{prop:short}]
+We compare $W$ with $H$ using the coordinates in \cref{sec:barbadesign}.
+Write a coordinate as $(z,\lambda)$ where $z$ is a high index
+consisting of a label less than $G$ and a time modulo $\nu$, and
+$\lambda$ is the low string of $h$ bits. Let $L_0$ be the skew
+matrix given by \cref{lem:cyclic}. By \eqref{eq:skewdouble}, for
+$z\ne z'$ the normalized skew matrix $C$ has entries
+\begin{equation}\label{eq:high}
+ C_{(z,\lambda),(z',\lambda')}
+   =\alpha_{z,\lambda}\alpha_{z',\lambda'}
+        (L_0)_{zz'}(-1)^{\lambda\cdot\lambda'} .
+\end{equation}
+For $z=z'$ the factor after the two $\alpha$'s is the skew matrix
+of order $K$ obtained by doubling from $[0]$. In particular it
+depends only on the two low strings. When $z$ differs from the
+high index of $\infty$, the multiplier $\alpha_{z,\lambda}$ is
+a character in $\lambda$ times a sign depending on $z$, with the
+character independent of $z$.
+
+\proofstep{Grouping the indices}
+For each of the two coordinates on either side take separately the
+last high index, the one containing $\infty$, and fix its low string
+individually. Call such a coordinate fixed. For any other high index
+fix the label and allow the time and all $K$ low strings. Call this
+coordinate free. The allowed times can omit the last high index.
+There are $t^{o(1)}$ choices of these types, including the two row
+classes and the two column halves. Set aside the special column and
+all indices with both coordinates fixed. At fixed high indices discard
+every block of free low strings that meets a deletion. There are at
+most $D$ such blocks per side and each has size at most $K^2$.
+All the lines thus set aside or discarded number $t^{o(1)}$. We may
+set aside one more whole block at each end to ensure that some
+exceptional lines are available.
+
+In each remaining block make groups of size $K$. With one free
+coordinate use all of its low bits. With two free coordinates use
+the lowest $\lfloor h/2\rfloor$ and $\lceil h/2\rceil$ bits respectively,
+fixing the others. In particular, at every retained time at least
+the lowest six bits of each free coordinate vary without restriction
+for all sufficiently large $t$. At each end of $H$ assign each group its own time
+in $[0,m/K)$. The group bits are the $K$ internal indices. In the
+Walsh factor $H_{K/Q}$ reserve separate positions for the first three
+bits of each free coordinate and the next three bits of each.
+Use a common layout so that any row triple of the first kind is
+disjoint from any column triple of the second kind. This is possible
+since $\log Q=o(h)$. Assign the remaining bits in a fixed order
+for each type, independent of the high times.
+The unassigned indices on each side match the exceptional lines.
+By signing one exceptional column and one exceptional row of $H$
+if necessary, make its constant row and column products agree with
+those of $W$. This does not change $H$ on the ordinary part.
+
+\Needspace*{10\baselineskip}
+\proofstep{The formula away from coincidences}
+For top rows $(j,y)$ and columns $(x,i)$ with $x$ finite compare
+$(j,y)$ against $(i,x)$. For bottom rows $(b,c)$ compare $(b,c)$
+against $(x,i)$. Write these as $(u_1,u_2)$ and $(v_1,v_2)$.
+The relevant entries are
+\[
+ \begin{array}{ll}
+ {[j=i]}+ C_{ij}\big(C_{xy}-[x=y]\big),&\text{top},\\
+ {[b=x]}+\epsilon C_{bx}\delta_c\big(C_{ci}-[c=i]\big),&\text{bottom}.
+ \end{array}
+\]
+Here $\epsilon$ is the sign of the column half and $\delta_c$ is
+$-1$ for $c=\infty$, one otherwise, since $i$ is finite.
+For a top row and $x=\infty$ the entry is instead
+$-(C_{iy}-[i=y])$, with $j$ unused.
+
+Define the generic table by omitting the equality indicators and
+using \eqref{eq:high} everywhere, filling the zero diagonal of $L_0$
+with ones. It is a sign table. For each of the two compared coordinates
+define a second table by using its exact rule and keeping the other
+one generic. In the first replacement, $u_1=v_1$ gives one regardless
+of the second coordinate. In the second replacement the first factor
+remains generic, even at equality. Thus, writing $G_0$ for the generic
+table and $G_1,G_2$ for the two replacements, we have
+\[
+           W=G_0+(G_1-G_0)+(G_2-G_0)
+\]
+except possibly where both high indices coincide with their partners.
+In the one-factor case a single replacement gives the exact rule.
+The pairs with both coincidences have degree at most $K^2$ for
+each choice of types.
+This partitions the work by how many time coordinates are still
+independent. The generic table gives rectangles. A coincidence
+imposes matching labels and leaves either a smaller rectangle or
+a star. Two coincidences leave only the sparse correction.
+
+\proofstep{The generic comparison}
+Fix the types, and choose one free coordinate on each side.
+Fix all low bits except bits $0,1,2$ of the chosen row coordinate
+and bits $3,4,5$ of the chosen column coordinate, numbering from zero.
+There is no cross term between the two triples either in
+\eqref{eq:high} or in the selected Walsh factor of $H$. Thus on a
+triple the two tables vary by two fixed linear forms over $\FF_2$,
+up to factors constant on that triple. Here we used the character
+description of $\alpha$ above. The forms are independent of all
+the times. Each nonempty common level set has at least one free
+binary coordinate and hence even cardinality. Pair
+within each level set at both ends, choosing the same pairs for
+all retained times. Treat one such pair on either side at a time.
+
+The resulting tables are constant on the two by two squares of pairs.
+In $H$ this gives a periodic read up to sign, with distinct times.
+Indeed the first members of the chosen pairs have fixed internal
+labels, and different high tuples give different groups.
+In the generic table we have a product of the two cyclic reads
+up to endpoint signs, by \eqref{eq:high}. Unused coordinates are
+handled as above, including the unused $j$ in the one-factor case.
+The times in the product are distinct on each side once the low
+bits have been chosen. Thus the comparison on one rectangle applies.
+This proves availability of the generic table minus $H$ on all
+ordinary lines.
+
+\proofstep{One coincident high index}
+Use the same types but now fix the entire low strings of the two
+coordinates in the comparison being made exact. Their high indices
+must coincide for any change. With the labels fixed this is either
+impossible, automatic for two fixed coordinates, or a match of the
+two times. A free and a fixed coordinate cannot coincide. There are
+therefore at most $\nu$ matching labels, with the single-label case
+padded by empty labels.
+
+If the other coordinate is free at both ends, pair in its low
+strings as before. In the table with the exact rule the coincident
+factor apart from endpoint signs now depends only on the chosen
+low strings. The product is either a signed read in the other time
+difference or the constant one, the latter when the first coordinates
+are equal. In both tables the linear forms on the free triples are
+independent of time, including the case of the constant table.
+Thus the same joint pairing works, now for the generic and corrected
+tables. Each matching label has at most one pair per remaining
+time at each end. The matched-rectangle comparison applies.
+
+\Needspace*{9\baselineskip}
+If the other coordinate is free at only one end, fix its remaining
+low string. At each matching label the support of the difference
+is contained in one row or column star with distinct leaves across
+the labels. Its nonzero entries are signs in units of two. When
+neither end is free in the other coordinate we have a matching.
+For the one-factor case with $x=\infty$, after the match of $y,i$
+there is only $j$ left, so the same star argument applies. The
+disjoint-star and sparse corrections therefore suffice up to a
+further $t^{o(1)}$ whole lines. All the choices of types, fixed
+low strings and pair numbers together cost $t^{o(1)}$.
+
+\proofstep{The remaining lines}
+Subtract all the available corrections from $W-H$ and divide by two.
+The resulting integer matrix has entries bounded by $t^{o(1)}$
+and is supported on the union of $t^{o(1)}$ rows and columns. Its row and column sums are even.
+Indeed this holds for $(W-H)/2$ by the aligned products, and every
+correction divided by two was a sum of signed two by two squares
+whose line sums are even.
+
+Use the operations in the proof of \cref{lem:sum}, with signed
+permutations of $H$. In the present units we can remove twice any
+ternary vector on one line. Reduce each exceptional row to a ternary
+row. Its sum is still even, so its support has even size. Transfer
+it to one designated exceptional row by the paired-row operation,
+reducing again as needed. Do the same for the exceptional columns.
+The cost is polynomial in the number of these lines and the initial
+entry bound, hence $t^{o(1)}$. The remaining
+cross has even entries by the line parities away from its intersection,
+and then also at the intersection. Remove them by single-line operations.
+This finishes the sum for $W$ after including $H$. Its length is odd
+by parity, and we may add an opposite pair to give length at least three.
+\end{proof}
+
+\subsection{Doubling the border}\label{sec:doubleborder}
+
+Let $\cC_1$ be the class-one matrix just constructed, with interior order $T$
+and border size $K+1$. For $a=1,2$ set
+\[
+                    \cC=\cC_1\otimes(H_a/\sqrt a).
+\]
+Then $\cC$ has the form \eqref{eq:seed} in class $a$, with border size $D=a(K+1)$
+and interior order $m=aT$. The core
+is $W\otimes H_a$, so tensoring each summand in \cref{prop:short}
+with $H_a$ preserves its parameter $K$ and its packet widths.
+Indeed the new axis changes only the signs of the reads. The Gram matrix is
+$(\cC_1\cC_1\T)\otimes I_a$. Let $E$ be $e_T\otimes I_a$ with $D$ zero rows
+prepended. By \cref{prop:barba},
+\begin{equation}\label{eq:tensorbarba}
+ \begin{aligned}
+  \fn{\cC\cC\T-I-EE\T}&\ll D/\sqrt m,\\
+  \log\det(\cC\cC\T)&=D-a+\log C_a+O(D^2/m).
+ \end{aligned}
+\end{equation}
+The adjustable parameter $\nu$ is now available in both classes.

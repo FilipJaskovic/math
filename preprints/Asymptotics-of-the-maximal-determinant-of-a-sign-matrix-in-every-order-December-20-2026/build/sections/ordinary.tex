@@ -1,0 +1,506 @@
+\section{Orders divisible by four}\label{sec:ordinary}
+
+Suppose a $b$ by $c$ array consists of Hadamard matrices of
+order $t$ and that $H_b,H_c$ exist. In the direct sum, mix the
+rows across each row of the array by $H_c/\sqrt c$, and the
+columns across each column by $H_b/\sqrt b$, keeping the internal
+index fixed. Each entry receives a contribution from exactly one
+cell. After rescaling we have a Hadamard matrix of order $bct$.
+
+For a prescribed order we let the cell sizes vary. The $t$ common
+indices still mix exactly. The difficulty lies in distributing the
+extra indices so that both the row and the column operations can
+be completed with small error. We choose the margins first and
+leave one cell for the residue modulo the common width $Q$ of
+\cref{prop:width}. Iteration in that cell lets us vary many
+dimensions independently while paying only for one array at each step.
+
+\begin{theorem}\label{thm:ordinary}
+For every sufficiently large multiple $n$ of four there are a sign
+matrix $S$ and an orthogonal matrix $O$ of order $n$ with
+\[
+       \fn{S/\sqrt n-O}^2\le n^{-1/4+1/(2\mathsf h(n))}.
+\]
+The same upper bound holds for $1-D_n^2/n^n$.
+\end{theorem}
+
+\subsection{Widths for one step}
+
+Consider the extra columns in each of $b$ row groups. A common
+number per group can be mixed exactly. A remaining list of widths
+$u_1,\ldots,u_b$ requires special cells. We will reserve tensor
+factors $H_{u_i}$ in those cells and mix the resulting columns by
+$H_U$, where $U=\sum_i u_i$. This gives modulus $\sqrt{bu_i/U}$
+on group $i$ (\cref{sec:mixing}). To carry the
+residue in the first cell, we need $u_1$ and $U$ in specified
+progressions and $u_1$ close to $U/b$. We can choose the other
+widths by rounding. A second list, entirely divisible by $Q$, will
+make the common remainder integral and divisible by $Q$.
+
+The next lemma chooses $u_1$ and $U$ together with the dimension
+$b=Bd$. We will replace the first dimension by a continuous variable
+to count primes in the last cell. This uses the transform estimate.
+For the remaining dimensions we need the bound on individual masses
+to control the coefficients in two second moments.
+
+\Needspace*{18\baselineskip}
+\begin{lemma}\label{lem:widthpair}
+Let $V\to\infty$, put $\cL=\log V$ and fix $0<c<C$. Suppose $V^c\le W\le V^C$
+and
+\[
+ \begin{aligned}
+   \exp(\cL^{2/3}(\log\cL)^{3/2})&\le Y\le V^C,\\
+   \exp(\cL^{.2})&\le D\le W\exp(-\cL^{.2}).
+ \end{aligned}
+\]
+Let $B$ be an integer in $[1,V^C]$ and $q\le\exp((\log\cL)^4)$ dyadic
+with $4\mid q$. Prescribe two multiples $a,a'$ of four.
+There is a probability distribution on multiples $d$ of $q$ in $[Y,3Y]$
+with individual masses $O(q\cL/Y)$. For every $d$ in its support there are
+Hadamard orders $u\asymp W$ and $U$ congruent to $a$ and $a'$ modulo $q$,
+respectively, such that
+\[
+                  0<\frac{U}{Bd}-u\ll D.
+\]
+The distributions can be chosen with a single smooth probability density $g$
+of compact support in $(1,3)$ and a constant $c_1>0$ such that, uniformly for
+$|t|\le V^C$,
+\begin{equation}\label{eq:widthpair}
+     \E\big[(d/Y)^{\ii t}\big]=\int_1^3 g(y)y^{\ii t}\dd y
+                        + O(\exp(-c_1(\log\cL)^{9/2})).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For the uniform distribution on these multiples write
+$\cD(t)=\E\big[(d/Y)^{\ii t}\big]$ and $\cD_0(t)=\tfrac12\int_1^3 y^{\ii t}\dd y$.
+For each fixed $A>0$ there is a $c_3=c_3(A)>0$ such that, uniformly for
+$|t|\le V^A$,
+\[
+                 \cD(t)-\cD_0(t)\ll \exp(-c_3(\log\cL)^{9/2}).
+\]
+Indeed up to $Y^{1/4}$ the Riemann sum costs $O(q(1+|t|)/Y)$.
+From there to $Y^{.6}$ both terms are $O(1/|t|)$ by integration
+and the first derivative estimate of \cref{lem:derivative} on $d/q$.
+For larger $|t|$ use \cref{lem:logsums} on $d/q$ with trivial
+character of modulus one and a sufficiently large fixed power of
+$V$ as parameter. The scale $Y/q$ is then above the required lower
+bound and even $3Y/q\le t^2$. The saving follows from
+$(\log(Y/q))^3/\cL^2\gg(\log\cL)^{9/2}$.
+
+\proofstep{The two primes}
+Weight $U$ and $u$ independently at scales $X=BYW$ and $X=W$, respectively.
+For each prime $p$ in the corresponding residue class $a'-1$ or $a-1$ modulo $q$,
+assign to $p+1$ the weight
+\[
+      \frac{\vph(q)}{X}(\log p)\omega(p/X).
+\]
+Here $\omega$ is a smooth nonnegative probability density. Use $\omega_1$
+supported inside $(2,2.1)$ for $U$ and $\omega_2$ supported inside $(1,1.1)$
+for $u$. Since $p\equiv3\bmod4$, the orders $p+1$ are Hadamard orders by
+\cref{sec:conventions}. Write $F(v)$ and $G(v)$ for the
+sums with additional factors $(U/(BYW))^{\ii v}$ and
+$(u/W)^{\ii v}$. Put $F_0(v)=\int\omega_1(y)y^{\ii v}\dd y$ and
+define $G_0$ similarly. For $|v|\le W/\sqrt D$,
+\[
+           |F(v)-F_0(v)|+|G(v)-G_0(v)|\ll\exp(-c_2(\log\cL)^{9/2})
+\]
+for some $c_2>0$ by \cref{prop:test} with parameter $V$, since replacing $p+1$ by $p$ in the power
+costs $O(|v|/W)$. The masses of both weights are bounded, so
+\cref{lem:moments} gives
+\[
+     \int_{-W}^W(|F|^2+|G|^2)\dd v\ll q\cL^2 .
+\]
+
+\proofstep{Restricting the ratio}
+Take $\phi$ as in \eqref{eq:bump}, supported inside $(0,1)$,
+and put $H=W/D$. Multiply the three weights
+by $H\phi(H\log(U/(Bdu)))$. Their total with the additional factor
+$(d/Y)^{\ii t}$ is
+\[
+    \frac1{2\pi}\int_\R \wh\phi(v/H)F(v)\overline{G(v)}
+                                             \cD(t-v)\dd v .
+\]
+Above $|v|=W/\sqrt D$ we have $|v|/H>\sqrt D$.
+By \eqref{eq:bump} the tail is smaller than any fixed negative power
+of $V$. On the remaining interval replace
+$\cD$ by $\cD_0$, using Cauchy--Schwarz and the preceding second moments.
+Then replace $F,G$ by $F_0,G_0$ using
+$\int_{-W}^W |\cD_0(t-v)|\dd v\ll\cL$. The total error is
+$O(\exp(-c_1(\log\cL)^{9/2}))$ for some $c_1>0$ smaller than $c_2,c_3$. By rapid decay of the two continuous transforms
+we may now extend the integral over $\R$ and replace $\wh\phi(v/H)$
+by one at additional cost $O(1/H)$.
+
+Inverting in logarithmic coordinates gives $\int_1^3 g_*(y)y^{\ii t}\dd y$,
+where
+\[
+       g_*(y)=\frac12\int_0^\infty \omega_2(s)\omega_1(ys)\,ys\dd s.
+\]
+The function $g_*$ is a nonnegative density of positive mass with support inside
+$(1,3)$ since $20/11\le y\le2.1$ there. Normalize the weighted
+distribution by its value at $t=0$, and $g_*$ by its integral.
+This gives \eqref{eq:widthpair}. For each $d,u$ there are
+$O(BYD/q)$ possible values of $U$, by the length of the interval
+in a single progression. The added weight after summing over $U,u$
+is therefore $O(\cL)$, proving the mass bound.
+On the support $0<\log(U/(Bdu))<1/H$, giving the required approximation.
+\end{proof}
+
+\subsection{The last cell}
+The product of all the dimensions sets the scale of the last cell.
+We must also divide these dimensions into two groups with prescribed
+lower bounds on their products, which depend on a factorization
+in the prime sum. Taking their logarithms proportional to powers of
+two lets us make this division with $O(\log\log n)$ steps.
+
+Take $\cL=\log n$. Let $m=4\cdot2^h$ be the least power of two
+at least $4\mathsf h(n)$. Set $x=n^{1/(4m+16)}$ and $k=2h+7$. Use the exponents
+\[
+  (d_1,\ldots,d_k)=
+     (1,2^{h-1},2^{h-1},\ldots,2,2,1,1,\underbrace{1,\ldots,1}_{6}).
+\]
+In the middle list each of $2^{h-1},\ldots,1$ occurs twice.
+Summing the list and then the powers of two smaller than $d_i$ gives
+\begin{equation}\label{eq:ordinaryweights}
+ \begin{aligned}
+        2\sum_{i=1}^k d_i&=m+10,\\
+        2\sum_{j>i} d_j&\ge4(d_i-1).
+ \end{aligned}
+\end{equation}
+We have $\log x\gg\cL^{2/3}(\log\cL)^2$. Take $Q$ by
+\cref{prop:width} through $n^2$, so $\log Q\ll(\log\cL)^3$.
+An integer congruent to $n$ modulo $Q$ and one more than a prime
+is a Hadamard order by \cref{sec:conventions}.
+
+Choose the $2k$ dimensions $b_i,c_i$ independently using \cref{lem:widthpair}
+with $V=n$, $q=Q$, $a=a'=n$ and $B=1$. At step $i$ the scale is $Y_i=x^{d_i}$.
+Take $W_i=x^{m+d_i}$ and $D_i=\sqrt{Y_i}$. The ranges hold since the $W_i$
+lie between fixed positive powers of $n$ and $Y_i\ge x$.
+
+Starting from $z_0=n$, define
+\[
+             z_i=\frac n{\prod_{j=1}^i b_jc_j}.
+\]
+With $Z=x^{3m+6}$, equation~\eqref{eq:ordinaryweights} gives $3^{-2k}Z\le z_k\le Z$.
+We need an exact Hadamard order just above $z_k$, carrying the
+residue $n\bmod Q$. A prime in a short interval at a prescribed
+$z_k$ would suffice, but $z_k$ itself varies with the dimensions.
+Averaging over $b_1/x$ with the smooth density $g$ makes the prime
+condition one on a fixed relative interval. The other dimensions
+control the cost of passing back to the discrete distribution.
+
+\begin{lemma}\label{lem:lastcell}
+The dimensions may be chosen so that some prime $p\equiv n-1\bmod Q$ satisfies
+\[
+                         0<p-z_k\ll x^{m+1}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\Lambda(p^j)=\log p$ for primes $p$, $j\ge1$, and let $\Lambda$
+vanish elsewhere. Put $\lambda=x^{-2m-5}$ and let $\phi$ be as in
+the proof of \cref{lem:widthpair}. We show that
+\begin{equation}\label{eq:lastmean}
+ \frac{\vph(Q)}{Z}
+       \sum_{l\equiv n-1\bmod Q}\Lambda(l)
+     \E\left[\lambda^{-1}\phi\left(\lambda^{-1}\log(l/z_k)\right)\right]
+                    \ge \exp(-O(k)).
+\end{equation}
+Only $3^{-2k}Z\le l\le 2Z$ occur. For each fixed choice of dimensions the
+contribution of powers with $j\ge2$ is at most
+$x^{o(1)}(1+\lambda\sqrt Z)/(\lambda Z)\le x^{-1}$ by taking roots
+of the interval. Hence the lemma follows since $\lambda Z=x^{m+1}$.
+
+\proofstep{Replacing one factor}
+First give $b_1/x$ the continuous density $g$ of \cref{lem:widthpair}.
+With all other dimensions fixed, write $z_k=z_*/(b_1/x)$.
+For $z_*/l$ in any fixed closed subinterval of positive length where
+$g>0$, the integral in this variable is bounded below by a positive
+constant. Apply \cref{prop:test} at parameter $n$ and $X=z_*$ with a fixed
+nonnegative smooth weight inside the corresponding interval for $l/z_*$.
+Since $3^{-2k}Z\le z_*\le3Z$, the resulting lower bound is
+$\gg z_*/Z\ge\exp(-O(k))$.
+
+\proofstep{Comparing the discrete and continuous means}
+Fourier inversion requires frequencies of order $\lambda^{-1}$.
+Multiplying this length by the pointwise error in \eqref{eq:widthpair}
+would lose the saving. We need an integral bound for the product
+of the other factors. To split that product into two parts to which
+we can apply second moments, expand $\Lambda$ in both means by
+the two-term identity of Heath-Brown
+\cite[Lemma~1]{HeathBrown}. For Dirichlet convolution $*$ write
+$\mu_0$ for the Möbius function cut off at $\sqrt{2Z}$ and $\one$
+for the constant function one. Through $2Z$,
+\begin{equation}\label{eq:HB}
+              \Lambda=2\mu_0*\log-\mu_0*\mu_0*\one*\log .
+\end{equation}
+Indeed $\one*\Lambda=\log$ by prime factorization and the convolution
+square of the difference between the unit mass at one and
+$\mu_0*\one$ vanishes through $2Z$. The latter fact follows by
+inclusion-exclusion up to $\sqrt{2Z}$.
+
+Divide each variable in \eqref{eq:HB} into dyadic intervals
+$[R_j,2R_j)$, truncating
+the Möbius variables as required. Retain whole boxes whose products
+can meet $[3^{-2k}Z,2Z]$. This is exact because the smooth weight
+vanishes outside that range in both means. In particular no product
+cutoff is needed inside a box. Expand the congruence by characters.
+There are $O(Q\cL^4)$ combinations of characters and boxes. In
+each box $Z'=\prod R_j$ satisfies $3^{-2k}Z/16\le Z'\le 2Z$.
+Thus after dividing the polynomial of each variable by $R_j$ the
+remaining prefactor $Z'/Z$ is bounded.
+
+Up to bounded factors and phases, the Fourier integrands are products of
+\begin{itemize}
+\item $\wh\phi(\lambda u)$ and the difference in \eqref{eq:widthpair}
+  for $b_1$,
+\item the other $2k-1$ averages of $(b/Y_i)^{\ii u}$ over their
+  respective dimensions $b$,
+\item the polynomials $R_j^{-1}\sum_{d\in[R_j,2R_j)}
+       a_j(d)\chi(d)d^{\ii u}$,
+  with $a_j$ one of $\one,\log,\mu_0$.
+\end{itemize}
+The averages have modulus at most one, and the at most four arithmetic
+polynomials are $O(\cL)$. Set $T=x^{2m+6}$. Beyond $T/\sqrt x$,
+\eqref{eq:bump} suffices since $\lambda T/\sqrt x=\sqrt x$. In the
+remaining range our difference is $O(\exp(-c_1(\log\cL)^{9/2}))$. We bound
+the integral of the absolute product of the other factors by
+$\exp(O((\log\cL)^4))$. Even after summation the error is then
+$o(\exp(-C k))$ for every fixed $C$, since $k=O(\log\cL)$.
+
+\proofstep{Integrating the remaining factors}
+If some $R_j>T$, this variable has weight one or a logarithm
+apart from its character, since $\sqrt{2Z}<T$. On each progression
+modulo $Q$ the logarithmic phase has monotone derivative of size
+$\asymp |u|Q/R_j=o(1)$ in the progression index. The first derivative
+bound and partial summation, with the trivial estimate for $|u|\le1$,
+therefore give $O(\cL/(1+|u|))$ for the normalized factor after
+summing progressions. The remaining factors cost $O(\cL^3)$ in total.
+
+Otherwise split the $R_j$ into two groups with products at most $T$.
+One needs a subproduct in $[Z'/T,T]$. If no single factor belongs
+to this interval, multiply factors until first crossing $Z'/T$.
+The product is at most $(Z'/T)^2\ll x^{2m}<T$. Call the two products $P_1,P_2$. The remaining
+dimensions, with weights $d_i$ on each of $b_i,c_i$ except $b_1$,
+have total weight $m+9$. All integer sums from zero to $m+9$
+are available, since these are powers of two with every smaller
+power present. Assign dimensions of total weight
+$\lceil\log(T/P_1)/\log x\rceil$ to the first group and the rest
+to the second. The total weight needed to bring both products up to $T$,
+before rounding, is
+\[
+  \log_x(T/P_1)+\log_x(T/P_2)=\log_x(T^2/Z')=m+6+o(1).
+\]
+Rounding the first weight up costs less than one unit. Thus $m+9$
+suffices for both products.
+
+For each resulting group of $r\le2k+3$ variables with product of
+scales $Y\ge T$, the coefficients at integers $l\le3^rY$ are
+bounded by
+\[
+                   (C Q\cL)^r d_r(l)/Y
+\]
+for a fixed $C$. Indeed each tuple contributes at most the first
+factor divided by $Y$, and $d_r$ counts all ordered factorizations.
+By \cref{lem:moments}, using the spacing $1/(3^rY)$, the integral
+of the squared modulus on $[-T,T]$ is therefore
+\[
+  \ll (T+3^rY)\frac{(CQ\cL)^{2r}}{Y^2}\,
+           3^rY(1+\log(3^rY))^{r^2-1}
+       \le \exp(O((\log\cL)^4)).
+\]
+Here $r\ll\log\cL$, $\log Q\ll(\log\cL)^3$ and $\log Y=O(\cL)$.
+Cauchy--Schwarz gives the required bound and proves \eqref{eq:lastmean}.
+\end{proof}
+
+Fix choices given by \cref{lem:lastcell}. Let $n_0=n$, $n_k=p+1$.
+For $0<i<k$ take $n_i$ nearest to $z_i$ subject to
+$n_i\equiv n\bmod Q$. At step $i$ we build order $n_{i-1}$ from
+order $n_i$, starting at the last step. The innermost matrix can
+be taken exact. Choosing all dimensions before rounding preserves the
+independence used in \cref{lem:lastcell}. At step $i$ put $z=n_{i-1}/(b_i c_i)$.
+By \eqref{eq:ordinaryweights} and $3^{2k}=x^{o(1)}$ we have, for an absolute $C$,
+\begin{equation}\label{eq:celltarget}
+  \begin{gathered}
+    z\ge x^{3m+6+4(d_i-1)-o(1)},\\
+    z-CQ\le n_i\le z+Cx^{m+1}.
+  \end{gathered}
+\end{equation}
+
+\subsection{Filling the array}
+
+Fix a step $l$ and abbreviate $N=n_{l-1}$, $N'=n_l$, $b=b_l$,
+$c=c_l$, $z=N/(bc)$. Write $d=d_l$ and $W=W_l=x^{m+d}$, so
+$b,c\asymp x^d$. For this step put
+\[
+L=\begin{cases}
+     x^{3m/2+3},&l=1,\\
+     x^{m+d+1},&l>1.
+  \end{cases}
+\]
+The choice $W=x^{m+d}$ makes a rounding variance of order
+$x^d Q^2/W$ affordable. Reserving a tensor factor can cost $O(QW)$
+indices in a cell, so we take $L$ larger than $QW$. For $l>1$ the
+lower bound on $z$ in \eqref{eq:celltarget} keeps $x^{2d}L^2/z$ small.
+At the first step $z\asymp x^{4m+14}$ allows the larger choice of $L$
+above and the further increase in \cref{sec:rigidity}.
+
+Let $t$ be the greatest multiple of $Q$ at most $z-L$ and put
+$s=N-bct\sim bcL$. We choose orders
+$m_{ij}=t+a_{ij}$ in a $b$ by $c$ array with $m_{11}=N'$.
+All other cells will contain Hadamard matrices. We need nonnegative
+increments $a_{ij}$ of total $s$, with two additional requirements
+on their margins.
+
+\proofstep{The two sets of margins}
+For row $i$ the increments will sum to $D_{\rm r}+u_i+v_i$. Take $u_1=u$
+and $U$ for dimension $b$ from \cref{lem:widthpair}. Thus
+$|u_1-U/b|\ll x^{d/2}$.
+Divide $U-u_1$ as evenly as possible into
+$b-1$ multiples of $Q$ to obtain $u_2,\ldots,u_b$.
+Take $V$ nearest $bW$ subject to $V\equiv s-U\bmod bQ$, and divide
+it evenly up to $Q$ into $b$ multiples $v_i$ of $Q$. This is possible
+since $s\equiv U\bmod Q$. All widths are comparable to $W$. They and both sums $U,V$ are Hadamard
+orders, by \cref{lem:widthpair} for $u_1,U$ and \cref{prop:width}
+for the other multiples of $Q$. The common part of the row sums is a multiple
+of $Q$ given by
+\[
+            D_{\rm r}=\frac{s-U-V}{b}\sim cL.
+\]
+Choose column margins $D_{\rm c}+u'_j+v'_j$ in the same way with $c$
+in place of $b$. Only the first margin on each side can be nonzero
+modulo $Q$, and it has residue $n$. For a vector of widths define
+$R(u)=\sum_i(u_i-\bar u)^2/\bar u$, where $\bar u$ is its mean.
+Apart from $u_1,u'_1$, the deviations from the respective means
+are $O(Q)$. Hence
+\begin{equation}\label{eq:variance}
+       R(u)+R(v)+R(u')+R(v')
+       \ll x^dQ^2/W\le x^{-m+o(1)}.
+\end{equation}
+
+\proofstep{Reserved cells}
+Reserve two cells in each row for $u_i,v_i$ and two in each column
+for $u'_j,v'_j$, all distinct and avoiding $(1,1)$. For instance,
+partition the indices on each side as evenly as possible into five
+slices numbered modulo five, starting with index one in slice zero.
+A row in slice $l$ chooses one cell in each column slice $l+1,l+2$.
+Use the same rule with rows and columns interchanged. Cycle through
+the indices in each slice, so every row and column meets only $O(1)$
+reserved cells since $b\asymp c$. In a cell reserved for width $h$
+take the least multiple of $Qh$ at least $t+h$. Its increment is
+$O(QW)=o(L)$. Use
+\[
+                        H_h\otimes H_{m_{ij}/h}
+\]
+for a row reservation, and its transpose for a column reservation.
+By \eqref{eq:celltarget} the exceptional increment is positive
+and $O(L)$. Subtract these increments from the required margins.
+
+\proofstep{Filling the remaining cells}
+The remaining demands are multiples of $Q$, uniformly asymptotic
+to $cL$ on the rows and $bL$ on the columns. They can be filled in the
+unused cells in multiples of $Q$ at most $5L$. Indeed put capacity
+$Q\lfloor5L/Q\rfloor\ge4L$ on the available cells. For row and column
+sets $I,J$ the capacity between them must be at least the sum of
+their demands minus the total demand on one side. If this difference
+is positive then $|I|/b+|J|/c\ge1-o(1)$. If $|I|\ge.45b$, every
+column in $J$ has at least $.45b-O(1)$ available neighbors in $I$,
+enough for its entire demand. Otherwise use $|J|\ge.45c$ on the
+other side. These cut inequalities suffice integrally after division
+by $Q$. Join a source to the rows and the columns to a sink by
+edges of the given demands. Send one unit at a time along a path
+with residual capacity, permitting cancellation along reverse edges.
+If no path remains, the reachable vertices give a cut of capacity
+equal to the flow, which by the inequalities must be the full demand.
+
+All remaining orders are multiples of $Q$, so Hadamard matrices exist.
+Every increment is $O(L)$. At step one $z\asymp x^{4m+14}$.
+At the other steps use \eqref{eq:celltarget}. Thus
+\begin{equation}\label{eq:ordinarycost}
+      E=\frac1z\sum_{ij}a_{ij}^2
+          \ll x^{2d} L^2/z\ll
+      \begin{cases}
+        x^{-m-6},&l=1,\\
+        x^{-m+o(1)},&l>1.
+      \end{cases}
+\end{equation}
+
+\subsection{Mixing and the error}\label{sec:mixing}
+
+Write
+\[
+  \delta(l)=\min\{\fn{A/\sqrt l-O}: A\in\{-1,1\}^{l\times l},\
+                                     O\T O=I_l\}.
+\]
+Use a minimizing sign matrix for $(1,1)$. Start with $\sqrt{bc}$
+times the direct sum of all the cell matrices. After division by
+$\sqrt N$ its distance to an orthogonal matrix is at most
+$\delta(N')+\sqrt E$. Indeed, rescaling each cell of order $m_{ij}$ by
+$1/\sqrt{m_{ij}}$ in place of $1/\sqrt z$ gives squared error
+\[
+        \sum_{ij}m_{ij}(\sqrt{m_{ij}/z}-1)^2
+            \le z^{-1}\sum_{ij}(m_{ij}-z)^2\le E ,
+\]
+since $z$ is the mean order. In what follows use the same orthogonal
+transformations on the comparison.
+
+In each cell call the first $t$ row indices and the first $t$ column
+indices \emph{ordinary}, and the rest \emph{extra}. The same $t$ is
+used on both sides in every cell.
+In each row reservation permute the columns so the $h$ with a common
+second tensor label are extra. In each column reservation do the
+same with the rows. At this point the extra square has squared norm
+$E$ after normalization, since it contains $a_{ij}^2$ entries from each
+cell. All subsequent mixes preserve the ordinary and extra subspaces.
+
+At each ordinary row index in group $i$, mix across $j$ by left
+multiplication by $H_c/\sqrt c$. Mix ordinary columns at fixed
+$j$ across $i$ by right multiplication by $H_b\T/\sqrt b$.
+Each ordinary entry now receives just one contribution, of modulus
+one before division by $\sqrt N$.
+
+An extra column from row group $i$ has
+modulus $\sqrt b$ on that ordinary group and vanishes on the other
+ordinary groups. Apart from the two reserved sets, there are exactly
+$D_{\rm r}$ extra columns per row group. Form $D_{\rm r}$ lists
+with one column per group and mix each by $H_b/\sqrt b$. This
+gives signs on the ordinary rows. Likewise the $D_{\rm c}$ unreserved
+extra rows per column group form $D_{\rm c}$ lists of $c$ rows.
+Mixing each by $H_c/\sqrt c$ gives signs on the ordinary columns.
+
+\proofstep{Rounding the reserved columns}
+We give the calculation also for use in \cref{sec:free}. Suppose
+there are $r_0$ ordinary rows in each of $b$ groups, with $br_0\le N$.
+In the $u_i$ columns reserved for group $i$, every ordinary row of
+that group is $\sqrt b$ times a signed row of $H_{u_i}$, by the
+common second tensor index. All other ordinary rows vanish there.
+Multiplication by $H_{u_i}\T/\sqrt{u_i}$ leaves one entry of modulus
+$\sqrt{bu_i}$ per row of group $i$. Mixing all $U$ columns by
+$H_U/\sqrt U$ now gives modulus $\sqrt{u_i/\bar u}$ on that group.
+Rounding to signs and dividing by $\sqrt N$ costs, in squared norm,
+\[
+ \frac{r_0 U}{N}\sum_i(\sqrt{u_i/\bar u}-1)^2
+ \le \frac{br_0}{N}\sum_i\frac{(u_i-\bar u)^2}{\bar u}
+ \le R(u).
+\]
+Here $r_0=ct$. Do the same for the widths $v_i$. Transposing both
+operations treats the reserved rows, with $c$ groups of $bt$
+ordinary columns.
+
+The two procedures meet only on the extra square, whose normalized
+squared norm is still $E$. Fill it by arbitrary normalized signs,
+of squared norm $s^2/N\le E$ by Cauchy--Schwarz. By
+\eqref{eq:variance} and \eqref{eq:ordinarycost} we have proved
+\[
+                  \delta(N)\le\delta(N')+x^{-m/2+o(1)}.
+\]
+Since $k=x^{o(1)}$ and $\delta(p+1)=0$, summing over the steps yields
+$\delta(n)^2\le x^{-m+o(1)}$. Since $m\ge4\mathsf h(n)$,
+\[
+         x^{-m+o(1)}\le n^{-1/4}\exp\big((1/4+o(1))\cL/\mathsf h(n)\big).
+\]
+This proves the first assertion of \cref{thm:ordinary} with room
+to absorb a fixed factor.
+The Gram difference $SS\T/n-I$ has trace zero and Frobenius norm
+$O(\delta(n))$, by expanding about a nearest orthogonal matrix. Apply $\log(1+t)=t+O(t^2)$ to its eigenvalues
+and use \cref{prop:upper} to obtain the second assertion.\hfill\qedsymbol

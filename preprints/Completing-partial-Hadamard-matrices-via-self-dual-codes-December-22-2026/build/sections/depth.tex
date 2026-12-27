@@ -1,0 +1,163 @@
+\subsection{Arbitrary fixed multipliers at sufficiently large levels}
+A bounded denominator in~\eqref{eq:half} would give a relation
+of bounded support modulo each prime dividing it. Thus we can
+dispense with rank assumptions on the initial matrices if we can
+force the minimum support to grow with the level. Successive choices
+of core distinguish rows by the bits of their indices.
+
+\begin{lemma}\label{lem:distancegrowth}
+Fix an initial pair and use the row recursion. For any prescribed
+$B$ we can arrange that, simultaneously at all odd primes
+$\lambda\nmid q$, every nonzero vector in $\ker Y_s^\top$ modulo
+$\lambda$ has more than $B$ nonzero coordinates. This holds at all
+sufficiently large levels, and then persists under arbitrary further
+row steps. At width $28$ we can also exclude every nonintegral
+admissible $w$ with $3w$ integral.
+\end{lemma}
+\begin{proof}
+Choose two cores with no corresponding rows equal up to sign.
+Indeed, for a random simultaneous relabeling of a fixed core the
+probability of agreement up to sign at a given row is
+$2/\binom{q-1}{(q-1)/2}$, so the sum over rows is less than one.
+For width $28$ take $G$ and a relabeling of $G$.
+
+Work first over $\F_\lambda$ with $\lambda\nmid q$ odd, and
+project core rows modulo the constants in $\F_\lambda^q$.
+Within each core any $q-1$ projected rows are independent, by
+the zero sums and Gram identity. Across the two lists there are
+no proportional rows. Indeed in an equality up to scaling and
+translation the value occurring once must go to the value occurring
+once, so the zero coordinates coincide and the rows agree up to
+sign. In fact any three rows from the union are independent.
+A pair from the same core exhibits all four sign patterns away
+from the two diagonal positions, each at least $(q-3)/4$ times
+by the row sums and inner product. A combination with two nonzero
+coefficients therefore takes at least three values more than once,
+which the third row cannot do.
+
+We need lower bounds at two consecutive levels, since $Y_{l+1}$
+uses both $Y_l$ and $X_l=Y_{l-1}\otimes I$. Suppose at levels
+$l-1,l$, $l\ge2$, the kernel distances for $Y$ are at least $d$
+(the zero kernel has infinite distance).
+Let $z$ be a nonzero relation at level $l+1$ of weight $w<3d/2$.
+Group its entries into $q$-tuples $z_i$ over the old rows. Write
+$Q_i$ for the core chosen there. Projecting each output block
+modulo constants kills the term involving $X_l$. The remaining term
+is a linear combination of the projected
+core rows with coefficients from $Y_l$. Thus every linear functional
+on the quotient evaluated on
+\[
+           b_i=Q_i^\top z_i\bmod\langle\One\rangle
+\]
+gives a relation on the rows of $Y_l$. If all $b_i$ vanish, each
+$z_i$ is constant. These constants give a relation on $X_l$,
+of weight at least $d$ since $X_l=Y_{l-1}\otimes I$. This would
+require $w\ge qd$. Otherwise at least $d$ blocks are occupied,
+so in particular distance $d$ persists under \emph{any} row step.
+
+Let $u$ count the occupied blocks. At least $2u-w$ are singletons,
+meaning just one entry is nonzero. We show that the $b_i$ span
+one dimension when using our two cores. If the dimension were
+$r\ge2$, the singleton directions would number at most $3(r-1)$.
+For $r=2$ this follows from independence of triples. For
+$3\le r<q-1$ each list contributes at most $r$. For $r=q-1$
+use $2q\le3(q-2)$. A hyperplane in this span through the $r-1$
+most frequent singleton directions, or through all if fewer,
+would yield a nonzero relation of weight at most
+\[
+                       u-(2u-w)/3\le 2w/3<d.
+\]
+Thus the singleton blocks give proportional projected rows. By the
+choice of cores they must all use the same core and the same slot.
+Projecting by a functional nonzero on the span gives an old
+relation of weight at least $d$. Every surviving old index assigned
+the other core has consumed at least two entries.
+
+Starting at a level $l\ge2$, label its $N_l$ rows by distinct binary
+strings of length $t=\lceil\log_2 N_l\rceil$. For the next $t$
+steps choose the core of each descendant by successive bits of
+the original label. If a relation of weight $w<3d/2$ survives
+at the end, project it back step by step as above. At each step
+there is at least one singleton since $u\ge d$. The choice common
+to the singletons specifies one bit. For each original row $i$,
+count its nonzero descendants at each level in the projected
+relations. These counts cannot decrease going forward, since a
+nonzero parent needs a nonzero child. At a bit where the label of
+$i$ disagrees, every such parent needs at least two children.
+At most one label agrees at every bit. As at least $d$ original
+rows survive, $w\ge 2d-1\ge3d/2$ for $d\ge2$, a contradiction.
+One additional step gives the new bound at two consecutive levels.
+Indeed a relation below the bound would project back to one at
+level $l+t$ without increasing its weight. Starting with $d=2$,
+since no row vanishes,
+we can therefore replace $d$ by $\lceil3d/2\rceil$ after each
+round of $t+1$ steps. The choices do not depend on $\lambda$.
+
+Finally consider a nonintegral admissible $w$ with $3w$ integral
+at width $28$. The single-slice argument of \Sec{large} applies at
+every step. Thus the residues of $3w$ have fixed initial indices,
+with one common slot appended at each step. For a step with old
+vector $v$, $Y_l^\top(3v)$ vanishes modulo three. In a column where
+the two possible core rows at the occupied slot differ, the new
+transform shows the same vanishing after changing the signs of
+$3v$ on just one of the two groups. Thus each group separately
+gives a relation. There are at most nine nonzero residues, and
+four or fewer cannot be dependent by \Sec{recovery}. All must
+therefore be assigned the same core. Using the bits of the initial
+indices in the first $\lceil\log_2 N_1\rceil$ steps makes this
+impossible. Begin the distance rounds after these steps.
+\end{proof}
+
+\begin{proposition}\label{prop:deep}
+Fix any odd $a$ and any initial pair satisfying~\eqref{eq:outer}.
+At every sufficiently large level we can make the following
+assertions hold simultaneously.
+\begin{enumerate}
+\item For every $D$ all nonlocal costs are divisible by $63$ at
+width $28$, or by $95$ at width $20$, with equality attainable
+for full $D$. Under $v_p(I)\le j$ the maximum retained gain is
+$G_h(j)$ for all $0\le j\le cd$ if we also require $v_3(I)\le1$
+at width $28$ or $19\nmid I$ at width $20$.
+\item At width $28$ the positive path lengths and first-move counts
+of Theorem~\ref{thm:paths} and the deficit and terminal counts of
+Theorem~\ref{thm:greedy} hold for every $D$. At width $20$ every
+$D$ gives the greedy conclusions of Theorem~\ref{thm:greedy}.
+\item For $D$ supported on either of the two last-index sets
+of \Sec{large}, the extra index conditions in (1) can be relaxed
+to $v_3(I)\le12$ and $v_{19}(I)\le6$, respectively.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Use Lemma~\ref{lem:distancegrowth} with $B=2(a\cdot19^{12})^2$,
+ending with the same core $G$ on all rows. Write $\pi=3,19$
+respectively. Take $I$ to be the index of a retained change
+from the product in question, using the least such index when
+computing the cost of a single sign. Multiplying a gained sign
+by $I$ gives integral components of constant parity in each local
+lattice. Each half-difference thus has denominator $M$ dividing
+both $b$ and $I$. If $v_\pi(I)\le12$, then $M\le a\cdot19^{12}$. If any prime other than $\pi$ divides
+$M$, then $Mv$ modulo this prime is a nonzero kernel vector
+of weight at most $M^2v^2<2M^2$ by~\eqref{eq:half}, impossible.
+Thus $M$ is a power of $\pi$.
+
+At width $20$ with $19\nmid I$ the differences are now integral.
+At width $28$ with $v_3(I)\le1$ the seven-coordinate argument
+of Proposition~\ref{prop:nonlocal} applies. It used just the
+denominator condition, exclusion of nonintegral admissible vectors
+cleared by three and the last core $G$. Thus only local rows
+are acquired. Proposition~\ref{prop:necessary} gives the claimed
+divisibilities, and the same switches as in
+Proposition~\ref{prop:nonlocal} attain them. This proves (1)
+by Proposition~\ref{prop:profile}. The same denominator argument
+applies to a prime change from any intermediate product retaining
+the original lines. At width $28$ it makes every positive move
+local. At width $20$ apply it at five and use
+Proposition~\ref{prop:necessary} after at most one unfinished
+greedy choice. This proves (2).
+
+On the sets in (3) the last step gives factorization by
+Lemma~\ref{lem:factor}. The nonzero half-differences are now
+$\pm w$, so $D_w$ can only be a power of $\pi$, and never three
+at width $28$. Thus~\eqref{eq:cofactor} holds under the indicated
+conditions. Proposition~\ref{prop:tensor} gives (3).
+\end{proof}

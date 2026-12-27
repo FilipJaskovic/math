@@ -1,0 +1,164 @@
+\section{The Gram matrix through the enlargements}\label{sec:border}
+
+There are two errors to distinguish. The accumulated Gram error
+need only be small enough to approximate the inverse. The change
+in the Gram matrix at a single step enters the first variation
+of the log determinant. Its trace vanishes until the corner is filled,
+so we need the sharper estimate of \cref{sec:outline} only for this
+change on the $a\le28$ constant directions, even when the initial
+order grows.
+
+\begin{proposition}\label{prop:border}
+With the choices of \cref{sec:multipliers}, the construction gives
+\[
+  \log\frac{D_v^2}{(v-j)^v}
+       \ge\log\det(\cC\cC\T)-(D-j)-t^{-2\Delta+o(1)} .
+\]
+\end{proposition}
+
+\begin{proof}
+Before each stage, in the coordinates of \cref{sec:retained}, let
+$E_P$ be the isometry $e_P\otimes I_a$ on the positions, extended
+by zero on the border. Fix a symmetric matrix $\mathcal B$ of order $a$
+with $I_a+\mathcal B$ positive definite. At every stage we maintain
+\begin{equation}\label{eq:axisgram}
+  \begin{aligned}
+          M_* M_*\T&=I+E_P \mathcal B E_P\T+F_*,\\
+          \fn{F_*}&\le t^{-\Delta+o(1)}.
+  \end{aligned}
+\end{equation}
+For classes one and two take $\mathcal B=I_a$.
+Equation~\eqref{eq:tensorbarba} gives the initial estimate since
+$D/\sqrt m=t^{-\beta+o(1)}$ and $\beta>\Delta$. For class three
+use $\mathcal B=XX\T+WW\T/a-I_a$. Then \cref{lem:skewseed}
+gives \eqref{eq:axisgram} exactly with $P=1$, and $I_a+\mathcal B$
+has least eigenvalue $4/7$.
+In particular, at each step \eqref{eq:axisgram} bounds the operator
+norms of $M_*$ and its inverse by constants independent of $v$.
+
+For a stage write $A=0$ unless it is the last stage, and put
+\[
+                     n=a(b^2T+d)+A .
+\]
+Thus $n=N$ at the last stage. Let $M'$ be the new normalized matrix
+of order $n+D$, with entries $0,\pm1/\sqrt n$. Use the row
+and column embeddings of the old space from \cref{sec:retained}.
+They send each retained coordinate to the normalized constant
+on its $b^2$ copies and fix the discarded coordinates and the border.
+Write $\Pi$ for the orthogonal projection onto the embedded old
+\emph{column} space and $E$ for the image of $E_P$ on the row side.
+
+We compare $M'$ to $\widetilde M=M_*\oplus O$ in these embeddings.
+On the other retained frequencies take the orthogonal map from
+\cref{prop:lift}. On each free pair of \cref{sec:free} use an orthogonal
+approximation to its individually normalized sign matrix, with the same changes of
+basis, permutations and mixings. The free maps include the extra
+coordinates and complete the orthogonal summand $O$. We claim that
+$Z=M'-\widetilde M$ satisfies
+\begin{equation}\label{eq:stageerror}
+  \begin{aligned}
+         \fn Z&\le t^{-\Delta+o(1)},\\
+         \fn{E\T Z\Pi}&\le t^{-2\Delta+o(1)}.
+  \end{aligned}
+\end{equation}
+
+\proofstep{Scale and orthogonality costs}
+The old matrix has acquired the factor $b\sqrt{aP/n}$, which differs
+from one by $O(d/P+A/n)$. Since $\fn{M_*}^2=aP+2D=O(P)$, the cost
+in norm is $O(d/\sqrt P+A/\sqrt n)\le t^{-\Delta+o(1)}$ by
+\eqref{eq:rembounds}. Its cost after restriction by $E\T$ and $\Pi$
+is $O(d/P+A/n)\le t^{-2\Delta+o(1)}$ by the bounded operator norm,
+$a\le28$ and the integrality of $d,A$.
+
+On the other retained frequencies the squared error in \eqref{eq:inner}
+is zero at stage zero. For $i>0$ it is at most
+\[
+                 t^{h_i+\gamma_i+8\gamma_{i-1}-2S_{i-1}+o(1)}
+                                     \le t^{-2\Delta+o(1)}
+\]
+by \cref{prop:truncate} at stage $i-1$ and \eqref{eq:lists}.
+Indeed the exponent inequality reduces to
+$11\gamma_{i-1}\le(2+3\cdot2^{i-1})M$. This holds at $i=1$ since
+$M\ge18$, and thereafter because $\gamma_{i-1}\le M/2$.
+The squared scale factor on these frequencies is $ab^2T/n$.
+On a free pair at the final stage it is $L^2(m_0+e_{ij})/n$. Both differ from one
+by $O((A+ad)/n)$ since $L^2e_{ij}\ll A$. Over at most $n$
+directions this costs $O((A+ad)/\sqrt n)$ in norm. The approximation
+at $(1,1)$ costs at most $t^{-\Delta+o(1)}$ by \eqref{eq:cellpowers},
+as does the rounding on the extra strips by \eqref{eq:widthmix}.
+
+Apart from the scaling of the old matrix, all these errors vanish
+between $E\T$ and $\Pi$. The other retained
+frequencies and the free maps lie on the two orthogonal complements
+of the embedded old spaces. Each rounded strip has an extra endpoint,
+on which either $E$ or $\Pi$ vanishes.
+
+\proofstep{The nonprimary square}
+The extra square has squared norm $L^2\sum e_{ij}^2/n\ll A^2/n$
+before and after mixing. The intervening rectangles between the
+extra and adjoined indices vanish. The adjoined square of order
+$ad+D$ has norm at most $b(ad+D)/\sqrt n$ before replacement.
+When $d=0$ it consists only of the zero border square, which stays
+zero at this first stage. When $d>0$, the cost of all replacements is
+\[
+        O\left(\frac{A+ad+D+b(ad+D)}{\sqrt n}\right)
+                \le t^{-\Delta+o(1)}
+\]
+by \eqref{eq:rembounds}, $P\sim T$, $a=O(1)$ and $D=t^{o(1)}$.
+On these rows the restriction of $E$ has operator norm $\sqrt{d/P}$,
+since it vanishes on the border and extras. For $d\ge1$ we have
+$\sqrt{d/P}\le d/\sqrt P\le t^{-\Delta+o(1)}$. This gives the second factor in the compressed bound in~\eqref{eq:stageerror}.
+
+\proofstep{Propagation of the Gram estimate}
+Put $G_*=\widetilde M\widetilde M\T$ and $F=M'(M')\T-G_*$.
+Expanding in $Z$ gives $\fn F\ll\fn Z$. To estimate the
+compression put $U=\widetilde M\T E$. Since $\widetilde M$ sends
+the orthogonal complement of the old column space into that of
+the old row space, $\Pi U=U$. Consequently
+\[
+  E\T F E=(E\T Z\Pi)U+U\T(E\T Z\Pi)\T+(E\T Z)(E\T Z)\T.
+\]
+As $\on U=O(1)$, \eqref{eq:stageerror} gives
+$\fn{E\T F E}\ll\fn{E\T Z\Pi}+\fn Z^2\le t^{-2\Delta+o(1)}$.
+
+Before the last stage $E$ and $E_{P_i}$ have overlap
+\[
+       E\T E_{P_i}=\frac{bT+d}{\sqrt{P(b^2T+d)}} I_a ,
+\]
+whose scalar is at least $T/P$. Hence
+$\fn{E-E_{P_i}}\le\sqrt{2ad/P}\le t^{-\Delta+o(1)}$.
+Using \eqref{eq:axisgram} for $G_*$ with $E$ in place of $E_P$ and
+adding $F$ now proves the induction. Changing from $E$ to $E_{P_i}$
+costs $O(\fn{E-E_{P_i}})$ in the accumulated error. For this
+step's determinant we still use the embedded old directions $E$,
+so this change of coordinates incurs no first-order loss.
+
+\proofstep{The first variation}
+The trace of $F$ is zero except for $D^2/n$ at the final stage.
+Indeed $\fn{\widetilde M}^2=n+2D$, while the count of signs in $M'$
+gives the same number until the final corner is filled. By
+\eqref{eq:axisgram} and the identity for the difference of two inverses,
+\[
+ G_*^{-1}=I+E\big((I_a+\mathcal B)^{-1}-I_a\big)E\T+R,
+\]
+where $\fn R\le t^{-\Delta+o(1)}$.
+In the trace against $F$, the identity contributes at most
+$D^2/n$ at the last stage and zero earlier. The second term is
+bounded by a constant times $\fn{E\T F E}$, and the last by $\fn R\fn F$.
+Thus $|\tr(G_*^{-1}F)|\le t^{-2\Delta+o(1)}$. Applying the scalar estimate for
+$\log(1+x)$ to the eigenvalues of $G_*^{-1/2}F G_*^{-1/2}$ gives
+\[
+   \log\det(M'(M')\T)=\log\det(M_*M_*\T)
+                      +\tr(G_*^{-1}F)+O(\fn F^2).
+\]
+All constants in propagating \eqref{eq:axisgram} can be taken
+uniformly while $\fn{F_*}$ is smaller than half the least eigenvalue
+of $I+\mathcal B$ or $1/2$, whichever is smaller. Indeed the old
+error is embedded isometrically, and the added errors at each step
+are bounded by $t^{-\Delta+o(1)}$ uniformly by \cref{sec:multipliers}.
+Since $J+1=O(\log\cL)=t^{o(1)}$, their sum stays within this range,
+and summing the determinant errors preserves $t^{-2\Delta+o(1)}$.
+The final normalized
+determinant squared is that of a sign matrix divided by $N^v$.
+Since $v\log((v-j)/N)=D-j+O(D^2/N)$, the claim follows.
+\end{proof}

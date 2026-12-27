@@ -1,0 +1,127 @@
+\section{From products to exact lengths}\label{top}
+
+For a fixed odd $m$ the coefficient $b$ of Proposition~\ref{correct}
+leaves the quotient $n=(m-b)/2^R$. The coefficient itself varies
+with $m$, so a power saving for fixed $b$ must be uniform and large
+enough to sum over its possible values.
+
+\subsection{Two additive problems}
+
+In case~I the two terms $U,cV$ contribute their log-widths
+separately. In case~II the product $cU(1+2V)$ lets them share a
+log-width, but couples $U$ and $V$ in the exponential sum. On the minor arcs the resulting
+bilinear estimate leaves only one independent factor to integrate
+against it, which is why we use a mean square in case~II.
+
+Throughout the circle method argument $N$ is large,
+$b$ is odd, $1\le b\le N^{10^{-15}}$, $\tau(b)\le\log N$, and
+$c\in\{1,2\}$. In each row of the following table take independent
+final products $Y_1=W,Y_2=U,Y_3=V$ at the indicated scales.
+\begin{equation}\label{scales}
+\begin{array}{c@{\quad}l@{\quad}ccc}
+\toprule
+ & \text{integer }F(W,U,V)& X_1 & X_2 & X_3\\
+\midrule
+ \mathrm{I}  & bW+U+cV & N/b&N&N/c\\
+ \mathrm{II} & bW+cU+2cUV & N/b&\sqrt{N/(2c)}&\sqrt{N/(2c)}\\
+\bottomrule
+\end{array}
+\end{equation}
+
+\begin{proposition}\label{circleprop}
+For $N\le n\le2N$ with $(b,n)\le\log N$ the following hold uniformly.
+\begin{enumerate}
+\item[(I)] If $n\equiv c\bmod 2$, there is a representation $n=bW+U+cV$.
+\item[(II)] Among $n\equiv1+c\bmod 2$, at most $O(N^{1-\delta/2})$
+fail to have a representation $n=bW+cU(1+2V)$.
+\end{enumerate}
+\end{proposition}
+
+Attach subscripts to the parameters of Proposition~\ref{center} at each scale.
+Put $v_i=Y_i/X_i$. The centred variable $\log v_i$ has standard
+deviation $\sqrt{r_i}\,\sigma_i$. We normalize by
+$A_i=\sqrt{2\pi r_i}\,\sigma_i$ to compensate for the concentration
+of its characteristic function on the reciprocal scale in the
+principal term below.
+Take $\theta$ smooth, nonnegative, supported on $[1/16,3]$ and
+positive on $[1/8,2]$. Form the trigonometric polynomial
+\[
+  \mathcal F(\alpha)=
+  A_1A_2A_3\,\E\left[\e\big(\alpha F(W,U,V)\big)
+                                     \prod_{i=1}^3\theta(v_i)\right].
+\]
+The coefficient $\widehat{\mathcal F}(n)=
+\int_\T \mathcal F(\alpha)\e(-n\alpha)\dd\alpha$ is nonnegative,
+and positivity suffices for the relevant representation.
+
+Put $Q=N^\delta$ and take $w$ smooth and even, $0\le w\le1$,
+equal to one on $[-1,1]$ and zero off $[-2,2]$. At every reduced
+fraction $a/q$ with $q\le Q$ use the weight $w(N(\alpha-a/q)/Q)$,
+taking the signed local difference on $\T$. The supports are disjoint
+since $4Q/N<Q^{-2}$. Let $w_0$ be their sum and write
+\[
+       M(n)=\int_\T w_0(\alpha)\mathcal F(\alpha)\e(-n\alpha)\dd\alpha.
+\]
+The real and arithmetic densities on these arcs will give
+$M(n)\gg N^{-1}$ in both cases on the indicated integers.
+
+\subsection{Minor arcs}\label{minorsec}
+
+On the support of $1-w_0$, Dirichlet approximation with parameter
+$\lceil N/Q\rceil$ gives a reduced fraction $a/q$ with
+$Q<q\le2N/Q$ and $|\alpha-a/q|\le1/q^2$. Indeed, put $J=\lceil N/Q\rceil$.
+Two of the $J+1$ multiples $0,\alpha,\ldots,J\alpha$ lie in
+the same half-open interval of the partition of $\T$ into $J$
+equal parts. Even after reduction the error is strictly less
+than $1/(qJ)$, inside the region of weight one if $q\le Q$.
+
+We use the following consequence of \eqref{add} for sequences $u,v$
+supported in $[1,L_1]$ and $[1,L_2]$ and integers $1\le d\le4$.
+\begin{equation}\label{bilinear}
+ \left|\sum_{j,k}u_jv_k\e(djk\alpha)\right|^2
+       \ll \norm u_2^2\norm v_2^2(1+L_1/q)(L_2+q).
+\end{equation}
+Apply Cauchy--Schwarz in $j$, then \eqref{add} to intervals of
+$\floor{q/32}$ consecutive $j$. For two distinct indices in one
+interval, $0<d|j-j'|<q$, so $da(j-j')/q$ has distance at least $1/q$ from an integer
+and replacing $a/q$ by $\alpha$ costs at most $1/(8q)$.
+
+In both problems the factor
+$F_1(\alpha)=A_1\E[\theta(v_1)\e(\alpha bW)]$
+has $\int_\T|F_1|^2\ll bN^{-1+2\nu+o(1)}$ by Parseval and
+\eqref{atom}. Here and below $A_i=N^{o(1)}$.
+
+\smallskip\noindent\textit{Case I.}
+Write $\mathcal F=F_1F_2F_3$ with the other factors defined in the
+same way using coefficients $1,c$. In particular
+$\int_\T |F_3|^2\ll N^{-1+2\nu+o(1)}$.
+Split $U$ into two independent products of $\floor{r_2/2}$ and
+$\lceil r_2/2\rceil$ draws. Their mass functions $u,v$ have supports
+up to $L_1,L_2\le N^{1/2+\nu}$ and
+$\norm u_2^2\norm v_2^2\le N^{-1+2\nu}$ by \eqref{atom}.
+By Fourier inversion in $\log(U/N)$ the cutoff is a superposition
+of $(U/N)^{it}$ with bounded total absolute weight. Each phase splits
+across the factors and preserves the norms. In \eqref{bilinear} the
+factor $(1+L_1/q)(L_2+q)$ is $O(N^{1-\delta+2\nu})$ by the two
+bounds on $q$. This gives $|F_2|^2\le N^{-\delta+4\nu+o(1)}$. Thus, by Cauchy--Schwarz,
+\[
+   |\widehat{\mathcal F}(n)-M(n)|
+      \ll \sqrt b\,N^{-1-\delta/2+4\nu+o(1)}=o(N^{-1}).
+\]
+
+\smallskip\noindent\textit{Case II.}
+Write $\mathcal F=F_1F_{23}$, where
+\[
+ F_{23}(\alpha)=A_2A_3\,\E[\theta(v_2)\theta(v_3)\e(\alpha cU(1+2V))].
+\]
+The cutoff mass functions of $U,V$ have supports in $[1,C\sqrt N]$
+and product of squared norms $\ll N^{-1+2\nu}$. Absorb $\e(\alpha cU)$
+in the first sequence and apply \eqref{bilinear} with $d=2c$.
+This gives $|F_{23}|^2\le N^{-\delta+2\nu+o(1)}$. Parseval yields
+\begin{equation}\label{minor}
+ \sum_{n\in\mathbb Z}|\widehat{\mathcal F}(n)-M(n)|^2
+       \ll bN^{-1-\delta+4\nu+o(1)}.
+\end{equation}
+Once the major-arc lower bound is known, each failure costs
+$\gg N^{-2}$ in \eqref{minor}. Since $b\le N^{10^{-15}}$,
+this gives the stated exceptional set.

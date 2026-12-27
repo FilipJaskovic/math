@@ -1,0 +1,268 @@
+\section{Stopping before maximality}\label{sec:terminal}
+
+Here we prove Proposition~\ref{prop:terminal}. Take $h=28$.
+A uniform terminal choice uses the same local final line set
+$\mathcal T$ at all $d>0$ selected positions. The other positions
+are complete. We test maximality of the resulting row set,
+whether or not the local histories lift to global greedy paths.
+Uniformity gives the same test on each column of a further sign.
+The outer matrices enter only when these columns must fit together.
+
+\subsection{The column test}
+Orient the rows of $\mathcal T$ positive at infinity. Write
+$\epsilon_j=(x_{z,j})_z$ for a column of a further sign after
+undoing $\Delta$, and $s_j=\sum_z x_{z,j}$. Set $Z=X^\top Y/u$,
+so $Z^\top=-Z$ and $Z^\top Z=27I$. Then
+\begin{equation}\label{eq:terminal}
+ y_{\rm fin}\cdot\epsilon_j=r_j
+ \quad(y\in\mathcal T\setminus\{\One\}),\qquad s=Zr,
+\end{equation}
+where $y_{\rm fin}$ omits infinity. Indeed a further sign is
+perpendicular to every lift of every such $y$, even at complete
+positions since the local components there vanish. By
+\eqref{eq:phi} this says $Xs=Yr(y)$ with $r(y)$ the list of
+products in~\eqref{eq:terminal}. Since $Y$ is invertible, this list
+is independent of $y$, and multiplying by $X^\top/u$ gives $s=Zr$.
+If all positions are selected, these equations also suffice.
+
+By~\eqref{eq:mean} and the column construction in \Sec{recovery},
+\[
+  a_j=(s_j-r_j)/4=7\Gamma_j\in\Z,\qquad
+  V_j=(r_j,-\epsilon_j)+(a_j/7)\One .
+\]
+Since $s\cdot r=0$ and $s^2=27r^2$,
+\begin{equation}\label{eq:labelmom}
+             7r^2=4a^2,\qquad \sum_j a_j(7r_j+a_j)=0 .
+\end{equation}
+For tabulation orient each column so $r_j<0$, possible since
+$r_j$ is odd. This preserves the two moments. The equation $s=Zr$
+must still be imposed in the original orientations. The constant
+positive column has $(r_j,a_j)=(-1,7)$.
+It gives $V_j=0$, so at least one nonconstant column is needed
+by~\eqref{eq:columns}.
+
+\finite Number the 57 sets in \App{paths} from zero by lexicographic
+order of their increasing lists of integer row masks, including
+the original five. For each set find the columns giving the same
+product against all its balanced rows. Split the 27 entries into
+13 and 14 and fix the first positive. In each half record the
+Hamming distances to the restricted rows, subtracting the first
+distance throughout. Join opposite lists and reorient.
+Here are the counts, using the first applicable exclusion.
+\[
+ \begin{array}{c|rrrr|r}
+ |\mathcal T|&\text{constant only}&\text{one sign}&\text{parity}
+                   &\text{moment}&\text{remaining}\\ \hline
+ 13&0&0&0&0&2\\
+ 14&6&12&4&1&3\\
+ 16&28&0&0&0&0\\
+ 20&1&0&0&0&0
+ \end{array}
+\]
+In the second column of exclusions $a_j(7r_j+a_j)$ has the same
+strict sign on every nonconstant column. In the third every $a_j$
+is odd, whereas $r^2\equiv N\equiv4\bmod8$ forces $a^2$ odd.
+In the remaining six tests every oriented $r_j=-1$. The oriented
+$a_j$ then have mean $1/4$ and mean square $7/4$. For set 53
+all satisfy $(a_j+1)(a_j-2)\ge0$, contradicting its mean $-1/2$.
+
+For the other five sets we give all nonconstant labels with
+multiplicity. The last column counts additional sign lines for
+$X=I,Y=S$ and $D$ full, as proved below.
+\begin{equation}\label{eq:terminalsets}
+\begin{array}{c|c|l|r}
+ &|\mathcal T| & a_j\ \text{with repetitions}&\#\\ \hline
+ 10&14&-2,1,3&9828\\
+ 17&14&-1,-1,1,1,1,2,4&50\,307\,858\,432\\
+ 32&13&-4,-3,-1,-1,-1,1,2,3,3&6\,715\,288\,476\\
+ 38&13&-4,-1,1,1,1,1,1,2&109\,687\,500\\
+ 55&14&-2,-1,1&9828
+\end{array}
+\end{equation}
+All $V_j$ lie in a fixed space of dimension at most nine, spanned
+by the vectors for the nonconstant choices. Since $Y^\top$ is
+invertible, all local components lie in that space. Thus at most
+$9d$ further orthogonal lines are possible, fewer than the at least
+$14d$ missing. Moreover no $a_j$ is zero, so the supports of the
+selected rows of $X$ must cover every column if even one more line
+is possible. For $X=I$ this requires $D$ full.
+
+\subsection{Two profiles at order 756}
+Use $X=I,Y=S$ from~\eqref{eq:paley} with all positions selected.
+Now $r$ is a sign, and the oriented labels are
+$(1-r_j(Sr)_j)/4$. Every valid $r$ up to sign contributes the
+product of the column multiplicities. This counts without
+duplication since the columns recover $r$ before orientation.
+
+The 28 labels sum to seven and their squares to 49. Subtract
+one from each square. The only ways to spend the excess 21
+are seven twos in absolute value, or two twos and a four,
+with the remaining entries of magnitude one. Using the sums in
+\eqref{eq:terminalsets} leaves the following possibilities, where
+exponents give frequencies:
+\[
+      (-2)^7\,1^{21},\quad
+      (-1)^{14}\,1^7\,2^7,\quad
+      (-1)^{13}\,1^{12}\,2^2\,4,\quad
+      (-1)^9\,1^{16}\,2^2\,(-4).
+\]
+
+For the first profile write $r=v+w$, where $v$ is supported on
+the seven entries labelled $-2$ and $w$ on the remaining entries.
+Then $Sr=9v-3w$ and $S^2=-27I$ give
+\begin{equation}\label{eq:vw}
+                           Sv=-3w,\qquad Sw=9v .
+\end{equation}
+Thus $v$ is ternary of weight seven in the kernel of $S$ modulo
+three. Conversely for any such $v$ the 21 entries of $Sv$ outside
+its support are odd multiples of three. They already require
+square $21\cdot9=27v^2$. Therefore $w=-Sv/3$ makes $v+w$ a sign,
+and~\eqref{eq:vw} holds.
+
+\finite Let $\mathcal I$ be the image of $S$ modulo three.
+It has dimension eight. On the $3^8$ words, lifted to ternary
+representatives, the counts by weight are
+\[
+  \begin{array}{c|rrrrr}
+   \text{weight}&0&15&18&21&27\\ \hline
+   \#&1&1512&2184&2808&56.
+  \end{array}
+\]
+Its dual is the kernel just used. The number of words of
+weight seven in the dual is $19656$, by taking the coefficient of
+$z^7$ in
+\[
+          3^{-8}\sum_{c\in\mathcal I}(1+2z)^{28-|\supp c|}
+                                                (1-z)^{|\supp c|}.
+\]
+Indeed averaging the character $\exp(2\pi i c\cdot v/3)$ tests
+membership in the dual, and summing each $v_i$ with weight $z$
+for nonzero values gives the two factors. This proves the
+count $9828$ of first-profile lines.
+
+For the other profiles put $c=-Sr\bmod3$ in ternary representatives.
+On its support $c$ agrees with $r$. Its weight is respectively
+$21,15,12$, excluding the last profile. For every word of either
+remaining weight, direct multiplication gives $|(Sc)_j|=3$
+at every zero of $c$. Write $U$ for the set of these zeros. Then
+\[
+                 \sum_{j\in U}r_j(Sr)_j
+                  =\sum_{j\in U}r_j(Sc)_j\ge-3|U|
+\]
+by skew symmetry. A label four gives a term $-15$ with all other
+terms $-3$, impossible. For weight 21 equality specifies
+$r_j=-(Sc)_j/3$ on $U$. Substitution gives the second profile
+for all 2808 words, hence 1404 choices up to sign. This proves the
+table, for example $1404\cdot2^{14}3^7$ lines at set 17.
+
+\subsection{How far the stopped matrix extends}
+Use set 10 or 55 in the first profile. Let $\epsilon_A,\epsilon_B$
+be the two sign columns for labels $-2,1$ oriented at $r_j=-1$.
+Their 27-bit masks, beginning at the first finite coordinate, are
+\[
+ \begin{array}{c|cc}
+     &\epsilon_A&\epsilon_B\\ \hline
+  10&\texttt{674cbdf}&\texttt{550be06}\\
+  55&\texttt{5e6ede3}&\texttt{0c8fa26}
+ \end{array}
+\]
+Thus a new sign has columns $-v_j\epsilon_A-w_j\epsilon_B$ before
+normalization. Two such signs have product $108\,v\cdot v'$ by
+\eqref{eq:vw}, since the mixed terms cancel. Now $\mathcal I$ is
+the radical in its dual, by skew symmetry and $S^2=0\bmod3$.
+The quotient by this radical has dimension $28-2\cdot8=12$.
+An orthogonal list of $v$'s has Gram matrix $7I$, nonsingular
+modulo three, so remains independent in the quotient. This proves
+the bound twelve. Here are twelve witnesses. Each pair marks the
+positive and negative entries of $v$ in that order.
+\begin{verbatim}
+00c0201 0104008   0212120 0020010   8180006 0000030   1805200 0408000
+3002001 0041100   0018812 0400400   20a0108 8000040   1008484 a000000
+8800114 0001002   4604800 0100020   0042848 4010000   0044081 0000e00
+\end{verbatim}
+Their Gram matrix is $7I$, and they satisfy~\eqref{eq:vw} with
+$w=-Sv/3$.
+
+\subsection{The cost of continuing}
+Define
+\[
+        A'=7(-1,-\epsilon_A)-2\,\One,\qquad
+        B'=7(-1,-\epsilon_B)+\One .
+\]
+Inverting $S^\top$ on the $V_j$ and using~\eqref{eq:vw} gives
+\begin{equation}\label{eq:stopcost}
+                 f^{(i)}=(w_i A'-3v_i B')/63 .
+\end{equation}
+Both numerators $A',B'$ have zero sum, constant parity and residue
+in the local code. Thus the line has order dividing 63, and
+integrality forces 63 since $A'$ contains both $5$ and $-9$.
+Two generators of the same cyclic subgroup give proportional
+$w$'s modulo three after clearing 63. Ternarity gives equality up to
+sign and then~\eqref{eq:vw} determines $v$.
+
+Consequently the nearest extension by any one sign gains just that
+line. Every shortest path to a first gain has terminal index 63
+by divisibility and composition length. The cyclic group of that
+order admits three composition flags, one for each order of the
+prime list $3,3,7$. These paths retain all old lines and their
+first two gains vanish. This gives exactly $3\cdot9828$ paths.
+
+Write $V,W$ for the matrices with the twelve witness columns
+$v,w$. Direct elimination gives
+$\rank_3 W=\rank_7(3V+2W)=12$. Any coefficient vector $b'$ giving
+a relation modulo the stopped lattice must satisfy $Wb'=0\bmod3$
+by~\eqref{eq:stopcost}. Dividing the numerator by three and
+repeating gives $9\mid b'$. At seven we get
+$(3V+2W)b'=0\bmod7$. Thus the quotient generated by the additions
+is $(\Z/63)^{12}$. It remains to exclude extra lines along a shortest sequence.
+A candidate in the sum of the stopped lattice and its nearest
+extension by the twelve lines satisfies, for some $b'$,
+\[
+ (w-Wb')\otimes A'-3(v-Vb')\otimes B'\equiv0\pmod9
+\]
+by clearing 63 in~\eqref{eq:stopcost}. The independence of $A',B'$
+modulo three gives a minor invertible modulo nine. Thus
+$3(v-Vb')\equiv0\bmod9$, placing $v\bmod3$ in the span of $V$.
+Of the $3^{12}$ combinations in this span exactly 24 have weight
+seven, the witnesses and their negatives. Proposition~\ref{prop:short}
+now gives retention on every shortest path to this extension.
+
+\subsection{Persistence through the recursion}
+At the next step the new matrix $Z'$ satisfies
+\[
+      Z'(r\otimes\One_q)=-(Zr)\otimes\One_q .
+\]
+Indeed the core term vanishes on constant last coordinates in
+either variant, and $Y^\top X=-X^\top Y$. Thus for the seed
+\eqref{eq:base} it suffices to find either profile at each of
+$S,-S$ and take constant descendants. Masks for $r$ in the first
+and second profiles respectively are
+\[
+ \begin{array}{c|cc}
+ S&\texttt{0001c7e}&\texttt{001b7c6}\\
+ -S&\texttt{fc7fc70}&\texttt{9a7fe84}
+ \end{array}
+\]
+at the initial level. They give further signs in all five cases,
+and at least $12^{N/4}$ lines for set 17.
+
+Even nonuniform choices can share the same further sign.
+Use the first profile with the column $\epsilon_A$ of set 10
+and the label-one column of mask \texttt{06890fe}, common to
+sets 17 and 37. Again use constant descendants of the signed base.
+To verify the inverse construction, let $s=Zr$ and put
+$\gamma=(Y-X)r/N$. Then $X^\top\gamma=(s-r)/28=\Gamma$ and
+$Y^\top\gamma=r+\Gamma$. Thus inverting $Y^\top$ on the columns
+$V_j=(r_j,-\epsilon_j)+\Gamma_j\One$ recovers precisely the local
+components in~\eqref{eq:coordinates}. They are proportional,
+position by position, to the corresponding $A'$ or $B'$.
+Indeed $Y$ sends the two parts $v,w$ to vectors with complementary
+supports. This follows at the base from~\eqref{eq:vw} for the
+signed core, and at each new level $Y'$ acts by $qX$ and $X'$ by
+$Y$ on constant descendants. On the first support use set 10.
+On the second, of size at least $N/4$, choose independently
+between 17 and 37. The common sign is perpendicular in every case
+by the column tests for its two parts.
+
+All these finite checks are reproduced by \file{greedy.py} and
+\file{terminal.py}.

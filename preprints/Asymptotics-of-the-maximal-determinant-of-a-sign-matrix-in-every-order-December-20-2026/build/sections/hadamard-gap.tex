@@ -1,0 +1,434 @@
+\section{The largest values at a Hadamard order}\label{sec:hadamard-gap}
+
+We prove \cref{thm:band}. Throughout this section $4\mid n$ and $n\ge1024$.
+For a sign matrix $H$ of order $n$ write $d=|\det H|/n^{n/2}$.
+The Gram errors $R=HH\T-nI$ and $C=H\T H-nI$ have the same
+squared Frobenius norm $Q=\fn R^2=\fn C^2$. We classify the
+matrices satisfying \emph{either} of the inequalities
+\begin{equation}\label{eq:band}
+         d\ge\exp(-4(n+4)/n^2)\quad\text{or}\quad Q<16(n+4).
+\end{equation}
+The identity $RH=HC$ lets us use restrictions on the two Gram matrices
+simultaneously. When all the products are constant, a restriction on
+triangles removes the cubic term in the logarithm of the determinant.
+Parity then puts the squared Gram error on a lattice of spacing $64$.
+
+\proofstep{A common estimate}
+Set $u=\sqrt Q/n$. Under either condition we have
+\begin{equation}\label{eq:defect-bound}
+            Q\le\frac{35n}{2}\quad\text{and hence}\quad u<\frac{2}{15}.
+\end{equation}
+Indeed, for the first condition let $x_i$ be the eigenvalues of $R/n$.
+They sum to zero. Using \eqref{eq:g-integral} for $g(x)=x-\log(1+x)$ and
+convexity of $t\mapsto(1+tx_i)^{-1}$ under the density $2t$ gives
+\[
+   \frac{u^2}{2(1+2u/3)}
+    \le\sum_i g(x_i)=-2\log d\le\frac8{n-4}.
+\]
+The left side increases for $u\ge0$. Substituting $2/15$ and then
+using $n\ge1024$ proves \eqref{eq:defect-bound}. Under the second
+condition the estimates are immediate.
+
+As in \cref{sec:upper}, split the rows according to their products.
+Inner products of distinct rows are divisible by four within each part
+and congruent to two modulo four across parts. If the smaller part
+has size $p$, then $Q\ge8p(n-p)$, so $p\le2$. The same holds for
+the column count $p'$. The product of all entries gives
+$p\equiv p'\bmod2$. Either both counts vanish, one is two and
+the other is zero or two, or both are one. In the first case we
+will prove that each nonzero Gram error is supported on a perfect
+matching.
+
+\subsection{Constant products on both sides}\label{sec:constant-products}
+
+Suppose $p=p'=0$. Write $A=R/4$, $B=C/4$, and
+$E=\fn A^2=\fn B^2$. Both matrices are integral, symmetric and
+zero on the diagonal. Their support graphs join distinct indices with
+nonzero entry. Put $Y=AH=HB$. Then
+\begin{equation}\label{eq:transport-energy}
+ nE+4\tr A^3=\fn Y^2\le
+ \Big(\sum_{i,k}|A_{ik}|\Big)\Big(\sum_{j,l}|B_{jl}|\Big)\le E^2 .
+\end{equation}
+In fact $|Y_{ij}|$ is bounded both by the absolute sum of row $i$
+of $A$ and by that of column $j$ of $B$. Integrality gives the last
+inequality.
+
+\begin{lemma}\label{lem:triangle}
+If $14(E+4\sqrt E)<17n$, both $A$ and $B$ have entries in
+$\{0,1,-1\}$ and neither support graph has a triangle.
+\end{lemma}
+\begin{proof}
+Assume $E>0$. Write $s_i=(A^2)_{ii}$ and $s'_j=(B^2)_{jj}$.
+Choose a vertex $i$ of smallest positive degree $\delta$ in the
+support graph of $A$. Its $\delta$ neighbors have degree at least
+$\delta$, so $\delta\le\sqrt E$. By Cauchy--Schwarz,
+$Y_{ij}^2\le\delta s_i$. We also have
+$|Y_{ij}|\le\min(s_i,s'_j)$ by integrality. Thus
+\[
+  0\le\sum_j(s_i s'_j-Y_{ij}^2)
+      =(E-n)s_i-4(A^3)_{ii}\le(E-n+4\sqrt E)s_i ,
+\]
+where the last step uses $\on A\le\sqrt E$.
+Keeping the terms in any set $J$ and dividing by $s_i$ gives
+\begin{equation}\label{eq:cost-set}
+              \sum_{j\in J}s'_j\le E-n+(4+|J|)\sqrt E .
+\end{equation}
+By transposition the same bound holds for the $s_i$.
+
+Put $M=HBH\T=YH\T=nA+4A^2$. Since $|M_{ik}|\le\sum_j s'_j=E$
+and $2|(A^2)_{ik}|\le s_i+s_k$, for $i\ne k$ we have
+\[
+ n|A_{ik}|\le E+2(s_i+s_k)\le 3(E+4\sqrt E)-2n<2n .
+\]
+This proves the assertion about the entries on both sides.
+
+For three distinct indices we have
+\begin{equation}\label{eq:triangle-cut}
+             |M_{ik}+M_{kl}+M_{li}-M_{ii}|\le2E .
+\end{equation}
+Indeed, by symmetry we can take the terms in the order
+$M_{ik},M_{lk},M_{li},-M_{ii}$. In the expansion using $HBH\T$
+the coefficient of each entry of $B$ is of the form
+$(a+b)c+(b-a)d$ for four signs, of modulus two. Also
+$\sum_{j,l}|B_{jl}|=E$. The inequality survives row sign changes
+of $H$, which conjugate $A$ and $M$ by the same diagonal matrix.
+
+On a triangle of negative sign product we can therefore make all
+three edges negative. The lower bound in \eqref{eq:triangle-cut}
+and $M_{ii}=4s_i$ give $3n\le 2E+4(s_k+s_l)$.
+Adding the three cyclic versions and using \eqref{eq:cost-set} gives
+\[
+     9n\le 6E+8(s_i+s_k+s_l)\le 14(E+4\sqrt E)-8n<9n .
+\]
+Thus every triangle has positive sign product. Make all edges of one
+such triangle positive. On each edge all nonzero terms of
+$(A^2)_{ik}$ are positive, so the upper bound in
+\eqref{eq:triangle-cut} gives $3n\le 2E+4s_i$.
+Adding cyclically gives the same contradiction. Transposition
+finishes the proof.
+\end{proof}
+
+\begin{proposition}\label{prop:uniform-band}
+Suppose both product lists are constant and $H$ is not Hadamard.
+Then $Q\ge16n$. In either case of \eqref{eq:band}, $A$ and $B$ are signed
+permutation matrices and
+\[
+                        d=(1-16/n^2)^{n/4}.
+\]
+\end{proposition}
+\begin{proof}
+Since $E>0$, \cref{lem:triangle} and \eqref{eq:transport-energy}
+give $E\ge n$ whenever $E\le33n/32$. Indeed $\sqrt E\le n/30$
+in that range. This proves the first assertion.
+
+\proofstep{The parity restriction}
+Write $c_j$ for the column sums of $H$. These are even and
+congruent modulo four, so $(c_j/2)^2$ is constant modulo four.
+By symmetry, each off-diagonal entry of $A$ occurs twice, and
+$2x^2\equiv2x\bmod4$ for integral $x$. Hence
+\[
+          E\equiv\one\T A\one=\sum_j(c_j/2)^2-(n/2)^2
+                  \equiv0\pmod4 .
+\]
+Under the second hypothesis
+in \eqref{eq:band} we already have $E=n$.
+
+\proofstep{The cubic term}
+Suppose $d\ge\exp(-4(n+4)/n^2)$. The bound $E\le35n/32$ from
+\eqref{eq:defect-bound} does not yet ensure the hypothesis of
+\cref{lem:triangle} throughout our range. We first use
+\eqref{eq:transport-energy} to bound the cubic term, then the
+absence of triangles to remove it. For $x>-1$ nonzero, integration of
+$t^3/(1+t)$ from $0$ to $x$ gives
+$\log(1+x)< x-x^2/2+x^3/3$. Hence \eqref{eq:transport-energy} gives
+\begin{align*}
+ \log d &< -4E/n^2+32\tr(A^3)/(3n^3)\\
+        &\le -4/n-\big(4-8E/(3n)\big)(E-n)/n^2 .
+\end{align*}
+The coefficient in parentheses is at least $13/12$, so
+$E-n<192/13<n/32$. By \cref{lem:triangle} we have $\tr A^3=0$.
+The strict inequality now gives $E<n+4$, hence $E=n$ again.
+
+\proofstep{Equality in the transport bound}
+We have $E=n$ under either hypothesis. Equality holds throughout
+\eqref{eq:transport-energy}, so the nonzero entries of $A,B$ are signs.
+For each nonzero row of $A$ and nonzero column of $B$ we obtain
+\[
+              \sqrt{s_i s'_j}=|Y_{ij}|\le\min(s_i,s'_j).
+\]
+Thus all positive degrees on both sides equal a common integer $a$.
+Let $I,J$ be the two active sets, each of size $n/a$. We have
+$a(a+1)\le n$.
+
+On $I$ group the rows of $H$ by equality up to sign on $J$.
+For any $i\in I$, its neighbors form exactly one such group.
+Indeed their restrictions, signed by the edges, agree since $|Y_{ij}|=a$
+on $J$. Conversely a row $k$ in the same group satisfies
+$|(YH\T)_{ik}|=a|J|=n$. A nonneighbor would give at most $4a<n$
+by $YH\T=nA+4A^2$. Thus the groups all have size $a$. They are
+paired, with all edges between the members of each pair. The same
+holds for the columns.
+
+Sign the rows and columns to make the restrictions identical within
+each group. Then $H_{I,J}=P\otimes J_a$ for a sign matrix $P$ of
+even order $b=n/a^2$. Within each pair of groups the edges of $A$
+now have a common sign, by the equality in each row sum defining $Y$.
+Write $A_{I,I}=K\otimes J_a$ with $K$ a signed permutation interchanging
+paired groups. In any column outside $J$ each row group sums to zero,
+since $AH$ vanishes there. Applying the row Gram identity to the
+normalized group indicators therefore gives
+\[
+                    a^2 PP\T=n I_b+4aK .
+\]
+For a paired $i,k$ we have $\langle P_i,P_k\rangle=\pm4/a$,
+so $a\le4$ and $b\ge64$. Choose two further indices $l,r$ from
+different pairs outside this pair. Then
+\[
+  \langle P_i+P_l,P_k+P_r\rangle
+           =\langle P_i,P_k\rangle=\pm4/a .
+\]
+Both vectors have even entries, so $4/a$ is divisible by four.
+Thus $a=1$. The eigenvalues of $A$ are now $1,-1$ with equal
+multiplicities, proving the formula.
+\end{proof}
+
+\subsection{Mixed products}
+
+When there are two exceptional rows the estimates below leave
+at most two nonorthogonal pairs among the ordinary rows. Deleting
+the endpoints of these pairs leaves an orthogonal system of
+codimension at most six. The following denominator bound rules
+out the small nonzero inner products of the deleted pairs.
+
+\begin{lemma}\label{lem:small-perp}
+Let $4\mid n$ and $1\le h\le n$. Let $U$ have $n-h$ mutually orthogonal
+sign rows of length $n$. There is an integer $1\le b\le h^h/4^{h-1}$
+depending only on $U$ such that
+\[
+      b\,x\T y/n\in\mathbb Z
+\]
+for all sign columns $x,y$ in its kernel. Thus $x\T y=0$ or
+$|x\T y|\ge n4^{h-1}/h^h$.
+\end{lemma}
+\begin{proof}
+The matrix $G=nI-U\T U$ is $n$ times the orthogonal projection onto
+the kernel. Take a nonsingular principal block $G_0$ of order $h$,
+and let $x_0,y_0$ be the corresponding restrictions. Then
+\[
+                    x\T y/n=x_0\T G_0^{-1}y_0 ,
+\]
+since the selected columns of $G$ are a basis of its image with
+Gram matrix $nG_0$. Let $B$ send a vector $z$ to the vector with
+first coordinate $z_1$ and others $(z_i-z_1)/2$. The vectors
+$Bx_0,By_0$ and the matrix $BG_0B\T$ are integral. Indeed $B$
+takes sign columns to integer columns, and $nBB\T$ is integral
+when $4\mid n$.
+Now $b=\det(BG_0 B\T)=\det(G_0)/4^{h-1}$ is a positive integer
+bounded by $h^h/4^{h-1}$ by the diagonal bound on $G_0$.
+Apply the adjugate formula to
+$(Bx_0)\T(BG_0 B\T)^{-1}By_0$.
+\end{proof}
+
+\proofstep{Two exceptional rows}
+Suppose $p=2$, transposing if necessary. With the two exceptional
+rows first, write
+\[
+                 R=\begin{pmatrix}F&B\\B\T&S\end{pmatrix}.
+\]
+Put $T=\fn S^2$ and $Z=I_{n-2}+S/n$. The entries of $B$ have modulus at
+least two, and those of $S$ are divisible by four. We claim $T\le64$.
+For $Q<16(n+4)$ this follows from $Q\ge16(n-2)+T$ and $32\mid T$
+by symmetry. Suppose instead that $d\ge\exp(-4(n+4)/n^2)$.
+For each exceptional row $x$, let $b$ be its row in $B$ and
+$w=2\operatorname{sgn}(b)$ entrywise. With $U$ the matrix of
+ordinary rows, replace $x$ by $x-wU/n$. The determinant is unchanged.
+The new squared row length divided by $n$ is
+\[
+     1-\frac{2bw\T-ww\T}{n^2}+\frac{wSw\T}{n^3}
+       \le 1-\frac{4(n-2)}{n^2}+\frac{T}{n^3}=:1-z ,
+\]
+since $4\sum|S_{ij}|\le T$. By \eqref{eq:defect-bound},
+$T\le Q-16(n-2)<3n$, so $z\ge3/n$.
+Keeping the ordinary block in the Gram determinant and using the
+diagonal bound on the two remaining pivots gives
+$d^2\le(1-z)^2\det Z$. The cubic bound for $\log(1+x)$,
+applied to the eigenvalues of $S/n$ of modulus at most $2/15$, gives
+$\log\det Z\le-(41/90)T/n^2$. Hence
+\[
+ -\frac8n-\frac{32}{n^2}\le 2\log d
+  \le -2z-z^2-\frac{41T}{90n^2}
+  \le -\frac8n+\frac7{n^2}
+       -\left(\frac{41}{90}-\frac2n\right)\frac T{n^2}.
+\]
+Thus $T<96$, proving the claim by divisibility.
+
+If $T>0$, there are at most two nonorthogonal pairs of ordinary
+rows, each with inner product $\pm4$. The ordinary rows outside
+these pairs are mutually orthogonal and number $n-h$ with
+$4\le h\le6$. For either pair \cref{lem:small-perp} now gives
+$4\ge n4^{h-1}/h^h>4$. Thus $S=0$.
+
+\proofstep{Completing the ordinary rows}
+The $n-2$ ordinary rows complete to a Hadamard matrix. In fact the
+analogous projection multiplied by $n$ has diagonal two and even
+entries. Its Gram vectors have squared length two and are parallel or
+orthogonal, hence lie on two perpendicular lines. Choosing axes at
+angle $\pi/4$ to these lines writes the matrix as $hh\T+kk\T$ for
+two sign columns. The two nonzero eigenvalues are $n$, so $h,k$
+are orthogonal and their transposes complete the rows.
+
+For either exceptional row $x$ let $a\ge b$ be the absolute inner
+products with $h,k$. These orthogonal sign vectors give $a+b\le n$.
+By Parseval and \eqref{eq:defect-bound},
+\[
+         an\ge a^2+b^2\ge n^2-\fn B^2\ge n^2-Q/2\ge n^2-9n .
+\]
+Thus $a\ge n-9$ and $b\le9$. It follows that $a>n-6$, since
+$(n-6)^2+81<n^2-9n$. The distance $(n-a)/2$ to the closer signed
+row is odd by the parity of the exceptional row.
+Thus each row differs by one entry from its signed completion.
+They use different directions, since otherwise their absolute inner
+product is at least $n-4$, contradicting \eqref{eq:defect-bound}.
+
+\proofstep{One exceptional row and column}
+Now $p=p'=1$. Put the exceptional row and column first and make
+both positive. Write $K$ for the remaining square and partition
+the errors accordingly,
+\[
+ \begin{aligned}
+ R&=\begin{pmatrix}0&r\T\\r&S\end{pmatrix},\\
+ C&=\begin{pmatrix}0&c\T\\c&T\end{pmatrix}.
+ \end{aligned}
+\]
+The support graph of each of $S,T$ has at most $3n/10$ edges,
+since $Q\ge8(n-1)+32e$ for either edge count $e$.
+Write $t_S,t_T$ for the numbers of nonisolated vertices.
+If one graph is empty, the $n-1$ orthogonal rows or columns
+complete to a Hadamard matrix by the rank-one version of the
+projection argument above. If the remaining row has distance
+$h\le n/2$ from the nearer completion, then $h$ is odd,
+$d=1-2h/n$ and $Q=8h(n-h)$ by projection. Either inequality in
+\eqref{eq:band} forces $h=1$.
+
+Suppose both graphs have edges. On the $L=n-1-t_T$ isolated
+ordinary columns, $RH=HC$ gives
+\begin{equation}\label{eq:isolate}
+                r_i+(SK)_{ij}=c_j=c_0 .
+\end{equation}
+The common value follows by using an isolated row of $S$.
+Each neighbor of a leaf of $S$ is therefore a sign row constant on
+these columns. There can be at most one such row. Indeed, sign two
+of them to be positive there. Each has at most $(1+u)n/2$ positive
+entries in total, by its inner product with the first row. Their
+inner product is at least $4L-(1+2u)n>un$ since $L\ge2n/5-1$,
+contradicting \eqref{eq:defect-bound}.
+
+It follows that $t_S\le e+1$, where $e$ counts the edges of $S$.
+In the degree sum the common neighbor of all leaves contributes
+at least their number, and every other nonisolated nonleaf has
+degree at least two. The same argument applies to $T$. Thus
+$L\ge7n/10-2$. On so many columns no ordinary row can be constant,
+and no two can agree up to sign. This excludes degrees one and two
+in $S$ by \eqref{eq:isolate}. Indeed a nontrivial equation in two
+signs with both coefficients nonzero fixes one sign or fixes their
+product. The transpose gives the same conclusion for $T$.
+
+Take the smallest positive degree $\delta\ge3$ in the two graphs,
+say in $S$. By \eqref{eq:isolate} a nonzero combination of at most
+$\delta+1$ rows of $H$, including the first if needed, vanishes on
+the $L$ columns. Its coefficient vector $z$ satisfies
+\[
+ (1-u)n\norm z^2\le\norm{H\T z}^2
+               \le(t_T+1)(\delta+1)\norm z^2 .
+\]
+But $t_T\delta\le3n/5$ and $\delta(\delta+1)\le3n/5$, so the factor
+on the right is at most $4n/5+\sqrt{3n/5}+1<13n/15$.
+This contradiction finishes the mixed cases.
+
+\subsection{Attainment and the order of the values}
+
+The next identity gives the Gram error at any Hamming distance,
+even for rectangular matrices.
+
+\begin{lemma}\label{lem:switch}
+Let $H_0,H$ be sign matrices of the same size, differing in a set
+$K$ of $k$ entries. Put $D=(H_0-H)/2$. For $p=(i,a)$, $q=(j,b)$
+in $K$ define
+\[
+  \chi(p,q)=D_{ia}D_{jb}\big(H_{ja}H_{ib}-2D_{ja}D_{ib}\big).
+\]
+Let $N$ count the ordered pairs in $K^2$ for which $\chi=1$. Then
+\[
+ \fn{HH\T-H_0H_0\T}^2=8\fn{DH_0\T}^2-8k^2+16N .
+\]
+In particular, if $H_0$ is Hadamard of order $n$, then
+\[
+               8k(n-k)\le Q\le8k(n+k-2).
+\]
+Both bounds are attained for every fixed $k$ at arbitrarily large orders.
+\end{lemma}
+\begin{proof}
+Write $B=DH_0\T$, $Z=DD\T$ and $Y=DH\T=B-2Z$.
+Since $HH\T-H_0H_0\T=-2(B+B\T-2Z)$, squaring and summing gives
+\[
+  \fn{HH\T-H_0H_0\T}^2
+       =8\fn B^2+8\big(\tr Y^2-2\fn Z^2\big).
+\]
+The term in parentheses is $\sum_{p,q\in K}\chi(p,q)$.
+On $K$ we have $D_{ia}=-H_{ia}$ and elsewhere $D_{ia}=0$.
+Hence $\chi$ is a sign, equal to $-1$ whenever $i=j$ or $a=b$.
+The sum is therefore $2N-k^2$ and $N\le k(k-1)$.
+For a Hadamard matrix $\fn B^2=nk$, giving the inequalities.
+
+Changes in one row give $N=0$. For the other extreme let $U$ be
+a Walsh matrix of order at least $k$ with positive first row and
+column. In $U\otimes U$ the rows $(i,1)$ and columns $(1,j)$
+form an all-positive submatrix. Changing $k$ entries in it in
+distinct rows and columns gives $N=k(k-1)$.
+\end{proof}
+
+\begin{proof}[Conclusion of the proof of \cref{thm:band}]
+For a Hadamard matrix the inverse is its transpose divided by $n$.
+One sign change therefore gives $d=1-2/n$. Two changes in a common
+row or column give $1-4/n$. For changes in distinct rows and columns
+let $\sigma$ be the product of the four signs in the corresponding
+minor before the changes. The rank-two determinant formula gives
+\[
+       d=(1-2/n)^2-4\sigma/n^2 .
+\]
+Thus $d=d_2:=1-4/n+8/n^2$ precisely for a nonsingular minor.
+By \cref{lem:switch}, all these cases have $Q\le16n$.
+
+In the constant-product case of \cref{prop:uniform-band}, permuting
+and signing rows and columns makes both $A$ and $B$ interchange
+the first and second halves. Thus $AH=HB$ gives
+\[
+               H=\begin{pmatrix}U&V\\V&U\end{pmatrix}.
+\]
+The matrices $P=(U+V)/2$ and $T=(U-V)/2$ have complementary
+supports and entries in $\{0,1,-1\}$. Diagonalizing the two by two
+block structure gives
+\begin{align*}
+                PP\T&=(n/4+1)I,\\
+                TT\T&=(n/4-1)I.
+\end{align*}
+Conversely such a pair gives $H$ by taking $U=P+T$, $V=P-T$.
+
+For $n=4m$ one can use any Hadamard matrix $H_m$ of order $m$
+and any two conference matrices $C,D$ of that order (zero diagonal,
+signs off the diagonal and Gram $(m-1)I$). Take $T=\diag(C,D)$ and
+\[
+            P=\begin{pmatrix}I&H_m\\-H_m\T&I\end{pmatrix}.
+\]
+The cross terms of $PP\T$ cancel. In particular, given a skew
+conference matrix $L$, one may take $C=D=L$ and $H_m=I+L$.
+This gives infinitely many orders by \eqref{eq:skewdouble}.
+Finally, by $\log(1-t)\ge-t-t^2/(2(1-t))$ for $0<t<1$,
+strict convexity and the exponential series,
+\[
+  \exp(-4(n+4)/n^2)<1-4/n<(1-16/n^2)^{n/4}<\exp(-4/n)<d_2<1-2/n .
+\]
+Any two orthogonal sign rows give a nonsingular minor of order two.
+Thus the three largest values and the value $1-4/n$ occur whenever
+a Hadamard matrix of this order exists. This proves all assertions.
+\end{proof}

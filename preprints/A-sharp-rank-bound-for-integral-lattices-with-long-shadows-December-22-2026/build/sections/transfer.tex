@@ -1,0 +1,308 @@
+\section{Passing to unimodular lattices}\label{sec:transfer}
+
+Every characteristic vector of a unimodular overlattice of $N$ copies of
+$L$ restricts on each copy to a characteristic covector of $L$. For the
+rank bound this is enough, provided the extension adds no units. For
+equality we must also control the vectors of norm three, since these
+generate the model of Section~\ref{sec:example}.
+
+Owens and Strle~\cite[Proposition 3.1]{owens} embed four copies in a
+unimodular lattice, as used in \cite[Section~3]{chen}. An extension can
+introduce units. For example, given four orthogonal vectors $e_i$ with
+$e_i^2=2$, adjoin $(e_1+e_2)/2$ and $(e_3+e_4)/2$. To exclude short vectors
+we use a quaternion graph, as in Zarhin's construction for polarizations
+\cite[Section 4]{zarhin}, and increase its minimum support by tensor powers.
+
+\begin{proposition}\label{prop:transfer}
+Let $L$ be a positive definite integral lattice and $D>0$. There is an
+integer $N>0$ and an integral unimodular overlattice $U$ of $L^{\perp N}$
+such that
+\[
+  x^2>D\quad(x\in U\setminus L^{\perp N}),\qquad
+  s(U)\ge N s(L).
+\]
+In particular a homogeneous upper bound for $s(L)$ in terms of the rank
+on reduced unimodular lattices holds unchanged on reduced integral lattices.
+\end{proposition}
+
+\begin{proof}
+If $L$ is unimodular, take $N=1$ and $U=L$. Otherwise we seek
+an extension in which every new vector has nonzero components
+modulo $L$ in many positions.
+
+\emph{The matrix.}
+The discriminant group $A=L^*/L$ has exponent $m>1$ and carries the pairing induced by the
+inner product modulo $\Z$. Let $B$ be the matrix of multiplication by a quaternion with
+integral coordinates $(1,a,b,c)$ chosen so that
+\[
+             B^\top B=(1+a^2+b^2+c^2)I\equiv-I\pmod m .
+\]
+Explicitly,
+\[
+ B=\begin{pmatrix}
+ 1&-a&-b&-c\\ a&1&-c&b\\ b&c&1&-a\\ c&-b&a&1
+ \end{pmatrix}.
+\]
+For an odd prime $p\mid m$, solve $a^2+b^2=-2$ modulo $p$ with $c=0$.
+The sets of squares and of $-2$ minus squares meet by cardinality.
+One of $a,b$ is a unit modulo $p$, so adding a suitable multiple of
+$p^j$ to that coordinate lifts a solution modulo $p^j$ to one modulo
+$p^{j+1}$. At two start with $(a,b,c)=(1,1,2)$ modulo eight. At stage
+$j\ge3$ adding $2^{j-1}$ to $a$ changes its square by $2^j$ modulo
+$2^{j+1}$. Combine these choices by the Chinese remainder theorem.
+
+\emph{Growth of the support.}
+The matrix $B$ is invertible on $A^4$. Each column contains at least two
+entries nonzero modulo each prime divisor of $m$. In particular, applying
+$B$ to an input with just one nonzero entry gives at least two nonzero
+entries, by taking a prime dividing the order of the entry. For the tensor
+power $T_j=B^{\otimes j}$ acting on $A^{4^j}$ we claim that
+\begin{equation}\label{eq:spread}
+       |\supp x|\,|\supp T_jx|\ \ge\ 2^j \qquad(x\ne0).
+\end{equation}
+The claim is clear at $j=0$. Divide the input into four blocks,
+apply $T_{j-1}$ to each block and then $B$ across the blocks. Write
+$h=|\supp x|$. If a single block is occupied, the intermediate
+support has size at least $2^{j-1}/h$ by induction and at least
+doubles in the last step. Otherwise a smallest occupied block has
+support of size $h'\le h/2$. Its image has support of size at least
+\[
+                        \frac{2^{j-1}}{h'}\ge\frac{2^j}{h}.
+\]
+At each of these positions the four entries form a nonzero tuple
+and remain nonzero as a tuple under $B$. This proves~\eqref{eq:spread}.
+
+\emph{Gluing along the graph.}
+Take $j$ odd and $N=2\cdot4^j$. Then
+\[
+      T_j^\top T_j=(B^\top B)^{\otimes j}\equiv(-1)^j I=-I\pmod m .
+\]
+Thus the graph $\{(x,T_jx):x\in A^{4^j}\}$ is isotropic for the pairing on $A^N$. Its
+inverse image $U$ in $(L^*)^{\perp N}$ is integral. It has index $|A|^{N/2}$ over
+$L^{\perp N}$, exactly the covolume of that lattice, and is unimodular.
+By~\eqref{eq:spread} every nonzero graph word satisfies
+\[
+        |\supp x|+|\supp T_jx|
+         \ge 2\sqrt{|\supp x|\,|\supp T_jx|}\ge 2\cdot2^{j/2}.
+\]
+Each nonzero position costs at least $1/m$ in norm, since
+$mL^*\subseteq L$ and $my^2$ is integral for $y\in L^*$. Thus
+$2\cdot2^{j/2}>mD$ ensures the required strict inequality.
+
+A characteristic vector of $U$ restricts on each copy to a characteristic covector of $L$.
+Writing it as $(w_1,\ldots,w_N)$ gives
+\[
+                 \sum_{i=1}^N w_i^2\ge N s(L),
+\]
+hence $s(U)\ge N s(L)$. Taking $D=1$ keeps $U$ reduced whenever $L$ is. For positive rank
+we have $s(L)/\rk L\le s(U)/\rk U$, proving the last claim.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:rank}]
+Apply Proposition~\ref{prop:transfer} to $L_{\rm red}$ with $D=3$.
+Its unimodular extension $U$ has no unit vectors, so the unimodular
+case gives
+\[
+                 23 N s(L_{\rm red})\le23s(U)\le15N\rk L_{\rm red}.
+\]
+Cancel $N$ and use invariance of the difference under reduction.
+
+If equality holds on the right of~\eqref{eq:rank}, then equality
+holds throughout this display. For $U$ both inequalities used at
+the end of Section~\ref{sec:theta} are therefore equalities.
+Theorem~\ref{thm:all} splits off copies of $O_{23}$ carrying the
+whole characteristic minimum. These already account for the rank,
+since $23s(U)=15\rk U$. By Section~\ref{sec:example}, $U$ is
+generated by its vectors of norm three. All lie in $L_{\rm red}^{\perp N}$
+by the threshold in Proposition~\ref{prop:transfer}, whence
+$U=L_{\rm red}^{\perp N}$. Thus $L_{\rm red}$ itself is unimodular.
+Applying the same equality statement directly to $L_{\rm red}$
+gives the claimed splitting. Conversely orthogonal sums of the model
+attain equality.
+
+Finally, if $s(L)\ge n-8k$, then
+\[
+              \rk L_{\rm red}\le\tfrac{23}8(n-s(L))\le23k .
+\]
+Equality at $23k$ requires equality in both inequalities and therefore
+exactly $k$ shorter Leech summands after reduction. Their orthogonal
+sum attains the bound, proving the assertion at $B(k)$.
+\end{proof}
+
+\subsection{Preserving the characteristic minimum exactly}
+
+Proposition~\ref{prop:transfer} suffices even for the packing bounds of
+Section~\ref{sec:stability}. We now obtain $s(U)=Ns(L)$. For the reverse
+inequality $s(U)\le Ns(L)$ it suffices to lift a shortest characteristic
+covector of $L$ diagonally to $\Char(U)$. Including $\One$ in the gluing
+code and imposing an extra parity condition at two lets us lift
+\emph{every} characteristic covector this way. For fixed $L$ the required
+number of copies grows at most linearly with the norm threshold.
+
+\begin{proposition}\label{prop:exact}
+Suppose $A=L^*/L$ has exponent $m>1$. Put
+$\delta=\min\{y^2:y\in L^*\setminus L\}$, so $\delta\ge1/m$.
+Let $N>0$ be divisible by $2$ and by $m$. Require $4\mid N$ if a prime
+$p\equiv3\bmod4$ divides $m$, and $8\mid N$, $2m\mid N$ if
+$m$ is even. Define
+\[
+   \tau=\begin{cases}
+     11/100&2\mid m,\\
+     3/19&2\nmid m,\ 3\mid m,\\
+     1/5&\gcd(m,6)=1.
+   \end{cases}
+\]
+There is an integral unimodular extension $U$ of $L^{\perp N}$ with
+\[
+  x^2>\tau N\delta\quad(x\in U\setminus L^{\perp N}),\qquad
+  (w,\ldots,w)\in\Char(U)\quad(w\in\Char(L)).
+\]
+In particular $s(U)=Ns(L)$, and evenness is preserved.
+For threshold three we may take $N=28m,20m,16m$, respectively.
+\end{proposition}
+
+\begin{proof}
+\emph{The codes over fields.}
+We will replace the quaternion graph by the image of
+$G^\top:A^{N/2}\to A^N$ for a generator matrix $G$ with first row $\One$.
+We seek rows orthogonal modulo $m$ whose reduction modulo each prime
+$p\mid m$ gives a self-dual length-$N$ code of minimum weight $>\tau N$,
+doubly even at $p=2$. The distance requirement survives passage from the
+fields to $A$ because each nonzero input can be detected on some
+$p$-torsion subgroup.
+
+Fix a prime $p\mid m$. To count the field codes containing $\One$, pass
+to the quotient by this prescribed line. On $\One^\perp/\langle\One\rangle$, of
+dimension $2r=N-2$, take the quadratic form
+\[
+    Q(x)=x^2/2\quad(p\text{ odd}),\qquad
+    Q(x)=\wt(x)/2\bmod2\quad(p=2).
+\]
+This is well defined since $p\mid N$ and, at two, $4\mid N$ makes
+$\wt(x)/2$ and $(N-\wt(x))/2$ congruent modulo two. Its polar form is the
+induced nondegenerate dot product.
+
+There is an $r$-dimensional space on which $Q$ is zero. Indeed, at odd $p$ with $4\mid N$
+take copies of the four-coordinate code generated by $(1,0,a,b),(0,1,-b,a)$ with
+$a^2+b^2=-1$, soluble by counting squares. If $4\nmid N$, then $p\equiv1\bmod4$. Use pairs
+$(1,a)$ with $a^2=-1$. Indeed the product of the nonzero residues is $-1$ by pairing
+inverses, and also the square of $((p-1)/2)!$ by pairing opposites. If the resulting
+self-dual code does not contain $\One$, intersect it with $\One^\perp$ and adjoin $\One$,
+losing and regaining one dimension. At two take copies of the affine functions on $\F_2^3$
+evaluated at all eight points. They have weights $0,4,8$ and span a space of dimension
+four. In either case take the quotient by $\langle\One\rangle$. Choosing a basis of this
+zero space and a dual set of vectors for the polar form puts $Q$ in the form $u\cdot v$.
+Indeed, one can add combinations of the first basis to the dual vectors to cancel one
+coefficient for each square and each mixed term on their span.
+
+Counting incidences, a fixed nonzero singular vector belongs to a uniform random
+$r$-dimensional zero space with probability
+\[
+       \frac{p^r-1}{(p^r-1)(p^{r-1}+1)}=\frac1{p^{r-1}+1}.
+\]
+The denominator counts nonzero solutions of $u\cdot v=0$ by fixing
+$u$. They form one orbit. Swap the halves if necessary and use
+$(Tu,T^{-\top}v)$ to make $u$ the first basis vector. Then a shear
+$v\mapsto v+Su$ with $S$ alternating kills $v$, whose first coordinate
+is zero.
+
+\emph{The weight estimate.}
+The inverse image of a zero space of dimension $r$ in $\One^\perp$ is self-dual and has
+the required parity at two. No nonzero constant word is short. Count the other short words
+up to nonzero scalars. By the probability above and the union bound, the probability of a
+short nonconstant word is at most $(V_p-1)/((p-1)(p^{N/2-2}+1))$, where $V_p$ is the
+volume below. Indeed a nonconstant word can occur only if it lies in $\One^\perp$ and its
+image is singular. Hence it suffices to have
+\begin{equation}\label{eq:finitevolume}
+ V_p=\sum_{i=0}^{\lfloor\tau N\rfloor}\binom Ni(p-1)^i
+                         \le(p-1)p^{N/2-2}.
+\end{equation}
+This criterion also allows other distance thresholds at individual
+lengths. At $N=10$ only weights one and two need exclusion, impossible
+for a nonzero isotropic word perpendicular to $\One$ at odd $p$.
+
+For the three cases in the statement put $l=2,3,5$ respectively.
+It suffices to check~\eqref{eq:finitevolume} at $p=l$ since
+$(p-1)/(l-1)\le(p/l)^2$ for $p\ge l$. After division by $p-1$
+each positive-index term increases by a factor at most
+$(p/l)^{2(\tau N-1)}\le(p/l)^{N/2-2}$ and the constant term decreases.
+
+Put $q=\tau/((l-1)(1-\tau))$. Going backwards from the last term,
+the ratios in $V_l$ are at most $q$. If $M_N$ is the largest
+point probability in the binomial distribution with parameters
+$N,\tau$, then
+\[
+ V_l\le\frac{M_N}{1-q}
+       \left(\frac{(l-1)^\tau}{\tau^\tau(1-\tau)^{1-\tau}}\right)^N .
+\]
+Indeed, divide the last term by its binomial probability and use
+$\lfloor\tau N\rfloor\le\tau N$. The parenthesis is smaller than
+$\sqrt l$ in each case by raising to twice the denominator of $\tau$.
+The maxima $M_N$ are nonincreasing by convolution. Use the mode
+$i_0=\lfloor(N_0+1)\tau\rfloor$. The last column bounds the ratio
+of the two sides of~\eqref{eq:finitevolume} at $p=l$ for the
+indicated smaller lengths.
+\[
+\begin{array}{c|cc|c|c|c}
+ l&N_0&i_0&M_{N_0}\le(l-1)(1-q)/l^2&
+        \text{smaller }N&\text{bound}\\ \hline
+ 2&36&4&39/178&8,16,24,32&1/2\\
+ 3&32&5&29/144&12,24&1/6\\
+ 5&44&9&3/20&16,20,26,30,36,40&17/20
+\end{array}
+\]
+For $l=5$ we list only the first even length at each weight
+$\lfloor N/5\rfloor\ge3$. At fixed last index the ratio decreases
+with each increase of two in $N$, since each binomial coefficient
+increases by a factor at most $(5/4)^2<5$. Smaller weights are
+excluded as at $N=10$.
+
+\emph{Lifting the generators.}
+Choose generator rows $v_i$ starting with $v_1=\One$.
+Lift from $p^h$ to $p^{h+1}$ up to the $p$-part of $m$, keeping
+all dot products zero modulo $p^h$ at stage $h$, and at two
+keeping the norms zero modulo $2^{h+1}$. These conditions hold
+at $h=1$. Change $v_i$ by $p^h e_i$, with $e_1=0$. By independence
+modulo $p$, the entries $T_{ij}=e_i\cdot v_j\bmod p$ for $i>1$
+can be prescribed freely. Off the diagonal impose
+\[
+              T_{ij}+T_{ji}=-v_i\cdot v_j/p^h\bmod p.
+\]
+At odd primes the same equation works on the diagonal. At two, expanding the change of
+norm and dividing by $2^{h+1}$ gives $e_i\cdot v_i+2^{h-1}e_i^2$. Thus for $i>1$ the
+required equation is
+\[
+        T_{ii}+\mathbf1_{h=1}T_{i1}=-v_i^2/2^{h+1}\bmod2,
+\]
+since $e_i^2\equiv e_i\cdot\One\bmod2$. It determines the free
+diagonal entry. Row one already has the required norm $N$.
+Combining the lifts gives an integral $(N/2)\times N$ matrix $G$
+with first row $\One$ and $GG^\top\equiv0\bmod m$. For even $m$
+each row norm is divisible by $2m$, as changes by multiples of $m$
+preserve this congruence.
+
+\emph{Gluing and characteristic parity.}
+Use the image of $G^\top:A^{N/2}\to A^N$. Every nonzero input
+gives a word of weight $>\tau N$. Indeed, if the input has order $b$,
+multiply it by $b/p$ for a prime $p\mid b$. Apply a linear functional
+$A[p]\to\F_p$ nonzero on a surviving input coordinate. This gives
+a nonzero field codeword without increasing the support. Thus the
+image has order $|A|^{N/2}$ and is isotropic by the Gram congruence.
+Its inverse image $U$ is unimodular as before, and new vectors have
+the asserted norm bound.
+
+The diagonal of $w\in\Char(L)$ lies in $U$ by the first row.
+It has characteristic parity on $L^{\perp N}$. On an additional
+generator $g\otimes y$, with $g$ a row of $G$ and $y\in L^*$,
+the norm and the pairing with this diagonal are respectively
+\[
+       \frac{g^2}{m}(my^2),\qquad
+       \frac{g\cdot\One}{m}(w\cdot my).
+\]
+Since $my\in L$, we have $w\cdot my\equiv (my)^2=m(my^2)\bmod2$. For even $m$ both
+displayed integers are even. For odd $m$ they agree modulo two since
+$g^2\equiv g\cdot\One\bmod2$. This proves the characteristic assertion and hence the
+reverse inequality for the minimum. Taking $w=0$ when $L$ is even gives evenness of $U$.
+Finally $\delta\ge1/m$ and the three choices of $N$ in the statement give $\tau N/m>3$ in
+their respective cases.
+\end{proof}

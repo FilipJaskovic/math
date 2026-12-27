@@ -1,0 +1,283 @@
+\section{All parameters of linear anticodes}\label{sec:parameters}
+
+The shortening in Lemma~\ref{lem:short} led to a code with a bound on its largest weight.
+We now ask which dimensions are possible at a given length $N$ and maximum weight $B$.
+Throughout this section $q$ is the field size and $r$ the dimension of a full-support
+code. Put
+\[
+                        A_t(B)=\sum_{i=0}^{t-1}\lfloor B/q^i\rfloor
+\]
+with $A_0(B)=0$. Write $[d]_q=(q^d-1)/(q-1)$ for the number of directions in a $d$-space
+and $z_+=\max(z,0)$.
+
+The length bound $N\le A_r(B)$ follows from the bound of Cohen, Encheva and
+Schaathun~\cite[Proposition~17]{ces} on maximum subcode supports. In geometric language
+see the Hamada bound for weighted minihypers~\cite[Theorem~4.1]{ward}. Under the name
+antiGriesmer bound, Chen and Xie~\cite{chenxie} proved the inequality for projective
+codes with $N<q^{r-1}$, where projectivity means that the generator columns have distinct
+directions. Zhang, Chen, Lin and Liu~\cite[Theorem~1.1]{zcll} treated all full-support
+codes. For divisibility at equality see Zhang and Liang~\cite{zl}.
+
+At fixed $N,B$ the length bound gives a \emph{lower} bound on dimension. An upper bound
+comes from controlling how much rank can be lost when we remove the support of a maximum
+word. The two bounds together characterize the attainable parameters.
+
+\begin{mainthm}\label{thm:alllengths}
+For positive integers $N,r,B$ a full-support linear code over $\mathbb F_q$ of length
+$N$, dimension $r$ and maximum weight $B$ exists if and only if
+\begin{equation}\label{eq:rankinterval}
+         B\le N\le A_r(B),\qquad
+         r\le N-(q-1)\sum_{t\ge1}\bigl(N-A_t(B)\bigr)_+.
+\end{equation}
+Equivalently, putting $E=qB-(q-1)N$, one must have $E>0$ and there must exist $E$
+positive integers $d_j$ such that
+\begin{equation}\label{eq:dimensions}
+       N=\sum_j[d_j]_q,\qquad B=\sum_j q^{d_j-1},
+                    \qquad\max_j d_j\le r\le\sum_j d_j .
+\end{equation}
+\end{mainthm}
+
+For instance, take $q=4$, $N=24$ and $B=19$. Then $A_r(19)=24$ for every $r\ge3$, but
+only dimensions three through six occur. The list $3,1,1,1$ in~\eqref{eq:dimensions}
+realizes the whole interval. It describes a three-dimensional simplex code and three
+single columns, whose directions can be chosen inside or outside the span of the simplex.
+
+The sum in~\eqref{eq:rankinterval} is finite whenever the first two inequalities hold.
+For fixed $q$, prescribing any two parameters among $N,r,B$ gives an interval of possible
+values for the third, possibly empty. This follows by monotonicity, since for $N\ge B$
+the right side of the rank bound is nonincreasing in $N$.
+
+\subsection{The rank lost on removing a maximum word}
+Given a word of weight $B$, restrict the code to its $N-B$ zero positions. Call this the
+residual code. Write $r'$ for its dimension and $B'$ for its maximum weight, both zero
+for an empty residual. The two estimates we use are
+\begin{equation}\label{eq:rankloss}
+                r-r'\le E,\qquad qB'\le B .
+\end{equation}
+For the second inequality, add a uniform multiple of the chosen word to a lift of a
+residual word of weight $B'$. The expected weight is $B'+(q-1)B/q$. See
+Deng~\cite[Theorem~3.3 and Lemma~4.5]{deng} for the generalized antiGriesmer bounds on
+subcode supports and this estimate on the residual maximum weight. The successive support
+argument of Zhang, Chen, Lin and Liu~\cite[Lemmas~3.1--3.3 of the preprint]{zcll} also gives the second
+inequality.
+
+The first inequality bounds the rank lost in the residual. As with independent flats in
+Section~\ref{sec:flats}, we prescribe values on a basis so that every column in its span
+contributes to the weight. Let the generator columns on the zero positions span $H$. A
+basis chosen from the columns modulo $H$ has $r-r'$ members. In their span $U$ every
+column has nonzero evaluation under the chosen word, since $U\cap H=0$ and no column is
+zero. Fix its functional on $U$ and extend uniformly. If $c$ columns lie in $U$, counting
+repetitions, then
+\[
+                c+\frac{q-1}{q}(N-c)\le B,
+\]
+since the evaluation on each column outside $U$ is uniform. Thus $r-r'\le c\le E$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:alllengths}]
+Iterate on the residual codes, starting with $N_0=N$ and $B_0=B$ and appending zeros
+after the length reaches zero. The $i$th residual has length $N_i$, maximum weight
+$B_i\le\lfloor B/q^i\rfloor$ and parameter
+\[
+              E_i=qB_i-(q-1)N_i=N_i-qN_{i+1},
+\]
+since $N_{i+1}=N_i-B_i$. The rank drops strictly whenever the length is positive, so
+$N_r=0$. Consequently $N_t\ge(N-A_t(B))_+$ and $N\le A_r(B)$. Summing the rank drops
+gives
+\begin{equation}\label{eq:sumloss}
+          r\le\sum_{i\ge0}E_i
+             = N-(q-1)\sum_{t\ge1}N_t .
+\end{equation}
+This proves~\eqref{eq:rankinterval}.
+
+For the converse we now prescribe the residual lengths to maximize the
+right side of~\eqref{eq:sumloss}. Take $N_t=(N-A_t(B))_+$,
+$B_i=N_i-N_{i+1}$ and $E_i=N_i-qN_{i+1}$. Then $B_0=B$
+and $B_i\ge qB_{i+1}$, since $B_i=\lfloor B/q^i\rfloor$ whenever $N_{i+1}>0$. This allows
+the last positive weight to fall short of its floor bound.
+
+A simplex block of dimension $d$ consists of one column in each direction. A nonzero
+functional vanishes on a hyperplane, leaving a residual simplex of dimension $d-1$. In a
+direct sum a maximum word attains every block maximum, so each residual step decreases
+every positive dimension by one. Thus $E_i$ should count the parts of size greater than
+$i$. We can realize these counts since $E_i-E_{i+1}=B_i-qB_{i+1}\ge0$. Take $E_i-E_{i+1}$
+parts of size $i+1$ for each $i$. They number $E$, the largest is at most $r$ and their
+sum is $\sum_i E_i\ge r$ by~\eqref{eq:rankinterval}. Counting the contributions to the
+length gives
+\[
+            \sum_j[d_j]_q=\sum_{i\ge0}q^iE_i=N.
+\]
+The corresponding sum of maximum weights is $B$ since $q\cdot q^{d-1}-(q-1)[d]_q=1$.
+
+Finally take any list in~\eqref{eq:dimensions}. Choose subsets of an $r$-element basis of
+sizes $d_j$ covering it, for instance by reading the basis cyclically. In each
+corresponding coordinate space take one column in each direction, retaining repetitions
+between spaces. A functional equal to one on the basis attains all the simplex maxima
+together.
+\end{proof}
+
+\Needspace{13\baselineskip}
+\subsection{Simultaneous bounds on subcode supports}
+Let $\delta_t$ be the largest support size of a subcode of dimension $t$. In particular
+$\delta_1=B$. A single list of parts suffices to test simultaneous upper bounds on these
+numbers. For necessity we only have to find a list whose support maxima do not exceed
+those of the given code.
+
+\begin{proposition}\label{prop:profiles}
+Fix $N,r,B$ as in Theorem~\ref{thm:alllengths}. A code with these parameters satisfying
+$\delta_t\le U_t$ for $1\le t\le r$ exists if and only if a list in~\eqref{eq:dimensions}
+satisfies
+\begin{equation}\label{eq:profile}
+               N-\sum_j[(d_j-t)_+]_q\le U_t
+                  \qquad(1\le t\le r).
+\end{equation}
+For each list one code realizes all the left sides as its $\delta_t$, with a single flag
+attaining them. In particular at fixed $N,r,B$ the coordinatewise largest profile is
+$\delta_t=\min\{N,A_t(B)\}$.
+\end{proposition}
+
+\begin{proof}
+Use the actual residual lengths in the first part of the proof. Again $E_i-E_{i+1}\ge0$
+by~\eqref{eq:rankloss}, giving a list as above. The first $t$ chosen words lift to words
+covering $N-N_t$ positions, so $\delta_t\ge N-N_t$, extending their span if necessary.
+This is the residual comparison in Deng~\cite[Lemma~4.4]{deng}. By telescoping,
+$\sum_j[(d_j-t)_+]_q=\sum_{i\ge t}q^{i-t}E_i=N_t$.
+
+Conversely, we choose the subspaces in the simplex construction so that one flag of
+functionals has maximum rank on all of them at once. Give block $j$ one basis vector of
+each color $1,\ldots,d_j$. Start with one shared vector per color, then separate
+occurrences of a color until there are $r$ basis vectors. This is possible
+by~\eqref{eq:dimensions}. In the space of block $j$ any $t$ functionals have common
+kernel of dimension at least $(d_j-t)_+$. The first $t$ color indicators have rank
+$\min(t,d_j)$ there, since each color occurs once in that block up to $d_j$. Extend the
+flag arbitrarily once all colors are used. Counting the directions in the kernels gives
+the left sides of~\eqref{eq:profile}, all attained by the flag.
+
+For the final assertion apply the antiGriesmer bound to a subcode of support $\delta_t$
+after deleting its zero positions. Its maximum weight is at most $B$, hence $\delta_t\le
+A_t(B)$. The list from the prescribed lengths $N_t=(N-A_t(B))_+$ attains the result.
+\end{proof}
+
+If only $N,r$ are fixed, each $\delta_t$ separately runs through an integer interval
+ending at $N$. To increase it by one, choose a maximizing $t$-space and add a column in
+its support to a column outside. This preserves rank and full support, and no subcode
+gains more than one position.
+
+The bounds on the different supports can compete. At $q=2$, $N=12$ and $r=8$, four planes
+give $(\delta_1,\delta_2)=(8,12)$, while a three-space and five singletons give $(9,11)$.
+The pair of upper bounds $(8,11)$ is impossible by~\eqref{eq:sumloss}, since $N_1\ge4$
+and $N_2\ge1$.
+
+\subsection{Which codes have the largest dimension?}
+Let $R$ be the upper endpoint in~\eqref{eq:rankinterval}. The
+\emph{canonical list} is obtained from $N_i=(N-A_i(B))_+$ as
+in the proof. It is the only list with sum $R$ up to order. Indeed the direct sum for any
+such list has rank $R$, forcing equality at every step of~\eqref{eq:sumloss} and
+$N_i=(N-A_i(B))_+$. Removing a maximum word from a sum of simplex codes decreases all
+positive dimensions by one, so these lengths recover the list.
+
+For $q\ge3$ a geometric decomposition theorem already covers the case $r\ge3$ with
+distinct parts smaller than $r$. In the projective space of dimension $r-1$ the generator
+multiset has size $\sum_j[d_j]_q$ and
+minimum hyperplane size $N-B=\sum_j[d_j-1]_q$. Landjev and Storme%
+~\cite{ls} then decompose it into subspaces of projective dimensions
+$d_j-1$. At $r=\sum_jd_j$ the sum of the corresponding vector spaces is necessarily
+direct. For general lists we recover the summands from the equality conditions in the
+rank bound.
+
+\begin{theorem}\label{thm:maxrank}
+For fixed feasible $N,B$ every full-support linear code of dimension $R$ and maximum
+weight $B$ is a direct sum of simplex codes of the canonical dimensions, up to monomial
+equivalence, with one exception. If $q=2$ and all canonical parts are at most two, one
+has all direct sums of singletons and odd circuits of the prescribed length and rank.
+\end{theorem}
+
+\begin{proof}
+Set $r=R$. For $q=2$ and parts of size at most two we have $E\le r\le2E$ and $N=2r-E$,
+hence $B=r$. In systematic form evaluating to one on every basis vector forces zero on
+every other column. Thus each remaining column has positive even weight. Changing one
+basis value to zero shows that at most one remaining column uses that position. This
+gives independent odd circuits and singletons. Conversely each odd circuit has maximum
+weight equal to its rank.
+
+\smallskip\noindent\emph{The quotient basis.}
+We may now assume $q>2$ or a canonical part of size at least three. Use the notation
+of~\eqref{eq:rankloss} for any maximum word. Since $r=R$, every choice of successive
+maximum words gives equality throughout \eqref{eq:sumloss}. In particular $r-r'=E$, and
+the count in $U$ is exact. The $E$ chosen columns $u_i$ spanning $U$ are the only columns
+in $U$, each occurring once. Fix any nonzero values on them. Averaging over the
+extensions to $H$ again gives $B$, so every extension has weight $B$. In particular every
+column occurs in the support of some maximum word. It can therefore be chosen in the
+quotient basis for that word, proving that there are no repeated directions anywhere.
+
+For $q>2$ every column off $H$ projects along $H$ to a multiple of some $u_i$. Otherwise
+a functional vanishing on $H$ and nonzero on each $u_i$ could kill that column, which is
+impossible. Indeed for any $k\ge2$ one can choose $k$ nonzero elements summing to zero,
+using pairs and, if necessary, a triple. The new functional would then have weight less
+than $B$.
+
+\smallskip\noindent\emph{Lifts of one residual direction.}
+Group the columns outside $U$ by their projection to $H$ along $U$. For each direction in
+$H$ fix a representative $y$ and normalize this projection to $y$. For $q>2$ the possible
+lifts are $y$ and $y+a u_i$ with $a\ne0$. Fix nonzero functional values $z_i$ at the
+$u_i$. As $x\in H^*$ varies, the total number of zeros is constant. The same holds
+separately among the lifts of each $y$. Indeed their zero counts are functions of $x(y)$,
+pairwise independent for uniform $x$, so their variances sum to zero.
+
+At $x(y)=0$ the count is one or zero according as $y$ is a residual column or not. At
+$x(y)=1$ it counts the columns $y-u_i/z_i$ over all $i$. Varying one $z_i$ at a time
+shows that the nonzero offsets in each direction $u_i$ either all occur or all are
+absent. Thus each residual column has all $q$ lifts $y+a u_i$ for one index $i$. No
+absent direction has lifts.
+
+Over $\F$ take $z_i=1$ for every $i$. The projections to $U$ of columns outside $H$ have
+odd weight in the basis $u_i$, since the original maximum word is nonzero there. The same
+constant-count argument says that each residual column $y$ has one other lift
+$y+\sum_{i\in I_y}u_i$, with $|I_y|$ odd. Here too no absent direction has lifts. For
+$q>2$ write $I_y$ for the singleton already found.
+
+\smallskip\noindent\emph{Recovering the subspaces.}
+Let $P_i$ consist of the $y$ with $i\in I_y$. Change $z_i$ alone to zero. We lose one on
+$u_i$. For each $y\in P_i$ the previous single zero among its lifts is replaced by $q$
+zeros or none. Thus the loss in weight is
+\[
+           1+\sum_{y\in P_i}\bigl(q\one_{\{x(y)=0\}}-1\bigr)
+                       \ \ge\ 0 \qquad(x\in H^*).
+\]
+Thus $P_i$ is empty or consists of all directions of a subspace, as follows. The
+nonnegative expression has mean one, and its conditional mean at $x(y)\ne0$ vanishes for
+each $y\in P_i$. It is therefore supported on forms vanishing on the entire span. An
+omitted direction in this span would instead have conditional mean one at every value, a
+contradiction.
+
+It remains to show that each $I_y$ is a singleton when $q=2$. Changing two values $z_i,z_j$
+to zero gives the same inequality with $2$ in place of $1$ and $P_i\mathbin{\triangle}
+P_j$ in place of $P_i$, since a double change has no effect on a common lift. If their
+two subspaces meet nontrivially and are incomparable, take $x$ vanishing on the
+intersection and nonzero on both. Each full sum is $-1$ and the common part contributes
+positively. Subtracting it twice makes the loss negative, a contradiction.
+
+Thus the distinct maximal subspaces partition the residual directions. There are at least
+$E_1$ of them, since each contributes at most one to $2B_1-N_1$. The canonical list has a
+part of size at least three, so $N_2>0$. Hence $B_1=\lfloor B/2\rfloor$ and
+$E-E_1=B-2B_1\le1$. If $|I_y|$ exceeded one it would be at least three by oddness. The
+three corresponding subspaces all lie in the same maximal subspace, leaving at most $E-2$
+distinct maximal subspaces. This proves the claim.
+
+The columns are therefore the complete sets of directions of the spaces $\langle
+u_i,P_i\rangle$. The chosen maximum word is nonzero on each $u_i$, so it attains all the
+simplex maxima. The spaces span, hence their dimensions sum to at least $r$. The same
+list on independent spaces would preserve $N,B$ and have this sum as its dimension.
+Maximality forces the sum to be $r$, proving directness and identifying the list as
+canonical. Conversely the simplex maxima add.
+\end{proof}
+
+For another proof of the estimate in Section~\ref{sec:flats}, put $q=2$, $N=\ell$,
+$B\le2r$ as in Lemma~\ref{lem:short} for self-dual codes. Keeping just $t=1,2,3$ in the
+rank bound gives
+\[
+        r\le\ell-(\ell-2r)-(\ell-3r)-(\ell-7r/2).
+\]
+Thus $4\ell\le15r$. At equality in positive rank $B=2r$, the dimension is maximal and the
+residual lengths after $\ell=15r/4$ are $7r/4$, $3r/4$, $r/4$ and zero. The canonical
+list therefore consists of $r/4$ fours. Theorem~\ref{thm:maxrank}
+recovers~\eqref{eq:simplex} without a classification of flats.

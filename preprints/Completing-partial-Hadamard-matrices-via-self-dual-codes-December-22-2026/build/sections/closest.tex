@@ -1,0 +1,69 @@
+\subsection{The unique nearest retained completion}\label{subsec:near28}
+To show that every shortest unrestricted sequence to a nearest
+retained completion retains all rows, it suffices to exclude extra
+candidates in its image space. We count all candidates first and
+impose mutual orthogonality only on the resulting lists. The weight
+of a subspace is the number of the $133\,051$ candidates whose
+images lie in it.
+
+\begin{proposition}\label{prop:spaces28}
+In vector dimensions one, two and three the greatest weights are
+$3,9,23$. Five two-dimensional spaces have weight nine, four giving
+orthogonal sets. Exactly two three-dimensional spaces have weight
+at least $23$. Only one supplies a completion, namely $H_0$.
+In this space the numbers of vector planes at each weight are
+\[
+\begin{array}{c|rrrrrrrrrr}
+ \text{weight}&0&1&2&3&4&5&6&7&8&9\\ \hline
+ \text{planes}&1&5&16&9&15&9&1&0&0&1 .
+\end{array}
+\]
+Of its $456$ flags of a point in a plane, $153$ have strictly
+increasing weights from zero through the full space.
+\end{proposition}
+\begin{proof}
+\finite The program \file{spaces.py} starts with the weighted
+projective points above. Order them by decreasing weight, breaking
+ties by first nonzero coordinate position and then lexicographically
+after normalization. For each point $u$ consider just the points
+$v$ later in the order. At the pivot $i$ where $u_i=1$ first,
+project $v$ to $v-v_i u$, delete coordinate $i$ and normalize.
+Sum the weights by quotient direction. A plane whose first point
+is $u$ has weight $w(u)$ plus one such sum. This tests all planes
+that can attain nine, and checks that none exceeds it.
+
+For a three-dimensional space starting at $u$, the quotient by
+$u$ has eight directions on a projective line. Its two heaviest
+directions determine this line. To reach weight $23$, its
+two largest contributions $a\ge b$ must satisfy
+\[
+                       a+7b\ge23-w(u) .
+\]
+When $w(u)=1$ every remaining point is a singleton, so $a\le7$
+and $b\ge3$. At a heavier $u$ we have $a\le9-w(u)$ and $b\ge2$.
+List all pairs of directions meeting the test, with ties resolved
+by a fixed total order. For representatives $v,w$, the six other
+directions are $[v+tw]$, $1\le t\le6$. Stop if any outranks the
+second chosen direction, or if allowing weight $b$ at every unseen
+direction still falls short. The two leading directions of any
+qualifying space pass all these tests.
+
+For the arithmetic the eight coordinates are two blocks of four
+base-seven digits. Each sum uses a table of digitwise additions
+modulo seven. Normalize on the first nonzero block, applying the
+same scalar to both. The integer key records the first normalized
+block by its index among the $400$ points and zero, followed by
+the second block in base seven. Thus the grouping uses no hashes
+as substitutes for vectors.
+
+At every hit recompute the full candidate set using \emph{all} input
+points. Test the rank and count nonorthogonal pairs by Hamming
+distance. At weight nine the five counts are $0,0,0,0,28$.
+In dimension three there are just two hits, both of weight $23$,
+with $0$ and $205$ nonorthogonal pairs. The former gives exactly
+the last $23$ lines of $H_0$. List its $57$ projective points by
+linear combinations of a basis, and form its $57$ planes from pairs
+of points. Counting weights and incident flags gives the table
+and the positive count. For instance the gains $(2,7,14)$ occur
+three times and $(1,1,21)$ occur $28$ times.
+\end{proof}

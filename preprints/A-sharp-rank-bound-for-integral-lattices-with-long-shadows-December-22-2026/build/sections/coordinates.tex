@@ -1,0 +1,161 @@
+\section{Linear forms on the shortest lifts}\label{sec:matching}
+
+To use the descent we must extract information about $X_d$ from
+the larger set $X_{b+d}$. An external part $b$ will supply linear forms
+taking values $\pm1$ on $X_d$. We need enough of them to recover the
+inner product on $U_d=\Span X_d$, and we need to recognize the same
+linear form when it is supplied by two different external parts.
+
+\subsection{A measure on the larger class}
+Let $b$ be external for $d$, with $D=d^2>0$. The face $d+X_b$ has a
+nonzero signed moment in degree $\sigma(b)$. On the whole shell the same
+test leaves $D$ degrees of vanishing, since externality says precisely that
+$\sigma(b+d)=\sigma(b)+D$. This gives a real measure $\nu$ on $X_{b+d}$ satisfying
+\begin{equation}\label{eq:external}
+   \ord_0\sum_{v\in X_{b+d}}\nu(v)\ee^{v\cdot z}\ge D,\qquad
+                  \sum_{x\in X_b}\nu(x+d)=1 .
+\end{equation}
+Choose a homogeneous polynomial $Q$ of degree $\sigma(b)$ on $U_b$,
+normalized to have ordinary signed sum one on $X_b$ with reference
+$b$. Extend it by orthogonal projection and multiply the ordinary
+signs on $X_{b+d}$, with reference $b+d$, by $Q$. Inserting $Q$ lowers the order
+by at most $\sigma(b)$, leaving at least $D$. On the face $d+X_b$,
+\[
+   \nu(x+d)=\epsilon(x)Q(x+d)=\epsilon(x)Q(x)
+        \qquad(x\in X_b),
+\]
+since $d\perp U_b$. The same construction applies with $d$ replaced
+by any shortest lift of its class.
+
+If $d=z+c$ is an orthogonal splitting, then $b$ is also external
+for $z$. Restricting $\nu$ to $c+X_{b+z}$ and translating by $-c$
+gives precisely the measure constructed with the same $Q$ for $b,z$.
+In particular the weights used below restrict without rescaling.
+
+\subsection{The first layer}
+For $p\in\Pset_{b+d}$ both $p$ and its complement have nonnegative
+product with $d$, so $0\le p\cdot d\le D$. These integers divide the parts
+into layers. We remove the alternating sign between layers by putting
+\[
+                    c_b(p)=(-1)^{p\cdot d}\nu(b+d-2p).
+\]
+Thus the weights $c_b$ sum to one on the layer $p\cdot d=0$, since
+this is $\Pset_b$. For every polynomial $H$ of degree less than $D$
+we have
+\begin{equation}\label{eq:signed}
+               \sum_{p\in\Pset_{b+d}}(-1)^{p\cdot d}c_b(p)H(p)=0.
+\end{equation}
+Indeed $v=b+d-2p$ is an affine change of variables, so this is
+the vanishing in~\eqref{eq:external}. Weights may have either sign.
+The first layer
+\[
+              \Aset_b(d)=\{p\in\Pset_{b+d}:p\cdot d=1\}
+\]
+is the one on which comparison with lifts of $d$ will force all products
+to be signs. We include its points of weight zero in the matching below.
+
+\Needspace{10\baselineskip}
+\begin{lemma}\label{lem:layer}
+Writing $\lambda_p=c_b(p)$ on $\Aset_b(d)$, we have
+\begin{equation}\label{eq:layer}
+         \sum_p\lambda_p=D,\qquad
+         \sum_p\lambda_p p\equiv d\pmod{U_b}.
+\end{equation}
+Every $p$ in this family satisfies $p\cdot v=\pm1$ for every
+$v\in X_d$. For $v,v'\in U_d$ we have
+\begin{equation}\label{eq:isometry}
+                 \sum_p\lambda_p(p\cdot v)(p\cdot v')=v\cdot v'.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The whole distribution of weight among the layers follows from
+a single identity,
+\[
+             \sum_{p\in\Pset_{b+d}}c_b(p)(-X)^{p\cdot d}=(1-X)^D.
+\]
+Indeed the left side has degree at most $D$, order at least $D$ at
+$1$ by~\eqref{eq:signed}, and constant term one. The coefficient of
+$X$ gives $\sum_p\lambda_p=D$. If we insert $p\cdot z$ for
+$z\perp U_b,d$, both extreme coefficients vanish, since the extreme
+layers are $\Pset_b$ and $d+\Pset_b$. What remains has degree at
+most $D-1$, order at least $D-1$ at $1$ and zero constant term.
+It must vanish. Thus $\sum_p\lambda_p p$ lies in $U_b+\R d$, and
+its product with $d$ is $D$. This proves~\eqref{eq:layer}.
+
+For $p\in\Aset_b(d)$ and $v\in X_d$, comparison of $b\pm v$ with
+$b\pm v-2p$ gives
+\[
+              \pm p\cdot v\le p^2-b\cdot p=p\cdot d=1.
+\]
+The product is odd by congruence with $p\cdot d$. Hence it is a sign.
+
+For the inner product identity take $y\in\Pset_d$. Throughout the first
+layer $p\cdot y$ and $p\cdot(d-y)$ are nonnegative integers adding to
+one. The points for which $p\cdot y=1$ are exactly $\Aset_b(y)$.
+Their weights agree by restriction with $d-y$ fixed.
+Applying~\eqref{eq:layer} to $y$ therefore gives
+\[
+             \sum_p\lambda_p(p\cdot y)p\equiv y\pmod{U_b},
+\]
+also true for $y=0$. Now $\Pset_d$ spans $U_d$ by the bijection
+$p\mapsto d-2p$ and $d\in\Pset_d$. Extend by linearity and take the
+product with $v'\in U_d\perp U_b$ to obtain~\eqref{eq:isometry}.
+\end{proof}
+
+\subsection{Matching between families}
+Let $b_1,b_2$ be external parts for $d$, possibly with a third external part $b_3$. Here
+we use that all these parts and $d$ belong to a \emph{single} orthogonal partition of a
+shortest lift. In particular every point of $\Aset_{b_j}(d)$ is a part of that lift,
+perpendicular to $U_{b_i}$ when $i\ne j$ by substitution. For $p\in\Aset_{b_i}(d)$ and
+$q\in\Aset_{b_j}(d)$ with $i\ne j$,
+\[
+                              p\cdot q\in\{0,1\}.
+\]
+Indeed $p$ and $b_i+d-p$ have nonnegative products with $q$ and
+their products with $q$ sum to $d\cdot q=1$. Call product one a \emph{match}.
+Every $q$ has matches of total weight one in each other family
+by~\eqref{eq:layer}, since $q\perp U_{b_i}$. In particular a match
+always exists, even though the weights are signed. For a match,
+\[
+ \begin{aligned}
+  (p-q)^2&=(b_i\cdot p+1)+(b_j\cdot q+1)-2\\
+         &=(p-q)\cdot(b_i-b_j),
+ \end{aligned}
+\]
+as the cross products with the other external part are zero. Hence
+$p-q\in\Pset_{b_i-b_j}$. This difference is perpendicular to
+$U_d$ and to $U_{b_k+d}$ for any third family $k$, by changing
+the sign of $b_j$ in the original partition. Thus $p$ and $q$
+agree on $X_d$ and have the same products with every point of
+the third family.
+
+\Needspace{11\baselineskip}
+\begin{lemma}\label{lem:color}
+Suppose three finite weighted sets have a symmetric matching rule
+between different sets. Assume every point has matches of total
+weight one in each other set, and matched points have identical
+match sets in the third set. Then the sets admit a common coloring.
+Points from different sets match exactly when their colors agree.
+Each color has weight one in each set.
+\end{lemma}
+\begin{proof}
+In the first set, two points sharing a match in the second have
+identical nonempty match sets in the third and hence also in the
+second. Sharing a match therefore defines equivalence classes.
+Every point in the second or third set matches exactly one entire
+class of the first. Two points from the second and third match
+exactly when their classes agree, by comparing with a neighbor in
+the first. The weight assertion follows.
+\end{proof}
+
+\Needspace{7\baselineskip}
+Applying the lemma to the three first layers at $d$, we obtain exactly $D$ colors
+by~\eqref{eq:layer}. Each color has total weight one in each first layer, for any
+normalized choices of the measures. In Section~\ref{sec:pairs} the three families will
+arise on a smaller part, but we need agreement on the original span. If $d$ is itself a
+part of $w$ and $a,b$ are two of the external parts with $a+b+w$ an orthogonal partition
+of a shortest lift, then first-layer points in the $a$ family at $d$ with the same color
+agree on \emph{all} of $U_w$ as linear forms. Indeed they have a common match in the $b$
+family. The two differences from this match are parts of $a-b$, hence perpendicular to
+$U_w$.

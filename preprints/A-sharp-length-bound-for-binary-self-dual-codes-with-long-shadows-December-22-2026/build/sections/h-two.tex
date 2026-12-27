@@ -1,0 +1,417 @@
+\section{Two units of excess over any finite field}\label{app:twolaw}
+
+For binary linear codes of full support the condition $E=2$ means $B=N/2+1$.
+Pongr\'acz~\cite[Theorem~2.6]{pongracz} classified these codes. We treat all
+normalized systems of Appendix~\ref{app:qary} with $E=2$, including affine ones over
+arbitrary finite fields.
+
+The lower bound $S\ge-2$ turns $1+S/2$ into a probability density relative to the uniform
+law on $V^*$. Averaging over a hyperplane $x(v)=z$ removes every table except the one in
+direction $v$. Thus the restrictions on the tables become restrictions on one-dimensional
+marginals. A uniform law on a multiset counts repetitions.
+
+\subsection{Fields with more than two elements}
+\begin{theorem}\label{thm:twolaw}
+Let $q>2$ and let $X$ take values in $V^*$. Suppose the directions $v$ for which $X(v)$
+is nonuniform span $V$. Suppose also that the law of each $X(v)$ is an average of two
+measures, each either uniform on $\mathbb F_q$ or a point mass. Then the law of $X$
+belongs to exactly one of the following families.
+\begin{enumerate}
+\item The average of the uniform laws on two affine subspaces.
+\item For $q=4$, the uniform law on the image of $\{0,1\}^h$ under an affine embedding of
+$\mathbb F_4^h$ into $V^*$, with $h\ge2$.
+\item For $q=3$, the uniform law on a multiset of six points of sum zero with no three
+entries of sum zero.
+\end{enumerate}
+Conversely, all these laws have the stated one-dimensional marginals. The formula
+\[
+                     \Pr(X=x)=\frac{2+S(x)}{2q^r}
+\]
+gives a bijection from normalized systems with $E=2$ to the laws in these families with
+spanning nonuniform directions and at least one point of probability zero.
+\end{theorem}
+
+\begin{proof}
+Averaging the density on $x(v)=z$ gives
+\[
+          \Pr(X(v)=z)=\frac{2-m_v}{2q}+\frac{a_v(z)}2 .
+\]
+Taking $z$ with $a_v(z)=0$ gives $m_v\le2$. Thus the marginal has $m_v$ point masses
+among its two measures. Conversely let $a_v$ count the point masses in the given
+marginal. Since $q>2$ each table has minimum zero and is recovered by subtracting the
+minimum marginal probability and doubling. The marginals determine the entire law. Indeed
+the mutually orthogonal spaces of centered functions of each direction, together with the
+constants, have total dimension $1+(q-1)[r]_q=q^r$. This proves the formula in reverse,
+and a missing point is equivalent to $E=2$.
+
+For the converse about marginals, in the second case the one-dimensional image is uniform
+on a translate of a subgroup of size one, two or four. In the third case the counts of
+the three values are congruent modulo three by the sum condition, so up to order they are
+$(6,0,0)$, $(3,3,0)$, $(4,1,1)$ or $(2,2,2)$. In the first case each projection of an
+affine space is a point or the whole field, with equal fibers.
+
+Translate a point of the support to zero. The vectors on which $X$ is constant form a
+subspace, and $X$ vanishes there. Pass to the quotient by this subspace. Evaluations are
+unchanged on cosets, so the nonuniform directions still span. Each listed description
+lifts back to the original dual by inclusion and translation. A zero-dimensional quotient
+gives a point mass. Thus we can assume that no nonzero evaluation is constant and $r>0$.
+Let $D$ consist of the directions with a uniform distribution on two distinct values.
+Every other active direction has just one prescription, say $b_v$.
+
+\emph{No two-valued direction.}
+Here each active $v$ gives an event $F_v=\{X(v)\ne b_v\}$ of probability
+$\alpha=(q-1)/(2q)$. For two distinct active directions restrict $X$ to their
+two-dimensional span. If it contains $k$ active directions, the marginal formula on this
+plane gives density $(2-k+qN)/2$ relative to uniform measure, where $N$ counts satisfied
+prescriptions. For $k=2$ the two events have null intersection. For $k>2$ nonnegativity
+forces the $k$ prescribed lines in the dual plane to cover it. Since no two are parallel,
+they cover at most $q+(k-1)(q-1)$ points. Reaching $q^2$ requires all $q+1$ lines, each
+after the first meeting the earlier union in just one point. Thus all lines concur. The
+law is then half uniform and half a point mass at the common solution. Hence the
+intersection has probability $(q-1)^2/(2q^2)>\alpha/2$.
+
+Positive intersection is therefore transitive. Two intersections inside the middle event
+each occupy more than half of it. Each class contains every projective line joining two
+of its directions, by concurrence, and hence is the complete set of directions of a
+subspace. Concurrence on each line says exactly that the prescriptions are linear there,
+and so on the whole subspace. Three classes would give three disjoint events up to null
+sets, impossible unless $q=3$. In this case they would partition the law. For
+representatives $u,v,w$ of the three classes the sum $u+v+w$ is nonzero, since collinear
+active directions belong to one class whenever at least three lie on the line. Exactly
+one of the three prescriptions fails, so the evaluation on $u+v+w$ would always differ
+from $b_u+b_v+b_w$, contrary to full support of every nonzero evaluation. Thus there are
+at most two classes. Take the two uniform laws on their affine solution spaces, using the
+whole dual for an absent class. Their average has the required marginals and hence is the
+given law.
+
+\emph{Pencils through a two-valued direction.}
+Now take $v\in D$ and an active $w$ outside the span of $D$. On each slice $x(v)=z$
+outside the two possible values, $2+S$ vanishes identically. As in
+Appendix~\ref{app:qary}, orthogonality makes the combined table from the directions
+$w+cv$ constant there. All its active lifts are unit indicators, so their number is a
+positive multiple of $q$, hence $q$. The values $b_{w+cv}-cz$ are therefore all distinct.
+A slope between two points of the graph of $c\mapsto b_{w+cv}$ would give a collision at
+the corresponding $z$. Thus there are at most two slopes, the two allowed values on $v$.
+The graph is a line, since a noncollinear triple would give three slopes.
+
+Write $b_{w+cv}=b_w+cf$. Averaging the probabilities of $X(w+cv)=b_w+cf$ over $c$ gives
+\[
+  \frac{q+1}{2q}
+     =\Pr(X(v)=f,\ X(w)=b_w)+\frac{1}{2q}.
+\]
+Indeed on the other slice just one $c$ works. Thus $X(w)=b_w$ almost surely on $X(v)=f$,
+and on the other slice $X(w)$ is uniform, by its marginal.
+
+If $D$ spans a line, condition on either value at $v$. Each remaining evaluation is now
+constant or uniform. Indeed when the pencil has an active direction other than $v$, the
+preceding argument applies to all $w+cv$. Otherwise the density on the plane depends only
+on $x(v)$, giving a uniform marginal on both slices for $x(w)$. Thus each conditional law
+is uniform on the affine space cut out by its constant evaluations, since that law has
+exactly these marginals.
+
+Suppose $u,v\in D$ are independent. All four pairs of values have positive probability.
+Otherwise the balanced marginals force each value of one to determine a value of the
+other. The resulting affine dependence would make a nonzero evaluation constant. If an
+active $w$ lies outside the span of $D$, all $q$ directions $w+cu$ are active. Each is
+constant on one of the two $v$-slices. Two must be constant on the same slice, making
+$X(u)$ constant there, a contradiction. Thus $D$ spans $V$.
+
+\emph{A basis of two-valued directions.}
+Translate and scale the coordinates to take values zero and one. For $q>4$ a sum of two
+coordinates with coefficients $1$ and $c\notin\{0,1,-1\}$ takes exactly four values,
+which is impossible. For $q=4$ every nonempty binary sum of coordinates is nonconstant,
+hence balanced on zero and one. Binary character orthogonality gives the uniform law on
+the whole binary cube.
+
+For $q=3$ normalize the coordinates to be signs. Every pair of signs has a distribution
+invariant under simultaneous negation, since each sign is balanced. Their difference
+takes all three values with the two nonzero values equiprobable. Thus the probability of
+agreement is $1/3$ or $2/3$. Call the two outcomes of probability $1/6$ rare.
+
+A rare outcome determines every other sign. Indeed for any three coordinates $Y,Z,W$ with
+any choices of sign put $T=Y+Z+W$ and $p_j=\Pr(T\equiv j\bmod 3)$. As an integer $T$
+takes values $\pm1,\pm3$. The probabilities at $1,-1$ are $p_1,p_2$ and those at $3,-3$
+sum to $p_0$. Since the ordinary mean is zero,
+\[
+  6\Pr(Y=Z=W=1)=3p_0+p_2-p_1=1+2(p_0-p_1)\in\Z
+\]
+by the possible marginal laws. Thus of the two extensions of a rare pair to a third
+coordinate, just one occurs.
+
+Every atom with a rare pair thus has mass $1/6$. For each first sign there is at most one
+sign vector avoiding all rare pairs, since each other sign is then forced by the first.
+Its mass is a multiple of $1/6$ by balance. The resulting six points sum to zero in every
+coordinate. No three sum to zero, since they would agree in every sign and even a single
+pair of coordinates has mass at most $1/3$ at each outcome.
+
+Neither exceptional law is an average as in the first case. Its support has more than two
+points and contains no affine line.
+\end{proof}
+
+\begin{corollary}\label{prop:twoflats}
+For a full-support linear code over $\mathbb F_q$ with $q>2$ and $E=2$ the multiset of
+generator directions is a sum of the complete sets of directions of two nonzero
+subspaces, with any intersection. The converse holds.
+\end{corollary}
+
+\begin{proof}
+For homogeneous tables there are no two-valued directions, even after the quotient by
+constant evaluations. Thus the proof gives the average of two affine subspace laws. Both
+spaces are proper since some point is missing. Each space contributes exactly the
+directions annihilating its translation space, once each, by the formula for the
+marginals. Conversely a functional nonzero on each of two given subspaces exists, since
+two proper subspaces cannot cover the dual. It minimizes both centered sums at once.
+\end{proof}
+
+\Needspace{12\baselineskip}
+\begin{corollary}\label{cor:qaryforms}
+For $q>2$ and $E=2$ the possible support sizes $|A|$ are
+\[
+           [i]_q+[j]_q-[i+j-r]_q,\qquad
+           1\le i,j\le r,\quad i+j\ge r,
+\]
+together with $[r-h]_q+q^{r-h}a$ in the following cases, with $h\le r$.
+\[
+ \begin{array}{c|c|c}
+ q& h & a\\ \hline
+ 4& h\ge2 & 2^h-1\\
+ 3& 2 & 3\\
+ 3& 3 & 7,\ 10\\
+ 3& 4 & 25
+ \end{array}
+\]
+\end{corollary}
+
+\begin{proof}
+For the average of two affine subspace laws the active directions are the union of the
+two annihilators as above. Conversely every such union occurs by the homogeneous
+construction.
+
+In the last case of the proof of Theorem~\ref{thm:twolaw} let $h$ be the dimension after
+factoring out constant evaluations. Each of the $a$ nonuniform directions there gives
+$q^{r-h}$ directions, one per lift of a fixed representative, in addition to the
+$[r-h]_q$ constant ones. Over $\mathbb F_4$ a linear combination of independent uniform
+bits is uniform on the binary span of its coefficients. It is nonuniform on the field
+exactly when the nonzero coefficients are all equal. This gives $a=2^h-1$.
+
+For the ternary exception the six points affinely span after the quotient. Their sum
+gives a nontrivial affine dependence, so $h\le4$. Up to affine changes of coordinates the
+full list is as follows.
+\begin{itemize}
+\item In dimension two, take the sign square with one opposite pair doubled, by the pair
+probabilities.
+\item In dimension three, if all points are distinct, balance requires the omitted pair
+of cube vertices to be opposite. If a vertex occurs twice, make it $(+,+,+)$. No other
+vertex can have two plus signs by the pair probabilities. Each coordinate still needs one
+plus sign by balance. Thus the remaining four are $(-,-,-)$ and its three neighbors.
+\item In dimension four take an affine basis $0,e_1,\ldots,e_4$. The remaining point must
+be $-\sum_i e_i$.
+\end{itemize}
+All examples span affinely and have sum zero. There is no zero-sum triple. In the first
+two dimensions listed this follows from the sign coordinates and multiplicities, and in
+dimension four the sole affine relation up to scaling uses all six points. Thus the
+nonuniform directions span, as otherwise the law would be invariant under translation
+along a line. Each example misses a point.
+
+Let $C$ count coincident pairs among the six entries. Count agreements in their
+evaluations on all directions. Each nonuniform direction contributes six pairs and each
+uniform one three. A pair of distinct points agrees on $[h-1]_3$ directions and a
+coincident pair on all $[h]_3$. Hence
+\[
+         3[h]_3+3a=15[h-1]_3+C\,3^{h-1}.
+\]
+Using $C=2,0,1,0$ in order gives the table. Embedding the examples into higher dimension
+restores the constant evaluations.
+\end{proof}
+
+\subsection{Binary laws with two units of excess}\label{sec:binarylaw}
+
+\begin{theorem}\label{thm:binarylaw}
+For $q=2$, Theorem~\ref{thm:twolaw} holds with the following family in place of cases two
+and three. For $h=4,5,6$ take any affine embedding of $\F^h$ into $V^*$ and the uniform
+law on the images of the eight entries
+\[
+             \underbrace{0,\ldots,0}_{7-h},
+                   \quad e_1,\ldots,e_h,\quad e_1+\cdots+e_h .
+\]
+\end{theorem}
+
+\begin{proof}
+A binary marginal now has probabilities in quarters. For the inverse table use two
+uniform measures when the marginal is uniform, so that the table is still recovered by
+subtracting the minimum probability and doubling. The orthogonality and quotient
+arguments apply unchanged. The exceptional examples have sum zero, hence all evaluation
+counts are even. The coordinates themselves are nonuniform. No four distinct points sum
+to zero, since the nonzero entries form a circuit of size at least five. The support has
+more than four points and contains no affine plane, so it cannot be the union of two
+affine subspaces.
+
+After removing constant evaluations, let $r$ be the remaining dimension, assumed
+positive. Measure subsets of the support in units of probability $1/8$. The total mass is
+eight and every affine equation has even mass. Individual atom masses need not yet be
+integers. Let $\mathcal F$ consist of all sets of mass two defined by an affine equation.
+Their indicators together with the constant one span all affine functions, since the
+nonuniform directions span.
+
+This is the setting of the binary divisible-code classification of Kiermaier and
+Kurz~\cite[Theorems~1 and~3]{kk}. Indeed $2^{r+1}\Pr(X=x)$ is integral by the formula for
+the law. Repeating each $x$ with this multiplicity gives a $2^{r-1}$-divisible code
+generated by the indicators, all of weight $2^{r-1}$. Here a direct argument with their
+intersections suffices.
+
+Two distinct members of $\mathcal F$ are disjoint or meet in mass one, since their
+symmetric difference has even mass. In the latter case that difference is again in
+$\mathcal F$. We seek a set of mass four separating the family, meaning that every member
+is contained in it or disjoint from it. Such a set realizes the law as an average of two
+uniform affine subspace laws. Indeed on either half a sum of indicators agrees with the
+sum of those supported there. This last sum is globally affine and vanishes off the half,
+so it has even mass there. Adding a constant preserves even mass. Thus all conditional
+evaluations are constant or uniform, which determines each law as in the proof of
+Theorem~\ref{thm:twolaw}.
+
+First suppose that nonempty intersection is transitive. In each class the indicators
+together with zero form a subspace, and different classes have disjoint supports. If
+there are at least three classes, three representatives have total mass six. The
+complement of their union has affine indicator, so it is a fourth member disjoint from
+all three. They exhaust the support. Any other member could meet only one of them, so
+would have to equal it. The union of two members therefore separates.
+
+Otherwise there are at most two classes. Take a basis in each. No nonempty sum of their
+indicators is constant. Indeed its mass is two if it uses one class, four if it uses
+both. Thus their linear parts are independent together and by spanning give affine
+coordinates. The law is the average of the uniform laws on the two coordinate spaces,
+using the origin if a class is absent. Indeed on a nonempty sum from one basis the
+probability of one is $1/4$, and on a sum using both it is $1/2$.
+
+If intersection fails to be transitive there are disjoint members both meeting a third.
+The third cuts each into two pieces of mass one. All six pairs of pieces belong to
+$\mathcal F$, by taking symmetric differences of intersecting pairs. Extend to a largest
+such system of $t\ge4$ disjoint pieces. For $F\in\mathcal F$ let $x_i$ be the mass it
+takes from piece $i$. All $x_i+x_j$ for $i\ne j$ are integers by the intersection rule.
+Thus the $x_i$ agree modulo one and $2x_i$ is integral. Either all are integers or all
+are $1/2$.
+
+In the second case $t=4$ and $F$ is contained in the union. In the first case $F$ cannot
+take just one piece and a further unit outside. Symmetric differences with pairs through
+the chosen piece would pair that new unit with every piece and extend the system. Thus at
+$t=4$ the union separates and we are done.
+
+For $t\ge5$ the only members meeting the union are the pairs. Seven pieces would force an
+eighth, by complementing the union of six. At $t=5$ no member lies outside, since
+together with four pieces it would have a complement of mass two meeting the union in
+just the fifth piece. At $t=6$ the complement is itself a member. Its indicator is the
+sum of three disjoint pair indicators and one.
+
+For $t=5,6$ the indicators of pairs consisting of the first piece and one other give
+$t-1$ affine coordinates. They are independent modulo constants by the nonempty
+complement, and span modulo constants by the preceding description. In these coordinates
+the first piece gives the all-ones vector, the other pieces the basis vectors and the
+complement zero. This is the displayed list with $h=t-1$. At $t=8$ the same seven
+indicators sum to one, and this is their only relation modulo constants. Dropping the
+last maps the eighth piece to zero and gives the list with $h=6$.
+\end{proof}
+
+\begin{corollary}\label{cor:binarytwo}
+For $q=2$ and $E=2$ all possible support sizes are as follows. Take the values
+\[
+           [i]_2+[j]_2-[c]_2,\qquad
+           1\le i\le j\le r,\qquad c=i+j-r\ge0.
+\]
+If $c>0$ and $i<r$, also take these values less $2^{c-1}$. Finally include
+\[
+       [r-h]_2+2^{r-h}a,\qquad
+       (h,a)=(4,10),(5,16),(6,28),\quad h\le r.
+\]
+\end{corollary}
+
+\begin{proof}
+For the average of two affine subspace laws let $U,W$ be the annihilators of their
+translation spaces. They must span $V$, so their dimensions $i,j$ and intersection
+dimension $c$ are as stated. Neither is zero since some point is missing. On $U\cap W$
+the two prescriptions either agree throughout or disagree on a coset of a hyperplane. The
+latter directions become uniform. All these choices work except for disagreement when
+$U=W=V$, which loses spanning. Indeed, given $w\in W\setminus U$, every $t\in W\cap U$
+is the sum of $w$ and $w+t$, both in $W\setminus U$. Thus $W\setminus U$ spans $W$
+when nonempty, and likewise with $U,W$ exchanged. Two proper affine spaces can cover the dual only if they are complementary
+parallel hyperplanes. Their average is uniform and loses spanning. In the exceptional
+list in Theorem~\ref{thm:binarylaw} a nonzero form on the $h$ coordinates takes value one
+on an even nonempty subset of the $h+1$ nonzero entries, with every such subset occurring
+once. The nonuniform count is $\binom{h+1}2+\binom{h+1}6$. Lift as in
+Corollary~\ref{cor:qaryforms}.
+\end{proof}
+
+\subsection{Code lengths and numbers of classes}
+\begin{corollary}\label{cor:twocode}
+Over every finite field the lengths of full-support linear codes of dimension $r$ with
+$E=2$ are exactly
+\[
+                 [i]_q+[j]_q,\qquad 1\le i\le j\le r,\quad i+j\ge r.
+\]
+For projective codes take just $i+j=r$. For $q=2$, also include $2^r-2$ for $r\ge3$
+and $10$ for $r=4$.
+\end{corollary}
+
+\begin{proof}
+The unrestricted list follows at once from Theorem~\ref{thm:alllengths}. For $q>2$ use
+Corollary~\ref{prop:twoflats} for the projective case. Let $q=2$. In the preceding
+notation, agreement gives the same two-space construction, since on the intersection the
+generator multiplicity is two. If there is disagreement, both prescribed values cannot be
+zero. Every direction exclusive to one subspace must prescribe zero and, if there are
+such directions, they span that subspace. Thus one subspace must contain the other, say
+$U\subsetneq W=V$. Exactly $2^{i-1}$ nonzero vectors of $U$ disappear, and its other
+$2^{i-1}-1$ nonzero vectors have multiplicity two. This gives
+\[
+            N=2^r-2=2[r-1]_2.
+\]
+This construction is projective exactly for $i=1$, when it omits a single nonzero vector.
+
+For an exceptional law, every constant evaluation must be zero, so its affine span is a
+linear space of dimension $h$. In that space the coordinate forms on the displayed list
+have two ones each. Thus their prescribed values are zero, forcing the translation of the
+list to vanish. A form taking value one six times would prescribe one, excluding $h=5,6$.
+For $h=4$ the ten forms with two ones are exactly the vectors of weights one and two in
+the dual basis. They give a projective example. In the full space take all lifts of these
+ten directions once and the nonzero constant directions twice. This gives
+\[
+               N=10\cdot2^{r-4}+2[r-4]_2=[r-1]_2+[r-2]_2,
+\]
+projective only at $r=4$.
+\end{proof}
+
+\begin{corollary}\label{cor:twoorbits}
+Up to a linear change of basis and translation of $x$, the normalized spanning systems
+with $E=2$ in rank $r\ge1$ form
+\[
+  \frac{r(r+3)}2+
+  \begin{cases}
+     -1-\one_{r\ge2}+\sum_{h=4}^6\one_{r\ge h}& q=2,\\
+     \one_{r\ge2}+2\,\one_{r\ge3}+\one_{r\ge4}& q=3,\\
+     r-1 & q=4,\\
+     0 & q>4
+  \end{cases}
+\]
+classes.
+\end{corollary}
+
+\begin{proof}
+The bijection takes changes of basis and translations to affine transformations of $V^*$.
+For an average of two uniform affine subspace laws, the translation spaces meet trivially
+by spanning. Write $h$ for the dimension of their affine hull. If the subspaces meet,
+their dimensions $u\le v$ add to $h$, and otherwise to $h-1$. Each possibility gives one
+orbit by choosing bases and, in the disjoint case, a vector joining the spaces. There are
+$h+1$ choices in all for each $0\le h\le r$, by counting unordered pairs with these two
+sums. Exclude the pair of a point and the whole space, which has full support. This
+leaves $r(r+3)/2$ possibilities before binary corrections. For $q=2$, also exclude
+pairs of distinct points, which fail the spanning condition. These are the only
+exclusions by the annihilator counts above.
+
+For fixed $h$ the number of distinct points determines the dimensions within either type,
+since $q^u+q^v$ is strictly decreasing as $u$ increases at fixed sum. A law admitting
+both descriptions must have a unique heaviest atom, the intersection in the first
+description. Thus the disjoint description has a single point of mass $1/2$ and a space
+of positive dimension. This requires $q^{-u}+q^{-v}=1$ for the intersecting pair,
+possible only for two binary lines. Indeed the laws then agree, with weights
+$1/2,1/4,1/4$. We must therefore subtract one further class when $q=2$ and $r\ge2$. The
+exceptional families give the remaining terms, since the two ternary cases in dimension
+three differ in support size.
+\end{proof}

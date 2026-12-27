@@ -1,0 +1,181 @@
+\section{A one-line start at width 28}\label{sec:arithmetic}
+
+The five-line code in \Sec{paley} came from a Paley matrix. We now
+start with the all-ones line alone, using only seven copies of a plane
+over $\F_7$. The first two moves use signs fixed by a permutation of
+order three. Subsequent choices use its orbits of size three.
+
+Use seven blocks of four coordinates. In each block over $\F_7$
+take the span of $(1,0,2,3)$ and $(0,1,-3,2)$. Their squares are
+14 and their product is zero. Let $B$ be the direct sum of these
+seven self-dual planes, and set
+\[
+             \ca=\langle\One\rangle+(B\cap\One^\perp).
+\]
+Here and below $\One$ has the length required by the expression.
+This is a code by~\eqref{eq:extension}. A sign in $\ca$ must
+repeat one block seven times. Indeed the difference of two of its
+blocks lies in the same self-dual plane, so with $H$ denoting
+Hamming distance
+\[
+           0\equiv(b-b')^2=4H(b,b')\pmod7 .
+\]
+As $H(b,b')\le4$, the two blocks must agree. For a balanced repeated
+block $b$ we would have $b\cdot\One=0$ in length four and
+$b-\lambda\One$ in the plane for some $\lambda$. This would give
+\[
+            0\equiv(b-\lambda\One)^2=4(1+\lambda^2)\pmod7 ,
+\]
+which is impossible since $-1$ is a nonsquare. Thus $t(\ca)=1$.
+
+\Needspace{10\baselineskip}
+\begin{proposition}\label{prop:blind}
+From $\ca$ a deterministic rule gives a positive path with counts
+\[
+                  1,\ 2,\ 4,\ 5,\ 7,\ 8,\ 9,\ 10,\ 14,\ 28 .
+\]
+Write $\cb$ for the code after the first move. From either $\ca$
+or $\cb$ there are two attainable completions sharing just the
+lines present at that start.
+\end{proposition}
+
+\begin{proof}
+\emph{The rule.} A mask records the negative coordinates as set bits starting at
+bit zero. Choose the first sign positive. Order masks as unsigned
+integers. Move each block $j$ to $\sigma(j)$ for
+$\sigma=(1\,2\,3)(4\,5\,6)$, fixing block zero. Its fixed masks are $(a,b,b,b,c,c,c)$ in
+four-bit blocks in order of increasing significance.
+
+At each individual move adjoin the sign specified by the mask
+using~\eqref{eq:one}, then recompute \emph{all} counted lines. We
+choose the masks as follows.
+\begin{enumerate}
+\item Choose the least fixed mask perpendicular to the current
+lines. After the move choose the greatest fixed mask perpendicular
+to the new set.
+\item Among triples $(x,\sigma x,\sigma^2 x)$ of distinct mutually
+orthogonal lines, all perpendicular to the current set, take one with
+$x$ least. Adjoin the three members in that order, skipping any
+already gained. Repeat this step until complete.
+\end{enumerate}
+The permutation reduces the search to one representative per orbit
+at the start of a triple. Within the triple the symmetry can be lost,
+and a move can acquire an unrequested line. We therefore
+check perpendicularity to the current rows at each individual
+addition. There are no trial changes or backtracking.
+
+\finite Reduce the current code basis to reduced row echelon form and try
+the $2^{13}$ assignments of signs to its pivots with the first sign
+positive. Count only those giving signs throughout and real sum
+zero or 28. To list perpendicular masks, match Hamming distances
+to these lines on the two halves, with each distance pair summing
+to fourteen. For the triple step retain the least mask of each
+orbit satisfying the stated conditions. At the start of each triple
+the current line set is $\sigma$-invariant, as checked directly.
+Since $\sigma$ has order three, checking $x\perp\sigma x$ suffices
+for all three pairs. This gives
+\[
+\begin{array}{r|r|l|l}
+ \text{lines before}&\text{choices}&\text{rule}&
+                  \text{counts after individual moves}\\ \hline
+ 1&210&\text{least fixed}&2\\
+ 2&72&\text{greatest fixed}&4\\
+ 4&46\,656&\text{least triple}&5,\ 7\\
+ 7&1\,209&\text{least triple}&8,\ 9,\ 10\\
+ 10&66&\text{least triple}&14,\ 28
+\end{array}
+\]
+The table distinguishes a choice of orbit from an individual move.
+For example, the first triple requires only two moves. The second
+of these brings the count from five to seven. Altogether there are
+$1+1+2+3+2=9$ moves. The file \texttt{search28.py} checks this
+calculation, the indices and all dot products of the final rows.
+
+\smallskip\noindent\emph{Varying the endpoint.} Cycle the last three coordinates in each
+of blocks one and six. This takes the two generators of each
+affected plane, say $v,w$, to $v+3w,2w$ modulo seven. It preserves
+$\ca$ and fixes the first added mask, which is constant on those
+blocks, hence preserves $\cb$. The check compares the permuted
+and original final line sets. They intersect in just the two
+lines of $\cb$. Following the permutation by interchanging blocks
+zero and one still preserves $\ca$ and leaves just one common line.
+\end{proof}
+
+By Proposition~\ref{prop:short}, the two path lengths from $\ca$
+and $\cb$ to the corresponding endpoints are nine and eight even
+if losses are allowed in measuring distance. The codes $\ca$ and
+$\cb$ will be useful together. The latter supplies exactly one
+balanced line, which we can use to normalize the larger construction.
+
+\subsection{How many completions share only the starting lines?}
+Let $G$ act by arbitrary block permutations and independent cyclic
+rotations of the last three coordinates in each block. Let $G_x$
+fix the line of the first added mask $x$. These groups preserve
+$\ca$ and $\cb$, respectively. Call endpoints \emph{disjoint
+outside the start} if no two share any line other than the
+initial ones.
+
+\begin{proposition}\label{prop:orbit}
+The final line set above has $3\,674\,160$ images under $G$ and
+$8\,748$ under $G_x$. Within these two orbits the largest families
+disjoint outside the respective starts have sizes $420$ and $324$.
+\end{proposition}
+\begin{proof}
+Write masks here as hexadecimal blocks in \emph{increasing} block
+order, so $x=\texttt{6fff000}$. Replace each block by the smallest
+of its three rotations, sort the seven results and take the lesser
+of the tuples obtained for a mask and its complement. Call the result
+the \emph{signature} of the line. This invariant lets us bound the
+stabilizer by following just three lines. In the final line set the
+signatures of
+\[
+        x,\qquad \texttt{ccccccc},\qquad y=\texttt{ed90f30}
+\]
+have multiplicities $1,2,3$ respectively, by the preceding calculation.
+Thus every element stabilizing the endpoint fixes the line of $x$.
+It fixes block zero without rotation, since the special block
+$\texttt{6}$ cannot rotate to its complement. It therefore preserves
+orientation. The second signature occurs on the displayed mask and
+$\texttt{aaaaaaa}$. Their entries in block zero are different, so fixing
+them forces every rotation to be trivial. Only permutations within
+each triple of blocks remain. The blocks
+of $y$ in either triple are distinct. Its image therefore determines
+both permutations. As $\sigma$ preserves the endpoint, the stabilizer
+has order exactly three. Divide $7!\,3^7$ and $(3!)^2 3^6$ by three
+to get the two orbit sizes.
+
+Each endpoint in a disjoint family from $\ca$ uses a different image of
+$x$. Its special block has seven locations and three rotations,
+with $\binom63$ choices for the full blocks. This gives the bound
+$420$. Under $G_x$
+the line of $y$ has $(3!)^2 3^3=972$ images. Indeed each triple
+uses distinct rotation classes and just three blocks admit three
+different rotations. Every endpoint in the second orbit contains
+three of those lines, the images of $y,\sigma y,\sigma^2y$.
+This gives the upper bound $324$.
+
+\finite The following two lists attain the bounds. One turn of a
+block takes its bits, least significant first, in order $0,2,3,1$.
+For the first list, in lexicographic order choose the destination
+of block zero, its turn count in $\{0,1,2\}$ and the three destinations
+of blocks $1,2,3$ in increasing order. Fill the remaining places in
+order. Take the lexicographically first six turn counts in source
+order for which the new endpoint is disjoint outside the start from
+all preceding endpoints. The check succeeds at every choice.
+
+For the second list fix blocks zero and one in place. In lexicographic
+order permute blocks $2,3$ and blocks $4,5,6$ within their sets,
+listing destinations in source order. Use respectively the twelve
+shifts
+\[
+\texttt{000 001 101 100 121 111 011 021 002 220 022 110}.
+\]
+For shift $z$ and all $u,v,w\in\F_3$ take turn counts in
+\emph{destination} order
+\[
+              (0,u,v,w),\qquad (u+v+w,u+v-w,u-v+w)+z .
+\]
+On removing the starting lines and identifying opposite signs,
+\file{orbit.py} finds $420\cdot27$ and $324\cdot26$ distinct
+lines in the two lists.
+\end{proof}

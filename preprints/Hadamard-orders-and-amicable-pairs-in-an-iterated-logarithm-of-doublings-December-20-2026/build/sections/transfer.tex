@@ -1,0 +1,187 @@
+\subsection{Five doublings per block bit}\label{transfer}
+
+A signed tournament array has two kinds of indices. We must sum over
+its block columns to use the Gram identity, yet a single block must
+determine each sign. We give a general way to meet both requirements.
+The key is to allow different auxiliary matrices on the row and
+column sides.
+
+\smallskip\noindent\emph{Two auxiliary pairs.}
+
+A \emph{frame} $(H,T)$ records an amicable pair $(I+H,T)$ by
+its skew-symmetric part and its symmetric matrix. Thus at order $r$
+we require $H$ skew-symmetric with signs off the diagonal and $T$
+symmetric with signs everywhere. The two matrices must anticommute
+and satisfy
+\[
+             H^2=(1-r)I,\qquad T^2=rI .
+\]
+The product of Wallis~\cite[proof of Lemma~8(iii)]{wallis-product}
+combines frames of orders $r,r'$ into one of order $rr'$.
+See also~\cite{amicable-product} and~\cite[Lemma~2.1]{verma}.
+Interchanging the tensor slots, we write it as
+\begin{equation}\label{frameproduct}
+  (H,T)\odot(H',T')=(H\otimes I_{r'}+T\otimes H',\,T\otimes T').
+\end{equation}
+The two terms of the first component anticommute. They fill the
+off-diagonal positions according as the second indices are equal
+or unequal. The other identities follow by multiplication.
+
+To use two different frames at the ends of the same block,
+we need a second product. For the matrices in
+Section~\ref{seedsec} put $P=(R+M)/2$ and $Q=(R-M)/2$.
+These symmetric matrices have complementary supports, with a sign
+at every occupied position. They anticommute with $K$. We have
+\begin{equation}\label{firstfactor}
+ \begin{aligned}
+  PQ&=QP=0,& P^2+Q^2&=16I,\\
+  PC&=CQ,& QC&=CP=0.
+ \end{aligned}
+\end{equation}
+The first three relations follow from \eqref{eq:K}--\eqref{eq:anti}.
+The zero products with $C$ follow by multiplying the printed table.
+Given two frames $(H_L,T_L),(H_R,T_R)$ of order $r$, put
+\begin{equation}\label{joined}
+ \begin{aligned}
+      G&=K\otimes I_r+P\otimes H_L+Q\otimes H_R,\\
+      N&=P\otimes T_L-Q\otimes T_R .
+ \end{aligned}
+\end{equation}
+This is a frame of order $16r$. Indeed, $P,Q$ select one of the
+two frames at every position. In $G$ the first summand supplies
+the entries where the second indices are equal. The products between
+the two selected parts vanish by $PQ=QP=0$. Thus
+$G^2=(-15+16(1-r))I$, $N^2=16rI$ and $\ac G N=0$.
+
+\begin{lemma}\label{twosides}
+Let $d\ge2$ be even. Suppose $(H_L,T_L)$ and $(H_R,T_R)$ are frames
+of order $d$. Take four matrices $D_{ij}$ of order $d$, $i,j\in\{0,1\}$.
+Their supports must be symmetric and partition the square, with
+entries $\pm1$ on their supports. Suppose
+\begin{align}
+  H_LD_{ij}&=-D_{ij}H_R,\qquad T_LD_{ij}=D_{ij}T_R,\label{intertwine}\\
+  D_{ij}D_{kl}\tr&=\one_{j=l} E_{ik},\qquad E_{00}+E_{11}=(d/2)I_d
+                                                        \label{project}
+\end{align}
+for some $E_{ik}$. Then every $W$ as in Theorem~\ref{transfermain}
+gives an amicable pair of order $16d^b v$.
+\end{lemma}
+
+\begin{proof}
+Put $k=d^b$ and index the block rows and columns by bit strings
+of length $b$. For strings $s,t$ put
+\[
+ D_{st}^{(b)}=\bigotimes_{i=1}^b D_{s_i t_i},
+ \qquad E_{st}^{(b)}=\bigotimes_{i=1}^b E_{s_i t_i}.
+\]
+Form the $b$-fold products \eqref{frameproduct} on each side.
+Write their components as $H_L^{(b)},T_L^{(b)}$ and
+$H_R^{(b)},T_R^{(b)}$. For $b=0$ the empty tensors are $(1)$
+and the frames are $((0),(1))$. Equation~\eqref{intertwine}
+persists under this operation. In the first component of
+\eqref{frameproduct} each summand acquires one minus sign,
+and in the second component there is none.
+
+Set $U=\sum_{s,t}D_{st}^{(b)}\otimes W_{st}$. Tensoring
+\eqref{project} gives
+\[
+ D_{st}^{(b)}(D_{uy}^{(b)})\tr=\one_{t=y}E_{su}^{(b)},
+ \qquad \sum_s E_{ss}^{(b)}=(d/2)^b I_k.
+\]
+Consequently
+\[
+ UU\tr=\sum_{s,u} E_{su}^{(b)}\otimes
+              \left(\sum_t W_{st}W_{ut}\tr\right)
+      =wh\sum_s E_{ss}^{(b)}\otimes I_v=kh I_{kv}.
+\]
+Also $U\tr U=khI$, by squareness for $h>0$ and by $U=0$ for $h=0$.
+At each pair of auxiliary indices precisely one ordered pair $(s,t)$
+is selected. Reversing the auxiliary indices selects the same ordered
+pair by symmetry of its support. Thus $U$ is zero at equal vertex
+indices, and for unequal vertex indices exactly one of its two
+opposite entries is a sign.
+
+From here on we need only this support property, the Gram
+$UU\tr=khI$, and the two relations inherited from \eqref{intertwine},
+\[
+  (H_L^{(b)}\otimes I_v)U=-U(H_R^{(b)}\otimes I_v),\qquad
+  (T_L^{(b)}\otimes I_v)U=U(T_R^{(b)}\otimes I_v).
+\]
+In particular the rest of the proof applies to any two frames of
+order $k$ with such a matrix $U$. Form $G,N$ by \eqref{joined} from
+the two frames and tensor both matrices with $I_v$. Write $m=16k$
+and $Z=C\otimes U$. In $\ac G Z$ the terms with $K$ cancel.
+Of the others, $QC=CP=0$ leaves only the terms with $PC=CQ$,
+which cancel by the first relation. In $\ac N Z$ the minus sign
+in \eqref{joined} gives the cancellation by the second relation.
+Transposing these two anticommutators
+gives the same conclusion for $Z\tr$. Finally
+\[
+ \begin{aligned}
+ G^2&=(1-m)I,& N^2&=mI,\\
+ Z^2&=0,& \ac Z{Z\tr}&=32kh I=2mh I.
+ \end{aligned}
+\]
+It follows that $L=G+Z-Z\tr$ and $S=N+Z+Z\tr$ satisfy \eqref{target}
+with $n=mv$, since $\ac{Z-Z\tr}{Z+Z\tr}=0$. At equal vertex indices
+$G,N$ give the signs, with the diagonal of $G$ omitted. At unequal
+ones $Z,Z\tr$ supply them. Hence $I+L,S$ are the required pair.
+\end{proof}
+
+\subsection{A certificate of order 32}\label{maskcert}
+
+We construct the four matrices in Lemma~\ref{twosides} by splitting
+two complementary supports with a pair of projections. Conjugation
+by a common matrix will determine the right frame from the left.
+Use
+\[
+ W_2=\begin{pmatrix}1&1\\1&-1\end{pmatrix},\quad
+ J=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\quad
+ B=\begin{pmatrix}-1&1\\1&1\end{pmatrix}.
+\]
+Applying \eqref{frameproduct} to $(K,M)$ and $(J,W_2)$ gives the frame
+\[
+ H_L=K\otimes I_2+M\otimes J,\qquad T_L=M\otimes W_2.
+\]
+\par\Needspace{12\baselineskip}
+The table lists the rows of a matrix $V$ of order $16$, numbered
+from zero.
+\SeedTable[0.625\linewidth]{bit}
+Write $\bar i=\lfloor i/8\rfloor$ and let $a,c$ range over $\{0,1\}$.
+Define
+\begin{align*}
+ A_{(i,a),(j,c)}&=V_{ij}(-1)^{\bar i c+(\bar i+\bar j)a},\\
+ L_0&=(RM\otimes I_2)/16,\\
+ X&=(R(C+C\tr)\otimes B)/32 .
+\end{align*}
+We list the finite checks explicitly. First $AA\tr=16I$.
+The matrices $L_0,X$ are symmetric involutions which anticommute
+with one another and commute with both $H_L,T_L$. Put
+\[
+       H_R=-A\tr H_L A/16,\qquad T_R=A\tr T_L A/16 .
+\]
+Here $H_R$ has signs off the diagonal and $T_R$ has signs everywhere.
+The remaining frame conditions follow by orthogonal conjugation
+and the change of sign of $H_L$.
+
+Second, $A,L_0A,XA,L_0XA$ have entries in $\{0,1,-1\}$. The first
+two have the same support and the last two have its complement.
+The entrywise products of the first two and of the last two are
+symmetric. All these checks use only the two printed tables.
+For example one may form $16L_0$ and $32X$ first and clear the
+denominators before comparing integer entries.
+
+\begin{proof}[Proof of Theorem~\ref{transfermain}]
+For $i=0,1$ put $\Pi_i=(I+(-1)^iL_0)/2$ and take $D_{ij}=\Pi_i X^{i+j} A$.
+The support checks give a partition by symmetric supports, since
+$\Pi_0,\Pi_1$ take half the sum and half the difference of each
+pair of matrices. Equation~\eqref{intertwine} follows by the
+commutations and the definitions of $H_R,T_R$. As $X\Pi_i=\Pi_{1-i}X$,
+\[
+   D_{ij}D_{kl}\tr=16\Pi_i X^{i+j+k+l}\Pi_k
+      =\one_{j=l}\,16\Pi_i X^{i+k}\Pi_k.
+\]
+Thus \eqref{project} holds with $d=32$. Lemma~\ref{twosides} gives
+$16\cdot32^b v=2^{5b+4}v$. For a packet, apply Lemma~\ref{evaluate}
+first.
+\end{proof}

@@ -1,0 +1,189 @@
+\subsection{How far can one change lower the deficit?}
+For two codes $E,F$ write $t_0=|\lin E\cap\lin F|$ and let $e$
+be the exponent of $E/(E\cap F)$, equivalently of $F/(E\cap F)$.
+The two quotients pair perfectly by the dot product modulo $m$.
+The same quotients occur for the lattices by Lemma~\ref{lem:lattice}.
+
+\begin{proposition}\label{prop:exponent}
+If $e$ is odd, then
+\[
+             n-t_0-8d(F)\le e^2\big(n-t_0-8d(E)\big).
+\]
+In particular, if $F$ is complete,
+\begin{equation}\label{eq:drop}
+                 8e^2 d(E)\le(e^2-1)(n-t_0) .
+\end{equation}
+For an odd prime $p$ and a complete $F$ with $p^2\mid m$, there
+is a code $E$ at index $p$ attaining equality with $t_0=n/2$.
+\end{proposition}
+\begin{proof}
+Split the shared unit lines off both lattices, leaving $U$ and $U'$.
+Then $eU\subseteq U'$ and $eU'\subseteq U$. For $w$ characteristic
+in $U$, $ew\in U'$ is characteristic since for $x\in U'$
+\[
+                ew\cdot x=w\cdot(ex)\equiv (ex)^2\equiv x^2\bmod2 .
+\]
+Thus $s(U')\le e^2s(U)$, as claimed. We prove attainment below.
+\end{proof}
+
+\subsection{Neighbors of a complete code}
+Let $H$ have the $n$ counted rows of a complete $F$ as rows, with
+$\One^\top$ first. In the coordinates of~\eqref{eq:inverse} the
+lattice of $F$ is $\Z^n$. We recall the cyclic neighbor construction
+of Kneser in these coordinates, cf.~\cite[Proposition-Definition~3.1]{chenevier}.
+
+\begin{lemma}\label{lem:predecessor}
+For odd $e>1$ dividing $m$, the codes $E$ for which $F/(E\cap F)$
+is cyclic of order $e$ correspond bijectively to the cyclic subgroups
+of order $e$ generated modulo $e$ by a vector $u$ satisfying
+\[
+                  u_1=0,\qquad H^\top u=0,\qquad u^2=0\bmod e .
+\]
+Put $r_0=|\supp u|$. The shared lines are exactly the $n-r_0$ axes
+outside this support. If every nonzero entry is a unit modulo $e$
+and $r_0>e^2$, these are all the lines of $E$.
+\end{lemma}
+\begin{proof}
+The common lattice is
+$J=\{z\in\Z^n:z\cdot u\equiv0\bmod e\}$ for a surjective
+functional, unique up to a unit. It contains $e_1$ and the columns
+of $H$, giving the first two conditions. A generator of $U_H(E)/J$
+has the form $a/e$ with $a\in J$. By pairing with $J$, $a$ modulo
+$e$ belongs to $\langle u\rangle$, and it generates this subgroup
+since a smaller denominator would contradict the order of the class
+modulo $\Z^n$. Its norm forces $a^2\equiv0\bmod e^2$, so $u^2=0$
+modulo $e$.
+
+Conversely lift $u$ to $a$ with $e^2\mid a^2$, by adjusting by $ez$
+and solving one congruence for $2u\cdot z$ modulo $e$. This is
+possible by surjectivity and oddness. Two such lifts differ by $eJ$,
+by subtracting their squares. The lattice
+\[
+                         U=J+\Z a/e
+\]
+is integral unimodular by the two indices, independent of the lift
+and unit multiple. The columns of $H$ are characteristic on $J$
+and hence on $U$, since $eU\subseteq J$ and $e$ is odd.
+Lemma~\ref{lem:frame} gives the required code. The shared axes
+are read off from $J$. Under the unit-entry hypothesis every
+vector in $U\setminus J$ has at least $r_0$ coordinates of absolute
+value at least $1/e$, proving the last assertion.
+\end{proof}
+
+For equality in Proposition~\ref{prop:exponent} we want the scaled
+characteristic vector on the nonshared axes to have every coordinate
+$\pm1$. Take $e=p$ and $u$ half the difference of two columns of
+$H$. Its entries on its
+support of size $n/2$ are $\pm1$, and $H^\top u=0$ modulo $p$.
+Since $p^2\mid n/2$, we can take $a=u$. On the support $u/p$ is
+characteristic by oddness of the coordinates of $u$ and the
+odd-index argument. Its norm $n/(2p^2)$ attains the lower bound
+for $s(U)$ after the shared axes are removed.
+
+More generally, for a prime $p\mid m$, $p$ odd, sum any $p$ columns
+of $H$ modulo $p$. This gives a vector satisfying the congruences
+of Lemma~\ref{lem:predecessor}. It vanishes exactly where the
+chosen entries agree. Every row except the first is balanced.
+Averaging gives a choice with
+\[
+ r_0\ \ge\ (n-1)\left(1-\frac{2\binom{n/2}{p}}{\binom np}\right)
+                 >(n-1)(1-2^{1-p}).
+\]
+If the displayed lower bound exceeds $p^2$, this constructs
+a predecessor gaining $r_0$ rows in one move to $F$.
+
+\subsection{Simultaneous maxima in one move}
+The same complete code can be one move from a start with very
+few lines and many moves from another start counting almost half
+the rows. We give both constructions.
+
+\begin{proposition}\label{prop:jump}
+Let $p=3,5,7$, $h=4p$ and $n=h(h-1)^s$ with $s\ge1$. Put
+$r_0=n-3$ for $p=3$ and $r_0=n-1$ otherwise. There is a move
+of index $p$ to a complete code with
+\[
+              \text{gain}=r_0,\qquad
+              d(E)=\left\lfloor\frac{(p^2-1)r_0}{8p^2}\right\rfloor .
+\]
+Both numbers are maximal among all changes of index $p$ to
+complete codes at that width, even allowing losses.
+\end{proposition}
+\begin{proof}
+The first axis is always shared. At $p=3$ the support size in
+Lemma~\ref{lem:predecessor} is divisible by three by isotropy,
+so at least three axes are shared. This proves both upper bounds
+using~\eqref{eq:drop}.
+
+To attain both bounds, we need a vector annihilating the columns
+modulo $p$, with as few zeros as possible. We start with a column
+itself and alter a single block to introduce the required zeros while
+controlling the norm of an odd lift.
+
+Take a normalized local Paley matrix $P$ of order $h$, first row
+and column positive. At $q=h-1=11,19$ its core has $(i,j)$ entry
+$+1$ for $j-i$ a nonzero square, $-1$ otherwise, in residue order.
+At $27$ use~\eqref{eq:paley}. The following vectors, with entries
+concatenated, satisfy $v_1=1$, $P^\top v=0$ and $v^2=0$ modulo $p$.
+In the last column $z$ runs over the nonzero entries of $v$ and
+$\widehat z$ is the unique odd representative in $(-p,p)$.
+\[
+\begin{array}{c|l|c}
+ p& v & A_p=\sum_z(\widehat z^2-1)/8 \\ \hline
+ 3&\texttt{102012011211}&0\\
+ 5&\texttt{12124433424012424444}&7\\
+ 7&\texttt{1366463541063316364433646161}&15
+\end{array}
+\]
+Build the complete matrix by~\eqref{eq:phi} from the balanced rows
+of $P$ in each position, using the outer matrices of
+\eqref{eq:base} and~\eqref{eq:grow}. This uses only the sign
+construction and works also at $q=11$. Pick a position $i$
+and a column $w$ of the resulting matrix whose block in position
+$i$ is all ones, changing its sign if necessary. Such a column
+comes from a nonzero entry of $X$ in row $i$. Replace that block
+of $w$ by $v$ with its first coordinate deleted, calling the result
+$u$. The change $v-\One$ has first entry zero and is perpendicular
+to every column of $P$ modulo $p$. Thus $u$ is still perpendicular
+to every global column modulo $p$. Its square is unchanged modulo
+$p$ by the local square test. It has exactly $r_0$ nonzero entries.
+Move a row at a zero entry to the top and normalize by column signs.
+The conditions of Lemma~\ref{lem:predecessor} hold, and $r_0>p^2$.
+
+To compute the deficit, restrict to the support of $u$. Put
+$B=(p^2-1)r_0/8$. To attain the floor in the statement it suffices to find
+an odd lift $a$ with $(a^2-r_0)/8$ equal to the least nonnegative
+residue of $B$ modulo $p^2$. This residue is $A_p$ for even $s$ and
+$A_p+p$ for odd $s$, since
+$n\equiv(-1)^s4p\bmod p^2$. Begin with the odd representatives
+of $u$. At odd $s$ replace one entry of magnitude $p-2$ by its
+congruent opposite-sign representative of magnitude $p+2$.
+Such an entry occurs in each row of the table. This adds $8p$
+to the square. In both cases the resulting lift $a$ satisfies
+\[
+             a^2=p^2\big(r_0-8\lfloor B/p^2\rfloor\big).
+\]
+Thus $a/p$ is characteristic in the reduced neighbor, just as
+for the column difference. This attains the asserted deficit.
+\end{proof}
+
+For the promised comparison keep \emph{this} normalized matrix.
+Put $b_0=(p+1)/2$ and partition the $N=n/(h-1)$ positions into
+$\lfloor N/b_0\rfloor$ groups of size $b_0$, discarding the
+remainder. In each group put half the difference of the first
+and another column of $P$, with first entry deleted, in every
+position. Choose the second column to agree with the first in the
+local row used for normalization. There is such a column since
+that row has $2p$ plus signs. Set the other positions to zero.
+The resulting vector annihilates the global columns modulo $p$
+by~\eqref{eq:phi}, and vanishes on the normalized row. Its
+support consists of $2pb_0=p(p+1)>p^2$ ones.
+
+Apply Lemma~\ref{lem:predecessor} independently on these disjoint
+supports. More explicitly, on each support use the neighbor of
+the coordinate lattice defined by the indicated vector, leaving
+all other axes unchanged. Each individual change splits off the
+other axes, so the frame columns are characteristic on every
+resulting summand. With all changes made the index is
+$p^{\lfloor N/b_0\rfloor}$. Undoing one group at a time gives
+positive moves of gain $p(p+1)$, and no shorter sequence reaches
+this endpoint by~\eqref{eq:triangle}.

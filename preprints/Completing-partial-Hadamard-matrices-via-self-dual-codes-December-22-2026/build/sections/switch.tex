@@ -1,0 +1,188 @@
+\section{A two-row gain at index nineteen}\label{sec:switch}
+
+We prove Proposition~\ref{prop:switch}. Write $R\otimes f$ for the
+vector with local components $R_i f$ in~\eqref{eq:ortho}. We use
+the scaled local pairing $\langle\, ,\,\rangle_{20}$ throughout,
+reserving dots for ordinary products. The column signs $\Delta$
+are understood. We will split a local sign into two complementary
+parts and switch the outer row on just one of them. The other part
+will give the second line acquired in the same move.
+
+\subsection{Two local choices}
+In the order of \App{twenty} put
+\[
+\begin{aligned}
+ v&=(0,1,-1,0,0,0,0,0,0,0\mid1,1,1,1,-1,-1,0,-1,-1,0),\\
+ w&=(1,0,0,1,1,-1,1,-1,-1,-1\mid0,0,0,0,0,0,-1,0,0,1).
+\end{aligned}
+\]
+They have complementary supports of size ten and sum zero in
+each half. For $z=v,w$ take $B_z=\langle z\rangle+(\cy\cap z^\perp)$
+over $\F_5$. These are index-five moves since $z$ is isotropic,
+outside $\cy$ and perpendicular to the two old lines. The additional
+lines, with a set bit meaning a negative entry, are
+\[
+\begin{array}{c|l|c}
+  &\text{new masks}&\text{all lines perpendicular over }\R\text{ to}\\ \hline
+ B_v&\texttt{717c8 8d678 9e1ca f223a}&v\\
+ B_w&\texttt{1da1e}&v,w
+\end{array}
+\]
+For a direct check use the ten equations of \App{twenty} and
+$z^\perp$, adjoin $z$ to the kernel and try the pivot signs in
+a systematic basis, up to negation. In particular $2v,2w$ are
+roots perpendicular to the units in the respective lattices.
+
+\subsection{Switching two signs}
+At order 380 use $X=I$, $Y$ from~\eqref{eq:base}, and number
+positions from zero. Set $i=0$ and $g=Y(e_1+e_2)$. Here
+$g_i=2$, and the other nonzero entries consist of two of absolute
+value one and eight of absolute value two. Indeed $g^2=38$, and
+just the two selected positions have odd entries. Thus $D=\supp g$
+has size eleven (mask \texttt{5c1d7}). Put
+\[
+                  R=e_i-\frac2{19}g .
+\]
+Then $R^2=1$ and $Y^\top R$ is $Y^\top e_i$ with entries 1 and 2
+negated.
+
+For $s\ge2$ write $i=(i_0,r)$ with $i_0$ any old index. In the
+last row variant let $K$ be its core. Restrict row $r$ of $K$ to
+two opposite entries, setting all others to zero, and call the
+resulting column $z$. Now use $g=e_{i_0}\otimes Kz$. Again
+$g_i=2$, $g^2=38$ and the same multiplicities hold. In the row
+recursion the all-ones term kills $g$, and $K^\top Kz=19z$.
+Thus $Y^\top R$ is $Y^\top e_i$ with the two indicated inner
+signs reversed in every block coming from a nonzero old $Y$ entry.
+
+At $i$ move to $B_w$, and at the ten positions
+$J=D\setminus\{i\}$ move to $B_v$. This gains $1+10\cdot4=41$
+rows. Consider
+\[
+                 x=e_i\otimes w+R\otimes v .
+\]
+It is a sign by~\eqref{eq:phi}. The coordinate at infinity uses
+$w_\infty=1$, $v_\infty=0$, and on each finite symbol the two
+supports select just one of $Y^\top e_i,Y^\top R$. The table
+gives perpendicularity to all current units. Also $19x$ belongs
+to the current lattice $L$. Its components have constant parity
+and zero sum, and reduce modulo five to $-w$ at $i$ and multiples
+of $v$ elsewhere. Since $x\notin L$, its order modulo $L$ is
+nineteen. By the correspondence in Lemma~\ref{lem:lattice} and
+the extension~\eqref{eq:adjoin}, the move adjoining $x$ gives
+\[
+ L'=M+\Z x,\qquad M=\{y\in L:\langle y,x\rangle\in\Z\}
+                    =L\cap L'.
+\]
+It retains all current rows and has index nineteen.
+
+\subsection{No third gain}
+Orient any newly acquired line $y$ so that $y-Ax\in M$ for
+$1\le A\le9$. All its components are perpendicular to the old
+units. Off $\{i\}\cup J$ they vanish by integrality of norms.
+At $j\in J$ the component has the form
+\[
+              l+\beta(2v),\qquad l\in K(B_v),\qquad
+              \beta=-[A g_j]_{19}/19 ,
+\]
+where the residue is centered. If $l\ne0$, its norm is at least
+two. At norm at least three, the length after translation is at
+least $\sqrt3-9\sqrt2/19>1$. A root other than $\pm2v$ has
+absolute pairing at most one with $2v$, so the translated norm
+is at least $2-2|\beta|+2\beta^2>1$. Thus every such component
+is proportional to $v$.
+
+Only the central component can contribute on $\supp w$, so each
+of its entries there has absolute value one, using the nonzero
+rows of both $X$ and $Y$. This costs at least half the unit norm.
+Any noncentered coefficient of $2v$ off the center would have
+magnitude at least $10/19$, costing more than the remaining half.
+Thus all these coefficients are already centered. Their total cost,
+multiplied by $19^2$, is
+\[
+          4A^2+16[2A]_{19}^2
+             \in\{68,272,612,1088,1396,928,596,400,340\}
+\]
+in order of increasing $A$. Only $A=1$ fits. Hence $x,y$ agree
+off the center. For a different line $x-y=e_i\otimes r$ with
+$r$ a root. Each entry occurs up to sign in the image, so $r$
+has ten nonzero entries $\pm2$. Orthogonality gives
+\[
+                 (15/19)\,v\cdot r+w\cdot r=20 .
+\]
+The even integer $v\cdot r$ is divisible by nineteen and at most
+twenty in absolute value, hence zero. Thus $r=2w$. Conversely
+$x-2e_i\otimes w$ is a sign by the same support argument and
+$2e_i\otimes w\in M$. This gives exactly the second line.
+
+\subsection{The deficit increases by two}
+Only the eleven displayed summands change. Write $L,L',M$ for the
+restrictions to their sum. Each $K(B_v),K(B_w)$ has characteristic
+minimum eleven. Indeed their reduced ranks are 14 and 17, so
+$d\le1$ by~\eqref{eq:minimum}, since at $d=2$ the latter
+reduction would contain a unit. The following characteristics
+attain eleven.
+{\small
+\[
+\begin{aligned}
+ c_v&=(7,3,-1,-5,3,3,-1,-1,-1,3,-1,-1,-1,7,-5,-5,-1,-1,-1,-1),\\
+ c_w&=(-3,-7,-3,1,1,1,1,1,1,-3,-3,-7,1,1,5,1,1,5,5,1).
+\end{aligned}
+\]
+}
+Both have zero sum, ordinary square 220 and the required residues
+modulo five. Indeed up to negation the characteristics of $K(B)$
+are exactly $4z-\One$ with $\One^\top z=5$ and $z\bmod5\in B$.
+To see this, reduce modulo $2K(B)$ from the characteristic
+$20e_1-\One$ and use the constant parity description of $K(B)$.
+
+The characteristics of $L'$ are precisely the vectors $c+2A x$
+with $A\in\Z$ and $c$ characteristic in $L$ satisfying
+$\langle c,x\rangle\in 2\Z+1$.
+Indeed an even multiple of $x$ takes any such characteristic
+of $L'$ into $M$, since the index is odd. Testing on $19L\subset M$
+gives characteristic parity on $L$, and testing on $x$ gives the
+odd pairing. These tests also suffice by $L'=M+\Z x$.
+Take $c_w-4w$ at $i$ and $\operatorname{sgn}(g_j)c_v$ at $j\in J$.
+The resulting $c$ has norm 129 and pairs with $x$ to $-5$.
+Indeed $\sum_{j\in J}|g_j|=18$ and the local products are
+\[
+      c_w\cdot v=-28,\qquad c_w\cdot w=0,\qquad c_v\cdot v=20 .
+\]
+Thus $c+4x$ has norm $129-40+16=105$.
+
+For a lower bound we want to remove the unknown multiple of $x$
+while retaining a contribution from each position. Project off $v$
+at every position and also off $w$ at $i$. This kills $x$, so we
+may project $c$ alone. At each
+$j\in J$ the projected norm is at least nine. The characteristic
+pairs evenly with the root $2v$, so by adding multiples of $4v$
+we can bring its pairing with $v$ into $[-1,1]$. This removes
+at most two from a norm of at least eleven.
+
+At $i$ write the characteristic up to sign as $4z-\One$. Shift
+$z$ by integer multiples of $v,w$ to make $d=z\cdot v$ and
+$e=z\cdot w$ at most five in absolute value. Still
+$\One^\top z=5$, $z\bmod5\in B_w+\langle v\rangle$ and $5\mid e$.
+The projected norm
+\[
+                   4z^2/5-1-2(d^2+e^2)/25
+\]
+is strictly greater than five. Otherwise $z^2\le12.5$, hence
+$z^2\le11$ by parity. Enumerate the two supports separately
+in $[-3,3]^{10}$, discarding a half of sum $u$ and square $b$
+if $b+|5-u|>11$. Match complementary sums and opposite values
+on the nine checks for $B_w+\langle v\rangle$. The only triples
+$(z^2,|d|,|e|)$ are $(9,1,0),(11,1,0),(11,3,0)$ with respective
+counts $8,64,24$, all giving at least $153/25$. The calculation
+and local data are checked in \file{switch.py}.
+
+The two new orthogonal units lie in the removed space. A
+characteristic pairs oddly with each, so this space contributes
+at least two more to the norm. Thus $s(L')>90+5+2=97$. It is congruent
+to $s(L)=121$ modulo eight, by applying~\eqref{eq:minimum}
+to the full lattices and canceling the unchanged complement.
+Hence it equals 105. This proves the claimed increase. Finally distinct old
+indices $i_0$ give disjoint supports. Each step on one support
+leaves the other summands untouched by the formula for $L'$,
+so the gains and deficit changes add independently.

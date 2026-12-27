@@ -1,0 +1,295 @@
+\section{Paths and deficits at width 28}\label{sec:paths}
+
+We finish Proposition~\ref{prop:28}. All paths here start from
+$\cx$ and retain every row acquired, including the five rows $A$.
+The minimum image rank for a completion is three. Requiring the
+first move to gain three rows raises it to four in seven cases
+and to five in the eighth. The extra obstruction in the eighth case appears
+after taking a second quotient by a candidate direction.
+
+There are two ways to specify each code on these positive paths.
+We can give just one sign for the next move and use~\eqref{eq:one}.
+Alternatively, we can give all signs accumulated so far and
+apply~\eqref{eq:extension} to the original code. The equivalence
+follows from Proposition~\ref{prop:short}.
+
+\subsection{A three-move path}
+At width 28 let $C(J)$ be the code~\eqref{eq:extension} with
+$B=\cx$ and $C$ the span of $A$ and a set $J$ of mutually
+orthogonal signs perpendicular to $A$. Its index from $\cx$ is
+$7^\beta$ for $\beta$ the rank of the images of $J$. For $J\subseteq J'$
+with rank increasing by one, the intervening index is seven by
+the nested-span calculation in Proposition~\ref{prop:short}.
+
+Number the rows of $H_0$ from zero. Starting with $J=\varnothing$,
+use successively the rows with indices
+\[
+       \{13,21\},\qquad \{11,13,14,15,17,21,25,26,27\},
+            \qquad \{5,\ldots,27\}.
+\]
+The nested sets force the specified rows to persist. To check that
+no unintended rows enter, count all the lines at each step. We get
+\[
+  \begin{array}{c|rrrr}
+    |J|&0&2&9&23\\ \hline
+    \beta&0&1&2&3\\
+    t(C(J))&5&7&14&28
+  \end{array}
+\]
+In each case the counted lines are exactly $A$ and the listed rows. To check a list,
+row reduce the generator matrix in~\eqref{eq:extension} modulo seven
+and enumerate the $2^{13}$ assignments of signs on the fourteen pivot
+positions with initial entry positive. Keep those giving signs
+everywhere with sum zero or 28. The script \texttt{paths.py} does
+this for this path and the eight paths in the next table. The last code
+is $\widehat C_{28}$ since it contains the
+self-dual row span of $H_0$.
+
+\subsection{First moves gaining three lines}
+By \App{local} and Lemma~\ref{lem:choices} each of the eight
+triples gives exactly one such move. For a triple $T$, let
+$\beta(T)$ be the minimum image rank of the 23 additional rows in
+a full completion of $A$ containing $T$. The following table supplies
+upper bounds by explicit completions. Its last two columns will
+give lower bounds in the next subsection. Each mask, read as in
+\App{local}, specifies one new sign $x$ for a move.
+Replace the current code $B$ by $\F_7x+(B\cap x^\perp)$. Check that
+$x$ is perpendicular to every currently counted row and is outside
+$B$. This gives index seven, retains the rows and determines the move
+uniquely by Lemma~\ref{lem:choices}. Use the pivot enumeration
+of the preceding subsection to recover each whole batch of newly
+counted lines. The first batch is $T$ and contains the first mask in that
+row of the table. The successive image ranks
+are $1,2,\ldots$ by Proposition~\ref{prop:short}. The file
+\texttt{paths.dat} also lists the full batches, separated by slashes.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}cllrr@{}}
+\toprule
+ & One mask per move & Local line counts & Candidates & Line bound\\
+\midrule
+1 & \texttt{78bd44a f85e894 4c506fe 1e4db8a}& $5,8,11,14,28$ & 2491 & 12\\
+2 & \texttt{991ef42 45aecf0 16173f4 0f4d85e}& $5,8,10,13,28$ & 2478 & 11\\
+3 & \texttt{1e6c8da f0c86d6 4a0f6bc 2ed5750}& $5,8,10,13,28$ & 2519 & 14\\
+4 & \texttt{3bad158 78dde80 0e1da3e 3436cdc}& $5,8,11,16,28$ & 2526 & 11\\
+5 & \texttt{a64ff10 9ea878a 4fad894 1fd5360}& $5,8,10,14,28$ & 2515 & 12\\
+6 & \texttt{ca4f5d0 346e8f8 6ddd814 1d9e54a}& $5,8,10,13,28$ & 2520 & 12\\
+7 & \texttt{788e3aa b2cfcc0 3d533c4 1db8cca}& $5,8,10,14,28$ & 2512 & 12\\
+8 & \texttt{72971f0 a68ff02 5545bc6 3daa1ca 0e136ee}& $5,8,9,10,11,28$ & 2470 & 11\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Lower bounds through a triple}
+Here are the counts in the last two columns, implemented in
+\texttt{continuations.py}. Take all local signs perpendicular to
+$A,T$ up to sign. Project their images modulo the common direction
+of $T$, using $v\mapsto v-v_i u$ as in \App{local}.
+The images remain nonzero since the three rows exhaust their point.
+The fourth column counts these candidates. Group them by projective
+point in the quotient. Since $T$ uses one dimension, a completion
+of rank at most three
+has at most two dimensions left in this quotient. Its $23-3=20$
+further signs would therefore have to lie on one projective line.
+
+A line with at most one point of multiplicity at least two carries
+at most seven plus the largest multiplicity. For all pairs of distinct
+points of multiplicity at least two, sum the multiplicities at the
+eight points of the line they determine. The maximum of these sums
+and the preceding bound gives the last column. Even the largest
+entry, $14$, is less than $20$. Thus $\beta(T)\ge4$ for every triple.
+
+\smallskip\noindent\emph{The exceptional triple.}
+For the last triple the multiplicities one, two, three occur at
+$1989,209,21$ points respectively. These account for
+$1989+2\cdot209+3\cdot21=2470$ candidates. To exclude rank four
+we pass to a second quotient.
+Take each of the 2470 candidates $x$ in turn as a member of the
+completion, with point $[u]$ in the quotient. Allow all $c$ candidates
+at $[u]$, including $x$. At other points retain only candidates
+perpendicular to $x$ and project again, now modulo $u$. Group by
+the new projective point. A rank-four completion would have to place
+at least $20-c$ rows on a projective line in this second quotient.
+
+The largest group size is at most seven. If at most one group
+supplied two or more rows, the other seven points would supply at
+most one each. This would give at most $c+7+7<20$ rows. Thus at
+least two groups must each supply at least two rows. Taking the two
+most used groups and writing their available sizes in descending
+order $f,g$, we must have
+\[
+                        g\ge2,\qquad c+f+7g\ge20 .
+\]
+Indeed the largest use is at most $f$ and every other use is at most
+$g$. Test all $514\,840$ unordered pairs meeting these conditions over
+all $x$. Take the $c$ candidates at $[u]$ and all candidates at the
+eight points of the line through the pair in the second quotient.
+Only four distinct sets so formed have size at least 20. For each
+formation of such a set, choose an orthogonal pair of rows, one
+from each of the two groups. Over the resulting 183 choices the
+largest count of the pair and all other rows in the set perpendicular
+to both is 12. This excludes rank four.
+
+\smallskip\noindent\emph{A second exclusion of rank four.}
+Ordering the masks before the second projection avoids the final
+pairwise orthogonality test. Take $x$ to be the least of the twenty
+masks in a putative completion.
+Keep only $x$ and larger masks perpendicular to $x$. The number
+$c$ now left at its point, including $x$, is $1,2,3$ in respectively
+$2219,230,21$ of the 2470 tests. In the second quotient order the
+nonempty points by decreasing multiplicities $a_1\ge a_2\ge\cdots$,
+breaking ties arbitrarily. No single point has size $20-c$ or more.
+If $i<j$ are the first two nonempty points in this order on a line carrying
+$20-c$ or more candidates, then
+\[
+             a_i+\sum_{v=j}^{j+6}a_v\ge20-c ,
+\]
+where missing terms are zero. Indeed only six other points can
+contribute, all later than $j$. For all $76\,870$ pairs passing
+this test over all $x$, the actual sum on the line is below $20-c$.
+This calculation in \file{projection.py} needs no test of further
+pairwise orthogonality.
+
+The paths in the table therefore attain $\beta(T)$ in every case.
+For a path to any completion through $T$, the final image contains
+at least $\beta(T)$ independent vectors. Thus the endpoint index
+is divisible by $7^{\beta(T)}$. By~\eqref{eq:triangle} this forces
+at least four moves for the first seven triples and five for the last.
+
+\subsection{Deficits on the paths}
+At width $28$ we have $\mu=49-14d$. Thus to show that each of the
+paths above keeps deficit one until its last move, we must exhibit
+an odd lift of norm $35$ and exclude smaller odd norms. The final
+code has deficit zero by~\eqref{eq:bessel}.
+
+\smallskip\noindent\emph{Witnesses of norm $35$.}
+Up to the last move each path has a common odd lift of norm $35$.
+For the three-move path take
+\[
+ (2,2,-3,1,-1,0,1,0,1,0,1,2,-1,-1,0,-1,0,-1,0,0,0,0,1,1,0,1,1,1).
+\]
+The other eight witnesses are given in \texttt{deficits.py},
+encoding each entry by adding four.
+Each has sum $\pm7$, is orthogonal modulo seven to the rows of $M_*$
+and to all additional rows before the last move, and so belongs to
+the successive codes by~\eqref{eq:extension}.
+
+All these witnesses, and those in the greedy calculation below, can
+also be found directly from the printed data. Enumerate the vectors
+$w\in W+2O$ of norm 15 by the 32 masks and the kernel test of
+\Sec{paley}, trying entries in $[-3,3]$. There are
+$94\,208$. For each try
+$M_*^\top(\epsilon,1,1,1,1,w)^\top/4$ with the sign $\epsilon$
+making the result integral, as in Lemma~\ref{lem:frame}. For every
+path at least one result is orthogonal modulo seven to all the
+required rows.
+
+\smallskip\noindent\emph{Necessary conditions at norm $21$.}
+There are always at least five rows. By~\eqref{eq:bessel},
+a lift $a$ of odd norm would have
+\[
+                 5\cdot7^2\le t(C(J))\cdot7^2\le28a^2 .
+\]
+This excludes norm seven. The only other odd multiple of seven
+below $35$ is $21$, which requires $t(C(J))\le12$.
+
+Suppose $a^2=21$. All products of $a$ with counted rows are odd
+multiples of seven. A product of absolute value at least $21$,
+together with any four others, would give
+$21^2+4\cdot7^2>28\cdot21$. Hence each has absolute value seven.
+Put $Y=Ra$. This is characteristic in $O$ because the columns of
+$R$ are characteristic and the sum of $a$ is odd. Using
+$R^\top R=28I-A^\top A$ and $Ax=0$ for $x\in J$ gives
+\[
+ \begin{aligned}
+      Y^2&=28a^2-(Aa)^2=28\cdot21-5\cdot49=343,\\
+      (Rx)\cdot Y&=28x^\top a .
+ \end{aligned}
+\]
+Thus every added row must satisfy
+\begin{equation}\label{eq:test}
+                         |(Rx)\cdot Y|=196 .
+\end{equation}
+
+Take one sign $z_i$ per batch through this stage, using row 13
+first on the three-move path. For the other paths take the first
+sign listed in each batch. Row reduction verifies that their images
+form a basis for the images of $J$. By~\eqref{eq:extension} the
+image of $C(J)$ modulo $\cx$ is spanned by those of $J$. Thus
+$a$ differs from a sum $\sum_i t_i z_i$ by an element of
+$\Lambda_{\cx}$. Since
+$M_*\Lambda_{\cx}\subseteq7(\Z^5\perp O)$, this gives a congruence
+for $Y$ modulo $7O$. Also $Y\equiv W\bmod2O$ and $Rz_i\in4O$
+by~\eqref{eq:four}. Combining these, we get
+\[
+             Y\in7W+\sum_i t_i Rz_i+14O,
+                       \qquad t_i\in\{0,\ldots,6\}.
+\]
+If every $t_i$ were zero then $Y/7\in W+2O$ would have norm
+$343/49=7$, contradicting~\eqref{eq:shortest}. By negating $Y$ the
+last nonzero coefficient may be taken in
+$\{1,2,3\}$. It suffices to test each tuple when this last direction
+first appears, since the conditions~\eqref{eq:test} only accumulate.
+
+\smallskip\noindent\emph{The finite test.}
+To enumerate this coset of $14O$, use the $32$ cosets of $K_0$
+in $O$. For each tuple take the $32$ offsets
+\[
+     v=7W+\sum_i t_i Rz_i+7\sum_{j=0}^4 b_j(2x_j),
+       \qquad b_j\in\{0,1\},
+\]
+where $x_j$ are the lattice generators of \Sec{paley}.
+List $Y_i\equiv v_i\bmod14$ in $[-18,18]$, keeping total squared
+length 343 and $\eta((Y-v)/14)=0$. This is precisely the test for
+membership in $v+14K_0$ at that length. For the three-move path only
+the first move matters. The three values of $t_1$ give respectively
+$64,56,70$ candidates before the syndrome test and none after
+(\texttt{geometry.py}). For the eight paths in the table a total of
+5920 candidates pass the syndrome test and none satisfies
+\eqref{eq:test} for every added row (\texttt{deficits.py}).
+Thus every path specified above has the claimed sequence of deficits.
+
+\subsection{All greedy paths}
+Start with the $133\,051$ lines of \App{local}. At
+each node take \emph{every} largest group of Lemma~\ref{lem:choices}
+in turn. Use a representative to form the next code, keeping for the
+next step just the candidates perpendicular to every row of the group.
+This list is exhaustive since old rows are always retained.
+An empty list is a leaf. By Lemma~\ref{lem:choices} a nonempty
+list always permits another positive move. The computation in \texttt{greedy.py} gives
+the following counts of paths, distinguished by their codes at
+each step.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{\qquad\qquad}lrr@{}}
+\toprule
+Gains & Paths & Final rows & Gains & Paths & Final rows\\
+\midrule
+$3,5$       &  1 & 13 & $3,3,3$   & 15 & 14\\
+$3,4,1$     &  1 & 13 & $3,3,3,2$ &  1 & 16\\
+$3,4,1,1$   &  2 & 14 & $3,3,3,6$ &  1 & 20\\
+$3,4,2$     & 10 & 14 & $3,3,5$   & 17 & 16\\
+$3,4,2,2$   &  1 & 16 & $3,4,4$   & 10 & 16\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+There are $59$ leaves with $57$ different row sets. All are
+incomplete. An empty candidate list excludes even a sign outside
+the final code, so these row sets are maximal. For the deficit, each path has a common
+odd lift of norm 35. The file \texttt{greedy.dat} gives witnesses,
+adding four to each coordinate as in \texttt{deficits.py}.
+It remains to exclude norm 21 when there are at most 12 rows.
+The eight-row stages were checked in the preceding subsection. Every
+twelve-row stage still admits a further sign. A lift of norm $21$
+at such a stage would give $12\cdot7^2=28\cdot21$, so the product
+criterion of \Sec{moves} would make the rows maximal. This
+excludes that norm. At the 21 eleven-row stages, all reached by
+gains $3,3$, use the same test as in the preceding subsection. The
+additional 1800 candidates after the syndrome test all fail
+\eqref{eq:test} for some added row. Here the code at each stage is
+$C(J)$ for the rows gained so far by Proposition~\ref{prop:short}.
+
+This completes the proof of Proposition~\ref{prop:28}.

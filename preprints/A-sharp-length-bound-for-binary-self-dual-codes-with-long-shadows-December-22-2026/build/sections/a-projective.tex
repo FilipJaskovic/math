@@ -1,0 +1,187 @@
+\section{Distinct columns force self-duality near equality}\label{app:proj}
+
+For Proposition~\ref{prop:proj} the generator columns of $C$ are distinct and nonzero.
+This places two restrictions on its shortening $D$. One forbids short words, the other
+excludes columns in the image of the Gram matrix. We will see that positive Gram rank and
+a small gap would force a violation of one of these restrictions. Once $q=0$,
+Appendix~\ref{app:list} determines the possible shortenings and Appendix~\ref{app:models}
+recovers their graphs.
+
+\subsection{The cost of a restriction}
+Use the shortening $D$ of Lemma~\ref{lem:short}, with generator matrix $G_D$, maximum
+weight $B$ and column multiplicities $a$. We return to the binary notation of
+Section~\ref{sec:characters}, in particular $q=n-2\dim C$. To count repeated columns even
+after signs appear, use absolute mass in the Gram inequality. For a signed array put
+\[
+           S(a)=\sum_u |a(u)|+17E(a)-8r-2g .
+\]
+This is nonnegative by~\eqref{eq:gram}. For our shortening the mass is $\ell$,
+$E(a)=2B-\ell$ and $g=q$, giving
+\begin{equation}\label{eq:slack}
+       S(a)+34(n-2w-B)=2\Lambda\le16.
+\end{equation}
+Thus $B=n-2w=2r-q$. The hypotheses also give
+\begin{equation}\label{eq:projective}
+  D\text{ has no word of weight one or two},\qquad
+                   \supp(a)\cap R_a=\varnothing .
+\end{equation}
+Indeed $C^\perp$ has minimum distance at least three, and $(z,0)\in C^\perp$ for $z\in
+D$. If the column $G_De_i$ lies in $R_a=\operatorname{im}(G_DG_D^{\mathsf T})$, choose
+$k\in D$ with $G_Dk=G_De_i$. Then $e_i+k\in D^\perp$. Its graph word plus $(k,0)$ is
+$(e_i,\pi(e_i+k))\in C^\perp$, of weight at most two by Lemma~\ref{lem:short} with $z=k$.
+
+For a pivot as in Lemma~\ref{lem:excess} denote the restricted array by $b$ and the Gram
+rank drop by $\lambda$. Its cost is
+\[
+ S(a)-S(b)\ge p_d-2\lambda+17(|a(v)|-1),
+ \qquad p_d=2^d-1+17-8d .
+\]
+Indeed all pairs outside $H$ disappear, and combining terms inside $H$ cannot increase
+absolute mass. Thus the loss is at least $2^d-1$. Here $p_d=10,4,0,0,8$ for
+$d=1,\ldots,5$, and $p_d>16$ thereafter. By~\eqref{eq:gramstep} the drop is zero for
+$d\ge3$, so $p_d-2\lambda\ge0$. Every step thus has $|a(v)|=1$ and $E(a)=1+E(b)$, as
+another unit of either pivot magnitude or decrease in $E$ would cost 17.
+
+At $d=1$ the cost is $10+2m-2\lambda$, where $2m$ is the loss of absolute mass beyond the
+pivot from cancellations in $b(t)=a(t)-\sigma_v a(t+v)$. At $d\ge2$ use~\eqref{eq:pivot}
+and put
+\[
+       p=|T|,\qquad
+       \nu=|\{t\in T^\times:\varepsilon(t)b(t)\ge0\}|.
+\]
+For $t\in T^\times$ the translate $U+t$ adds $2^d-1$ units of mass off $H_0$. At $t$
+itself the change $|b(t)+\varepsilon(t)|-|b(t)|$ is $+1$ at the $\nu$ indicated points
+and $-1$ at the others. Hence
+\begin{equation}\label{eq:stepcost}
+       S(a)-S(b)=p_d+(2^d-2)(p-1)+2\nu-2\lambda.
+\end{equation}
+We call the array of one character on a punctured space a
+\emph{signed simplex}. For $p=1$ the step splits off a signed simplex.
+For $p=2$ it adds a signed simplex on $U\oplus T$, sharing the line $T$ with the span of
+$b$. At $d=2$ and odd $p$ it creates a nondegenerate plane in $R_a$ with character signs
+on its three points. In particular at least one of these coefficients is positive.
+
+In all other cases with $p>1$ and cost at most sixteen the list is
+\begin{equation}\label{eq:steps}
+\begin{array}{c|cccc}
+ (d,p)&(2,2),(3,2)&(4,2)&(2,4)&(2,6)\\ \hline
+ \text{cost}&6+2\nu&14+2\nu&10+2\nu&14+2\nu.
+\end{array}
+\end{equation}
+Indeed $p$ is a power of two for $d\ge3$ by Lemma~\ref{lem:split}. For a nonnegative
+array the added signs are all positive, so $b$ has exactly $p-1-\nu$ negative entries,
+all $-1$.
+
+\subsection{Small signed arrays}
+A row of an array means the evaluations of a linear form on its columns, counted with
+absolute multiplicity. For the original array a row of weight two would
+contradict~\eqref{eq:projective}. After restriction we must allow negative entries on the
+Gram image, since a positive term can be subtracted there. We write $b|_{R_b}\le0$ also
+when some or all of these entries vanish.
+
+We will use the following consequence of $M(b)=PM(a)P^{\mathsf T}$. If the pivot $v$
+belongs to $R_a$, then every lift of every element of $R_b$ lies in $R_a$. Indeed
+$R_b\subseteq P R_a$ and any two lifts differ by $v$.
+
+\begin{lemma}\label{lem:smallrank}
+Suppose $b|_{R_b}\le0$ and $M(b)$ has positive rank.
+\begin{enumerate}
+\item $S(b)\ge6$. If $S(b)\le6$, then either $b$ has a row of weight two, or some
+character twist makes every coefficient positive on its support except for one
+coefficient $-1$. If $S(b)\le6$, $b$ itself cannot have zero, two or three negative
+coefficients.
+\item If $b$ is nonnegative, then $S(b)>8$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+First remove only the summands split off at $d\ge2$, $p=1$. These have dimension at least
+three, since a signed plane would have a positive term in $R_b$. They leave the Gram
+image unchanged. A row on the remaining summand extends by zero, and a twist there
+extends to make all removed summands positive. At the first remaining step the case
+$d=2$, $p$ odd is likewise impossible. Hence this step costs at least six.
+
+If $S(b)\le6$, the restriction at this step is a sum of independent signed simplices of
+dimensions two through four, by zero cost. For $d\ge2$ we have $p=2$, $\nu=0$. The new
+simplex cancels a point of an old one. Some old plane must supply the positive rank. Its
+only positive point must have been canceled, leaving two negative points. The new
+simplex, of dimension three or four, has lost a negative point and has at least three
+more. A nonzero form on the plane vanishing at the canceled point extends by zero over
+the other summands and the new simplex, giving the row of weight two.
+
+For $d=1$ the cost forces $\lambda=2$ and $m=0$. The pivot belongs to $R_b$ by the
+projection calculation in Theorem~\ref{thm:gram}, so is negative. The restricted
+coefficients are sums over pairs. Each nonzero term lifts just once, with its sign
+unchanged. Twist by the character of the restriction, extended trivially on the pivot, to
+leave just the pivot negative. Before twisting, any nonconstant character on a block of
+dimension at least three would contribute at least four negatives. A plane in the
+restriction is impossible, since every lift of a point in its Gram image lies in $R_b$,
+including a lift of a positive point. Thus the original number of negatives is one or at
+least five.
+
+Finally if $b$ is nonnegative and $S(b)\le8$, a size-one pivot is outside $R_b$, so its
+rank drop is zero and it would cost ten. In~\eqref{eq:steps} only $p=2$ is possible. The
+restriction has cost remaining at most two, with the same Gram image and nonpositive
+entries there since the new terms are positive. This contradicts the first assertion.
+\end{proof}
+
+When a new simplex cancels a single negative term, a short row on the remaining array
+must vanish at that point to extend by zero.
+
+\begin{lemma}\label{lem:one}
+Suppose $b|_{R_b}\le0$, the Gram rank is positive and even, $S(b)\le10$, and $b$ has just
+one negative entry, $b(z)=-1$. There is a row of weight two vanishing at $z$.
+\end{lemma}
+
+\begin{proof}
+Again remove only summands split off at $d\ge2$, $p=1$. These are positive of dimension
+at least three. Denote the next restriction by $c$. If $d\ge2$, we must have $p\ge2$. A
+negative pivot would give at least two negative entries from the outside pairs. A
+positive pivot gives equal signs in each outside pair, so they are all positive.
+By~\eqref{eq:pivot} all added signs are positive. Thus $c|_{R_c}\le0$ and $S(c)\le4$ with
+the same positive rank, contrary to Lemma~\ref{lem:smallrank}.
+
+Suppose $d=1$ with pivot $v$. If $v\notin R_b$, the rank drop is zero and the cost forces
+$m=0$, $S(c)=0$. The rank comes from a plane of $c$. On this plane choose a nonzero form
+annihilating the component of $z$ projected to the plane. Extend by zero on the other
+blocks and $v$. Every point of the plane lifts once, so this gives the required row.
+
+Otherwise $v=z$ and the pivot is negative. The restriction $c$ is nonnegative, vanishing
+on $R_c$ since every lift of a point of $R_c$ lies in $R_b$. Its cost remaining is at
+most four. Thus $M(c)=0$ by Lemma~\ref{lem:smallrank}, and the rank drop is two by
+evenness. With zero Gram matrix and $S(c)\le4$, the array $c$ is a direct sum of $j$
+positive simplices of dimensions three and four, by~\eqref{eq:steps}. Each point $y$ in
+block $i$ lifts once, to $y+f_i(y)v$.
+
+In coordinates starting with $v$ the off-diagonal column of $M(b)$ is
+$u=\sum_{i,y}f_i(y)y$. Since the remaining principal submatrix vanishes, rank two
+requires $u\ne0$ and $R_b=\spn{v,u}$. The opposite-sign test in Theorem~\ref{thm:gram}
+applies with the pivot negative. At pivot sign $-1$ its contribution is $+1$ and the
+signs on the blocks are $(-1)^{f_i}$. Since $E(b)=1+j$, the negative minima
+of these arrays sum to at most $j+2$. Thus all but at most one $f_i$ are linear. A linear lift contributes zero to $u$ since a simplex of dimension at least three
+has zero Gram matrix. Thus $u$ is a point in one block and its lift gives a positive term
+in $R_b$, impossible.
+\end{proof}
+
+\subsection{Proof that the defect vanishes}
+Suppose $q>0$. It is even by Proposition~\ref{prop:odd}, since $n$ is even. Strip
+independent simplices from $a$ as above. At the first nonsplit step the pivot lies
+outside $R_a$ by~\eqref{eq:projective}, so the Gram rank drop is zero.
+
+If $d=1$, choose the complement of the pivot to contain $R_a$. Then $R_b=R_a$ and
+$b|_{R_b}\le0$. Since this step costs $10+2m$, the lower bound of six in
+Lemma~\ref{lem:smallrank} forces $S(b)=6$ and $m=0$. A row of weight two in $b$ lifts to
+one in $a$ by setting the form to zero on the pivot. If a character twist leaves just one
+negative term, take instead the linear form equal to one on the pivot and defining that
+character on the complement. Since each positive term of $b$ lifts unchanged and each
+negative term lifts with $v$ added, this row uses just the pivot and the single
+exceptional term. Both cases contradict \eqref{eq:projective}.
+
+At $d\ge2$ the array $b$ is again nonpositive on $R_b=R_a$. By~\eqref{eq:steps} and
+Lemma~\ref{lem:smallrank} only $p=2,4$ are possible. For $p=4$ we need $\nu=0$ and
+$S(b)=6$, with exactly three negatives, excluded by the same lemma.
+
+For $p=2$ a nonnegative $b$ would have $\nu=1$, hence $S(b)\le8$, impossible. Thus $b$
+has one negative term at the nonzero point $z$ of $T$, and $S(b)\le10$. The row from
+Lemma~\ref{lem:one} vanishes at $z$, so extends by zero on the added simplex to a row of
+weight two in $a$. This last contradiction proves $q=0$.

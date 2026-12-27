@@ -1,0 +1,340 @@
+\section{Separating more than half the positions}\label{sec:slices}
+
+We now choose the cores by rows. Each set in the partition below
+can support an arbitrary set of incomplete positions, with every
+extra sign forced into a single position. Independence of the
+selected rows of $Y$ would suffice, but is
+impossible on the larger part. Instead we test the ternary transforms
+of~\eqref{eq:half} on the opposite part. The chosen core $G$ restricts
+a sign to two column types. A permutation of that core, applied on just one
+part of the preceding level, then forces a single position.
+
+\begin{proposition}\label{prop:partition}
+For either width and $a=1,3,5,7,9$ one sequence of outer pairs
+admits at every level a partition into two separating sets. At
+level one each part has $ha/2$ positions. At $s\ge2$ the sizes
+and the fraction of all rows missing when the larger part is
+chosen are as follows:
+\begin{equation}\label{eq:range}
+ \begin{array}{c|cc|c}
+ h&|P_s^+|&|P_s^-|&\ell|P_s^+|/n\\ \hline
+ 20&11N/19&8N/19&198/361\\
+ 28&17N/27&10N/27&391/729
+ \end{array}
+\end{equation}
+Every subset of either part separates. The construction works
+for any odd $a$ and any initial pair with a partition into two
+row bases of $Y_1$ simultaneously modulo each prime of $aq$.
+At $a=1$ the first part can also have $11$ or $17$ positions
+respectively at level one.
+\end{proposition}
+
+\subsection{Two possible columns}
+We first record a reduction valid for arbitrary outer pairs
+at positive levels. For a balanced local row $(1,-B)$ present at
+all selected positions, $\gamma+\sum_z B_zg_z=0$ and
+$\gamma=\sum_z g_z$. Thus, as in~\eqref{eq:mean},
+\begin{equation}\label{eq:fourteen}
+           \sum_{z:B_z=1}g_z=0,\qquad
+                   |\{z:B_z=1\}|=2p .
+\end{equation}
+One such row suffices here.
+
+\begin{lemma}\label{lem:two}
+If the sign columns $x_z$ take at most two values, then
+\begin{equation}\label{eq:scale}
+ \begin{gathered}
+      g_z=\delta_z w,\qquad \gamma=rw,\\
+      \delta_z=\pm1,\qquad r=\sum_z\delta_z,\qquad 0<r<q .
+ \end{gathered}
+\end{equation}
+Here $w$ is supported on $D$, $bw$ is integral and $r\mid b$.
+The two vectors $rX^\top w,Y^\top w$ are ternary with complementary
+supports, and $w^2=h/(q+r^2)$. We call $w$ \emph{admissible} if
+the complementary ternary condition holds with $r=1$. In that case
+$f^{(i)}=w_i f$ for one local sign $f$ perpendicular to the local
+starting rows.
+\end{lemma}
+\begin{proof}
+The $g_z$ take as many values as the $x_z$, since $Y$ is invertible.
+One value is impossible by~\eqref{eq:fourteen}. Two values span
+a line by the same equation, so $\gamma$ is on it too. By skew
+symmetry $(X^\top\gamma)\cdot(Y^\top g_z)=0$. Thus
+$N=u\gamma^2+b g_z^2$ forces the two values to have the same
+length, making them opposites. Choose the sign of $w$ to make
+the odd sum $r$ positive. Both $rX^\top w\pm Y^\top w$ are signs,
+giving the ternary condition and the formula for $w^2$. Multiplying
+by $Y$ gives $bw$ integral. A nonzero coordinate of $X^\top w$
+has absolute value $1/r$, so $r\mid b$. At $r=1$ use
+$f=(1,-\delta_0,\ldots,-\delta_{q-1})$. At least one $w_i$ is
+nonzero, so perpendicularity follows from that of $f^{(i)}$.
+\end{proof}
+
+\subsection{The two cores}
+Use the following lists $C$ of indices of $G$ from~\eqref{eq:seedcore}.
+Write $T$ for the complement in $\{0,\ldots,q-1\}$.
+\[
+ \begin{array}{c|l}
+       q&C\\ \hline
+       19&0,1,2,3,4,5,6,12\\
+       27&0,5,6,11,12,15,18,21,25,26
+ \end{array}
+\]
+Let $\pi$ cycle $C$ in the displayed order and fix $T$ pointwise.
+Put $G'_{ij}=G_{\pi(i),\pi(j)}$. We will also use the case $G'=G$
+in \Sec{large}.
+
+\Needspace{12\baselineskip}
+\begin{lemma}\label{lem:core}
+The following four properties hold for these lists.
+\begin{enumerate}
+\item For nonzero ternary $e$ supported on $T$, if $Ge$ is constant
+on $C$, that constant is zero and $\sum e_i\ne0$.
+\item For $r=3,5$ there is no nonzero ternary $y$ on $T$ and
+real $c$ with
+\[
+        \left|c+\sum_{i\in T}G_{ij}y_i\right|=r(1-|y_j|)
+                                    \quad(j\in T).
+\]
+\item Restricted to columns $T$, the rows of $G$ indexed by $C$
+and the constant row $\One^\top$ are independent. The only signs
+in their real span are these rows and their negatives.
+\item The rows indexed by $T$, restricted to columns $C$, are
+nonconstant and distinct up to sign.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\finite Here are details of the small eliminations in
+\file{block.py}. For (1) subtract the first row in $C$ from the
+others and restrict to $T$. Reduce modulo three, enumerate the
+free entries and lift the kernel vectors to their unique ternary
+representatives. Test the original integer equalities. At $q=19$
+only zero survives. At $q=27$ there are twelve further vectors,
+all with constant zero. The absolute sums $2,4,8$ occur $4,6,2$
+times respectively.
+
+In (2) any occupied slot forces an integral $c$. Reduce the
+left expressions modulo $r$, where all must vanish. With $c$
+first, the two ranks for $r=3,5$ are $10,11$ at $19$ and $14,17$
+at $27$. Enumerate the free variables among the $y_i$ as ternary
+values and solve for the pivots, retaining ternary residues.
+The nonzero trial counts are $8,0$ and $80,0$. With $c$ fixed
+over the integers by the first occupied slot, none passes.
+
+For (3) elimination modulo $1009$ gives full row rank $9,11$
+respectively. The pivot minor is invertible over $\R$ and modulo
+$1009$, so coefficients representing a sign are rational with
+denominators prime to $1009$. Try all $2^9$ or $2^{11}$ pivot signs
+modulo this prime. Exactly $18,22$ sign vectors result. The listed
+rows and negatives attain these counts. Property (4) is a direct
+comparison on $C$.
+\end{proof}
+
+\subsection{A test on the other part}
+At level one take the two simultaneous bases from \Sec{bases} as
+$P_1^+,P_1^-$.
+At each step $l\to l+1$ use $G$ on rows in $P_l^+$ and $G'$ on
+rows in $P_l^-$. The new parts consist of all positions with
+last index in $T,C$, respectively. Abbreviate the old matrices
+by $X,Y$, the new ones by $X',Y'$, and use $P^+,P^-$ also for
+the old coordinate projections. Write $w_i$ for the slices of a
+vector at the new level by last index $i$, and put $v=\sum_i w_i$.
+The row recursion gives
+\begin{equation}\label{eq:slice}
+ \begin{aligned}
+    (X'^\top w)_j&=Y^\top w_j,\\
+    (Y'^\top w)_j&=X^\top v+
+       Y^\top\sum_i(G_{ij}P^+w_i+G'_{ij}P^-w_i).
+ \end{aligned}
+\end{equation}
+
+\begin{lemma}\label{lem:cut}
+Suppose $w\ne0$ is supported in one new part and $Y'^\top w$ is
+ternary. It is nonzero at every column in the other part.
+\end{lemma}
+\begin{proof}
+The denominator of $w$ divides the odd row square of $Y'$.
+Between opposite parts every entry of $Y'$ is a sign, by the
+recursion. Thus the entries in question all have the same parity.
+If one vanishes, all vanish.
+
+First suppose $w$ is supported on $T$, meaning that $w_i=0$ for
+$i\notin T$. We can replace $G'$ by $G$ in~\eqref{eq:slice}.
+Indeed subtract the equations for two outside indices $j,k\in C$,
+invert $Y^\top$ and project onto $P^-$. This shows that
+$\sum_i G_{i,\pi(j)}P^-w_i$ is constant on $C$, so undoing
+the permutation there changes nothing. The inside coefficients
+already agree.
+
+At any old column the resulting block is $e=c\One+G^\top z$,
+where $c$ is the corresponding entry of $X^\top v$ and the
+$z_i$ are those of $Y^\top w_i$. We have
+\[
+              \One^\top e=qc,\qquad Ge=qz-(\One^\top z)\One .
+\]
+Both $e,z$ are supported on $T$, so Lemma~\ref{lem:core}(1)
+gives $\One^\top z=0$ at every old column. Hence $Y^\top v=0$,
+giving $v=0$ and $c=0$. Now $\One^\top e=0$, so the same test
+forces every $e=0$, impossible.
+
+For support on $C$ the restriction of~\eqref{eq:slice} to columns
+in $T$ uses the constant row and the rows $G_{i,T}$, $i\in C$.
+The coefficient vectors are
+\begin{equation}\label{eq:shuffle}
+ X^\top v,\qquad Y^\top\widetilde w_i,\qquad
+ \widetilde w_i=P^+w_i+P^-w_{\pi^{-1}(i)} .
+\end{equation}
+By Lemma~\ref{lem:core}(3) they all vanish. This would give
+$\widetilde w_i=0$ for all $i$, hence $w=0$.
+\end{proof}
+
+Consequently the columns of a perpendicular sign take at most
+two values. Their half-differences are transforms as in the lemma
+by~\eqref{eq:half}, hence are either zero or nonzero at any fixed
+outside column. Two columns agreeing there must coincide. This
+proves the hypothesis of Lemma~\ref{lem:two}.
+
+\subsection{Descending one level}
+Suppose $w$ is supported on one new part, and $rX'^\top w,Y'^\top w$
+are ternary with complementary supports for an odd positive $r$.
+This covers both the conclusion of Lemma~\ref{lem:two} and the
+case of an admissible vector. Put $z_i=Y^\top w_i$.
+
+\begin{lemma}\label{lem:splitrow}
+Then $r=1$, the $z_i$ are disjoint ternary vectors, and $v=\sum_i w_i$
+is admissible at the old level. This and Lemma~\ref{lem:cut}
+also hold for $G'=G$ with arbitrary earlier steps.
+\end{lemma}
+\begin{proof}
+For support on $T$, $w^2=h/(q+r^2)$. The support of $rX'^\top w$
+has size $r^2 W_l w^2\le |T| N_l$, so
+$qr^2/(q+r^2)\le |T|$. This excludes $r\ge7$. At an old column
+where some $rz_i$ is nonzero, the entries there of the $rz_i$
+give the vector $y$ of Lemma~\ref{lem:core}(2), with $c$ the
+corresponding entry of $rX^\top v$, since the two cores agree on
+$T\times T$. Thus $r=1$.
+
+Now $\sum_i z_i^2=W_l$. Overlap between the supports of the $z_i$
+would leave extra columns uncovered, forcing more signs in $X^\top v$.
+For each old column $j$ let $m_j$ count the nonzero entries of the
+$z_i$ there, and put
+$H=\sum_j(m_j-1)_+$. Where $m_j=0$, the entry of $X^\top v$
+is a sign by the inside equations. Therefore
+\[
+ q(N_l-W_l+H)\le q(X^\top v)^2
+     =\Big(\sum_i z_i\Big)^2
+     \le\sum_j m_j^2\le W_l+|T|H.
+\]
+Here there are $N_l-W_l+H$ uncovered columns, and
+$m_j^2-m_j\le |T|(m_j-1)_+$. Since $q(N_l-W_l)=W_l$ and $|T|<q$,
+this gives $H=0$ and
+equality throughout. This proves disjointness and admissibility.
+
+For support on $C$, at each old column the restriction to $T$
+is a sign. Lemma~\ref{lem:core}(3) makes the coefficients
+in~\eqref{eq:shuffle} a signed coordinate vector there. Thus $v$
+is admissible, and the $\widetilde z_i=Y^\top\widetilde w_i$
+have disjoint supports. The shuffle preserves total square, so
+\[
+       W_l w^2=\sum_i\widetilde z_i^2=(Y^\top v)^2=W_l .
+\]
+This gives $r=1$. The $z_i$ are now ternary, their sum equals
+$\sum_i\widetilde z_i$, and their total square is the weight of
+this sum. Hence they too have disjoint supports. All arguments
+allow the identity permutation on $C$.
+\end{proof}
+
+\subsection{Forcing a single slice}
+With the constant core $G$ and all positions in the chosen last-index
+part available, disjointness still allows the support of $Y^\top v$ to
+be divided arbitrarily among several $z_i$. We use the cycle $\pi$ on
+$C$ to distinguish the slices. Comparing
+successive columns around this cycle gives a family of sums in which
+each slice occurs at a different set of indices. For $j\in C$ put
+\[
+ v_j=
+ \begin{cases}
+  \displaystyle\sum_{i\in T}\frac{G_{ij}-G_{i,\pi(j)}}2 w_i
+                                 &\text{for support on }T,\\
+  w_j-w_{\pi^{-1}(j)}            &\text{for support on }C .
+ \end{cases}
+\]
+In either case let $A_i$ be the set of $j$ using slice $i$ with
+nonzero coefficient. For $i\in T$ these are the changes of the
+sign string $G_{i,C}$ around the cycle. For $i\in C$ they are the
+pairs $\{i,\pi(i)\}$. In either list the sets are nonempty and
+distinct, by Lemma~\ref{lem:core}(4) in the first case.
+
+Both $Y^\top P^\pm v_j$ are ternary. For support on $T$ put
+$a_j=(Y'^\top w)_j$ and $b_j=X^\top v+\sum_i G_{ij}z_i$ for
+$j\in C$. These are signs by complementarity and disjointness.
+Equation~\eqref{eq:slice} gives the two transforms as
+$(a_j-b_{\pi(j)})/2$ and $(b_j-a_j)/2$. For support on $C$ the
+transforms are $\widetilde z_j-z_{\pi^{-1}(j)}$ and
+$z_j-\widetilde z_j$, ternary since each term is zero or equals
+the common sum at that coordinate.
+
+These projected transforms are disjoint. Their sum $Y^\top v_j$
+is ternary by disjointness of the $z_i$, so any overlap has
+opposite signs. The dot product is zero by orthogonality, ruling
+out overlap. Their supports are therefore in $\supp(Y^\top v)$.
+Call $i$ active if $w_i\ne0$, and write $U$ for the union of
+$A_i$ over active indices. By disjointness $v_j\ne0$ exactly on
+$U$, and
+\[
+                   v_j^2=\sum_{i:j\in A_i} w_i^2\le w^2=1 .
+\]
+
+At $l=1$ each $P^\pm v_j$ is integral by simultaneous independence
+of the rows in its part, clearing denominators as in
+Lemma~\ref{lem:split}. Thus every $j\in U$ gives a unit vector
+in one part. Equality forces all active $A_i$ to equal $U$,
+so there is just one active slice.
+
+At $l\ge2$ Lemma~\ref{lem:cut} at the old level forces all nonzero
+projections, even for different $j$, into one part. Indeed a nonzero
+projection in each part would give
+two transforms covering every column. Their supports lie in
+$\supp(Y^\top v)$, so complementarity would give $X^\top v=0$,
+impossible since $X$ is invertible and $v^2=1$. Fix an old column in
+the opposite part. There
+$Y^\top v_j$ is nonzero for every $j\in U$, so the unique $z_i$
+nonzero there has $A_i=U$. For consecutive $j,k$ around $U$,
+every slice used at both has opposite coefficients, since changes
+of a binary sign alternate, and the same holds for the two ends
+of a pair. Thus the common slices cancel. The other slices have disjoint
+ternary transforms, so $Y^\top(v_j+v_k)$ is ternary and vanishes at
+the chosen column. As $v_j+v_k$ is supported in one old part,
+Lemma~\ref{lem:cut} gives $v_j+v_k=0$. Disjointness now forces every
+active slice used at $j$ to be used at $k$ and conversely. Around
+the cycle each active $A_i$ must equal $U$. Since they are distinct,
+there is exactly one active slice.
+
+In either case that slice equals $v$, is admissible and lies in
+one old part. Repeating the descent reaches an admissible vector
+on one initial part, integral by independence and hence a signed
+axis. Reattaching single slices shows that $w$ is a signed axis
+too. Lemma~\ref{lem:two} now gives locality. This proves the
+partition assertion at all levels, with the sizes
+in~\eqref{eq:range} obtained by counting the last indices.
+
+\subsection{A larger initial part for the one-letter word}
+At $a=1$ take $X_1=I_h$ and $Y_1$ as in~\eqref{eq:seedcore},
+and partition the positions as $T$ and $C\cup\{\infty\}$.
+The conclusion of Lemma~\ref{lem:cut} holds already at this level.
+Indeed a ternary transform vanishing at one opposite position
+vanishes on the whole opposite part by parity. For support on $T$
+write $e=Y_1^\top w$, also supported there. Then $Y_1e=qw$, so
+the finite part of $e$ has sum zero and its transform by $G$
+vanishes on $C$, impossible by Lemma~\ref{lem:core}(1) unless
+$e=0$. For support on the other part use independence in
+Lemma~\ref{lem:core}(3).
+
+Thus Lemma~\ref{lem:two} applies. On $T$, $rw$ is ternary and
+$hr^2/(q+r^2)\le |T|$. As before the bound eliminates $r\ge7$
+and Lemma~\ref{lem:core}(2) with $c=0$ eliminates $3,5$. Thus
+$w$ is a signed axis. On $C\cup\{\infty\}$, restriction of
+$Y_1^\top w$ to $T$ gives a sign, so Lemma~\ref{lem:core}(3)
+gives an axis directly. This proves separation and the assertion
+on admissible vectors. For later levels use the same descent,
+now applying the opposite-part test even at $l=1$.

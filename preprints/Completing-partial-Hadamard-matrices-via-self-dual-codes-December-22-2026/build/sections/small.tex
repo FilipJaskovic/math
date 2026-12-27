@@ -1,0 +1,325 @@
+\section{Tests at eight, nine and ten missing rows}\label{sec:small}
+
+We allow both parities of $m$ in this section and the next. Write
+$F$ for the prescribed rows at width $n=4m$, $a$ for their number
+of missing rows and $P$ for their entrywise product. A sign in
+$\ker F$ is \emph{available}. We ask whether $F$ can be completed,
+without specifying a code. At nine missing rows we can adjoin
+any available line other than $P$ and complete. If $P$ itself
+is available, we measure the distances from it by sums of integral
+kernel vectors. At ten the same argument must control two sums
+simultaneously.
+
+\subsection{Small reduced ranks}
+For a nonempty prescription normalize one row to $\One$, and extend
+the incidence code as in \Sec{moves}. Return to the original coordinates
+by the same column signs. By \Sec{lattices} this gives a unimodular
+lattice in the pairing $\langle\, ,\,\rangle_n$ containing the rows as
+units, with $ne_i$ characteristic and all units signs. In particular
+the number $r$ missing from its full set of unit lines satisfies
+\[
+                        8d\le r\le\min(a,23d).
+\]
+
+\begin{lemma}\label{lem:smallrank}
+No such code leaves $r=9,10,11,13$ or $r=8d+1$ rows missing.
+Every prescription with at most seven missing rows completes.
+At eight through eleven missing rows every compatible code supplies
+either a completion or an extension to exactly eight missing rows.
+At thirteen it supplies at least one further line.
+\end{lemma}
+\begin{proof}
+The reduced lattice has characteristic minimum $r-8d$. It cannot be
+one. At the four specified positive ranks one would have $d=1$.
+By Elkies~\cite[Theorem~1(ii)--(iii)]{elk-long}, a unimodular lattice of
+rank $r$ without units and without characteristics shorter in norm
+than $r-8$ has exactly $2^{r-11}r$ characteristics of norm $r-8$.
+At $9,10,11$ this is not an even integer.
+
+At $13$ there would be $26$ antipodal pairs of norm five. Orient one
+member of each pair so its inner products with a fixed first member
+are positive. Indeed, the half-sum and half-difference of any two
+nonopposite distinct members are nonzero lattice vectors of norms at
+least two summing to five. Hence the original two vectors have
+product $\pm1$.
+The half-differences from the first member now have norm two and hence
+even norm. They lie in the even sublattice, so every pairwise
+half-difference has even norm and thus norm two. The Gram matrix
+would be $4I+J$ of rank $26$.
+
+The assertions on extension follow from $r\le a$ and $r\ge8$ when
+positive. Empty prescriptions in the small orders at issue can start
+with $\One$. At order four the three balanced lines suffice directly.
+\end{proof}
+
+This recovers Verheiden's seven-row theorem
+\cite[Theorem~4.5, pp.~22--23]{verheiden}. The exclusions for
+\emph{maximal} partial matrices and the eight-row test below appear
+in Eve~\cite[Volume~IV, Theorems~A and~B]{eve}, with rows and columns
+interchanged. We will use the descent in equation~(4) there, p.~8,
+with one or two means held fixed.
+
+\begin{proposition}\label{prop:eight}
+At $a=8$ completion is equivalent to the existence of an all-odd
+integer vector in $\ker F$. If $P$ is nonconstant every compatible
+code completes. For odd $m$ this nonconstancy is necessary as well.
+\end{proposition}
+\begin{proof}
+Any available line suffices by Lemma~\ref{lem:smallrank}. A code that
+leaves eight missing rows has even unimodular complement to $F$,
+since the reduced characteristic minimum is zero. The projections of
+the characteristic vectors $ne_j$ into it are twice lattice vectors,
+by unimodularity. Their Gram matrix $nI-F^\top F$ is therefore divisible
+by four. For two distinct columns of $F$ at distance $b$, its entry
+is $2b-(n-8)$. Divisibility is equivalent to constancy of $P$.
+
+When $P$ is constant put
+\[
+                       M=(nI-F^\top F)/4 .
+\]
+This integral matrix is $m$ times the projector onto $\ker F$, with
+diagonal two. Thus $M^2=mM$ and each column $Me_j$ is a kernel
+vector of square $2m$. Its product with any $z\in\ker F$ is $mz_j$.
+For an all-odd integer vector $z$ in the kernel replace
+$z$ by $z-2\operatorname{sgn}(z_j)Me_j$ whenever $|z_j|\ge3$.
+The squared length changes by $4m(2-|z_j|)<0$. The kernel and parity
+are preserved, so we obtain a sign.
+
+Finally suppose $m$ is odd and $P$ is constant. Normalize the first
+prescribed row to $\One$, which preserves constancy. An available
+sign has $2m$ negative positions. Each of the other $n-9$ rows is
+negative on $m$ of them. The product over these positions is then
+negative, contradicting constancy.
+\end{proof}
+
+\subsection{The step of the distances}
+For a full-row-rank integer matrix $A$, let $\Delta(A)$ be the positive
+gcd of its maximal minors. Appending a row $b$ independent of the rows
+of $A$ gives
+\begin{equation}\label{eq:gcd}
+       \frac{\Delta([A;b])}{\Delta(A)}
+       =\gcd\{b\cdot u:u\in\ker_{\Z} A\}.
+\end{equation}
+Indeed, by integer column operations reduce $A$ to $[A_0\ 0]$ with
+$A_0$ nonsingular. The same operations give a basis of the integral
+kernel in the last columns of the change of basis. The minors of the
+enlarged matrix are zero or $\pm\det A_0$ times one of the last entries
+of the transformed row. The gcds are unchanged since the operations
+and their inverses are integral.
+
+\begin{mainthm}\label{thm:nine}
+Suppose $a=9$. Every available line other than the line of $P$
+extends to a completion. In particular, if $FP^\top\ne0$, completion
+is possible. Otherwise put
+\[
+        g=\Delta([F;P])/\Delta(F),\qquad q=n/g.
+\]
+Then $4\mid g$, $q\in\{1,2,3,4,6\}$ and the distances of the available
+signs from $P$ are exactly $0,g,2g,\ldots,n$. Moreover
+\[
+       F\ \text{completes}\iff q>1,\qquad
+       [F;P]\ \text{completes}\iff 2\mid q .
+\]
+All five values occur. If $\gcd(m,6)=1$, completion of $F$ is equivalent
+to $FP^\top\ne0$.
+\end{mainthm}
+
+When $[F;P]$ is maximal this is the one-row release problem of
+\cite[Volume~IV, p.~9]{eve}. There the distance step is written as $n/h$,
+with $h$ odd and at most nine, and release permits completion if and
+only if $h>1$. Theorem~\ref{thm:nine} leaves just $h=1,3$ in this
+case and also treats prescriptions for which the product can be used.
+
+\begin{proof}
+At least one line is available by Lemma~\ref{lem:smallrank}.
+Adjoining any sign different from $\pm P$ gives a nonconstant product
+at eight missing rows, so Proposition~\ref{prop:eight} applies.
+
+Suppose $P$ is available. Multiply columns by $P$, making the product
+$\One$ since $n-9$ is odd. For an integral kernel vector $u$, the
+sum on the negative positions of each prescribed row is half the
+total sum. Adding over the odd number of rows gives an even integer
+because the product is positive. Thus $4\mid g$ by~\eqref{eq:gcd},
+and $g\mid n$ since $\One$ belongs to the kernel.
+
+For an available sign $y$, $(\One-y)/2$ is integral in the kernel,
+so the distance is a multiple of $g$. Conversely each interior multiple
+$cn$ of $g$, $0<c<1$, occurs as the sum of an integral kernel vector
+$u$ by~\eqref{eq:gcd}. We want to make $u$ binary without changing
+this sum. Include $\One$ in the projector by taking $A=[F;\One]$
+and $M=(nI-A^\top A)/4$. Since the product of $A$ is constant, $M$
+is integral with diagonal two and $M^2=mM$ as above. Now
+$Mu=m(u-c\One)$. At a nonbinary entry subtract
+$\operatorname{sgn}(u_j-c)Me_j$. This preserves the kernel and sum
+and changes $u^2$ by $2m(1-|u_j-c|)<0$. Thus every interior multiple
+occurs as the weight of a binary vector and hence as a distance.
+An interior distance permits completion, and one is necessary.
+Using $P$ requires a further line at distance $n/2$. Such a line
+also suffices by Lemma~\ref{lem:smallrank}.
+
+To bound $q>1$, take a completion through a row at distance $g$.
+Write $\One=v^\top X$ in the nine new rows and orient them so that
+$v_i\ge0$. Every coefficient is of the form $1-2j/q$ and $v^2=1$.
+For a uniform column $x$ of $X$ we have $\mathbb E xx^\top=I$ by
+orthogonality. Since $v\cdot x=1$ this gives $\mathbb E x=v$.
+Hence
+\[
+        0\le \Pr(x_i=x_j=-1)=(1-v_i-v_j)/4\qquad(i\ne j).
+\]
+One coefficient is $1-2/q$ and the other eight are at most $2/q$.
+For odd $q$ they are all $1/q$, forcing $q=3$. For even $q$
+they are zero or $2/q$, with exactly $q-1$ nonzero by $v^2=1$.
+Thus $q\le8$.
+
+At $q=8$ the coefficients are $3/4$, seven quarters and zero.
+If the first sign in a column is negative the next seven are positive,
+and otherwise three of them are negative. The product on these eight
+rows is constant. In a complete matrix any two columns differ at
+$2m$ positions, so the product on all nine new rows is also constant.
+This makes the ninth row constant, contradicting its zero mean.
+Examples for all remaining values are checked in \file{steps.py}.
+\end{proof}
+
+\subsection{Two half sums}
+Suppose now that $a=10$. If $F$ fails to complete, applying
+Theorem~\ref{thm:nine} after adjoining any available $y$ shows that
+its only orthogonal partner among the available lines is $Py$.
+Indeed a partner exists by Lemma~\ref{lem:smallrank}, and any partner
+other than the new product would allow completion. In particular
+$P$ is balanced. Let $U,V$ be the halves where $P$ takes its two values.
+A pair $y,Py$ exists precisely when the column restrictions $F_U,F_V$
+each have a sign in their kernel. Indeed we can concatenate any two
+such signs. Each kernel has dimension at most five, since its projector
+extended by zero is bounded by the kernel projector of $F$, whose
+trace on either half is five. Thus it suffices to try at most $16$
+sign assignments up to overall sign on each half, using independent
+coordinates.
+
+\Needspace{12\baselineskip}
+\begin{mainthm}\label{thm:ten}
+At ten missing rows, $F$ completes if $P$ is unbalanced or there is
+no pair $y,Py$ of perpendicular available signs. Otherwise choose any
+such pair. Multiply columns by $y$, keeping the notation $F$ for
+the resulting matrix. This leaves $P$ unchanged. Put
+\[
+      g_H=\gcd\left\{\sum_{j\in H}u_j:u\in\ker_{\Z}F\right\},
+       \qquad q_H=2m/g_H,\qquad H=U,V .
+\]
+Then $q_U,q_V$ divide $m$ and
+\[
+             F\ \text{fails to complete}\iff\min(q_U,q_V)=1 .
+\]
+In every failure all available signs agree up to sign on an entire half.
+\end{mainthm}
+
+\begin{proof}
+An available line exists by Lemma~\ref{lem:smallrank}, so the initial
+claims follow from the partner property. Both half indicators now
+belong to the integral kernel. For any integral vector there the total
+sum is even, and its sum over the negative positions of each row is
+half this sum. Adding over the even number of rows shows that the
+sum over $V$ is even, hence so is the sum over $U$. Thus $q_H\mid m$.
+If $q_H=1$, applying the sum test to $(\One-z)/2$ for an available
+sign $z$ shows constancy on $H$. At most two such signs can be mutually
+orthogonal, since each normalized sign accounts for half the squared
+length of the normalized half indicator. This precludes completion.
+
+Assume failure and suppose both quotients exceed one. Record the two
+half sums of integral kernel vectors modulo $2m$ as a subgroup
+$B\subseteq(\Z/2m\Z)^2$. Any pair in $B$ with neither entry zero can
+be attained by a binary vector. Indeed, add multiples of half indicators
+to put the means $c_H$ strictly between zero and one. For
+$A=[F;\One;P]$ and $M=(nI-A^\top A)/4$ we have
+\[
+            Mu=m(u-c_U\One_U-c_V\One_V).
+\]
+The product of $A$ is constant, so the same integral descent applies
+with $c_H$ on the relevant half. Each column of $M$ has sum zero
+on both halves. Write $u$ for the resulting binary vector. The
+available sign $\One-2u$ has partner $P(\One-2u)$, so restricting
+$u$ to either half still gives a kernel vector. Thus each element
+of $B$ splits into its two coordinate parts in $B$, and $B$ is the
+product of its projections.
+
+Their orders are coprime. Otherwise these subgroups of a cyclic group
+would have a common nonzero residue. Realizing it on both halves gives
+equal interior sums, making $\One-2u$ a partner for $P$ different
+from the line of $\One$.
+
+In particular each half has a subset of size $2m/q_H$ whose indicator
+lies in the kernel. At points of this subset the kernel projector has
+diagonal at least $q_H/(2m)$. Its diagonal is $10/n$, so $q_H\le5$.
+Equality would force all projector entries between the subset and the
+rest of that half to vanish. But two distinct prescribed columns on
+the same half have even distance and length $n-10\equiv2\bmod4$, so
+their product is nonzero. Thus the two quotients are $2,3$ or $4,3$,
+up to order.
+
+\smallskip\noindent\emph{Excluding the last two pairs.}
+By the product property take $T_U\subset U$ and $T_V\subset V$ of
+sizes $m$ and $2m/3$ respectively, with indicators in the kernel.
+Here the size $m$ works for either even quotient. Extend $A$ to a
+compatible lattice. Since $F$ fails to complete, no further unit
+is possible by Lemma~\ref{lem:smallrank}. The eight-dimensional
+complement to $A$ is therefore even unimodular, as in
+Proposition~\ref{prop:eight}. Half the projections
+of $ne_j$ give roots $r_j$ in it with Gram matrix $M$. Consequently
+\[
+                       \sum_j r_jr_j^\top=mI_8
+\]
+in orthonormal coordinates. Write $R$ for their integral span. Every
+$y\in\ker A$ is the list of evaluations on the $r_j$ of
+$m^{-1}\sum_j y_jr_j$, since $My=my$. Apply this to
+$\One_U-2\One_{T_U}$ and $\One_V-3\One_{T_V}$, whose half sums
+vanish. The resulting vectors $u,v$ have integral evaluations
+with disjoint supports, so $u,v\in R^*$. The displayed identity gives
+\[
+                     u^2=2,\qquad v^2=4,\qquad u\cdot v=0 .
+\]
+
+The obstruction is that $v$ evaluates to zero on $U$ and to an
+odd integer somewhere on $V$. First we need $u,v$ in the same
+even unimodular lattice $L$ as $R$. Indeed in
+$R^*/R$ the original even unimodular complement gives a self-annihilating
+subgroup $B_0$. The images of $u,v$ generate an isotropic subgroup
+$C$ of even norms. Applying~\eqref{eq:extension} to the nonsingular
+pairing modulo one gives the self-annihilating subgroup
+$C+(B_0\cap C^\perp)$, still of even norms. Here double perpendicularity
+follows by the same character sum on the finite discriminant group.
+Take the inverse image to obtain $L$.
+
+We make $v/2$ a unit by passing to a neighbor. Put
+$L_0=\{z\in L:z\cdot v\text{ is even}\}$. Since $v/2$ would have
+norm one in an even lattice, unimodularity gives $[L:L_0]=2$.
+Then $L_0+\Z(v/2)$ is integral unimodular and has a unit. Its reduction
+has rank at most seven, so is zero by the volume argument in
+Lemma~\ref{lem:seven}. Thus in suitable
+coordinates the new lattice is $\Z^8$, $v=2e_1$ and $L_0$ is its even
+sublattice $D_8$. The root $u\in L_0$ perpendicular to $v$ may be
+taken to be $e_2+e_3$.
+
+For $j\in U$, $r_j$ lies in $L_0$ since $v\cdot r_j=0$.
+This integral root has product $\pm1$ with $u$, so exactly one of
+its two nonzero entries is in coordinates two and three. It therefore
+also has squared product one with $e_2-e_3$. Those $2m$
+contributions exhaust the entire sum of
+squares for $e_2-e_3$. Every $r_j$ on $V$ is consequently perpendicular
+to both $e_2-e_3$ and $u$, so its second and third coordinates vanish.
+But for $j\in V\setminus T_V$ we have $v\cdot r_j=1$. Such a vector
+lies in $D_8^*$ with first coordinate $1/2$, so all its entries are
+half-integral by pairing with $e_i-e_1$. This contradiction proves the
+theorem.
+\end{proof}
+
+At eleven missing rows failure is equivalent to the following condition.
+Each orthogonal pair $y,z$ of available lines has exactly one common
+orthogonal available line, namely $Pyz$. Indeed, apply
+Theorem~\ref{thm:nine} after adjoining the pair. Conversely a completion
+would give nine distinct common neighbors. Every available line lies in
+such a pair by Lemma~\ref{lem:smallrank} applied after adjoining it.
+Thus on failure the orthogonal pairs partition into triangles.
+
+At width $20$ the program \file{steps.py} verifies a failure with
+eight missing rows by enumerating the available lines. With nine and
+ten missing rows it checks the criteria against direct enumeration,
+including examples of failure.

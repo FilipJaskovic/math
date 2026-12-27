@@ -1,0 +1,143 @@
+\documentclass[11pt,reqno,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[nomath]{lmodern}
+% Keep large delimiters and summation signs searchable in the PDF.
+\ifdefined\pdfglyphtounicode
+  \InputIfFileExists{glyphtounicode-cmex.tex}{}{}
+  % In these T1 fonts the capital in Đoković uses the Eth glyph.
+  \pdfglyphtounicode{Eth}{0110}
+\fi
+\usepackage{amssymb,booktabs,microtype,needspace,xcolor}
+\definecolor{linkblue}{RGB}{8,166,241}
+\usepackage[colorlinks,allcolors=linkblue,bookmarksnumbered,unicode]{hyperref}
+\setlength{\textwidth}{421pt}
+\setlength{\textheight}{699pt}
+\calclayout
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\setcounter{tocdepth}{1}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\numberwithin{equation}{section}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\One}{\mathbf 1}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\ind}{\iota}
+\newcommand{\red}{\mathrm{red}}
+\newcommand{\lin}[1]{\mathcal R(#1)}
+\newcommand{\cx}{C_{28}}
+\newcommand{\cy}{C_{20}}
+\newcommand{\ca}{C^{\circ}}
+\newcommand{\cb}{C^{+}}
+\newcommand{\Sec}[1]{Section~\ref{sec:#1}}
+\newcommand{\App}[1]{Appendix~\ref{sec:#1}}
+\newcommand{\file}[1]{\texttt{#1}}
+\newcommand{\finite}{\smallskip\noindent\textit{Finite verification.}\ }
+
+% Use one line of the AMS title margin for the second line of the title.
+\AddToHook{cmd/@settitle/before}{\global\advance\topskip by -14pt\relax}
+\title[Hadamard completion via self-dual codes]{Completing partial Hadamard matrices\\
+  via self-dual codes}
+\author{Filip Jaškovič}
+\date{26 December 2026}
+\subjclass[2020]{Primary 05B20. Secondary 11H06, 94B05}
+\keywords{Partial Hadamard matrix, self-dual code, lattice shadow, neighbor graph}
+\hypersetup{
+  bookmarksdepth=2,linktoc=all,
+  pdftitle={Completing partial Hadamard matrices via self-dual codes},
+  pdfauthor={Filip Jaškovič},
+  pdfsubject={How lattice shadows and code intersections control the recovery of Hadamard rows},
+  pdfkeywords={Partial Hadamard matrix, self-dual code, lattice shadow, neighbor graph}
+}
+
+\begin{document}
+\begin{abstract}
+We study Hadamard completion by changing a self-dual code at prime
+index while retaining every row already found. At width $28$ we give
+a five-row example whose shortest completion takes three moves.
+Every first move of largest gain costs one or two extra moves.
+Repeating the greedy choice always leaves a maximal incomplete
+matrix. At width $20$ every greedy path from a specified two-row
+start completes in two moves.
+
+At width $4m$ we use incidence vectors modulo $m$, with a type~II
+condition for even $m$. The counted rows are the unit lines of a
+unimodular lattice. If its least characteristic norm is $4m-8d$,
+the number of missing rows lies between $8d$ and $23d$. We realize
+both endpoints for every positive integer $d$. In one family missing
+$23d$ rows, the least index to gain at least $23f$ rows while keeping
+all initial rows is $7^{3f}$ for every integer $0\le f\le d$.
+
+We also give completion tests through ten missing rows and determine
+all possible numbers of completions in this range. At every sufficiently
+large order $n$ divisible by four we construct nearly $n/2$ mutually
+orthogonal sign rows such that every subset containing the first row
+is exactly the row set of a code.
+\end{abstract}
+\maketitle
+
+\input{sections/introduction}
+
+\begin{center}
+\begin{minipage}{.75\textwidth}
+\linespread{1.25}\small
+\makeatletter
+\renewcommand{\l@section}{\@tocline{1}{0pt}{0pt}{}{}}
+\makeatother
+\renewcommand{\tocsection}[3]{%
+  \textcolor{black}{%
+    \IfBlankF{#2}{\IfBlankTF{#1}{\makebox[1.3em][r]{#2.}}{#1 #2.}\enspace}#3}}
+\vspace*{1.3\baselineskip}
+\pdfbookmark[1]{\contentsname}{contents}
+\tableofcontents
+\end{minipage}
+\end{center}
+\newpage
+
+\input{sections/moves}
+\input{sections/lattices}
+\input{sections/neighbors}
+\input{sections/paley}
+\input{sections/classes}
+\input{sections/arithmetic}
+\input{sections/products}
+\input{sections/designs}
+\input{sections/recovery}
+\input{sections/repeated}
+\input{sections/bases}
+\input{sections/slices}
+\input{sections/large}
+\input{sections/mixedcost}
+\input{sections/tensors}
+\input{sections/depth}
+\input{sections/small}
+\input{sections/counts}
+\input{sections/families}
+\input{sections/indices}
+\input{sections/maximum}
+
+\appendix
+\addtocontents{toc}{\protect\medskip}
+\input{sections/local}
+\input{sections/paths}
+\input{sections/twenty}
+\input{sections/terminal}
+\input{sections/switch}
+\input{sections/valuation}
+\input{sections/verification}
+
+\addtocontents{toc}{\protect\medskip}
+\section*{Acknowledgment}
+OpenAI Codex was used in developing the arguments, checking the calculations
+and preparing this manuscript.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}

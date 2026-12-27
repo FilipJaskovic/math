@@ -1,0 +1,641 @@
+\section{Orthogonal triples and a linear gap}\label{sec:stability}
+
+By~\eqref{eq:cost}, the sum of the contributions $3\pi_i-2=1-3\Pr[\chi(g_i)=1]$ is at most
+$\delta-e$. A triangle can contribute at most zero in total, since at most two of its
+three signs can be negative. We will count such triples as norm-three parts and seek a
+positive contribution elsewhere.
+
+If $J$ counts the norm-three parts or the copies of $\Gamma$ we construct, our target is
+\[
+                       \gamma(\sigma-3J)\le\delta+4e .
+\]
+Indeed~\eqref{eq:slacks} would then give $3r_0\le6J+(1+2/\gamma)h$. Taking $\gamma=2/17$
+gives the factor $6$ in Theorem~\ref{thm:stability}. For copies of $\Gamma$ we will need
+six ternary positions to produce one copy, still counting just three positions per copy in
+the estimate. The smaller gain $\gamma=10/99$ will give the factor $104/15$.
+
+The two arguments share the choice of character on the binary labels and
+their square roots. For these we aim for the larger gain $2/17$, hence a
+probability of at most $5/17$ of taking the value one, with exceptions
+controlled by $e$.
+
+\subsection{Two binary lists}
+When $e=0$, Proposition~\ref{prop:circuits} splits the binary positions into independent
+singletons and disjoint circuits. For $e>0$ the same structure holds after a small
+deletion. Let $S$ consist of the positions of order two. As in the proof of
+Proposition~\ref{prop:circuits}, use $P=S$ and start from the trivial twist. If $A$ is a
+negative support and $d'$ is the codimension of the span of the positive labels in the
+span of $S$, then Lemma~\ref{lem:select} gives
+\[
+              r+r_1\le 2r_1-|A|+2d',\qquad |A|\le2d'+e .
+\]
+We claim that deleting at most $4e$ positions leaves independent
+singletons and disjoint circuits.
+
+Take a binary matrix $M$ whose rows form a basis of the relations on $S$. The negative
+supports form the code $\ker M$. Its subcode supported in $A$ consists of the functionals
+vanishing on all positive labels. Its dimension is therefore $d'=|A|-\rk M_A$, where $M_A$
+consists of the columns on $A$. The preceding bound becomes $2\rk M_A-|A|\le e$ for every
+such support.
+
+Fix a column basis. Write each other column $j$ as a sum over a subset $I_j$ of basis
+positions. For any set $J$ of these other columns the kernel has a word on $J$ together
+with the symmetric difference of their $I_j$. Its support has rank at least the size of
+that difference. This gives
+\[
+   \left|\mathop{\triangle}_{j\in J}I_j\right|-|J|\le e,\qquad
+   \left|\bigcup_{j\in J} I_j\right|-|J|\le2e .
+\]
+The second inequality follows by averaging the first over all subsets
+of $J$, since every covered basis position occurs half the time.
+Add a column to $J$ while it covers at least two new basis positions.
+At termination the union has size at least $2|J|$ and at most
+$|J|+2e$, hence at most $4e$. Delete the positions of this union.
+With the basis columns written as an identity matrix, the rows for
+the surviving basis positions now have disjoint supports. They give
+all relations on the remaining labels, since a relation using a
+deleted pivot row could not vanish at that pivot. This proves the
+claim.
+
+To control a label $g$ of order four by its double, we will need to choose one of two
+square roots of the sign at $2g$. The relations among these choices are binary again. Let
+$K$ be the span of all the original binary labels, and put $K'=\{g\in G:2g\in K\}$. Both
+are finite since $G$ is finitely generated. Project all of $S$ as in
+Section~\ref{sec:projection}. The projected list has label group $G/K$. Indeed every
+projected relation lifts by adding integral coordinates on the removed axes, which are
+perpendicular to the surviving forms. The converse follows by projecting a relation. As
+$S$ is closed, the projected class has no unit part and the two external parts and $r,r_1$
+are preserved. The new binary list therefore consists of the positions with
+$g_i\in K'\setminus K$, viewed modulo $K$. They have order four in $G$, since every listed
+position of order two was already in $S$. Apply the deletion argument again, setting aside
+at most $4e$ of these positions. We now have disjoint circuits and independent singletons
+in each of the two remaining lists.
+
+\subsection{Choosing the binary signs}
+For a binary label a probability of $5/17$ of the value one means a sign
+of mean $-7/17$. We also need upper bounds on means at \emph{sums} of
+labels. Indeed, if $g$ has order four with $2g\in K$, choosing a fair
+square root gives probability $(1+\mathbb E\alpha(2g))/4$ of the value
+one, where $\alpha$ is the character on $K$. This meets the target
+when $\mathbb E\alpha(2g)\le3/17$.
+
+Put $m=7/17$. Choose a character $\alpha$ independently on the
+components of the first remaining list. On a singleton or repeated
+pair give the sign mean $-m$. On triangles use uniform nontrivial
+characters. For a circuit of length four, five or six choose the
+number of negatives as follows, then their positions uniformly.
+\[
+ \begin{array}{c|ccc}
+  \ell\backslash\,\#\text{ negatives}&2&4&6\\ \hline
+ 4&10/17&7/17&0\\
+ 5&4/17&13/17&0\\
+ 6&0&15/17&2/17
+ \end{array}
+\]
+For a longer circuit of length $\ell$ take independent signs of
+mean $-a$, conditioned on positive product, with $a=m$ for even
+$\ell$ and $a=5/12$ for odd $\ell$. Extend uniformly to $K$.
+
+Each triangle position contributes zero, and each other remaining
+position contributes at least $2/17$. More precisely,
+$\left|\mathbb E\alpha(z)\right|\le5/12$ for $0\ne z\in K$, and
+\begin{equation}\label{eq:exception}
+ \mathbb E\alpha(z)
+ \begin{cases}
+  =11/51 & \text{at a pair sum in a four-circuit},\\
+  <3/17 & \text{otherwise}.
+ \end{cases}
+\end{equation}
+We call those three sums per four-circuit exceptional. For a long circuit
+the mean on a sum of $j$ positions, $1\le j<\ell$, is
+\[
+           \frac{(-a)^j+(-a)^{\ell-j}}{1+(-a)^\ell}.
+\]
+For even $\ell\ge8$ use $a^2+a^6<3/17$ and $a+a^7<5/12$. For odd $\ell\ge7$ the absolute
+value is at most $a^{\min(j,\ell-j)}$, and at $j=1$ it is at least $(a-a^6)/(1-a^7)>m$
+with negative sign. Given $k$ negatives in a row of the table, the mean on
+a sum of $j$ labels is the coefficient of $X^j$ in
+$(1-X)^k(1+X)^{\ell-k}/\binom\ell j$. Averaging over $k$ gives singles of
+mean $-m$ and pairs of means $11/51,9/85,1/17$, respectively.
+At length six the triple mean is~$1/17$. Across components use
+$(5/12)^2<3/17$. In particular the first discarded positions contribute at least $-14/17$
+each.
+
+\subsection{Choosing the square roots}
+At an exceptional double the fair choice gives probability $31/102$ of
+the value one, exceeding $5/17$ by $1/102$. We bias only some of these
+choices at a time. In each four-circuit the three exceptional sums add
+to zero, but choosing one per circuit gives a family of independent doubles.
+
+In each four-circuit select one exceptional sum uniformly. Make these choices
+independently of one another and of $\alpha$. Mark the positions of
+the second remaining list whose double is selected. Their images
+in $K'/K$ still have disjoint circuits, with all other positions
+independent. Each circuit has even length, since each selected
+double occurs evenly in it by independence of the selected sums.
+
+Conditional on $\alpha$ and the selections, a marked label $g$ can
+take the two square roots of $\alpha(2g)$. On a circuit the only
+constraint is that their product must be $\alpha(\sum g)$, the sum
+taken in $G$. Indeed some extension exists, and the ratios to that
+extension can be any signs respecting the binary relations.
+
+We need a bias toward negative real roots while limiting the effect on unmarked labels. An
+unmarked label in the marked span modulo $K$ has value, up to a fixed sign, equal to a
+product of marked roots. We therefore also bound the means of proper subproducts. Choose
+independently on the marked components, then extend uniformly to $K'$.
+\begin{itemize}
+\item On a singleton give real choices mean $-1/10$ and imaginary
+choices mean zero.
+\item On a pair the doubles coincide. If the two values must be
+equal and real, give the common sign mean $-5/8$. Otherwise take
+uniform admissible choices.
+\item On a circuit of length at least four, take uniform admissible
+choices with probability $4/5$. Otherwise set every real value
+negative and choose the imaginary values subject to the product.
+If all are real and a change is needed, flip a uniform one.
+\end{itemize}
+In the last case the biased choice has real mean at most $-1+2/\ell\le-1/2$ at each real
+position. Thus the mixture has mean at most $-1/10$ there. The conditional mean of every
+nonempty proper subproduct has modulus at most $1/5$, since the uniform component has mean
+zero on such a product.
+
+\emph{Positions of order four.}
+Consider labels $g$ of order four with $2g\in K$.
+A label outside the marked span modulo $K$ still has fair choices by
+uniform extension. Inside that span, choose a representation omitting
+at least one member of each marked circuit, by adding the circuit if
+necessary. On each component used, the conditional mean of the resulting
+product has modulus at most $5/8$, and at most $1/5$ on a circuit of
+length at least four. The component bounds multiply by independence.
+
+Suppose first $2g=z$ is exceptional. Unless $z$ is selected, the
+image of $g$ is outside the marked span, by doubling. Thus it still
+has fair choices. If its position survived the second deletion,
+on a marked singleton or a circuit of length at least four we save at
+least $1/20$ in probability conditional on real roots. The selection has
+probability $1/3$, independent of the event $\alpha(z)=1$ of probability
+$31/51$. The resulting improvement is at least
+\[
+                 \tfrac13\cdot\tfrac{31}{51}\cdot\tfrac1{20}
+                     >\tfrac1{102}.
+\]
+For a marked pair with partner $g'$ the bias applies only if the roots
+are real and equal. Since $g'-g\in K$, the relevant event is
+$\alpha(z)=\alpha(g'-g)=1$. Its probability is at least $5/51$.
+Within the four-circuit of $z$, the three patterns giving
+$\alpha(z)=1$ have probabilities $7/17,5/51,5/51$. Their product
+as characters is trivial, so one at least is positive at any
+specified second element of this span. If $g'-g$ has a component
+outside the span, independence and the absolute mean bound give
+at least $(31/51)(1-5/12)/2$. The improvement for a pair is therefore
+at least
+\[
+                  \tfrac13\cdot\tfrac5{51}\cdot\tfrac5{16}
+                      >\tfrac1{102}.
+\]
+For a discarded position with this double the bias might work in the
+opposite direction. Conditional on real roots the probability of one is
+at most $(1+5/8)/2$ when the double is selected and $1/2$ otherwise.
+This gives at most $(31/102)(1+5/24)$ overall and a contribution of at
+least $-2/17$.
+
+If $2g\ne0$ is nonexceptional the fair probability is strictly less than $5/17$
+by~\eqref{eq:exception}. A change can occur only if $2g$ is a sum of at least two selected
+elements from different components. In that case $\mathbb E\alpha(2g)\le(11/51)^2$, and
+the required selection has probability at most $1/9$. Indeed, the components of $2g$ in
+the independent four-circuits prescribe all the selections needed. The image of $g$ then
+requires at least two marked labels. Its conditional mean has modulus at most $(5/8)^2$,
+using $1/5$ for a proper subproduct in a long circuit. Thus the probability of one is at
+most
+\[
+                      \frac{1+(11/51)^2}4+\frac{(5/8)^2}{18}
+                         <\frac5{17}.
+\]
+
+\emph{Values on the whole group $K'$.}
+In extending the character we may encounter a label of higher order whose
+multiple is in $K'$ but not on either list. We need the weaker bound, even
+for unlisted $v\in K'\setminus K$,
+\begin{equation}\label{eq:allroots}
+                          \Pr[\chi(v)=1]<10/17 .
+\end{equation}
+If $2v\ne0$, use the fair bound $31/102$ plus $(5/8)/6$, since
+$2v$ has probability at most $1/3$ of belonging to the selected span.
+Suppose $2v=0$. Unless the image is in the marked span its conditional
+mean is zero. If it lies in the span of the second remaining list modulo $K$, write
+its image in the independent components of that \emph{full} list, before
+marking. The participating components are then fixed independently of the
+selections. In a singleton the representation is unique, and in a circuit
+there are just two representations, complementary to one another.
+
+If a participating component is a pair, both representations need the same double
+selected, with probability at most $1/3$. Either representation of a nonzero image in a
+pair uses just one of its members. Since $2v=0$, a second component must participate to
+cancel that nonzero double. The absolute mean is at most $(5/8)^2/3$. Without a
+participating pair, either representation in a fixed participating component needs a
+specified selection, so the probability is at most $2/3$. The conditional mean then has
+modulus at most $1/5$, since partially marked circuits give only independent singletons.
+Thus the unconditional bounds $(5/8)^2/3$ and $(2/3)(1/5)=2/15$
+are both below $3/17$. Since $\chi(v)$ is a sign, its probability
+of being one is below $(1+3/17)/2=10/17$, proving~\eqref{eq:allroots}.
+
+\subsection{Tetrahedra on a ternary list}
+A signed triple summing to zero gives one vector of norm three.
+For a copy of $\Gamma$ we need three such vectors with mutual products
+$-1$. The following pattern of six labels supports three relations with
+just these products, as we verify at the end of the section.
+
+Call six positions a tetrahedron if, after choosing their signs and
+order, their labels are
+\[
+            x,\ y,\ z,\ x+y,\ x+z,\ x+y+z
+\]
+for three independent vectors $x,y,z$. The ambient list may repeat labels.
+
+\Needspace{7\baselineskip}
+\begin{lemma}\label{lem:ternarybias}
+Let $g_1,\ldots,g_Y$ be nonzero vectors spanning a ternary space of
+dimension $t$. Let $F$ be the greatest number of position-disjoint
+tetrahedra. There is a distribution on characters such that every
+nonzero vector has real mean in $[-a,a^2]$, $a=3/8$, and
+\[
+          -2\sum_i\mathbb E\chi(g_i)\ge
+                             \frac{2310t-162Y-1188F}{4096}.
+\]
+In particular, if $Y\le4t+3e/2$ with $e\ge0$, the left side is
+at least $10(Y-3F)/99-e/4$, strictly if $Y>0$.
+\end{lemma}
+
+\begin{proof}
+\emph{The distribution.}
+Relative to a basis from the list let $N_j$ count positions with $j$
+nonzero coordinates. Independent choices of negative mean on basis vectors give a positive
+contribution at weight one and a negative one at weight two. We choose a basis
+minimizing $N_2-4N_1$. This gives a constraint on each exchange that
+moves a weight-two line into the basis.
+
+On each basis vector take character value one with probability
+$1/12$, and otherwise a uniform nontrivial cube root.
+Take the choices independently except on some disjoint pairs
+of basis indices. On each pair make the two events of value one
+disjoint. Given the set of indices taking value one, all remaining
+choices are independent and uniform on the two nontrivial roots.
+
+The mean on either weight-two line of a paired support is $10/48-1/12=1/8$. Thus a vector
+of weight $j$ containing $s$ whole pairs has mean $(-a)^{j-2s}(1/8)^s$, in the required
+interval for $j>0$ and at most $a^4$ for $j\ge4$. Write $M_{ij}$ for the number of
+weight-two positions with support $\{i,j\}$ and $T_{ij}$ for the number of weight-three
+positions using both indices. We will use $p$ disjoint pairs with $M_{ij}=2$ and
+$T_{ij}=0$. On either weight-two line the mean decreases from $a^2$ to $1/8$, and no
+weight-three term is affected. Thus each pair adds $4(a^2-1/8)=1/16$ to the lower bound
+for the contribution.
+
+\emph{The cost at a basis index.}
+To compare the contribution with a multiple of the rank, distribute the
+terms of weights one, two and three equally among their incident indices.
+At index $i$ let $m$ count the positions on its basis line and $D,T$ the
+weight-two and weight-three positions using it. In units of $33/4096$ the
+gain over the bound $-2a^4$ per position is at least $98m-15D+6T$ at
+this index. Write its deficit from $70$ as
+\[
+                  W_i=70-98m+15D-6T .
+\]
+Since $\sum D=2N_2$ and $\sum T=3N_3$, we get
+\[
+\begin{aligned}
+ -2\sum_i\mathbb E\chi(g_i)
+ &\ge 2aN_1-2a^2N_2+2a^3N_3-2a^4(Y-N_1-N_2-N_3)+p/16\\
+ &=\frac{33(70t-\sum_i W_i)-162Y+256p}{4096}.
+\end{aligned}
+\]
+Thus a deficit of $36$ per disjoint tetrahedron and $4$ per pair is
+admissible. It suffices to prove
+\begin{equation}\label{eq:exchange}
+                       \sum_i W_i\le36F+4p.
+\end{equation}
+Indeed this gives the first assertion since $256>4\cdot33$.
+Substituting $t\ge Y/4-3e/8$ then gives
+\[
+         \frac{1662Y-4752F-3465e}{16384}
+            \ge \frac{10}{99}(Y-3F)-\frac e4 ,
+\]
+with strict inequality for $Y>0$.
+
+\emph{Exchanging one basis vector.}
+We bound positive $W_i$ by forcing weight-three positions through $i$ whenever there are
+many weight-two positions. Join indices $i,j$ when $M_{ij}>0$. The edge carries one or two
+distinct lines, regardless of multiplicity. Fix $i$ and let $b$ count its incident lines
+and $u$ its single edges. For each incident line on $i,j$ replace basis vector $i$ by a
+vector on this line. If $v$ is its multiplicity, minimality gives
+\[
+                      q\ge D-M_{ij}+5(v-m),
+\]
+where $q$ counts weight-three positions losing a coordinate. Indeed
+the old and new basis lines exchange weights one and two. The other
+weight-two lines on this edge retain their weight, while the
+$D-M_{ij}$ positions on the other incident edges gain a coordinate.
+The exchange changes any weight by at most one, so
+\[
+                 \Delta N_1=v-m,\qquad
+                 \Delta N_2=m-v-(D-M_{ij})+q .
+\]
+A weight-three position through $i$ loses a coordinate in at most two exchanges, one for
+each other index, since only one ratio cancels it. On a given edge of size $l$, the $l$
+exchanges thus count disjoint positions, giving
+\begin{equation}\label{eq:exchangeedge}
+               T_{ij}\ge l(D-M_{ij})+5(M_{ij}-lm).
+\end{equation}
+In summing the lower bounds for $q$ over all $b$ incident lines, the
+multiplicities $v$ sum to $D$. An edge total $M_{ij}$ occurs twice on
+a double edge and once on a single edge, giving sum at most $2D-u$.
+Consequently
+\begin{equation}\label{eq:exchangevertex}
+                2T\ge\sum q\ge(b+3)D-5bm+u .
+\end{equation}
+
+In particular, whenever $D\ge5m$ we have
+\[
+                            2T\ge6D-15m .
+\]
+For $b\ge3$ subtract the right side from the bound in~\eqref{eq:exchangevertex} to get
+$(b-3)(D-5m)+u\ge0$. With one neighbor use $T\ge5(D-bm)$ by~\eqref{eq:exchangeedge}. With
+two single edges, adding~\eqref{eq:exchangeedge} gives $2T\ge6D-10m$.
+
+\emph{The positive values at multiplicity one.}
+For $m=1$ we have $W_i=-28+15D-6T$. If $D\ge6$ the last estimate
+gives $W_i\le17-3D<0$, and for $D=5$ it gives $T\ge8$ by integrality,
+again leaving $W_i<0$. For $D\le4$ a repeated line on an edge of size $l$ would give
+\[
+        T\ge l(D-l)+(5-l)(M_{ij}-l)\ge l(D-l)+5-l
+\]
+by~\eqref{eq:exchangeedge}. Again $W_i<0$. Thus a positive value requires $D=b$. In that
+case $D(D-2)+u\le2T$ by~\eqref{eq:exchangevertex} and $6T<15D-28$ by positivity. Since
+$D-u$ is even, these leave the following possibilities.
+\[
+ \begin{array}{c|c|c|r|c}
+        D&u&T&W_i&\text{edge sizes}\\ \hline
+        2&0&0&2&2\\
+        3&1&2&5&2,1\\
+        4&0&4&8&2,2\\
+        4&0,2&5&2&2,2\ \text{or}\ 2,1,1
+ \end{array}
+\]
+Call an index in the first row a leaf. In each other row $\sum q\ge D(D-2)+u>T$, so some
+weight-three position is counted twice. This gives a tetrahedron. Indeed, writing its
+components as $x,y,z$ with $x$ on $i$, the two lines of exchange are those of $x+y$ and
+$x+z$. Take the three basis positions, these two lines and the position counted twice. At
+values 5 and 8 every weight-three position is counted twice and thus uses both neighbors.
+
+\emph{Packing and counting.}
+Choose a maximal disjoint family of the witnessing triples of basis indices.
+Disjoint triples use disjoint sets of positions for their tetrahedra, so
+there are at most $F$ of them. Call their indices covered. We aim to leave
+at most $12$ at each covered index, with at most $4$ per paired support
+and no positive value elsewhere.
+
+Transfer the value of each uncovered index in the last three rows of the
+table to a covered neighbor in a witnessing triple. Such a triple must
+meet the chosen family, and both of its other indices are neighbors.
+Consider a transfer along an edge $ij$ of size $l$ to a receiver $i$ with
+local counts $m,D,T$. The sender has no repeated line on this edge, so
+$M_{ij}=l$. At the receiver~\eqref{eq:exchangeedge} gives
+\[
+                        T_{ij}\ge l(D-l+5-5m).
+\]
+At the sender the table gives upper bounds on this same $T_{ij}$. A
+transfer of $5$ requires $T_{ij}\le2$, one of $8$ requires $l=2$ and
+$T_{ij}\le4$, and one of $2$ requires $T_{ij}\le5$.
+
+If a leaf has a neighbor of multiplicity one, that neighbor has $D=2$ by the same
+estimate, as $T_{ij}=0$. Its only neighbor is the leaf. Neither is covered. A witnessing
+triple containing either would have to use the only incident edge and a weight-three
+position through that edge, contrary to $T_{ij}=0$. Pair these two indices for the
+distribution above, just once if both are leaves. Their combined value is at most four.
+Each remaining leaf transfers its value to its neighbor.
+
+\emph{Receivers of multiplicity one.}
+At a covered index with $m=1$ the final value is at most $12$. At least one
+incident line is used within its triple. An index starting at $5$ or $8$
+uses both neighbors inside that triple, since every weight-three position
+through it uses both. It receives nothing. All other covered indices with
+$D\le3$ start nonpositive and can receive at most five per outside line,
+with at most two such lines.
+
+For $D=4$ we have $T_{ij}\ge l(4-l)>2$, so no transfer of $5$ is possible.
+The at most three outside lines then carry at most $10$ in all, since $8$
+requires two lines. The initial value was at most two. For $D\ge5$ a
+transfer of $8$ is also impossible, since $2(D-2)>4$. At most two per
+outside line can arrive, and only for $D\le6$, since $T_{ij}\le5$ at
+the sender. These receivers start nonpositive.
+
+\emph{Receivers of higher multiplicity.}
+Let $m\ge2$ and put $d'=D+3-5m$. A transfer requires
+$T_{ij}\ge l(d'+2-l)$ and never exceeds $l+2T_{ij}$ by the table
+and the double-counting description for the values $5,8$. In fact a
+sender of either of these values has every weight-three position on
+both incident edges. Since $\sum_j T_{ij}\le2T$ and the sizes of the
+incoming edges sum to at most $D$, the final value is at most
+\[
+               W_i+D+4T=70-98m+16D-2T.
+\]
+If $d'\le1$ this is at most $38-18m\le2$. It is negative for $d'\le0$,
+which covers every transfer from a leaf since then $l=2$ and $T_{ij}=0$.
+At $d'=1$ the initial value is negative as $D=5m-2$. An uncovered index
+can receive only from a leaf, so it needs no allowance here either.
+
+At $d'=2$, inequality~\eqref{eq:exchangevertex} gives
+$2T\ge3D-b\ge2D$, so the bound is at most $56-28m\le0$. For $d'\ge3$
+the lower bound $l(d'+2-l)$ excludes transfers of $5$ and $8$. Only
+the last row can send a transfer, at most two per line. Here $D\ge5m$,
+so $2T\ge6D-15m$ as proved above. Thus the final value is at most
+$70-98m+17D-3(6D-15m)<0$.
+
+This gives at most $36$ per chosen triple and $4$ per pair, proving~\eqref{eq:exchange}.
+\end{proof}
+
+\Needspace{10\baselineskip}
+\subsection{Combining the choices}
+
+\begin{proposition}\label{prop:many}
+Suppose the class of $W$ has no unit part. Put
+$r_0=u(W)$ and $h=15r_0-2W^2$ for a shortest lift $W$.
+There are nonnegative integers $t_2,t_3,F$ such that
+\[
+           r_0\le6h+2(t_2+t_3),\qquad
+           r_0\le\tfrac{104}{15}h+2(t_2+F),
+\]
+both strictly if $h>0$. Some shortest lift has an orthogonal
+partition with $t_2+t_3$ parts of norm three generating a primitive
+sublattice. There is also a primitive copy of $\Gamma^{\perp(t_2+F)}$
+in $L$ containing the first $t_2$ parts in separate factors.
+\end{proposition}
+
+\begin{proof}
+Fix a leading list. Let $t_2$ count the triangles surviving
+the first binary deletion. Among the positions of order three take
+a maximal disjoint family of $t_3$ signed triples summing to zero.
+Independently, let $F$ be the maximum number of disjoint tetrahedra
+on the same list of order-three positions. The two families may overlap.
+
+Write $G[3]=\{g\in G:3g=0\}$. In each of two constructions choose a
+character on $G[3]$ independently of the one on $K'$. Their product on
+$K'\oplus G[3]$ extends to $G$ as in Proposition~\ref{prop:triangles}.
+Conditional on the product, the value at a label of finite order $q$
+modulo this subgroup is uniform among the $q$ permitted roots. At a
+label of infinite order modulo the subgroup we use the same fourth-root
+randomization as there. A ternary position contributes
+$-2\mathbb E\Re\chi(g_i)$, since the nontrivial cube roots have real
+part $-1/2$.
+
+\emph{First choice.}
+Set aside the $3t_3$ positions and take a basis of size $t$ from
+the $Y$ remaining ternary positions. On this basis choose independent
+cube roots of mean $-1/4$, giving equal probabilities to the two
+nontrivial values. Extend uniformly to $G[3]$. A vector of weight
+$j$ in the basis has mean $(-1/4)^j$. None of the $Y$ positions
+has weight two, since it would give another signed triple.
+
+The span of the positions set aside may meet the span of the remaining ones
+nontrivially. Thus some set-aside positions may have nonzero mean. Let $c$ count the set-aside positions \emph{in the span}
+of the remaining ones. The others have mean zero. Lemma~\ref{lem:density} applied to all
+$Y+c$ positions gives $Y+c\le4t+3e/2$. Each of the $c$ contributes at least $-1/8$. Among
+the remaining positions the basis contributes $t/2$ and the worst possible weight is four,
+at cost $1/128$ per position. Thus the total on all ternary positions is at least
+\[
+     \frac t2-\frac{Y-t}{128}-\frac c8
+         \ \ge\ \frac{61Y+c}{512}-\frac{195e}{1024}
+         \ \ge\ \frac{2Y}{17}-\frac e4 .
+\]
+The last comparison is strict for $Y>0$.
+
+\Needspace{6\baselineskip}
+\emph{Second choice.}
+Use Lemma~\ref{lem:ternarybias} on all $Y+3t_3$ ternary positions
+and extend uniformly to $G[3]$. By Lemma~\ref{lem:density} their
+total contribution is at least
+\[
+               \tfrac{10}{99}(Y+3t_3-3F)-e/4 ,
+\]
+strictly when $Y+3t_3>0$.
+
+\emph{Other orders.}
+In both choices every nonzero ternary element has mean at most $a^2$ with $a=3/8$. All
+positions still unaccounted for contribute strictly more than $2/17$. For a sum of nonzero
+elements of $K'$ and $G[3]$ to have value one, both factors must be one by coprimality. On
+$K$ the probability is at most $(1+11/51)/2=31/51$ by~\eqref{eq:exception}, and on
+$K'\setminus K$ it is even smaller by~\eqref{eq:allroots}. Thus independence gives the
+bound $(31/51)(1+2a^2)/3<5/17$ for such a sum.
+
+Let $g$ be a label outside $K'\oplus G[3]$, of order $q$ modulo that subgroup. For finite
+$q$ its probability of taking value one is $\Pr[\chi(qg)=1]/q$. If $q=2$ then the $K'$
+component of $2g$ lies outside $K$. Otherwise $2(3g)\in K$ would imply $3g\in K'$, whence
+also $g=3g-2g\in K'\oplus G[3]$. By~\eqref{eq:allroots} the probability is strictly less
+than $(10/17)/2$. For $q=3$ the ternary component of $3g$ is nonzero, since multiplication
+by three is invertible on $K'$ and a solution of $3x=3g$ in $K'$ would give $g-x\in G[3]$.
+The probability is at most $(1+2a^2)/9$. For $q\ge4$ or infinite order it is at most
+$1/4$.
+
+\emph{The two estimates.}
+Put $(\gamma,J)=(2/17,t_2+t_3)$ or $(10/99,t_2+F)$,
+respectively. The first and second binary deletions cost at most
+$4e$ positions each, of contribution at least $-14/17$ and $-2/17$,
+respectively. Thus~\eqref{eq:cost} gives
+\[
+      \gamma(\sigma-3J)
+         \le\delta-e+4e\cdot\tfrac{16}{17}
+                    +4e\cdot\tfrac4{17}+e/4
+         \le\delta+4e .
+\]
+By~\eqref{eq:slacks},
+\[
+    3r_0\le6J+(1+2/\gamma)\delta+(2+8/\gamma)e+3x
+           \le6J+(1+2/\gamma)h .
+\]
+The coefficients at $x,e$ in the middle expression are strictly smaller than those in
+$(1+2/\gamma)(9x+4e+\delta)$. Equality therefore requires $x=e=0$, $h=\delta$ and, by the
+strict contribution estimates, no positions of order greater than three. In the first
+choice it also requires $Y=0$. Now keep the ternary distribution and choose all signs
+negative on each binary singleton and even circuit, and all but one negative on each odd
+circuit of length at least five. The total exceeds the required contribution unless
+every binary component is a triangle. In the second choice equality requires $Y+3t_3=0$,
+and $2/17>10/99$ already excludes binary components other than triangles. Thus in either
+case $\sigma=3J$ and $\delta=0$, proving strictness if $h>0$.
+
+\emph{Realizing the parts.}
+By~\eqref{eq:uniform} a single lift of $w$ realizes the prescribed
+signs on the $t_2+t_3$ disjoint triples. Each relation gives a vector of norm three by
+\eqref{eq:group}. They are mutually orthogonal and have product three
+with the selected lift. Subtract them all and keep the orthogonal
+remainder. Substitution back into $W$ proves the partition assertion.
+
+For both primitivity assertions we use the same consequence of
+\eqref{eq:uniform}. On the binary and ternary positions the $f_i$ are
+orthonormal by~\eqref{eq:group}, since a nonzero multiple of each $e_i$
+belongs to $H$. For a lattice vector $z=\sum z_i f_i$ on these axes,
+choose a shortest lift $x$ of $w$ realizing the signs of its nonzero
+coordinates. Shortestness against $x-2z$ gives
+\[
+                        \sum z_i^2=z^2\ge x\cdot z=\sum |z_i|.
+\]
+If all $|z_i|\le1$, every coordinate must therefore be $0$ or $\pm1$.
+
+For a lattice vector in the span of the norm-three parts, subtract
+multiples of the parts to bring each coefficient into $[-1/2,1/2]$. As
+their supports are disjoint, the same bound holds on every coordinate.
+All vanish, proving primitivity.
+
+On each binary triangle we have the doubled axes and every signed sum
+of the three axes. These generate $\Gamma$. For a lattice vector in the
+span of the binary triangles subtract doubled axes to achieve $|z_i|\le1$.
+The same argument now gives integral coordinates. By~\eqref{eq:group} these coordinates
+give a relation on the chosen labels. The disjoint circuit description
+says exactly that the three parities agree on each triangle.
+This proves primitivity for the binary factors.
+
+For each tetrahedron orient the six axes as in the definition
+and denote them by $v_1,\ldots,v_6$. The three vectors
+\[
+       v_1+v_2-v_4,\qquad v_4+v_3-v_6,\qquad v_6-v_2-v_5
+\]
+are in $L$ by~\eqref{eq:group}. Their Gram matrix has diagonal three and off-diagonal
+entries $-1$. This is also the Gram matrix of any three distinct sign triples of positive
+product. These generate $\Gamma$, since their Gram determinant is $16$ and $\Gamma$ has
+index four in $\Z^3$. Thus the displayed vectors generate a copy of $\Gamma$. The copies
+are mutually orthogonal and perpendicular to the copies constructed on the binary
+triangles.
+
+To see joint primitivity, a lattice vector in the combined span
+has coefficients on the three displayed generators in
+$\tfrac1{16}\Z$ by the Gram determinant. They are also in
+$\tfrac13\Z$, by taking products with $v_1,v_3,-v_5$, since
+$3v_i\in L$. They are therefore integers. Subtract these
+tetrahedral components and use the binary primitivity argument.
+This does not require the norm-three parts from the first inequality
+to belong to the tetrahedral copies.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:stability}]
+First suppose $L$ unimodular and take the characteristic class. By
+Proposition~\ref{prop:theta}, $r_0\le2k$ and $2d=h+15(2k-r_0)$. For either bound
+$r_0\le Ch+2J$ in Proposition~\ref{prop:many},
+\[
+               2k\le2Cd+2J-(15C-1)(2k-r_0).
+\]
+Thus $k\le Cd+J$, strictly if $d>0$ since then $h>0$ or $2k>r_0$. Use $t_2+t_3\le M$ and
+$t_2+F\le T$. If $M=0$ and $L\ne0$, then $0<n\le23k$ by Theorem~\ref{thm:rank}. Hence
+$k>0$ and the first bound forces $d>0$, so $k<6d$.
+
+For nonunimodular $L$, Proposition~\ref{prop:exact} with threshold three
+gives a reduced extension $U$ of $N$ copies with parameters $Nk,Nd$.
+All norm-three vectors belong to the original sum, each to one summand since there are no
+units. A copy of $\Gamma$ also lies in one summand, since it is generated by its four
+norm-three lines with pairwise nonzero products. Primitivity in $U$
+implies primitivity in the direct sum and hence in each summand.
+The maxima in $U$ are therefore at most $NM,NT$. Divide by $N$.
+\end{proof}
+
+Proposition~\ref{prop:transfer} with $D=3$ also suffices here. Indeed
+$k_U=(Nn-s(U))/8\le Nk$. For either constant $C$, the required lower
+bound $k-Cd=Cn-(23C-1)k$ increases strictly as $k$ decreases at fixed
+rank. Thus $k_U<Nk$ gives strictness already in the transfer.

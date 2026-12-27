@@ -1,0 +1,258 @@
+\section{How fifteen coordinates recover seven}\label{sec:lift}
+
+After splitting off the length-four blocks, write $D=\bigoplus_{i=1}^k D_i$ for the
+simplex summands of length fifteen. We use $W$ and $\pi$ for the remaining positions and
+map. Let $H_i=D_i^\perp$ on the fifteen positions of the $i$th block. Since $\ker\pi=D$,
+the map $\pi$ induces a dot-product isometry
+\[
+        D^\perp/D=\bigoplus_{i=1}^k H_i/D_i
+                  \ \longrightarrow\ \F^W .
+\]
+Each quotient $H_i/D_i$ has dimension $(15-4)-4=7$. Orthogonality alone does not say that
+the images have disjoint supports. We shall force each to fill seven positions by
+counting how many of the lightest nonzero words of $H_i$ a single coordinate can detect.
+
+\subsection{The triples of the Hamming code}
+Index the fifteen coordinates of a block by $\F^4\setminus\{0\}$. The simplex words
+evaluate linear forms. Their dual $H_i$ is the Hamming code in which the labels on a
+support sum to zero. It has no words of weight one or two. Its words of weight three,
+called \emph{triples}, have supports $\{a,b,a+b\}$ for distinct nonzero $a,b$. There are
+$15\cdot14/6=35$ of them. They are distinct modulo $D_i$ because the difference of two
+triples has weight at most six.
+
+To count incidences we first identify the triple classes in a model seven-space. We can
+choose this identification to preserve weight modulo four, even though we do not yet know
+this of $\pi$.
+
+\begin{lemma}\label{lem:isometry}
+There is a linear isomorphism $\phi_i:H_i/D_i\to\F^7$ preserving weight modulo four.
+Every such isomorphism takes the 35 triple classes bijectively to the words of weight
+three.
+\end{lemma}
+
+\begin{proof}
+For binary words the identity
+\begin{equation}\label{eq:polar}
+ \wt(u+v)\equiv\wt(u)+\wt(v)-2u\cdot v\pmod4
+\end{equation}
+holds for any integer lift of the binary dot product. Since $D_i\perp H_i$ and every
+weight in $D_i$ is divisible by four, weight modulo four descends to $H_i/D_i$. On the
+even part it determines the quadratic form $Q(u)=\wt(u)/2\bmod2$, whose polar form is the
+dot product.
+
+A basis of $H_i$ consists of the constant one, the four coordinate functions $x_j$ and
+the six monomials $x_jx_l$ with $j<l$. Indeed the product of any of these with $x_h$
+involves between one and three variables, so sums to zero modulo two. For independence, a
+function on $\F^4$ has a unique multilinear representation by interpolation in each
+variable. The only nonzero function supported at zero is $\prod_{j=1}^4(1+x_j)$, of
+degree four. Thus restriction to the fifteen labels preserves independence, and the
+dimension is eleven.
+
+The four linear terms span $D_i$. Each quadratic monomial has weight four, and two have
+odd overlap exactly when their variable sets are complementary. The even part of the
+quotient therefore has the three hyperbolic pairs
+\[
+          (x_1x_2,x_3x_4),\qquad (x_1x_3,x_2x_4),\qquad
+          (x_1x_4,x_2x_3).
+\]
+In each pair both vectors are singular ($Q=0$) and their dot product is one. Different
+pairs are perpendicular.
+
+\Needspace{10\baselineskip}
+The even part of $\F^7$ is nondegenerate since its perpendicular is spanned by the odd
+vector $\one$. It has $1+\binom74=36$ singular vectors, including zero. Choose a nonzero
+singular vector $a$. Of the vectors pairing to one with $a$, exactly half are singular,
+since translation by $a$ interchanges the two values of $Q$. Choose one as a partner. If
+the perpendicular to the resulting plane has size $m$ and $z$ singular vectors, then the
+original number of zeros is $3z+(m-z)$, since the plane has three singular vectors.
+Starting at 36 this gives successively 10, 3 and 1, so we can split off three hyperbolic
+pairs. Match the pairs and then the two all-ones vectors, which are perpendicular to the
+even parts and both have weight three modulo four.
+
+Every weight-modulo-four isomorphism preserves the dot product by~\eqref{eq:polar}. It
+must match the all-ones vectors, since each represents the functional $v\mapsto v\cdot
+v$. The all-ones class in the source contains only weights seven and fifteen. Hence a
+triple has image of weight three modulo four distinct from the unique word of weight
+seven. There are exactly $\binom73=35$ words of weight three.
+\end{proof}
+
+\subsection{Counting incidences}
+Lemma~\ref{lem:isometry} describes a model isometry. For the graph map $\pi$ we
+use only that it preserves dot products and takes triples to words of weight at
+most three. We count incidences by target coordinate. Each nonzero functional
+on a block detects at least fifteen triples. The exact count will recover the
+congruence modulo four.
+
+\begin{lemma}\label{lem:disjoint}
+Let $f:\bigoplus_{i=1}^k H_i/D_i\to\F^N$ be a linear dot-product isometry. Let $S$ be the
+sum of the weights of the images of the $35k$ single-block triples. Then
+\[
+                     S=105k\qquad\text{or}\qquad S\ge105k+16.
+\]
+In the first case the blocks fill disjoint sets of seven coordinates and $f$ preserves
+weight modulo four. The gap of sixteen is sharp for $k>0$.
+\end{lemma}
+
+\begin{proof}
+Use Lemma~\ref{lem:isometry} to identify each source block with $\F^7$. A nonzero
+coordinate functional on that block with coefficient vector of weight $j$ is one on
+\[
+             j\binom{7-j}{2}+\binom j3
+\]
+triples. For $j=1,\ldots,7$ the counts are $15,20,19,16,15,20,35$. Each block uses at
+least seven coordinates by rank. If it uses eight or more, it contributes at least
+$120$, hence at least $121$ since all 35 image weights are odd by isometry.
+
+A block using exactly seven fills its support, which is therefore disjoint from
+the other block images by orthogonality.
+
+On such a block let $A$ be the $7\times7$ orthogonal matrix of $f$. Its rows have odd
+weight, and none has weight seven since it would pair oddly with every other row. Let $b$
+mark the rows of weight three. The contribution is $105+4\wt(b)$. Since
+$A^{-1}=A^{\mathsf T}$, the vector $A^{-1}e_i$ is the transpose of row $i$ of $A$.
+Hence by polarization,
+\[
+        \wt(A^{-1}x)\equiv\wt(x)+2b\cdot x\pmod4.
+\]
+Indeed the difference is additive and its values on the unit vectors give the formula. To
+detect the possible weights of $b$, sum $\mathrm i^{\wt(A^{-1}x)}$ over all $x\in\F^7$,
+where $\mathrm i=\sqrt{-1}$. By bijectivity and factorization over the coordinates,
+\[
+            (1+\mathrm i)^7=(1+\mathrm i)^{7-\wt(b)}
+                               (1-\mathrm i)^{\wt(b)}.
+\]
+Thus $(-\mathrm i)^{\wt(b)}=1$ and $\wt(b)=0$ or $4$. In the first case $A$ preserves
+weight modulo four, and in the second the contribution is $121$. The transvection
+$I+uu^{\mathsf T}$ with $\wt(u)=4$ realizes the second case. Use it on one block and the
+identity on the others.
+\end{proof}
+
+For $\pi$ the resulting inequalities are $105k\le S\le3\cdot35k$, the upper bound by
+Lemma~\ref{lem:short}. Thus the length-fifteen summands split independently,
+and~\eqref{eq:metric} holds on them even though we started with an arbitrary coset.
+
+\subsection{The graph on one block}
+The resulting blocks have length $15+7=22$ and take the form
+\[
+       G_\phi=\{(v,\phi(v+D_i)):v\in H_i\},
+       \qquad \phi:H_i/D_i\longrightarrow\F^7
+\]
+for a weight-modulo-four isomorphism. Conversely take any such $\phi$.
+By~\eqref{eq:polar}, any two words $(u,y),(v,z)$ of the graph satisfy $u\cdot v=y\cdot
+z$. Thus the graph is self-orthogonal of dimension eleven, hence self-dual.
+
+Write $y=\phi(v+D_i)$. The inequality $\wt(y)\le\wt(v)$ holds for triples by
+Lemma~\ref{lem:isometry}. For $\wt(v)\ge4$ an increase of four would exceed seven. The
+minimum graph weight is six, attained on triples. Indeed a nonzero kernel word weighs
+eight, and for weights four and five off the kernel the image weighs at least four and
+one, respectively. Finally $x_0=(0,\one)$ satisfies the shadow equations by the
+congruence. It is a minimum shadow word since
+\[
+             \wt\bigl(x_0+(v,y)\bigr)=7+\wt(v)-\wt(y)\ge7 .
+\]
+
+\subsection{Uniqueness up to coordinate permutations}
+Changing $\phi$ on the left by a permutation of the seven positions, or on the right by a
+permutation of the fifteen labels preserving $D_i$, gives an equivalent graph. To see
+that these changes suffice, fix one identification $H_i/D_i\simeq\F^7$ as in
+Lemma~\ref{lem:isometry}. The group of linear isometries of weight modulo four on $\F^7$
+fixes $\one$ and acts simply transitively on the ordered hyperbolic bases of the even
+part. Counting the choices of a nonzero singular vector and a singular partner at each
+step gives
+\[
+                      (35\cdot16)(9\cdot4)(2\cdot1)=40320.
+\]
+The permutations of the fifteen labels from $\GL(4,2)$ induce a subgroup of index two. To
+see this and to locate a target transposition, let $V$ be the four-space of linear forms
+on the labels. Quadratics modulo linears identify with $\bigwedge^2 V$ by $f\wedge
+g\mapsto fg$, since $f^2=f$ on binary inputs and the six mixed monomials form a basis.
+This identification respects the action by substitution.
+
+A nonidentity source element takes some $f$ to $f'\ne f$. Then $f\wedge V$ and $f'\wedge
+V$ are three-spaces meeting in a line, as one sees by extending $f,f'$ to a basis. Modulo
+$f\wedge V$, the difference of the action from the identity therefore has image of
+dimension at least two. Thus the source action on the six-space is faithful, of order
+$15\cdot14\cdot12\cdot8=20160$, and contains no target transposition, whose difference
+from the identity has rank one. The target permutations therefore meet both cosets. Every
+change of isometry is a product of a target and a source permutation, proving equivalence
+of the graphs.
+
+\subsection{Identifying the code}
+\begin{proof}[Conclusion of Theorems~\ref{thm:main} and~\ref{thm:radius}]
+Write $G$ for one graph and $\epsilon(c)=\wt(c)/2\bmod2$ for $c\in G$. Recover two
+coordinates by forming
+\[
+     \widetilde G
+     =\{(c,\epsilon(c),\epsilon(c)):c\in G\}
+          +\spn{(x_0,1,0)} .
+\]
+The subcode with equal last bits has weights divisible by four. The extra generator has
+weight eight and is orthogonal to the subcode by the shadow equations. The extension is
+therefore doubly even and self-dual of dimension twelve. With equal last bits every
+nonzero word weighs at least eight, since the minimum of $G$ is six. With unequal last
+bits the first 22 positions form a shadow word, so the weight is at least $7+1=8$.
+
+Conversely, in any doubly even self-dual $[24,12,8]$ code retain the words agreeing in
+two fixed positions and delete those positions. Projection to the two positions is onto
+by duality and minimum distance. The retained subcode has dimension eleven and deletion
+is injective. The contributions from the two deleted positions cancel in each pairing, so
+the result is self-dual of length 22 and minimum at least six. A retained word $c$ has
+equal deleted bits $\epsilon(c)$ by double evenness. Hence a word with unequal deleted
+entries projects into the shadow by orthogonality. Two such words with equal projections
+would differ in a word of weight two. Thus the projections are distinct and fill the
+shadow by cardinality. They have weight at least seven.
+
+At length 22 the bound already proved gives shadow minimum at most seven. Thus the
+projected code attains equality, and the graph classification
+identifies it with $G$, the shorter binary Golay code%
+~\cite[discussion after (27)]{elkies}. Reversing the construction recovers
+the extended code with its marked pair, up to interchanging the last two entries.
+
+In each Golay block~\eqref{eq:metric} identifies the attaining coset as the shadow. In
+each repetition block of length four the unique attaining coset of the dual is odd,
+whereas the shadow is even. Coset minima add on disjoint blocks. Thus the described sums
+attain the covering bound and have exactly one farthest coset. The shadow attains the
+bound precisely when there are no length-four blocks. Reinstating the repetition pairs
+by~\eqref{eq:reduction} proves both assertions.
+\end{proof}
+
+\subsection{The cosets next to the shadow}
+The repeated-column argument in Section~\ref{sec:gap} requires two facts about $G$. Its
+automorphisms are transitive on the 22 positions, and the cosets of minimum six are
+precisely the 22 neighbors of its shadow, obtained by changing one bit.
+
+Indeed each position belongs to some minimum shadow word. This holds on the seven target
+positions by construction and on a source position by adding a graph triple through it to
+$x_0$. With any such word as leader, the equality proof identifies its support with the
+seven target positions of the fixed graph. The source group has index two in the isometry
+group, so its intersection with the target permutations acts transitively on these seven
+positions. In fact it contains every product of two transpositions. This proves
+transitivity on all positions.
+
+Changing $t$ prescribed bits lowers the shadow minimum by exactly $t$ if and only
+if some minimum shadow word contains all $t$ positions. Every odd coset of $\widetilde G$ contains a word of
+weight one or three, since the $24+\binom{24}3=2^{11}$ such words lie in distinct cosets
+by minimum distance. From the indicator of a five-set subtract this unique short
+representative. The difference is a nonzero codeword of weight at most eight, hence
+of weight eight with the five-set in its support. Each four-set lies in five such
+supports by counting extensions to a five-set.
+Given a triple on the first 22 positions, adjoin one of the last two. Four of the
+resulting five supports omit the other last position. Hence every triple is covered by a
+minimum shadow word.
+
+If a coset of $G$ has minimum at least five, append two bits to a representative to
+obtain odd weight. Reduction modulo $\widetilde G$ to weight at most three must use a
+word with unequal last bits, so the original coset is within three bit changes of the
+shadow. Three changes would give a word of weight four by the preceding covering
+property. Conversely zero, one or two changes give minima seven, six or five, by the same
+property and the triangle inequality. The resulting cosets are distinct by minimum
+distance. The cosets of minima zero, one and two are likewise counted by their leaders.
+There are $2^{10}$ cosets of each parity, so subtraction gives the remaining two entries,
+\[
+\begin{array}{c|rrrrrrrr}
+  \text{minimum weight}&0&1&2&3&4&5&6&7\\ \hline
+  \text{number of cosets}&1&22&231&770&770&231&22&1.
+\end{array}
+\]
+The computation in \texttt{golay.py} also recovers this table. For the complete coset
+weight distributions see Ozeki~\cite{ozeki}.

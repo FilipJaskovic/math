@@ -1,0 +1,218 @@
+\section{Row counts at maximum deficit}\label{sec:maximum}
+
+At the other extreme from completion we can give an exact answer
+at every order. The examples below also distinguish gaining several
+rows in a single move from gaining them one by one, even when the
+deficit stays fixed along every shortest path.
+
+\begin{mainthm}\label{thm:maximum}
+The largest deficit at width $4m$ is $\lfloor(m-1)/2\rfloor$.
+At this deficit the possible numbers of counted lines are
+\[
+\begin{array}{c|ccccc}
+m&2&3&4&\text{odd }m\ge5&\text{even }m\ge6\\ \hline
+t(E)&8&4&1,2,4,8&1,2,4&1,2,3,4,5,6,8 .
+\end{array}
+\]
+
+Set $h=4$ for odd $m$ and $h=8$ for even $m$.
+For each $m\ge5$, repeat each column of the Walsh matrix of order $h$ exactly
+$b=4m/h$ times. For every subset $U$ of its nonconstant rows,
+except those of size $h-2$, there is a code $E_U$ of maximum
+deficit counting exactly $\One$ and the lines in $U$.
+
+All shortest neighbor sequences between these codes stay at maximum
+deficit. For $U\subset V$ they retain the rows at each step.
+After repetitions are removed, the sets of nonconstant rows can
+follow any strictly increasing chain of the allowed subsets from
+$U$ to $V$, with just one restriction. If $m$ is a power of two
+and $V$ is the full set, the last gain must be even.
+\end{mainthm}
+
+\subsection{Blocks and the upper bounds}
+The inequality $8d\le4m-1$ gives the bound on $d$.
+Equality with the integer upper bound means $\mu=m$ for odd $m$
+and $\mu=2m$ for even $m$. Thus $t\le h$ by~\eqref{eq:bessel}.
+The value $t=h-1$ would give reduced characteristic minimum one.
+Lemma~\ref{lem:smallrank} excludes it and gives all the remaining
+exclusions at $m=2,3,4$.
+
+For odd $m$ we have a more precise description. Call an $m$-set
+a block if its indicator lies in $\Lambda_E$. When $\mu=m$, a
+minimizer has sum an odd multiple of $m$ of absolute value at
+most $2m$ by Cauchy's inequality. Orient it to have sum $m$.
+Then $\sum_i(a_i^2-a_i)=0$, so it is a block indicator. Conversely
+a single block suffices for maximum deficit.
+
+Distinct blocks are disjoint by isotropy, and three force a fourth
+by complementation. Every counted balanced line partitions the
+coordinates into halves of size $2m$ with indicators in the code.
+Each block lies wholly in one half, again by isotropy. Subtracting
+that block from its half gives another block. Conversely every pair
+of blocks supplies such a partition. Thus the number of counted
+lines including $\One$ is exactly the number of blocks, one, two
+or four.
+
+\subsection{The incidence spans}
+Identify the $h$ classes of $b$ columns with $x\in\F_2^\ell$,
+$h=2^\ell$. Write $S=\F_2^\ell\setminus\{0\}$ and let $v_i$ be
+the zero-one vector given on class $x$ by the bit $i\cdot x$,
+for $i\in S$. The corresponding rows are $\One-2v_i$.
+We use the same short lift $a$ to force the maximum deficit
+throughout the family. The generators $v_i$ select the Walsh rows.
+Working modulo $m$, put $a=(m/b)\mathbf1_{\{x=0\}}$ and set
+\[
+             P_U=\langle\One,a,v_i:i\in U\rangle,\qquad P=P_S .
+\]
+These spans are isotropic, with the extra type~II condition for even $m$.
+Indeed $a$ has sum $m$, square $m^2/b$ and is disjoint from all
+the $v_i$. Every code containing $P_\varnothing$ therefore has
+maximum deficit. Taking the full span in~\eqref{eq:extension}
+attains $h$ lines for every $m\ge2$.
+
+Put $k(U)=\min(|U|,h-2)$ and let $r_2(U)$ be the binary rank of
+the indices in $U$. Then
+\begin{equation}\label{eq:walshindex}
+ F(U)=[P_U:P_\varnothing]=b^{k(U)}
+       \begin{cases}1&m\text{ odd},\\2^{r_2(U)}&m\text{ even}.\end{cases}
+\end{equation}
+Indeed, for $U\ne S$ extend the coefficients of a relation modulo
+$P_\varnothing$ by zero off $U$. The combination $\sum c_i v_i$
+is constant on nonzero classes. Taking products with $v_j-v_k$
+on just the $h$ symbols, once each, gives
+$(h/4)(c_j-c_k)=0$ modulo $m$. Thus $b\mid c_i$ for all $i$.
+For even $m$ the residual condition is precisely a binary relation
+among the indices, since a linear form constant on all nonzero
+symbols vanishes. Finally
+\[
+                      \sum_{i\in S}v_i=(h/2)\One-2a
+\]
+makes the last generator redundant. This proves~\eqref{eq:walshindex}.
+In particular $|P/\langle\One\rangle|=b F(S)$.
+
+\subsection{Separating the Walsh rows}
+For $m\ge5$ we will find a code $B$ such that
+\begin{equation}\label{eq:separatewalsh}
+ \begin{aligned}
+     B\cap P&=\langle\One\rangle,\\
+     \{c\in B+P:\ c\text{ binary},\ \sum c_i=2m,\
+                  c|_{x=0}=0\}&=\{v_i:i\in S\}.
+ \end{aligned}
+\end{equation}
+As in \Sec{families}, $B+P$ will contain all intermediate codes
+on shortest sequences. Only incidences perpendicular to $a$ matter. Their
+weight on the zero class is divisible by $b$ and thus is zero or
+$b$, so we may orient them to vanish there.
+
+For odd $m\ge5$ and even $m\ge8$, choose $B$ by the random graph
+in \Sec{families} with only $\One$ prescribed. Let $J$ be the
+module of all class-constant vectors. We ask first that
+$B\cap J=\langle\One\rangle$. By~\eqref{eq:random} with $g=2m-1$
+the probability of failure is at most
+\[
+                \sum_{1<t\mid m}t^{h+1-2m},
+\]
+since $J/\langle\One\rangle$ has $t^{h-1}$ elements killed by $t$.
+Classes outside $\One^\perp/\langle\One\rangle$ have probability zero.
+On success a class-constant candidate in~\eqref{eq:separatewalsh}
+must belong to $P$. For $h=4$ it selects two of the three nonzero
+classes. For $h=8$ it reduces modulo two to a linear form, since
+$a$ is even and the constant term vanishes. In either case it
+is a $v_i$.
+
+For every other candidate $c$ and every $y\in P$, the class of
+$c-y$ modulo $\langle\One\rangle$ has order $m$ by a difference
+within a class. A union bound over $c$ and $y$ modulo constants
+therefore adds at most
+\[
+   \binom{4m-b}{2m}bF(S)m^{2-2m}=
+   \begin{cases}
+     \binom{3m}{2m}m^{5-2m}&m\text{ odd},\\
+     \binom{7m/2}{2m}m^{9-2m}/16&m\text{ even}.
+   \end{cases}
+\]
+The two bounds sum to less than one at $m=5,8$ by substitution.
+Thereafter the first is at most $\sum_{t\ge2}t^{-7}<1/64$
+by integral comparison. Replacing the binomials by $2^{4m-b}$
+gives decreasing upper bounds less than $1/16$ from $m=7,10$
+respectively.
+
+\subsection{Two small certificates}
+At $m=6$, use triples in class order $0,\ldots,7$. Over each
+field $\F_p$, $p=2,3$, let $D_p$ be generated by $\One$ and the
+following rows. The binary rows are hexadecimal masks with bit
+zero at the first coordinate. The ternary rows read left to right.
+\[
+\begin{array}{cccc}
+ \texttt{fc0900}&\texttt{e07ab8}&\texttt{003018}&\texttt{1c2e10}\\
+ \texttt{687e38}&\texttt{440fc0}&\texttt{027fc6}&\texttt{028005}
+\end{array}
+\]
+\[
+\begin{array}{cc}
+ \texttt{120111201120111222000222}&\texttt{000012120021000000000000}\\
+ \texttt{000000000000120000120120}&\texttt{000000000000000120120210}
+\end{array}
+\]
+Modulo $2,3$ respectively, $D_p,P,D_p+P$ have dimensions
+$(9,4,12)$ and $(5,8,12)$. Both sums are isotropic, doubly even
+at two. In $D_p^\perp/D_p$ choose a totally isotropic complement
+to the image of $P$, using the quadratic form at two. Such a
+complement exists by the hyperbolic basis argument of \Sec{families},
+since the image has half the dimension. The inverse images give
+$B$ by the Chinese remainder theorem. Then $B\cap P=\langle\One\rangle$
+and $B+P$ reduces to $D_p^\perp$ at each prime. Of the
+$\binom{21}{12}$ possible incidences, just the seven $v_i$ pass
+both perpendicularity tests.
+
+At $m=4$, use class labels \texttt{7300553472462161} in coordinate
+order. Take the two quaternion blocks of \Sec{moves} with parameters
+$(1,1,1,2)$ as $H$. For $U=\varnothing,\{1\},\{1,2\},S$ the codes
+$P_U+(H\cap P_U^\perp)$ count respectively $1,2,4,8$ lines.
+To check, test the $\binom{14}8$ oriented incidences for
+perpendicularity to $P_U$ and membership in $H+P_U$. The latter
+test asks whether their products with the generator rows of $H$
+belong to the image of $P_U$ under the same map.
+The file \file{maximum.py} performs both certificates.
+
+\subsection{Indices and simultaneous gains}
+For $m\ge5$ take $B$ as in~\eqref{eq:separatewalsh} and form
+$E_U=P_U+(B\cap P_U^\perp)$. Its intersection with $P$ is
+exactly $P_U$. By~\eqref{eq:walshindex} the only extra $v_i$
+in $P_U$ occurs when $|U|=h-2$, forcing the last row. This proves
+all the assertions about counts. Moreover,
+\[
+                     \ind(E_U,E_V)=\frac{F(U\cup V)^2}{F(U)F(V)} .
+\]
+Indeed, modulo the constants the $B$ and $P$ components are
+unique. The intersection is
+$(P_U\cap P_V)+(B\cap P_{U\cup V}^\perp)$, giving the formula
+by~\eqref{eq:adjoin}.
+
+Every intermediate code on a shortest sequence contains
+$P_\varnothing$ and lies in $B+P$ by Proposition~\ref{prop:short}.
+For $U\subset V$ it lies in $B+P_V$, so only final lines occur
+and retention follows. The flags of that proposition are exactly
+the composition series between $P_U$ and $P_V$, since
+$E_V=P_V+(E_U\cap E_V)$ with $P_V\cap E_U=P_U$.
+A line arrives when its $v_i$ enters the flag.
+
+As with the last direction in \Sec{classes}, we can delay an entire
+batch until the last prime step by choosing a suitable functional.
+For a batch from $U$ to $V$, it suffices to find
+a prime-index submodule of $P_V$ containing $P_U$ and avoiding
+every $v_i$ for $i\in V\setminus U$. Fill the flag up to this
+submodule, then take the last step. Choose a prime $p\mid b$.
+Modulo $P_U$ we can prescribe arbitrary values in $\F_p$ on
+the new generators, subject only to zero sum if $V=S$. This follows
+from the relation calculation above, omitting one new generator
+in the full case. Use the kernel of a functional taking only nonzero
+values on the new generators. With a sum condition there are at
+least two new generators. For odd $p$ use opposite pairs and,
+for an odd number, one triple $1,1,-2$. At two an even number
+suffices. We can choose $p$ odd unless $m$ is a power of two.
+In that case the last quotient on reaching $S$ necessarily has
+order two. Every generator still to enter has the same nonzero
+image there, so the sum relation forces an even last gain. There
+can be no further step after all the generators have entered.
+Concatenating flags proves Theorem~\ref{thm:maximum}.

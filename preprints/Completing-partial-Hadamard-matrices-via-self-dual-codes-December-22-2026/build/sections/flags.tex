@@ -1,0 +1,155 @@
+\subsection{Counting the shortest paths}\label{subsec:countpaths}
+Put
+\[
+           f_p(k)=\prod_{j=1}^k\frac{p^j-1}{p-1},
+\qquad
+\begin{array}{c|rr}
+ h&M_h&P_h\\ \hline
+ 20&360&1728\\
+ 28&1&153
+\end{array}
+\]
+and abbreviate $a_0=cd$. Here $M_h$ counts the nearest retained
+local endpoints and $P_h$ counts positive shortest local paths.
+
+\begin{proposition}\label{prop:countpaths}
+For a separating $D$, the minimum-index retained complete endpoints
+are precisely the $M_h^d$ products of nearest local choices.
+All shortest unrestricted sequences to these endpoints retain at
+every step. The numbers of shortest complete paths and of positive
+ones among them are respectively
+\[
+                   M_h^d f_p(a_0),\qquad
+                   P_h^d\,\frac{a_0!}{(c!)^d}.
+\]
+In a uniformly chosen shortest complete path the expected number of
+rows acquired through step $j$ is
+$\ell d(p^j-1)/(p^{a_0}-1)$. When $p\nmid b$ these conclusions
+also hold without separation for the endpoints of index $p^{a_0}$
+and shortest sequences to them.
+\end{proposition}
+\begin{proof}
+Every such endpoint supplies $\ell$ new lines per position. This
+uses separation or, when $p\nmid b$ and the index is a power of
+$p$, the denominator argument below. Thus
+each local rank is at least $c$, and~\eqref{eq:gainindex} makes
+each exactly $c$. The choices in Propositions~\ref{prop:spaces20}
+and~\ref{prop:spaces28} are exhaustive. Each tuple works by
+Lemma~\ref{lem:direct}, and the resulting full matrix determines its
+code uniquely by Lemma~\ref{lem:frame}, using its columns as the
+frame on $\Z^n$. Conversely every shortest complete path under
+separation has terminal index $p^{a_0}$ by~\eqref{eq:pathcost}.
+
+Fix one such endpoint $F$ and write $E=E_D$. The quotient
+$F/(E\cap F)$ is a direct sum of $d$ vector spaces of dimension
+$c$ over $\F_p$, by the orthogonal sum and the interval in
+Lemma~\ref{lem:lattice}. Every code on a shortest unrestricted
+sequence from $E$ to $F$ contains $E\cap F$ and lies in $E+F$,
+by Proposition~\ref{prop:short}. Its acquired signs are therefore
+perpendicular to the initial rows, and local by separation. When
+$p\nmid b$ the same conclusion follows from the power-of-$p$
+argument below, since the index of each prefix is a power of $p$.
+
+In the lattice description any such sign lies in $L(E)+L(F)$,
+since the interval preserves sums. Its class at its one position
+therefore lies in the local endpoint space. Here the weights in
+Propositions~\ref{prop:spaces20}
+and~\ref{prop:spaces28} matter. They count \emph{all} candidates
+in the local endpoint space, and the $\ell$ endpoint lines exhaust
+that count. Thus no sign outside $F$ can appear. By
+Proposition~\ref{prop:short} every flag retains all rows, and its
+intersection with $F$ at each step is exactly the prescribed
+submodule. Hence it acquires precisely the lines whose classes
+enter the flag. Each of the
+$\ell d$ nonzero classes, counted with multiplicity, lies in a
+uniform random $j$-space with probability $(p^j-1)/(p^{a_0}-1)$,
+giving the expectation. Proposition~\ref{prop:short} counts the flags.
+Positive paths interleave the local ones as above, giving the second
+count by a multinomial coefficient.
+\end{proof}
+
+The last step can supply every missing line. More precisely, define
+\[
+\begin{aligned}
+ A_{20}(z)&=432+648z^2+648z^4+432z^6,\\
+ A_{28}(z)&=1+5z+16z^2+9z^3+15z^4+9z^5+z^6+z^9 .
+\end{aligned}
+\]
+The polynomial counting the shortest paths of
+Proposition~\ref{prop:countpaths} by rows acquired \emph{before}
+the last step is
+\begin{equation}\label{eq:last}
+ \frac{f_p(a_0-1)}{p-1}
+ \left(\big(M_hz^\ell+(p-1)A_h(z)\big)^d-M_h^d z^{\ell d}\right).
+\end{equation}
+Indeed, for each local endpoint count linear functionals by the
+number of new lines they annihilate. The zero functional gives
+all $\ell$, and each local hyperplane occurs $p-1$ times. The
+two local enumerations give $A_h$ after summing over endpoints.
+Multiply over the positions, discard the all-zero tuple, and
+divide by $p-1$ for the global hyperplane. Each hyperplane has
+$f_p(a_0-1)$ flags. In particular at $h=28$ there are
+$6^{d-1}f_7(3d-1)$ paths with just one positive step.
+
+\subsection{The complete sequence of gains}
+There is also a formula for the joint distribution. Fix one of the
+endpoints in Proposition~\ref{prop:countpaths}, and in each of its
+$d$ local spaces fix a full flag. Assign the $c$ steps of each
+local flag to strictly increasing times in $\{1,\ldots,a_0\}$.
+Steps from different positions may coincide. For instance, a line
+spanned by $v_1+v_2$ with $v_i$ nonzero in different summands meets
+neither summand nontrivially. Enlarging it to the plane spanned by
+$v_1,v_2$ gives one dimension in each at once. Write $s_j$ for
+the number assigned to time $j$ and $r_j=\sum_{i\le j}s_i$.
+
+\begin{proposition}\label{prop:timing}
+An assignment occurs precisely when $r_j\le j$ for all $j$.
+The number of global flags inducing these local flags at the assigned
+times is
+\[
+           \prod_{j=1}^{a_0}
+           \frac{p^{j-r_j}(p-1)^{s_j}-\mathbf1_{\{s_j=0\}}}{p-1}.
+\]
+The gain at step $j$ is the sum of the local gains assigned to it.
+\end{proposition}
+\begin{proof}
+Intersect a global $j$-space with each local summand. As $j$
+increases by one each intersection grows by at most one dimension.
+These intersections give exactly the local flags and times. Their
+sum has dimension $r_j$, giving the necessary condition. Locality
+gives the gain assertion.
+
+Conversely work downwards, starting with the full space. To pass
+from dimension $j$ to $j-1$ choose a functional whose kernel cuts
+each current intersection as prescribed. On $s_j$ of them we have
+$p-1$ choices each. On the others the functional must vanish.
+It extends in $p^{j-r_j}$ ways. Exclude the zero functional if
+necessary and divide by $p-1$ for scalar multiples. Each resulting
+factor is positive, since $s_j=0$ implies $r_j=r_{j-1}<j$.
+\end{proof}
+
+This also distinguishes the best gain at a given cost from the
+best gain on a shortest path. Among the paths of
+Proposition~\ref{prop:countpaths}, the largest cumulative gain by
+step $j$ is
+\[
+    G_{20}^*(j)=G_{20}(j),\qquad
+    G_{28}^*(3k+e)=23k+(0,2,9)_e\quad(0\le e<3).
+\]
+Indeed the local maxima inside the endpoint spaces are $0,6,18$
+and $0,2,9,23$. In the latter the projective weights consist of
+$37$ zeros, $17$ ones and three twos. The unique plane of weight
+nine has profile $(0,0,1,1,1,2,2,2)$. These counts follow by
+projecting the $23$ columns of $RF^\top$ onto the first three
+coordinates as in \Sec{paley}, then counting the points on each
+plane. The increments are increasing, so the transfer argument
+of Proposition~\ref{prop:profile} applies. One positive path attains
+all the maxima simultaneously by finishing one position at a time.
+
+For any \emph{single} $j\ge1$ the same bound is sharp even for
+the gain at step $j$ alone. In the optimizing $j$-space, each
+nonzero local summand has a hyperplane of weight zero by the
+profiles above and in \App{twenty}. Sum defining functionals of
+these hyperplanes. Its kernel misses all the acquired classes
+because each is local. Refine this hyperplane and the $j$-space
+to a full flag. All gains before step $j$ are zero.

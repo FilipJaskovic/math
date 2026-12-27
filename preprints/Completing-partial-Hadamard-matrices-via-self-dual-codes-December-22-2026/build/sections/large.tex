@@ -1,0 +1,206 @@
+\section{Signs using several positions}\label{sec:large}
+
+Use the constant core $G$ at the last step, with $s\ge2$ and
+arbitrary earlier steps. Let $J_0$ be a nonempty subset of $T$
+or of $C$ in \Sec{slices}. Allow all positions with last index in
+$J_0$, and take any nonempty subset $D$ of them. In particular we
+can use the full ranges in~\eqref{eq:range} for any odd multiplier
+admitting an initial pair. The opposite-part test and the descent of
+Lemma~\ref{lem:splitrow}
+still apply. We lose the cycle that forced a single slice. The
+surviving freedom is in the coefficients on the positions, while
+the local sign must be the same up to sign throughout their support.
+
+\subsection{The cost of one sign}
+\begin{lemma}\label{lem:factor}
+Every sign $x$ perpendicular to the counted rows of $E_D$ has the
+form
+\begin{equation}\label{eq:factor}
+            x=\Delta\sum_i w_i\Phi_i(f)
+\end{equation}
+for an admissible $w$ supported on $D$ and a local sign $f$
+perpendicular to the counted rows of $C_h$. Conversely every such
+pair works. The pair is unique up to simultaneous negation.
+
+Let $B$ be any product obtained by changing the local codes while
+retaining all initial lines, and suppose $x$ is perpendicular to
+its counted rows. The least index of a retained change from $B$
+acquiring $x$ is
+\begin{equation}\label{eq:cost}
+                 pD_w,\qquad
+             D_w=\min\{a'>0:a'\in\Z,\ a'w\in\Z^N\}.
+\end{equation}
+Every change acquiring $x$ has index divisible by this number.
+\end{lemma}
+\begin{proof}
+Lemmas~\ref{lem:cut}, \ref{lem:two} and \ref{lem:splitrow} give
+the factorization. For the converse use~\eqref{eq:coordinates}
+and the complementary ternary transforms of $w$. The summands
+in~\eqref{eq:ortho} recover $w_i f$, hence the pair up to sign.
+
+The cost calculation uses only~\eqref{eq:factor} and $w^2=1$,
+so also applies to the factorizations in \Sec{recovery}. To compute
+the order of $x$ modulo $L(B)$, first clear the denominators of the
+components $w_i f$. This requires a multiple of $D_w$. Write $v=D_w w$.
+It is primitive, since a common prime divisor of its entries would
+divide $D_w$ by $v^2=D_w^2$, contradicting minimality. The vectors
+$kv_i f$ have constant
+parity and zero sum. Membership in the local lattices now requires
+just that $kv_i f$ reduce into the corresponding codes modulo $p$.
+Whenever $v_i\ne0$, the sign $f$ is perpendicular to every counted
+local line there, so does not belong to the code. Primitivity leaves
+some $v_i$ nonzero modulo $p$, even if
+$p\mid D_w$. Thus the condition is precisely $p\mid k$.
+
+By~\eqref{eq:indices} the order divides every required index.
+It is attained by adjoining the line to the old rows
+in~\eqref{eq:extension}, using the interval correspondence of
+\Sec{lattices} and~\eqref{eq:adjoin}.
+\end{proof}
+
+A positive move from such a product must therefore use a signed
+coordinate vector, since $w^2=1$. The argument in \Sec{recovery}
+identifies every positive path with an interleaving, in either
+width. At width $28$ even maximality at a greedy endpoint follows.
+Any further sign would supply, at each position with $w_i\ne0$, a
+sign perpendicular to a maximal local set. This uses the identity
+\begin{equation}\label{eq:tensorproduct}
+          x\cdot x'=b(w\cdot w')(f\cdot f')
+\end{equation}
+from~\eqref{eq:isometric} with $w'$ an axis.
+
+\subsection{Controlling the denominator}
+The denominator divides $b$, since $Y_s^\top w$ is integral.
+We want to remove primes contributed by the multiplier and, at
+width 28, to exclude denominator three without excluding higher
+powers of three.
+For the position counts in Theorem~\ref{thm:linear} we restrict both
+ends of the recursion. Keep the last index in $T$ as above. At the
+first level choose a set $I$ of indices and use only their descendants.
+The two tests below specify which rows to keep.
+\begin{enumerate}
+\item For $\lambda\mid a$ prime with $\lambda\nmid q$, suppose the
+rows on $I$ of $X_1$ and of $Y_1$ are each independent modulo
+$\lambda$, and all steps use the row variant. Then $\lambda\nmid D_w$.
+\item Suppose the rows on $I$ of $(X_1\mid Y_1)$ are independent
+modulo three. If $3w$ is integral, $w$ is a signed coordinate vector,
+with either variant at any step.
+\end{enumerate}
+For (1) the two independence properties persist on all descendants.
+For $X'$ use $Y^\top$ on each slice. Given a relation for $Y'$,
+sum its output over the last coordinate. The core row sums vanish
+and $q$ is a unit, so $X^\top$ kills the sum of the input slices.
+Thus their sum is zero. Independence for $Y$ then shows that the
+inner input at each old row is killed by its transposed core. By
+the core Gram identity this input is constant, and its sum is
+zero, so it vanishes. Clearing denominators now proves (1).
+
+For (2) argue by induction for any admissible vector over $I$.
+The initial assertion follows by clearing denominators in both
+transforms. At any higher level write the last slices of $3w$ as
+$y_i$. Then $Y^\top y_i$ vanishes modulo three by the formula for
+$X'$. The four-row argument of \Sec{recovery} gives $y_i^2\ge5$
+for each nonzero slice, including those divisible by three.
+Since the total is nine there is just one. At its own inner
+coordinate the two transforms exchange roles, by the zero core
+diagonal. Its quotient by three is thus admissible at the old
+level. This proves (2).
+
+At width $28$, for $a=1,3,9$, transpose the initial pair of
+\Sec{bases} and take a row basis of $(X_1\mid Y_1)$ modulo three.
+Its size is $28,70,196$, respectively. By (2) a nonlocal line costs
+a multiple of $63$. For $a=5,7$ take a common row basis of $X_1,Y_1$
+modulo $a$ by the simultaneous basis argument in \Sec{bases}. This
+gives half the initial indices for (1), and (2) holds on all of
+them since $3\nmid a$. At width $20$ with $a=3,5,7,9$ take a
+common row basis modulo the prime dividing $a$. By (1) only $19$
+can divide a denominator. For (1) use the row variant at every step.
+At $a=1$ all initial indices work in both widths.
+
+\subsection{Counting all perpendicular lines}
+Suppose $D$ contains \emph{all} positions with last index in
+$J_0$, and put $t=|J_0|$. Write $A_l$ for the number of admissible
+vectors up to sign at level $l$, with unrestricted support. The
+number of sign lines perpendicular to the initial rows is exactly
+\begin{equation}\label{eq:wordcount}
+         L_h A_{s-1} t^{W_{s-1}},\qquad
+        L_{20}=\tfrac12\binom{10}{5}^2=31\,752,\quad L_{28}=133\,051 .
+\end{equation}
+Here $L_h$ counts the local lines, by choosing five signs of each
+kind on each half at width 20, and by \App{local} at width 28.
+
+The disjointness proved in Lemma~\ref{lem:splitrow} leaves a choice
+of one last slot at each nonzero coordinate of the old transform.
+With a common core these choices are independent. Indeed, abbreviate
+the preceding matrices by $X,Y$. For an old admissible vector $v$
+assign each of the $W_{s-1}$ nonzero
+entries of $Y^\top v$ independently to a slot in $J_0$. Write
+$z_i$ for the parts so obtained, zero off their assigned entries.
+Define the new slices by
+\[
+                       w_i=Y z_i/W_{s-1} .
+\]
+They sum to $v$. At an old column the block of $Y_s^\top w$
+is either constant with value $\pm1$ or a signed row of $G$
+selected by the assignment. Its zeros are just the support of
+$X_s^\top w$. Conversely Lemma~\ref{lem:splitrow} recovers exactly
+these data, proving~\eqref{eq:wordcount}.
+
+For~\eqref{eq:base}, $A_1=h$ since $X_1=I_h$. With the same core
+in every block of the second level we also have
+\[
+                              A_2=h(q^q+1).
+\]
+To see this, repeat the square estimate of
+Lemma~\ref{lem:splitrow} with all $q$ slots allowed. Every
+inequality is an equality, including $m_j^2\le
+m_j+q(m_j-1)_+$. Thus each $m_j$ is $0,1$ or $q$. If all
+are at most one we have the $hq^q$ assignments just counted.
+Otherwise the entire weight $q$ is spent at one old column, and
+equality forces its $q$ signs to agree. Each of the $h$ choices
+works, since the identical slices are $Y_1 e_j/q$ up to sign
+and $Y_1 e_j$ is a sign off the diagonal.
+
+\subsection{The distribution of orders at level two}
+Use~\eqref{eq:base}. For each old axis and each local sign line,
+the $t$ constant assignments give order $p$. At width $20$ all
+$t^{19}-t$ others give order $95$ since $D_w\mid19$. At width
+$28$ the numbers of assignments of orders $63$ and $189$ are
+respectively
+\begin{equation}\label{eq:orderwords}
+ \begin{aligned}
+ P(t)&=10452(t)_2+47125(t)_3+16263(t)_4,\\
+ &\hspace{15mm}t^{27}-t-P(t),
+ \end{aligned}
+\end{equation}
+where $(t)_j=t(t-1)\cdots(t-j+1)$. In particular both smaller
+nonlocal costs $63,95$ are sharp whenever $t\ge2$.
+
+\finite For the first axis the $z_i$ are the indicators of
+the parts of a partition of the 27 finite coordinates.
+We have $D_w\mid9$ if and only if $Sz_i=0\bmod3$ for every part.
+The count is the same at every axis. Indeed on the projective
+line over $\F_{27}$ take representatives $(x,1)$ and $(-1,0)$
+at infinity. The entries of $S$ are $-\chi$ of the determinants
+of pairs of representatives. Determinant-one transformations are
+transitive on the points and change chosen representatives only
+by scalars. Thus the rows and columns undergo signed permutations,
+which carry the signed parts of one row to those of the new row.
+
+Elimination gives rank eight modulo three. On a row basis of
+$S$, list the column sums on all subsets of the first 13 and last
+14 finite indices separately, then match opposite sums. The
+numbers of permissible nonempty subsets of sizes $6,9,12$ are
+$351,1326,8775$ respectively, with their complements and the
+full set completing the list. Partition recursively by choosing
+the part containing the least unused index. The only partitions
+into at least three parts have sizes and counts
+\[
+ \begin{array}{c|rrrr}
+   &6,6,15&6,9,12&9,9,9&6,6,6,9\\ \hline
+   \#&10881&35100&1144&16263 .
+ \end{array}
+\]
+Assigning distinct slots to the parts gives~\eqref{eq:orderwords}.
+The calculation is in \file{mixed.py}, together with a direct
+order-$63$ example supported on 38 positions at width $20412$.

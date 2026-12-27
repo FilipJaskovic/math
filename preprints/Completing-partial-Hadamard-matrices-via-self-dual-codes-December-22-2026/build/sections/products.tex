@@ -1,0 +1,227 @@
+\section{An orthogonal sum with prescribed coordinates}\label{sec:products}
+
+The local examples can be combined without losing their arithmetic.
+The idea is to place the sum-zero parts of the local lattices in
+mutually orthogonal subspaces. This makes deficits add and indices
+multiply. There is one extra requirement. A local sign, extended
+by zeros in a direct sum, is no longer a sign. We must choose
+coordinates in which every balanced local sign extends to a sign
+\emph{in all coordinates}. The outer matrices below do exactly that.
+
+For the product lemma alone let $h=4p$ with any integer $p\ge2$,
+and $q=h-1$.
+Suppose $X,Y$ are square matrices of order $N=hu$ on
+$0,1,-1$ with complementary supports and
+\begin{equation}\label{eq:outer}
+ XX^\top=uI,\qquad YY^\top=quI,\qquad XY^\top+YX^\top=0 ,
+\end{equation}
+where $u$ is any positive integer. Thus each position $(i,j)$
+has exactly one nonzero entry between $X$ and $Y$. The target order is
+$n=qN=hb$ with $b=qu$ and
+$m=pb$. The ratio $1:q$ of the two weights compensates for repeating a single
+coordinate $q$ times. The mixed identity will cancel the cross terms
+between different positions.
+
+For each row index $i$ take any local code $B_i$ of length $h$
+over $\Z/p\Z$. In the real hyperplane $V=\One^\perp$ of dimension $q$
+use the lattice $K(B_i)$ of~\eqref{eq:lattice} with
+pairing $\langle\, ,\,\rangle_h$.
+Index the $h$ coordinates by $\infty$ and $q$ finite symbols.
+The maps below use just these coordinates. No list of completed
+rows is needed.
+\begin{equation}\label{eq:phi}
+         \Phi_i(f)_{j,z}=X_{ij} f_\infty-Y_{ij} f_z
+            \qquad(1\le j\le N,\ z\text{ finite}).
+\end{equation}
+For fixed $i,j$ the $q$ coordinates indexed by $z$ either repeat
+$\pm f_\infty$ or reproduce the finite entries of $f$ up to a common
+sign. In particular $\Phi_i$ maps every balanced local sign to a
+sign of length $n$.
+
+Choose a balanced sign $x$ counted by some $B_i$, so that
+$(\One+x)/2\in\Lambda_{B_i}$.
+Multiply all outputs by the same column signs making its image
+the all-ones vector. Write $\Delta$ for the resulting diagonal sign
+matrix. Use the halving map $\pi$ of \Sec{lattices} to define
+\begin{equation}\label{eq:direct}
+ \mathcal E(B_1,\ldots,B_N)/\langle\One\rangle
+            =\pi\left(\Delta\sum_i\Phi_i(K(B_i))\right).
+\end{equation}
+When $m$ is odd, $\mathcal E$ is simply the displayed lattice
+reduced modulo $m$.
+
+For finite generators of $K(C)$ lift any generators of the local
+code $C$ to vectors $v$ with $2p\mid\One^\top v$, adjusting one
+entry by $p$ if necessary. Adjoin $p(e_j-e_\infty)$ for finite $j$
+and $2p e_\infty$. These generate $D_C$ since the latter vectors
+generate its part reducing to zero. Apply
+$v\mapsto2v-(\One^\top v/2p)\One$, projection of $2v$ off $\One$,
+to obtain generators of $K(C)$ by~\eqref{eq:lattice}.
+
+\begin{lemma}\label{lem:direct}
+Formula~\eqref{eq:direct} gives a code. Its counted lines are exactly
+the images $\Delta\Phi_i(f)$ of the balanced local lines. In particular
+\[
+            t(\mathcal E)=\sum_i(t(B_i)-1),\qquad
+            d(\mathcal E)=\sum_i d(B_i).
+\]
+With the same $X,Y,\Delta$, the index between two such codes is
+$\prod_i\ind(B_i,B_i')$. Local moves retaining the normalizing
+line lift to moves, with their gains unchanged.
+\end{lemma}
+
+\begin{proof}
+For $f,g\in V$ ordinary inner products satisfy
+\begin{equation}\label{eq:isometric}
+       \Phi_i(f)\cdot\Phi_j(g)=\delta_{ij}\,b\, f\cdot g.
+\end{equation}
+To check this, sum first over the finite symbols $z$. Using
+$\sum_z f_z=-f_\infty$ and $\sum_z g_z=-g_\infty$ gives
+\[
+ \begin{aligned}
+ \Phi_i(f)\cdot\Phi_j(g)
+     &=q(XX^\top)_{ij} f_\infty g_\infty
+                         +(YY^\top)_{ij}\sum_z f_z g_z\\
+     &\quad +(XY^\top+YX^\top)_{ij} f_\infty g_\infty\\
+     &=qu\,\delta_{ij}\left(f_\infty g_\infty+\sum_z f_z g_z\right).
+ \end{aligned}
+\]
+Since $b=qu$ and $n=bh$, division by $n$ gives an isometry from
+the direct sum with its local scaled pairings. The fixed sign change
+$\Delta$ preserves it.
+
+The image lattice has rank $qN=n$ and is integral unimodular by
+Lemma~\ref{lem:lattice}. Each output coordinate on a summand
+is a signed input coordinate, hence integral of parity equal to
+the local scaled norm. By orthogonality the same holds on the sum.
+Thus all $ne_j$ are characteristic, and $\One$ belongs by
+normalization. Lemma~\ref{lem:recognize} now gives
+\begin{equation}\label{eq:ortho}
+         L(\mathcal E)=\mathop{\perp}_{i=1}^{N}\Delta\Phi_i(K(B_i)).
+\end{equation}
+Each unit belongs to just one summand, since nonzero components
+have integral norm at least one. Its source is a balanced local sign
+by Lemma~\ref{lem:lattice}. All such signs occur, and we have removed
+just the local all-ones line from each position. This explains the
+subtraction of one in the row count. The characteristic minima give
+\[
+ \begin{aligned}
+ s(L(\mathcal E))
+      &=\sum_i s(K(B_i))=\sum_i\big(h-1-8d(B_i)\big)\\
+      &=n-8\sum_i d(B_i).
+ \end{aligned}
+\]
+Comparing with~\eqref{eq:minimum} proves additivity of the deficit.
+
+To compare two products it matters that the subspaces and $\Delta$
+are fixed. Each vector in the intersection has the same orthogonal
+components in either product, so
+\[
+ L(\mathcal E)\cap L(\mathcal E')
+     =\mathop{\perp}_{i=1}^{N}\Delta\Phi_i\big(K(B_i)\cap K(B'_i)\big).
+\]
+Apply~\eqref{eq:indices} locally and globally to obtain the product
+of indices. This comparison takes place in the lattices throughout and
+requires no coprimality between $p$ and $b$. Changing one local code
+therefore preserves the index
+of the change as well as its gain.
+\end{proof}
+
+For example, let $d_*(p)$ be the minimum deficit at width $4p$
+and $d_2(p)$ the minimum with at least two counted lines. Then
+\[
+   n-R(n)\le N(h-R(h)),\qquad
+   d_2(pb)\le (N-2)d_*(p)+2d_2(p).
+\]
+Use a local row maximizer in each position for the first bound,
+and require two lines in two positions for the second. With just
+one such requirement the right side is $(N-1)d_*(p)+d_2(p)$ for
+$d_*(pb)$. In particular $d_*(pb)\le N d_*(p)$ whenever
+$23d_*(p)<h-1$, since then every minimizer has at least two lines.
+This holds for all sufficiently large $p$ by \Sec{families}.
+
+\subsection{The families with a common completion}
+Use $h=20$ or 28 with the local code $C_h$ of
+\Sec{classes} or \Sec{paley}, respectively, and the indicated
+complete code $\widehat C_h$. Take in~\eqref{eq:direct}
+\[
+               B_i=\begin{cases}
+                      C_h&i\in D,\\
+                      \widehat C_h&i\notin D .
+                    \end{cases}
+\]
+Here $B_i$ denotes the choice at position $i$. Use a fixed balanced
+row of $C_h$ at position one for normalization. Denote the result
+by $E_D$. At level zero take $E_{\{1\}}=C_h$ and
+$E_\varnothing=\widehat C_h$ directly.
+
+We have $d(C_h)=1$, $r(C_h)=\ell$ and
+$\ind(C_h,\widehat C_h)=p^c$. By Lemma~\ref{lem:direct} this gives
+\[
+ \begin{aligned}
+  d(E_D)&=|D|,\qquad t(E_D)=N(h-1)-\ell |D|\quad(s\ge1),\\
+  \ind(E_D,E_T)&=\prod_{i\in D\triangle T}p^c
+                =p^{c|D\triangle T|}.
+ \end{aligned}
+\]
+At level zero these identities hold with $t(E_D)=h-\ell|D|$.
+This proves~\eqref{eq:cube}. The counted lines of $E_D$ are obtained from those
+of $E_\varnothing$ by deleting $\ell$ lines in each position of $D$.
+The line sets are distinct because the subspaces of different
+positions are orthogonal. This proves the remaining assertion of
+Theorem~\ref{thm:endpoints} once the matrices are constructed in
+\Sec{designs}. For $h=28$, the reduction of $K(\cx)$ is isometric
+to $O$ by the frame in \Sec{paley}. Hence
+$L(E_D)_{\red}\cong O^{\perp |D|}$, and Lemma~\ref{lem:loss}
+proves~\eqref{eq:free}. Together with Propositions~\ref{prop:28}
+and~\ref{prop:20} this proves Theorem~\ref{thm:free}.
+
+\subsection{A matrix description at local width 28}
+At $h=28$ the rotation in \Sec{paley} gives a matrix whose image
+on \emph{any} target code measures the index from $E_D$. Use the
+notation of~\eqref{eq:paley}.
+Applying $\Phi_i$ to the last 27 rows of $H_0$ for each $i$ gives
+the rows of
+\begin{equation}\label{eq:H}
+                     H_s=X\otimes J+Y\otimes B.
+\end{equation}
+It is Hadamard by~\eqref{eq:isometric}. In each group of 27 rows,
+the last 23 positions of every column form a signed column of $F$.
+For $i\in D$ apply $P$ of~\eqref{eq:rotation} to those 23 positions.
+This replaces the signed column by the corresponding signed column
+of $R$. Normalize the first row by the same column signs $\Delta$
+for every $D$, using the first balanced row of $H_0$ as above.
+Call the resulting matrix $M_D$. At $s=0$ use just $H_0$ or $M_*$.
+
+A column has odd entries on the unchanged axes. On each rotated
+block it is a column of $R$ up to sign, so it is in $W+2O$. Thus
+the columns are characteristic in
+\[
+                      U_D=\Z^{n-23|D|}\perp O^{\perp|D|}.
+\]
+Here $b$ is odd. The frame code is its row span modulo $m$ by
+Lemma~\ref{lem:frame}. To identify it with~\eqref{eq:direct},
+the rows in position $i$ before normalization are exactly the images
+under $\Phi_i$ of the local frame rows other than $\One^\top$.
+On the local lattice the first unit maps to $\One$, and its orthogonal
+complement maps onto $K(B_i)$ by Lemma~\ref{lem:frame}. Thus
+$M_D^\top U_D=L(E_D)$ by~\eqref{eq:ortho}.
+
+This gives a second calculation of the index. The kernel of
+$M_D\bmod m$ is $E_D$, so for every code $E'$ at this width
+\begin{equation}\label{eq:image}
+                         \ind(E_D,E')=|M_D E'| .
+\end{equation}
+For $E'=E_T$ take the image of $M_D M_T^\top$ modulo $m$.
+Its blocks are $nI$ on common positions. A differing block is
+$n(I_4\oplus P)$ or its transpose, with $I_5$ in place of $I_4$
+at level zero. Only the last 23 coordinates can contribute.
+Since $nP=bRF^\top$ and $m=7b$,
+each differing block has image of size $7^3$. Indeed
+\[
+              bx\equiv0\pmod{7b}\quad\Longleftrightarrow\quad
+                    x\equiv0\pmod7 .
+\]
+Thus multiplication by $b$ embeds $\Z/7\Z$ additively in
+$\Z/(7b)\Z$, even if $7\mid b$. We can use the rank-three
+calculation from \Sec{paley} independently in every differing block.

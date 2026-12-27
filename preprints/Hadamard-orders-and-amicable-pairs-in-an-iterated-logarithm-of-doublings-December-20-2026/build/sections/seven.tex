@@ -1,0 +1,218 @@
+\section{Seven lengths for one odd part}\label{sevensec}
+
+For the amicable construction we replace $n=L+r$ by $m=aL+r$,
+where $m$ is the prescribed odd part. A port side in one slot uses
+at most $m/a$ vertices. We take $a=8191$, large enough for the
+assignment in Section~\ref{namessec}. This choice also makes $a$
+prime and $a+1$ a power of two, so the two denominators in the
+prime tests can be treated separately.
+
+\Needspace{7\baselineskip}
+\subsection{The prime tests}
+
+Put $A=a+1=8192$ and $\mathcal Y=\{1,2,4,5,16\}$. For odd $m$ we
+will choose an auxiliary prime $q$ from the following pairs
+\[
+    \{41,89\}\quad(m\equiv1\bmod4),\qquad
+    \{29,101\}\quad(m\equiv3\bmod4).
+\]
+Here and below $t=(t_1,t_2)\tr$ once again denotes two free variables.
+Write
+\[
+ \begin{aligned}
+ v_y&=(q+7y,y)\tr,& c_y&=q+8y,& T_y&=v_y\tr t,\\
+ L_y&=(m+T_y)/A,& R_y&=L_y-T_y,& M_i&=(m-t_i)/a .
+ \end{aligned}
+\]
+Thus $m=aL_y+R_y=aM_i+t_i$. As before, a hole of width
+$T_y$ splits into $v_{y,1}$ parts of length $t_1$ and $v_{y,2}$
+of length $t_2$. We need primes for both the five source periods
+and the two target periods.
+
+\begin{lemma}\label{sevenprime}
+Fix a sufficiently small open box of positive ratios $t_i/m$ for each
+choice of $q$, with $R_y>0$ and $t_i<M_i$. For every sufficiently large
+odd $m$ one can choose $q,t_1,t_2$ with $(t_1/m,t_2/m)$ in the box for
+$q$ so that all seven splittings satisfy
+\eqref{qsplit} and the seven lengths $R_y,t_i$ admit triangular packets
+at a common log-width $b\le2\ell(m)+O(1)$.
+\end{lemma}
+\begin{proof}
+Since $T_y=qt_1+y(7t_1+t_2)$, a single congruence removes
+the dependence on $y$ modulo $8A$. Require
+\[
+ \begin{aligned}
+ t_1&\equiv(6A-m)/q,\quad t_2\equiv-7t_1 &&\pmod{8A},\\
+ t_1&\equiv t_2\equiv m &&\pmod a ,
+ \end{aligned}
+\]
+where division uses the modular inverse. Then $L_y\equiv6\bmod8$.
+The two lists of primes $q$ have residues $1,5\bmod8$ respectively,
+so in each case $t_2\equiv t_1\equiv-m/q\equiv m-6a\bmod8$.
+Thus $M_i\equiv6\bmod8$ as well. Since $(8A,a)=1$, we can use
+progressions of step $8aA$. The affine
+forms $L_y-1,M_i-1$ have pairwise independent directions, fixed
+coefficients and constants $O(m)$.
+
+The integer $a$ is prime by trial division up to $90$. Modulo $a$
+we have $L_y-1\equiv(1+c_y)m-1$. The two five-element lists
+$1+c_y$ for the two choices of $q$ are disjoint modulo $a$ in
+each case, by inspection. If $a\nmid m$, at most one list contains $m^{-1}$, and if
+$a\mid m$ either list works. For the chosen $q$ the two $M_i-1$
+vary independently modulo $a$, since their step is $-8A$.
+
+At two all seven primes sought are odd. At three, $a\equiv1$ and $q\equiv-1$.
+For $m\equiv0,1,2$ take $t$ congruent to $(0,0),(1,-1),(0,-1)$
+respectively. In the last case the five numerators $m+T_y-A$ are
+$-y\ne0$ in the field. At five use $t=(u,-7u)$, excluding at most
+three values of $u$. At seven take $t_2\ne0$ avoiding $m-a$ and
+then vary $t_1$ to avoid $m-a$ and at most five further values.
+At all larger primes other than $a$ the seven lines cannot cover the
+plane.
+
+The count in the proof of Lemma~\ref{fiveprime} now applies with
+$N=m$ and $s=7$. The seven packet lengths $R_y,t_i$ are positive
+nonconstant affine functions on the box. Thus after the
+$O(m^{2-\rho})$ exclusions we still have $\gg m^2/\log^7 m$
+choices. Lemma~\ref{trirules} supplies triangular packets, whose
+log-widths we raise to the largest one.
+\end{proof}
+
+\subsection{Balancing the windows}
+
+We again need a diagonal second moment to balance the two
+window lengths, and the total port length must be a power of two
+times $m$. For each $y$ use $4(A s_y-u_y)$ isolated squares and
+$u_y$ groups of four as in Lemma~\ref{ring}. With the entries in
+the order $1,2,4,5,16$, the following choices meet both requirements.
+\begin{equation}\label{quartictable}
+\begin{array}{c|c|r|r}
+ q&j&(s_y)_{y\in\mathcal Y}&(u_y)_{y\in\mathcal Y}\\ \hline
+ 29&20&(64,5597,12717,1,1)&(12043,10187,1,1,920)\\
+ 41&21&(6,7361,22563,1,1)&(1439,31277,1,1,1442)\\
+ 89&24&(35004,125909,1,1,1)&(89427,73571,28,1,1725)\\
+ 101&24&(16896,126425,1,1,1)&(81541,55367,13,8191,1112)
+\end{array}
+\end{equation}
+All $0<u_y<A s_y$. With $p=4a\sum_y s_y v_y$, direct substitution gives
+\[
+ \sum_y (u_y-s_y)v_y v_y\tr=\operatorname{diag}\Big(\sum_y s_y v_y\Big),
+ \qquad \sum_y s_y(1+c_y)=2^j.
+\]
+There are two residual bands in each group of four, both of period
+$2R_y$. To allow odd $R_y$, take an integer $f$ with $f/R_y$ close to
+$1/2$ and
+alternate $f_i=f,R_y-f$ around the four squares. In square $i$
+replace the lengths in Lemma~\ref{ring} by
+\[
+ (T_y,f_i-T_y,T_y,R_y-f_i),\qquad
+ (T_y,f_i,T_y,R_y-f_i-T_y).
+\]
+For small enough ratios both $f_i$ and $R_y-f_i$ exceed $T_y$.
+The same two triangles occur. The first cycle has segments of length
+$f_i$ on each side, the second of length $R_y-f_i$, so both periods
+are $2R_y$ as claimed.
+
+The number of parts of length $t_i$ after division of all the windows
+is therefore
+\[
+ \sum_y 4v_{y,i}\big((A s_y-u_y)L_y+u_y R_y\big)
+  =4\sum_y v_{y,i}\big(s_y m+(s_y-u_y)T_y\big)=p_i M_i .
+\]
+Use $p_i$ target ports of length $M_i$. The sum of the port lengths,
+before any replication, is
+\[
+                    \sum_y 4A s_y L_y+\sum_i p_i M_i=2^{j+2}m .
+\]
+
+\subsection{Integer lengths without a common doubling}
+
+In Section~\ref{windowsec} we cleared the denominators of the
+cuts by doubling $n$. Here the orientation requires the actual
+$m$ vertices, and doubling $m$ would change the missing pairs.
+We keep the prescribed periods integral and vary the cuts in the
+kernel of their sum equations.
+
+Let $\mathcal L$ consist of the integer triples $(m,t_1,t_2)$
+on which the seven periods $L_y,M_i$ are integral. This is a
+full-rank lattice, since it contains $aA\mathbb Z^3$. Add one independent
+integer $f$ for each value of $y$ in the preceding construction. Use
+the assignments of Section~\ref{windowsec}, taking $p_i$ target cycles of
+kind $i$ and two arcs for each possible subset assignment from
+the outset. The inequalities $p_i>\max_y v_{y,i}$ hold from
+\eqref{quartictable}. Equal division in each source at $(m,t)=(1,0)$
+again solves the real equations with strictly positive arc lengths.
+
+For general parameters there is a signed solution linear and integral
+on the lattice. Indeed, put the entire length of each source on one
+arc and correct target discrepancies by the unit transfers of
+Lemma~\ref{arclengths}, always using one fixed target of each kind
+for the transfers. The homogeneous equations have a real basis of
+solutions $u_j$ with integer entries, by rational elimination and
+clearing denominators. Add $\sum_j z_j u_j$ to the signed solution
+and adjoin the independent coordinates $z_j$ to the lattice. Real
+$z_j$ give every real solution, and integral $z_j$ preserve
+integrality without any further condition on $(m,t_1,t_2)$. In
+particular we may work in an open neighbourhood of the
+positive solution and keep every arc longer than $t_1+t_2$.
+The duplicate assignments already give even circuits with at least
+four arcs, without dividing any length by two.
+
+Use the same matching of copies, column shifts and identification of
+initial stretches as in Lemma~\ref{arcrouting}. Denote the resulting
+collection of ports by $\mathcal P$. Its total length is $\lambda m$
+for a power of two $\lambda$. Its bands partition a union of
+rectangles on disjoint row and column sides. There are finitely many
+shared stretches, each of length $t_1+t_2$. We choose the ratios
+small enough that their combined length is less than $m/100$.
+Outside those stretches each row or column site belongs to at most
+\[
+                         2+\max_y c_y\le231
+\]
+ports. There are at most two original squares through it, and its
+source contributes $c_y$ parts, using the arc visits on rows and the
+distinct target columns on columns. The shared stretches are on the
+row side only.
+
+\begin{lemma}\label{manyatoms}
+We may divide into atoms of positive integral sizes $P_i$ on a
+fixed open cone of parameters, so that $m=\sum_i w_iP_i$ with
+$w_i>1000$. All nonempty cut intervals contain atoms of every type.
+For type $i$ there are at most $w_i/a$ atoms on either side of any
+port and fewer than $w_i/100$ atoms on the shared stretches together.
+\end{lemma}
+\begin{proof}
+Make all the cuts of Lemma~\ref{atoms} with the same simultaneous
+reversal of orders. The endpoints are homogeneous integral forms on
+the extended lattice. Work in a full-dimensional open cone on which
+the orders of cuts are fixed, removing exact ties. As before only
+boundedly many translates by a period are needed. We can avoid all
+proper hyperplanes of equality of two distinct forms.
+
+The atom sizes must be independent linear forms and must take
+integral values on the lattice. For this reason we use coordinates
+in a lattice basis. We choose all basis vectors in a convex open
+subcone with their first coordinates greater than $1000$. More precisely, start
+with a primitive lattice vector in the subcone, by rational
+approximation and division. Extend it to a basis. Add sufficiently
+many copies of it to the second vector, obtaining a long primitive
+vector in the subcone. Add enough copies of this new vector to each
+other basis vector to put them all in the subcone with the required
+first coordinates. Write the resulting basis as $(b_i)$ and the
+first coordinates as $w_i$. Restrict the parameters to the strict
+positive span of the basis. Writing their vector as $\sum_i P_i b_i$
+gives positive integral $P_i$ for each lattice point. Each interval
+is a union of atoms of these sizes with counts given by its lengths
+at the $b_i$. Each nonempty interval has positive integral
+length at every $b_i$. A port side has length at most $m/a$ and
+the shared stretches have total length less than $m/100$. Evaluating
+at $b_i$ gives the two asserted bounds on counts of atoms.
+
+Finally take a small open box in the ratios of the parameters to
+$m$ within this span. The projection to $t_1/m,t_2/m$ is available
+in Lemma~\ref{sevenprime}. After choosing $(m,t_1,t_2)$ in the projected box, each $f$ and
+each $z_j$ can be chosen independently in an interval of length
+proportional to $m$ containing integers.
+Thus the restrictions on the cuts are compatible with all the prime
+and packet choices.
+\end{proof}

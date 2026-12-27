@@ -1,0 +1,677 @@
+\section{Writing the restriction as a short sum}\label{sec:truncation}
+
+When $k=K$ the matrix $A_0^{(K)}$ in \cref{prop:lift} has full
+support. Put $P=b^2T$. We retain $T'\le P$ row positions and
+as many column positions. We will express the resulting sign matrix
+as an exact sum of nearly orthogonal sign matrices. This will allow
+us to repeat \cref{prop:lift} at the new order.
+
+Restricting the summands separately would give no useful control
+of their orthogonality. Instead we restrict the expansion
+\eqref{eq:onechild} about the reference matrices. Each difference
+has to be reproduced on the retained indices, while all summands
+used to reproduce it must be close to orthogonal on the \emph{new}
+order. We do this first on pairs of rows and columns, then with the
+choice of comparison depending on the coarse coordinates. The
+resulting summands must still admit the following description for
+the next lift.
+
+\proofstep{The form of the summands}
+Here $D$ is a local parameter, distinct from the border size in
+\eqref{eq:seed}. Let $1\le D\le T$ be dyadic with $q_*\mid D$, and
+put $n=\lfloor T/D\rfloor$.
+A summand of order $aT$ has \emph{parameter $D$} if, after signed row
+and column permutations, it has the following form. There are $aD$
+ordinary labels with $n$ times per label on each side. The remaining
+$a(T-Dn)<aD$ rows and columns may have arbitrary signs. For each fixed
+pair of ordinary labels the entries are, up to sign, a periodic read
+evaluated at the row time minus the column time. The period is $n$
+or $n+1$, and the read is the periodic extension of a packet read
+of that length. We require at most $t^{o(1)}$ distinct reads up to
+sign across the ordinary labels, uniformly for each summand.
+
+Use a common dyadic bound $\Omega=t^{o(1)}$, at least
+$Q$, on the widths of these packets. For $T=1$ the initial
+summands have parameter one, using the constant read.
+
+\subsection{Local changes}
+
+An \emph{allowed window} of radius $n$ is a sequence $F(s)$, $|s|<n$,
+obtained at consecutive times $l+s$ from a packet read of length at
+most $1000n$ and width at most $\Omega^4$. We may take $Q\ge16$.
+Here and in this argument all integer sizes and intermediate
+polynomial lengths are bounded by a fixed power of $V$. Take the
+common $Q$ through a sufficiently large such power.
+A fixed entry of $Z(n)$, as a function of the time difference,
+can be read with either sign, any offset and period $n$ on this
+window. Indeed repeat the read four times using the operation
+after \cref{lem:operations}. A bounded number of repetitions will
+also allow the longer windows specified below.
+
+\begin{lemma}\label{lem:spot}
+There are dyadic integers $B_0,B_1\le(\Omega\log V)^{16}$,
+common to the following choices. Let $w,h,n,\mu$ be positive integers with $\mu\le w$
+and let $F,G$ be allowed windows of radius $n$.
+Index disjoint ordered pairs of rows in $\{1,\ldots,T\}$ by a subset of the
+triples $(i,c,u)$ and disjoint ordered pairs of columns by a subset of the
+triples $(j,d,v)$. The common ranges are $0\le i,j<w$ and $0\le u,v<n$.
+The multiplicity indices satisfy $0\le c<\mu$ and $0\le d<\mu h$.
+If $B_0\mid T$ and $T\ge B_1 w\mu h n$, a sum of four Hadamard
+matrices of order $T$ vanishes off the indicated pairs and equals
+\begin{equation}\label{eq:spot}
+       [i=j]\big(F(u-v)-G(u-v)\big)
+                   \begin{pmatrix}1&-1\\-1&1\end{pmatrix}
+\end{equation}
+on each indicated square. The same holds for $c<\mu h$, $d<\mu$
+instead. Arbitrary row and column signs are permitted.
+The four matrices are signed row and column permutations of one
+Hadamard matrix obtained from a packet of width $B_0$.
+\end{lemma}
+
+\begin{proof}
+Let $P$ swap the two rows in each indicated pair and $S$ the two
+columns, fixing all unused indices. For a Hadamard matrix $R$,
+\[
+               (I-P)R(I-S)=R-PR-RS+PRS
+\]
+is a sum of four Hadamard matrices, supported on the paired squares.
+Its scalar in \eqref{eq:spot} is the alternating sum of the four
+entries of $R$. We must make this sum vanish when $i\ne j$.
+For this purpose prepare two reads of length $3M_0$ with the
+following values for $|s|<n$.
+\[
+\begin{array}{c|cc}
+     & l+s & M_0+l+s\\ \hline
+ \text{first} & F(s)&G(s)\\
+ \text{second}& F(s)&F(s)
+\end{array}
+\]
+For example take $l=2000n$, $M_0=10l$. If $F(s)$ occurs at
+$a+s$ in its given packet, put that packet in the middle of
+an insertion with outside length $l-a$. This places it at $l+s$,
+by the read property after \cref{lem:operations}. Its new length
+is less than $M_0/2$. Keep it on the outside of a second insertion
+to length $M_0$. Do this also for $G$ and join the two length-$M_0$
+packets by insertion to make the first read. Use two copies of the
+one for $F$ to make the second. Make a copy with opposite row
+coloring and take a direct sum so each prepared read is available
+at a designated row of either color. Equalizing the initial widths
+at $\Omega^4$ by direct sums, we can use the same width
+$4((2Q)^2\Omega^4)^2$ for both prepared reads. Indeed the first two
+insertions each multiply the width by $2Q$. Joining two packets of
+width $d$ and then taking the two colorings gives width $4d^2$.
+
+\proofstep{Testing equality}
+We now test whether $i=j$, allowing different multiplicities on
+the two sides. Let $r=2^k$ be
+the smallest dyadic integer at least $8w$, let $s=2^\ell$ be the
+smallest at least $8\mu$, let $H=2^b$ be the smallest at least $h$,
+and put $B=rsH$. Use a color bit, a
+cyclic register of dyadic size greater than $k$, a flag bit, and
+an idle index of half the prepared width. With the Walsh $H_2$
+acting on the color bit form
+\[
+          A=H_2 D_1 H_2\cdots D_{k+\ell+b}H_2 .
+\]
+Each $D_l$ preserves the color. To assign powers of two to the factors,
+first interleave the lists starting at $1$ and $r$, giving
+\[
+                        1,r,2,2r,\ldots,s/2,rs/2.
+\]
+Next use $s,2s,\ldots,r/2$ if $s<r$. Finish with $rs,2rs,\ldots,2^{b-1}rs$
+if $b>0$.
+On color zero $D_l$ acts as the identity. On color one it multiplies
+by $z$ raised to the assigned power, advancing the register by one
+precisely for powers less than $r$.
+Read paths from row to column. Each coefficient of time $a<B$
+determines the intermediate colors uniquely by binary expansion.
+Thus there is one path per end color from each row, and likewise
+backward from each column. The Gram is $2BI$. The register advances
+by the number of ones among the low $k$ bits of $a$.
+
+Take a packet $D$ block diagonal in register and flag, using the
+first prepared read only at register zero and flag one, and the
+second elsewhere. Use the same idle label zero for the designated
+row of each color in every block. Form
+\[
+                       A(z)(P_0+z^B P_1)D(z^{2B}).
+\]
+This is a packet of length $6BM_0$ by the product argument in
+\cref{lem:operations}, with times $a+Bj+2Bq$.
+Pad it to length $T/B_0$ by placing it on the outside of an insertion
+with a width-$Q$ packet in the middle. Both flag reads with starting
+color, register and idle index zero are retained in the first interval.
+Fix the final width $B_0$ in advance with $Q\mid B_0$. Use common
+prepared widths, a common register of size $O(\log V)$ and direct sums.
+It is enough to take $B_1$ a sufficiently large constant times $B_0$,
+rounded up to a power of two, since $B\le512w\mu h$.
+In particular $T/B_0>12BM_0$. The prepared width is at most
+$64\Omega^{12}$. The register, flags and final insertion increase it
+by at most a factor $O(Q\log V)$, proving the claimed bound.
+
+\proofstep{Locating the pairs}
+Convert the last packet to a Hadamard matrix as in \cref{sec:lengths}.
+Write $d=d_0+\mu d_1$, $0\le d_0<\mu$. Use the prefix times
+\[
+ \begin{aligned}
+         a_i&=i+r(c+\mu)+rs(H-1),\\
+         a'_j&=j+r d_0+rs d_1 .
+ \end{aligned}
+\]
+The two rows use flags one and zero at time
+$a_i+2B(u+l+M_0)$. The two columns use the all-positive color-zero
+Walsh column at respective times $a'_j+2B(v+M_0)$ and $a'_j+2Bv$.
+These labelings are injective on each side and all differences
+lie in the first interval without wrapping. Indeed
+\[
+            0<i-j+r(c+\mu-d_0)<rs/2 .
+\]
+Thus $0<a_i-a'_j<B$ and the joining color is zero.
+The register ends at zero precisely when $i=j$, since the low $k$
+bits represent $i-j\bmod r$, $|i-j|<r$ and the register cannot wrap. In a mismatch the two flags read
+identical values and the alternating sum is zero.
+On a match all $k$ low bits are zero, and the last of the
+$\ell$ interleaved high bits is zero by the displayed inequality. A minus sign in
+the Walsh path requires two successive ones. Hence the prefix sign
+depends only on the last $b$ bits, which encode $H-1-d_1$.
+It can be removed by signing both columns of the pair. The read
+table now gives alternating sum $F(u-v)-G(u-v)$.
+
+For the other multiplicities write $c=c_0+\mu c_1<\mu h$, $c_0<\mu$, and use
+\[
+ \begin{aligned}
+           a_i&=i+r(c_0+\mu)+rsc_1,\\
+           a'_j&=j+rd .
+ \end{aligned}
+\]
+The lower two digits again give a difference strictly between zero
+and $rs/2$. The remaining bits encode $c_1$, so on a match the
+prefix sign can now be removed by signing both rows of the pair.
+
+Permute the constructed rows and columns to the requested pairs and
+take the double difference above. Signing its rows and columns
+gives the last freedom in the prescription.
+\end{proof}
+
+Unless otherwise indicated we take $\mu=w$. We shall also use
+the following tensor version. For a Hadamard matrix
+$H_m$, the same argument with $R\otimes H_m$ gives \eqref{eq:spot}
+times the corresponding entry of $H_m$, in order $mT$. We may retain
+arbitrary subsets of the row and column pairs \emph{independently at
+each tensor index}. Simply do the swaps only on those pairs.
+The chosen pairs can then be permuted to any prescribed disjoint
+pairs of positions. In particular with $m=a$ one may address a
+single axis entry, compensating the fixed sign of $H_a$ there.
+
+\subsection{Combining two time scales}\label{sec:twotimes}
+
+One more use of the product operation will avoid enumerating both
+plane endpoints. Fix signed reads $D$ of $Z(h)$ and $F$ of $Z(n)$, both taken
+periodically. For all $0\le i,i'<h$ and $0\le u,v<n$, the products
+\begin{equation}\label{eq:timeproduct}
+                       D(i-i')F(u-v)
+\end{equation}
+are values of a single allowed window of radius $4hn$ at $4n(i-i')+u-v$.
+To see this, repeat $D$ eight times and $F$ twice.
+Use the product in \cref{lem:operations} with the first packet
+acting on color and its own idle label, the second on the same
+color and a separate idle label. Each acts identically on the
+other idle index. In the color-zero join, from a designated row
+the first packet supplies its read sign and leaves the second
+idle label unchanged. The second packet therefore supplies its
+own read sign. At time
+\[
+                       4n(4h+i-i')+n+u-v
+\]
+this gives precisely \eqref{eq:timeproduct}. The total length is
+$32hn$, the center $16hn+n$ and the width at most $8Q^2\le\Omega^4$,
+using $Q\ge16$. The other times in the window need no prescription.
+
+A read of period $m\in[hn/2,hn]$ from $Z(m)$ can be compared on the
+same window, with any offset, by repeating it 32 times. The ordered
+time \eqref{eq:time} differs from $4ni+u$ by
+$\lfloor4i/h\rfloor hn$. Splitting each side by the four possible
+values of this floor makes the two offsets fixed even when $m<hn$.
+
+\subsection{Changing the order of the times}\label{sec:permutation}
+
+In iterating the construction the different summands may have
+unrelated time orderings. We show how to compare them with one
+reference. We use a version of the recursion for permutation networks
+of Beneš and Waksman \cite{Benes,Waksman}. On $0,\ldots,m-1$
+every permutation is a product of $O(1+\log m)$ rounds of disjoint
+swaps, with all swaps in a round having the same distance $2^j$.
+Indeed pair consecutive indices at both ends, with a final singleton
+if $m$ is odd. Join input pairs to output pairs by the permutation
+edges. This bipartite graph consists of even cycles and possibly
+one odd path joining the two singletons. Color edges alternately,
+giving the singleton edges the even color. By swapping within pairs
+at the two ends we may now send even indices to even indices, and
+odd to odd. Recurse in parallel on each parity, doubling distances.
+The schedules can be synchronized by padding shorter branches with
+empty rounds, since the sequence of distances is the ascent through
+the powers of two followed by its reversal. At depth $j$ the pairs
+are consecutive pairs within a residue class modulo $2^j$. Each swap
+therefore flips exactly bit $j$, numbering bits from zero.
+
+\begin{lemma}\label{lem:compare}
+Suppose $A$ has parameter $D$, $0<\sigma\le1$ with
+$1/\sigma=t^{o(1)}$, and $w\ge4\sqrt{B_1/\sigma}$ is an integer.
+Let $B_0\mid T'$ and $T'\ge\sigma w^2T$. Use the same $w$ labels on
+both sides. At each row index of $A$, for each label take an even
+number of copies between zero and $w$. Do the same independently
+at each column index. The counts may vary with both index and label.
+Assign the repetitions on each side to distinct positions in the
+ambient order $aT'$. On matching labels prescribe the corresponding
+entry of $A-H_*$, and prescribe zero elsewhere. This prescription
+is a sum of at most $aD t^{o(1)}$ Hadamard matrices. Each is a signed
+row and column permutation of a packet Hadamard of width $B_0$
+tensored with $H_a$.
+\end{lemma}
+
+\begin{proof}
+Pair the repetitions within each index and label. In
+\cref{lem:spot} remove the alternating signs by endpoint signs.
+The pairs may be placed anywhere, even after a permutation of the
+indices that mixes the axes.
+
+Set $m=\lceil T/D\rceil$ and enlarge the two index sets to
+$aDm$, using zero repetitions at new indices. Complete the
+ordinary part of $A$ to all $m$ times by continuing its periodic
+reads. Place the exceptional indices in the new time, undoing
+the original signed permutations afterwards. At the original
+indices this changes entries only in fewer than $aD$ rows and
+as many columns. Each such line costs $t^{o(1)}$ Hadamards to
+correct. For a row, split the columns by the desired value $0,\pm2$,
+and use constant reads $1,-1$ with $w$ row repetitions and at most
+$wT$ column repetitions per axis, taking $h=T$ and window radius
+one in \cref{lem:spot}. Keep one row axis active and correct tensor
+signs on the columns. For a column use the opposite multiplicities
+and omit intersections already treated. Use the batches below.
+
+For $T>1$ enlarge the reference to $Z(Dm/Q)\otimes H_a$,
+matching its first $T/Q$ times to the original reference. For
+each fixed pair of $Q$-labels the difference is a comparison of
+two periodic reads on the shorter interval. Use \cref{lem:spot}
+with $h=1$, radius $T/Q$ and the same batches. Since $Dm\le2T$,
+both reads are allowed, and this costs $t^{o(1)}$ in all.
+For $T=1$ neither matrix needs enlargement.
+
+\proofstep{One internal label}
+We give the cost of a comparison for one fixed internal row
+label among $aD$, against all $aD$ internal column labels.
+Suppose the differences to be prescribed on matching
+labels are $F(u-v)-G(u-v)$ for times $u,v$ in $[0,m)$, with
+$t^{o(1)}$ choices of the two allowed windows as the internal
+column label varies. Split the column labels by this choice.
+Use $H_a$ as a tensor factor, with one row axis active. Assign the
+internal column labels to its column axes, $D$ per axis, correcting
+the tensor signs by column signs. Thus for each equality label and
+time there are at most $w$ row pairs and $wD$ column pairs per
+axis. For a fixed column label use one column axis and the second
+choice of multiplicities in \cref{lem:spot}, correcting row signs.
+Neither tensor factor needs to be transposed.
+
+Apply \cref{lem:spot} with $h=D$. Split the $w$ equality labels
+into batches of size at most $w_0=\lfloor w/(2\sqrt{B_1/\sigma})\rfloor$,
+using the same batches on both sides. Independently split the pairs
+at each label and time into batches of at most $w_0$ on rows and
+$w_0D$ on columns per axis, and take all combinations of batch
+numbers. This costs $t^{o(1)}$ since $w_0\gg w\sqrt{\sigma/B_1}$ and
+\[
+                   B_1w_0^2 Dm\le \sigma w^2 T/2\le T'.
+\]
+
+\proofstep{Removing the permutations}
+Write the completed $A$ as signed permutations of its matrix in time order.
+Remove these permutations one round at a time by telescoping
+differences. Remove the factor closest to the matrix in time order
+and keep the common outer permutations in the labeling of the
+prescribed pairs. For a row round use the order $(aD)u+i$ with
+$0\le i<aD$. Fix $i$ and split the moved rows by the direction of
+the swap. A fixed displacement changes $i$ to a fixed new label
+and $u$ by a fixed offset. The difference is between two reads of
+periods between $\max(1,m-1)$ and $m+1$ at the old time difference,
+with fixed offsets. Eight repetitions suffice on this window. The
+number of choices as the column label varies is $t^{o(1)}$ by the
+definition of the parameter. Hence the preceding comparison costs
+$aD t^{o(1)}$ in all. For a column round the fixed time offset is
+subtracted instead of added. Sign changes compare a read with its
+negative.
+
+\proofstep{Changing the period}
+It remains to compare the ordered matrix to the enlarged reference.
+When $T=1$ the reads are constant, so the same comparison applies.
+Otherwise use the levels $d=D,D/2,\ldots,Q$.
+At level $d$ take
+\[
+                 Z(Dm/d)\otimes H_{d/Q}\otimes H_a ,
+\]
+using $H_1=[1]$ at the last level. Pair the completed matrix of $A$
+with the first level, and each level with the next. Choose the
+indexing backwards from the enlarged reference, splitting each time
+interval of length $2u$ into two of length $u$ and appending the interval bit to the
+internal label. The initial permutation of $A$ absorbs this choice.
+In each adjacent comparison the reads have periods $u$ and $2u$,
+with shifts on the longer read determined by the two interval bits.
+Repetition gives the required windows on $|s|<u$. With $d$ in place
+of $D$ the same comparison uses at most $ad t^{o(1)}$ summands at
+level $d$. Summing over $d$ proves the lemma.
+\end{proof}
+
+\subsection{A choice of local matrices}
+
+We next allow the coarse indices from \cref{sec:lift} to specify
+where a comparison takes place. Write $d=\bar y-\bar y'$. For a permutation
+$\pi$ of the whole coarse group of order $M$ put
+\[
+   C_\pi=(-1)^{(\bar l-\bar l')\cdot\pi(d)}.
+\]
+This is the sign in \eqref{eq:coarse}, now on the full group.
+If we replace each entry by the block
+\begin{equation}\label{eq:variable}
+                            C_\pi R_d
+\end{equation}
+for arbitrary Hadamards $R_d$ of a common order $m$, the result is
+Hadamard of order $M^2m$. In comparing two rows, summation over
+$\bar l'$ forces their $\bar y$ indices to agree by injectivity
+of $\pi$. The local Gram is then $mI$, and summation over $\bar y'$
+forces agreement of $\bar l$ by surjectivity.
+
+\begin{lemma}\label{lem:unequal}
+Suppose $M B_0\mid T'$, $z=T'/M^2\gg B_0$ and
+$m=B_0\lfloor z/B_0\rfloor>0$. Write $\theta=(z-m)/B_0$. Assume the hypotheses of
+\cref{lem:spot} in local order $m$, in particular $m\ge B_1w\mu hn$.
+We may carry out that construction multiplied by $C_\pi$ on any
+desired set of differences $d$, giving zero elsewhere, in total
+order $T'$.
+The prescribed pairs are placed in the $m$ ordinary positions at
+each of the $M^2$ coarse indices. The four summands are sign
+matrices with
+\[
+                        e(A)\le 3M^2 B_0\sqrt{\theta/T'} .
+\]
+They have parameter $M^2 B_0$ for one axis, with packet widths
+at most $B_0$. Tensoring with $H_a$ preserves the parameter and
+multiplies the bound on $e(A)$ by $\sqrt a$.
+\end{lemma}
+
+\begin{proof}
+Choose $(T'/M-Mm)/B_0$ differences and put $m_d=m+B_0$ on them,
+$m_d=m$ on the rest. In the cell $(\bar y,\bar y')$ use the
+Hadamard $R_d$ of \cref{lem:spot} in order $m_d$, choosing the
+version with identical windows $F,F$ for inactive differences.
+In time order, the pair locations in that proof lie in the first
+$m$ positions. They are independent of the two windows and of
+the final padding length. The same holds for the signs correcting
+the prefix, which can thus be applied after mixing. This follows from the strict bound on all selected
+times by $12BM_0$ in that proof.
+
+Start with $M$ times the direct sum of these local matrices.
+As in \cref{sec:ordinary}, mix ordinary positions by Walsh matrices.
+At a row group $\bar y$ use, for each ordinary index, the matrix
+with entries $(-1)^{\bar l\cdot\pi(d)}/\sqrt M$ from the $M$
+incident cells to the $M$ row labels $\bar l$. At a column group
+$\bar y'$ do the same with $\bar l'$. In each case $d$ runs once
+over the group. The resulting ordinary square is exactly
+\eqref{eq:variable} with the ordinary part of $R_d$.
+
+The total number of extra positions in each row or column group
+is the same, since it is $\sum_d(m_d-m)$. On ordinary rows each
+extra column has modulus $\sqrt M$ on just one row group and
+vanishes on the others. Form lists with one such column per group
+and mix by the normalized Walsh matrix of order $M$ to give signs.
+Do the same for extra rows. Fill the extra square by signs.
+
+As in \cref{sec:ordinary}, the cell sizes contribute at most
+\[
+              \frac1z\sum_{\bar y,\bar y'}(m_d-z)^2
+                  =\frac{M^4B_0^2}{T'}\theta(1-\theta)
+\]
+to the squared error after normalization, since a fraction $\theta$ of the
+cells are larger. Before and after replacement the extra square has squared
+norms
+\begin{align*}
+ \frac1z\sum_{\bar y,\bar y'}(m_d-m)^2&=\frac{M^4B_0^2}{T'}\theta,\\
+ \frac{(T'-M^2m)^2}{T'}&=\frac{M^4B_0^2}{T'}\theta^2,
+\end{align*}
+respectively. This proves the claimed error estimate.
+
+Use the same swaps as in \cref{lem:spot}, on ordinary pairs only,
+choosing active pairs separately at each coarse index. The double
+difference vanishes on all other entries. The four signed permutations
+preserve the bound. Before the swaps, at fixed ordinary internal
+labels the entries are reads of period $m/B_0$ or $m/B_0+1$ up
+to sign, with at most $4B_0^2$ choices from the two sizes and the
+two versions. This gives the stated parameter, including after
+the permutations. The tensor assertion follows by taking the
+tensor product also of the orthogonal comparisons.
+\end{proof}
+
+We can also change the coarse permutation on any set of differences,
+at a cost of $t^{o(1)}$ such comparisons, provided we are multiplying
+a common read. Indeed pass from the identity to $\pi$ by the swap
+rounds above, applied to the \emph{images} of the differences.
+In a round each image either stays fixed or changes by the same
+binary vector $e$. On the moved differences the sign ratio is
+\[
+              (-1)^{\bar l\cdot e}(-1)^{\bar l'\cdot e}.
+\]
+Split the two ends according to these signs. On the parts where
+the ratio is negative, compare the read with its negative using
+the current permutation and the desired subset of moved differences.
+The other parts cost nothing. This proves the assertion by telescoping.
+
+\Needspace*{21\baselineskip}
+\subsection{The summand bound}
+
+\begin{proposition}\label{prop:truncate}
+Use \cref{prop:lift} with $k=K$ and suppose each $A_i$ has
+parameter at most $D_{\max}$, with the given width bound.
+Choose $B_0,B_1$ as in \cref{lem:spot} and $f$ as specified below.
+For any multiple $T'$ of $g^2 f q_* B_0$ satisfying
+\[
+              \frac{100B_1(1+\log V)}{f^2}P\le T'\le P,
+\]
+one can retain $T'$ row positions
+and $T'$ column positions of $A_0^{(K)}$, including all axes, so the
+restriction is a sum of an odd number $s_*$ of sign matrices of order $aT'$,
+with
+\[
+          s_*\le t^{o(1)}r
+              \left(g^2+aD_{\max}+r+\max_{1\le j\le K}p_j^2\right).
+\]
+For each summand $A$, the parameter is at most $g^4t^{o(1)}$ and the
+packet widths are at most $B_0$. The error satisfies
+\[
+                        e(A)\le\sqrt a\,g^4 P^{-1/2} t^{o(1)}.
+\]
+\end{proposition}
+
+\begin{proof}
+Choose $B_0,B_1$ as in \cref{lem:spot}. In the choice of $f$ in
+\cref{sec:lift} require $f^2\ge200 B_1(1+\log V)$, in addition to
+the divisibilities in \cref{sec:lift}. Put $\sigma=T'/P$, so
+$1/\sigma=t^{o(1)}$ and $\sigma f^2\ge100B_1(1+\log V)$.
+
+\proofstep{The retained positions}
+Recall $M=g^2/f$. We retain all fine indices and all $q_*$
+input labels, and use
+\[
+                    R=T'/(M f^2 q_*)=\sigma M n_K .
+\]
+On rows take the first $R$ pairs $(\bar y,\tau)$ of coarse
+group and time, with time varying fastest, keeping all $\bar l$.
+On columns take the first $R$ pairs $(\bar l',\tau')$, keeping
+all $\bar y'$. In particular every pair within the fine positions
+is retained or deleted as a whole.
+
+Use \cref{lem:unequal} with $m=B_0\lfloor T'/(M^2 B_0)\rfloor
+\sim\sigma f^2 q_* n_K$. There is no reason for the retained indices to fit the $m$ ordinary
+positions at each coarse index. Only the active pairs of a given
+comparison have to fit. In that comparison we place them at ordinary
+positions and extend the placements to a global permutation at each
+end, as in the tensor version of \cref{lem:spot}. The double difference
+vanishes on all unused positions. We may therefore choose these
+permutations afresh for every comparison.
+
+\proofstep{The contribution of a prime plane}
+We use \eqref{eq:onechild} to write each restricted summand as the
+restricted $\mathcal R_K$ plus differences from the successive levels.
+We treat $\mathcal R_K$ itself at the end. At level $j\ge1$ the term
+is $B_i^{(j)}-\mathcal R_j$ times coset tests at all higher levels.
+These tests require equality of a joint label with $w=\prod_{l>j}p_l$
+possible values, each with $w$ repetitions. This holds before
+restriction, which can only remove indices. Put $h=p_j^2$, $n=n_{j-1}$.
+Thus $P=g^4 w^2 q_* h n$.
+
+Fixing both plane endpoints would cost $h^2$ choices. To pay only
+for $h$ we separate the change of coarse signs from the change of
+time coordinates. First we fix just the plane row. Then we absorb
+both plane endpoints into the times, so that no endpoint needs to
+be fixed. Both comparisons fit the available local order
+$m\sim\sigma f^2q_*w^2hn$.
+
+Insert a comparison matrix with the same coarse factor as
+$\mathcal R_j$ but with \eqref{eq:reference} replaced by
+\[
+     Z(h)\otimes Z(n)\otimes H_{L_0 q_*/Q}\otimes H_4\otimes H_a .
+\]
+Use the original plane index $i_0$ for the time in $Z(h)$, the
+preceding time for $Z(n)$ and the same endpoint signs as before.
+Since $2Q\mid L_0$, the Walsh order $L_0q_*/Q$ is dyadic even for
+$q_*=1$. The tensor has the required order before restriction.
+
+\proofstep{First difference}
+Compare $B_i^{(j)}$ with the inserted tensor. Fix the plane row index,
+in $h$ ways. On both sides fix the fine indices and the $q_*$ labels
+except for the $H_4$ bits, at cost $t^{o(1)}$. This fixes both internal
+labels of $Z(h)$. On each half of the physical support, partition the
+plane columns by the reference, sign and rotation selected by $B_i^{(j)}$
+and by the sign of the specified entry of $Z(h)$. There are at most two
+references and $2d_j$ signed shifts on each half, giving
+$t^{o(1)}$ parts since $d_j\mid L_0$.
+
+The shifts act on bits outside $H_4$. For the diagonal $\Sigma$ of
+row endpoint signs and a rotation $U$, we have $(\Sigma U\Sigma)\Sigma=\Sigma U$.
+Thus the outer signs are common to both matrices. In $H_4$ pair the rows varying one bit
+and the columns varying the other. On each of the four resulting squares
+the Walsh exponent has no product of the two varying bits. Thus the
+signs factor into row and column signs, as do the common endpoint signs.
+
+On this part we compare a signed read of $Z(n)$ times the chosen
+coarse sign with another such read times the identity coarse sign.
+Operate only on the indicated half of the physical support, a set
+of coarse differences. Extend the chosen bijection to a permutation
+of the full coarse group. Use \eqref{eq:variable} first to change the
+read, then to change the permutation with the read fixed.
+Keep $H_a$ as an additional tensor factor. For the local selector
+of \cref{lem:unequal} there are $w$ equality labels from the higher
+planes with at most $w$ row repetitions and $wh$ column repetitions
+per time, including the plane column index. The divisibility $M B_0\mid T'$
+holds by construction, and $\sigma f^2\ge100 B_1(1+\log V)$ gives
+\[
+         B_1w^2 h n=B_1 P/(g^4q_*)\le m.
+\]
+The total cost is at most $h t^{o(1)}$.
+
+\proofstep{Second difference}
+Compare the inserted tensor to $\mathcal R_j$. Both coarse factors
+use the identity on the same set of differences. Use
+\cref{sec:twotimes} with the plane and time indices folded into
+a single row time $4ni_0+\tau$ and similarly on the columns.
+These times are injective in $(i_0,\tau)$. They differ from
+\eqref{eq:time} by multiples of $hn$, the period of the read
+in $\mathcal R_j$. As above, fix the internal indices outside
+$H_4$ and retain the same pairings, endpoint signs and tensor factor $H_a$.
+Use \eqref{eq:variable} on the common support. Now both
+repetition bounds are $w$ and the window radius is $4hn$, so the
+size condition is $4B_1w^2hn\le m$. The cost is $t^{o(1)}$.
+
+\proofstep{The binary level}
+At the bottom $w=\prod_l p_l$, $P=g^4 w^2 T$. The terms with
+$L_l$ from \cref{sec:lift} impose the higher equalities and one
+binary coset equality. There are $g^2w$ labels with at most $g^2w$
+repetitions each at each input index. The retained repetitions
+are even on each side. Indeed on a coset of $K_l$ one can still
+vary $X$ freely on the rows and $u$ freely on the columns, since
+retention tests only $(\bar y,\tau)$ on rows and $(\bar l',\tau')$
+on columns.
+
+For $l=i$ use \cref{lem:compare} with $g^2 w$ labels and
+$A_i-H_*$. Its size conditions follow from $\sigma f^2\ge100 B_1$
+and $g\ge f$. For $l\ne i$ the scalar correction is zero
+or $\pm2$ times $H_*$. Use the same batches and pairings with a read
+of $Z(n_0)$ and its negative, fixing the $q_*$ labels and keeping
+$H_a$ as a tensor factor. When $T=1$ the read is constant of length
+one. The cost here is $(r+aD_{\max})t^{o(1)}$.
+
+For $(\epsilon_i F-F_+)\otimes H_*$ keep the same higher tests.
+Use the two cases in the formula of \cref{lem:binary}, with all four
+arguments taken as differences. In the first case fix $(X,u)$,
+leaving characters of $(x,v)$. In the second fix $(u,v)$, leaving
+characters of $(x,X)$. Each choice adds two translated labels to the
+equality test. Thus there are $g^2$ choices, and for each at most
+$g^2w$ labels and $g^2w$ repetitions. Split the rows and columns
+by the two character signs. Before this split, in the first case the
+retention rule and the equality label leave the fine bits of $v$ free
+on rows and all of $v'$ free on columns. In the second they leave
+all of $X$ free on rows and the fine bits of $X'$ free on columns.
+The split imposes at most two binary linear equations on at least
+$\log_2 f\ge3$ bits. Thus the repetitions in each nonempty part are
+even on both sides. Use the same reads of period $n_0$ as for $l\ne i$,
+at total cost $g^2t^{o(1)}$.
+
+\proofstep{The final reference}
+The coarse factor of $\mathcal R_K$ has full support. Up to
+endpoint signs it is
+\[
+             (-1)^{\bar l\cdot\bar y'}\,(-1)^{\bar y\cdot\bar l'} .
+\]
+The first factor is a full $H_M$ which we retain throughout.
+In the second factor and the time coordinates we have
+$H_M\otimes Z(n_K)$ restricted to the first $R$ times
+with all $Q$ internal labels. Replace this by $Z(R)$, giving
+a Hadamard matrix of the required order, with all fine tensor
+factors and endpoint signs unchanged.
+
+To express the difference, first compare $H_M\otimes Z(n_K)$ to
+$Z(M n_K)$ by successive halvings of the Walsh order and doublings
+of the period, as in \cref{lem:compare}. Work throughout on the
+selected times only. Explicitly at order $d$ of the Walsh factor
+fix one of the $d$ row labels, and split the column labels by
+their Walsh signs and the bit appended to the time. The two
+reads are of periods $M n_K/d$ and twice that, with fixed offsets
+on each part. Fix the $Q$ and remaining fine labels except for
+the four-point factor, using its previous pairs. Apply \cref{lem:spot}
+in order $T'/M$ with $w=1$, $h=d$ and radius $M n_K/d$,
+keeping $H_M\otimes H_a$ as tensor factor. The size condition
+$B_1 M n_K\le T'/M$ follows from the choice of $f$. Compare
+$Z(M n_K)$ to $Z(R)$ on the shorter interval in the same way
+with $d=1$. If necessary insert intermediate periods by doubling
+from $R$ until the next period would exceed $M n_K$. Adjacent
+periods differ by a factor at most two, so each comparison uses
+allowed windows on $|s|<R$ with a bounded number of repetitions
+when the periods are comparable to $R$. For longer periods use the
+\emph{shorter of the two periods} as the window radius and still
+restrict the times to $[0,R)$. This radius never exceeds $M n_K$. Even 32 repetitions of a width-$\Omega$
+read have width at most $32\Omega\le\Omega^4$.
+This costs $M t^{o(1)}$ in all.
+
+\proofstep{Counting the summands}
+Every partition makes the desired change once on each of its intended
+squares and nowhere else. For each input summand the prime planes cost
+$t^{o(1)}\sum_j p_j^2$, the binary level costs
+$t^{o(1)}(r+aD_{\max}+g^2)$ and the final reference, including the
+last Hadamard matrix, costs $M t^{o(1)}$. This gives the stated bound
+since $5^K\le b\le V^{O(1)}$ and $M\le g^2$. The number of summands
+is odd because the restriction has signs. If needed, add an opposite
+pair of copies of an output summand to make the count at least three.
+
+Finally \cref{lem:unequal} gives parameter $M^2 B_0$ and the
+stated error bound for the comparisons using \eqref{eq:variable}.
+The other comparisons are exact Hadamards with parameter $B_0$
+or $M B_0$, and the final reference has parameter $M f^2 q_*$.
+All are dyadic multiples of $Q$, bounded by $g^4 t^{o(1)}$, with
+the required width and read counts.
+\end{proof}

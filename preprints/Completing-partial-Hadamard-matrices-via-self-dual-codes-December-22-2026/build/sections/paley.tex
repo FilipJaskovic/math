@@ -1,0 +1,311 @@
+\section{The five-line code at width 28}\label{sec:paley}
+
+We want five counted rows, a completion at index $7^3$ and an
+obstruction to any cheaper completion. The construction begins with
+a Paley matrix of order $28$. We keep five rows and rotate the
+remaining $23$ in their span. The new rows are integral and the
+columns form a characteristic frame on $\Z^5\perp O$, where $O$
+is the shorter Leech model. The five unit lines of the sum account for the
+five rows. The absence of norm-two vectors in $O$ will constrain the
+possible changes of code.
+
+\subsection{The lattice}
+We use the coordinates of the rank-23 example of~\cite[Section 7]{sharp}
+and check the properties we need directly. The supports of the
+half-integral coordinates control both the short vectors of $O$ and
+its characteristic minimum. Label the axes of
+$\R^{23}$ by $1,\ldots,23$, regarded as vectors of $\F_2^5$ in
+binary, least significant bit first. For an integer vector $y$ put
+\[
+             \eta(y)=\sum_{i=1}^{23}y_i\,\mathrm{label}(i)
+                               \in\F_2^5,\qquad K_0=\ker\eta .
+\]
+Thus $1$ to $7$ label the nonzero elements of a binary three-space,
+and $8$ to $15$ and $16$ to $23$ label two of its cosets. Let $m_j$
+be the zero-one row of bit $j$, starting with $j=0$.
+For $(a_0,\ldots,a_4)=(1,3,7,16,8)$ set
+\[
+  x_j=\tfrac12 m_j-e_{a_j},\qquad O=K_0+\sum_{j=0}^4\Z x_j .
+\]
+The bit rows have weights $12,12,12,8,8$. The first three meet
+pairwise in six positions, each meets each of the last two in four,
+and the last two are disjoint. Thus $2x_j\in K_0$. Each $x_j$ pairs
+integrally with $K_0$ and has norm three. Mutual products at distinct
+indices are one except $x_3\cdot x_4=-1$. The five independent rows
+give $[\Z^{23}:K_0]=[O:K_0]=32$ and $O\cap\Z^{23}=K_0$. In
+particular $O$ is integral unimodular.
+
+There are no vectors of norm one or two in $O$. In $K_0$ this
+follows from the distinct nonzero labels. The \emph{mask} of half
+positions of any vector of $O$ is a binary sum of bit rows. Divide
+the axes into groups $1$ to $7$, $8$ to $15$, and $16$ to $23$.
+If any of bits zero to two occurs, the mask uses four positions in each group.
+Otherwise a nonempty mask uses one or both groups of eight in full.
+A vector of norm two could then only have entries $\pm1/2$ on one
+eight and zero elsewhere. Subtracting $x_3$ or $x_4$, respectively,
+would leave an integral vector of $O$ with odd sum on the other
+eight, contradicting membership in $K_0$.
+
+Put $W=\sum_{i=1}^7 e_i+2e_8+2e_{16}\in K_0$. Its products with
+the five generators are $1,1,1,-1,-1$, hence odd. On $K_0$ the sum
+on each eight is even, so $W\cdot y\equiv\sum_{i=1}^7 y_i
+\equiv y^2\bmod2$. Thus $W$ is characteristic on $O$. We claim
+\begin{equation}\label{eq:shortest}
+                              s(O)=W^2=15 .
+\end{equation}
+For $y\in O$ put $C(y)=y^2-W\cdot y\in2\Z$. If $y_A,y_B$ are
+its components on the two eights, then
+\[
+     C(y)=\sum_{i=1}^7y_i(y_i-1)
+               +(y_A-e_8)^2-1+(y_B-e_{16})^2-1 .
+\]
+Each of the first
+seven positions contributes at least zero when integral and at least
+$-1/4$ otherwise. Each eight contributes the squared distance to its
+first coordinate vector minus one. For $y\in K_0$ both eights
+contribute at least zero by parity. If a low bit occurs in the mask,
+each eight has four half positions, so contributes at least zero
+and the first seven at least $-1$ in all. Otherwise a nonempty
+mask gives at least one on a whole eight and at least $-1$ on the
+other. In all cases $C(y)\ge-1$. Since $C(y)$ is even it must be
+nonnegative,~so
+\[
+                 (W-2y)^2=W^2+4C(y)\ge W^2 .
+\]
+This proves~\eqref{eq:shortest}.
+
+\subsection{The two matrices}
+Take $q=27$ and use the field $\F_3[z]/(z^3-z+1)$, since the cubic
+has no root in $\F_3$. Order $a+bz+cz^2$ by the lexicographic
+order of $(a,b,c)$ with $0<1<2$. For the quadratic character
+$\chi$, extended by $\chi(0)=0$, put $Q_{xy}=-\chi(x-y)$.
+Let $I,J$ have order $q$, with $J$ all ones. Then
+\[
+             Q^\top=-Q,\qquad QJ=0,\qquad QQ^\top=qI-J.
+\]
+Here $-1$ is a nonsquare, and each row contains each sign equally
+often. For $x\ne y$ the off-diagonal entry is
+\[
+  \sum_{u\ne y}\chi\left(\frac{x-u}{y-u}\right)
+              =\sum_{v\in\F_{27}\setminus\{1\}}\chi(v)=-1 ,
+\]
+since the displayed fractional linear map omits exactly $1$. Define
+\begin{equation}\label{eq:paley}
+  B=I+Q,\qquad
+  H_0=\begin{pmatrix}1&\One^\top\\\One&-B\end{pmatrix},
+  \qquad S=\begin{pmatrix}0&\One^\top\\-\One&Q\end{pmatrix}.
+\end{equation}
+Thus $BB^\top=28I-J$ and $B\One=\One$. In particular $H_0$
+is a Paley matrix~\cite{paley}, $S^\top=-S$ and
+$SS^\top=qI_{28}$. Denote the first five rows of $H_0$ by $A$
+and the last $23$ by $F$. Our replacement for $F$ is the following
+$23$ by $28$ matrix $R$. The three tests beside it certify the rotation,
+the characteristic condition and the index, respectively.
+
+\medskip
+\noindent\begin{minipage}[t]{.46\linewidth}
+\centering
+\small\ttfamily
+\begin{tabular}[t]{@{}l@{}}
+1211 3221 1221 1225 1332 2231 4123\\
+1021 3222 4330 2341 1222 1232 1232\\
+1121 1114 2222 4213 3221 2334 2022\\
+2032 3132 3013 3222 2321 2221 2304\\
+0134 1222 1141 3312 2122 3121 3332\\
+2340 1243 2210 2212 2214 2122 2223\\
+2242 3111 0342 2122 2213 1422 1213\\
+2213 3311 3010 2212 3213 2413 2233\\
+2333 3221 3122 2122 3212 3151 1021\\
+4123 1222 2231 3022 1522 2112 2132\\
+2221 3112 2123 3134 3123 1012 1342\\
+3112 1312 3332 2323 4203 1121 3202\\
+3232 3004 3222 0211 2222 2221 4232\\
+1202 1223 2133 1111 2334 1242 1323\\
+3120 1311 2223 3221 2133 4320 2133\\
+1221 1121 1123 1341 3402 3223 3232\\
+3121 3231 1231 1211 5241 2123 2222\\
+1311 3232 2322 4111 3311 1320 3331\\
+3211 3122 2232 2403 1312 4222 0321\\
+0122 3322 3423 1012 2212 4113 2223\\
+2222 3434 1133 1322 2211 1211 1033\\
+2032 3413 0202 2222 2323 2232 2320\\
+2332 1301 2312 2312 2320 1132 1334
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{.505\linewidth}
+\small
+\textbf{Certificate.} Subtract two from every digit. Spaces
+separate groups of four entries. The identities to check are
+\[
+\begin{gathered}
+ R^\top R=F^\top F,\qquad R_{\cdot j}\in W+2O,\\
+ \rank_{\F_7}(RF^\top)=3.
+\end{gathered}
+\]
+For the middle test put $v=R_{\cdot j}-W$. Read the coefficients
+$b_i$ of its parity mask at positions $2^i$, $0\le i\le4$.
+Check that $v-\sum_i b_i(2x_i)$ is even and that its half has
+$\eta=0$.
+
+For the last test the leading block of $RF^\top\bmod7$~is
+\[
+        \begin{pmatrix}2&0&0\\2&1&6\\0&2&6\end{pmatrix}.
+\]
+It has determinant two modulo seven. Solving on the first
+three entries of each column expresses that entire column
+by the first three. The scripts \texttt{verify.py} and
+\texttt{gains.py} perform these checks.
+\end{minipage}
+\medskip
+
+By the Gram identity and $FF^\top=28I_{23}$ we have
+\begin{equation}\label{eq:rotation}
+                   P=RF^\top/28,\qquad P^\top P=I_{23},
+                   \qquad PF=R.
+\end{equation}
+Indeed substituting $R^\top R=F^\top F$ gives
+\[
+        P^\top P=\frac{F(R^\top R)F^\top}{28^2}=I_{23},
+        \qquad P^\top R=\frac{F(R^\top R)}{28}=F .
+\]
+Stack $A$ above $R$ to obtain a frame $M_*$ on $\Z^5\perp O$,
+with $e=e_1$. Indeed the first five coordinates of each column
+are odd and the last $23$ belong to $W+2O$. By Lemma~\ref{lem:frame}
+its code $\cx$ over $\F_7$
+is the row span of $M_*$, since $2\Z^{23}\subseteq O\subseteq
+\tfrac12\Z^{23}$. The unit lines of the lattice come from its five unit axes,
+so the counted rows are precisely $A$. Since $s(\Z^5\perp O)=5+15$,
+\eqref{eq:transfer} gives
+\[
+       t(\cx)=5,\qquad \mu(\cx)=\tfrac74(5+15)=35,\qquad
+                   d(\cx)=\tfrac18(28-20)=1 .
+\]
+
+Let $\widehat C_{28}$ be the row span of $H_0$ modulo seven.
+It is a code, for example by Lemma~\ref{lem:frame} on $\Z^{28}$.
+By self-duality the kernel of $M_*\bmod7$ is $\cx$. In
+$M_*H_0^\top\bmod7$ only the block $RF^\top$ can be nonzero.
+Thus
+\[
+  \ind(\cx,\widehat C_{28})
+      =|M_*\widehat C_{28}|=7^{\rank_{\F_7}(RF^\top)}=7^3
+\]
+by the last certificate. In particular we know a completion before
+studying the least cost of reaching one.
+
+\subsection{The local obstruction}
+For a sign $x$ perpendicular to $A$, regard $x$ as a column and put
+\[
+                            \rho(x)=Rx\bmod7 .
+\]
+This is its image under the modified frame $M_*$ modulo seven,
+with the initial five zero entries omitted. In particular on linear
+combinations of such signs, $\rho$ measures exactly the class modulo
+$\cx$, because the kernel of $M_*\bmod7$ is $\cx$ by self-duality.
+
+\begin{lemma}\label{lem:local}
+Let $k$ mutually orthogonal local signs perpendicular to $A$ have
+images of span dimension $\beta$ over $\F_7$. Then
+\[
+     \begin{array}{c|cccc}
+       \beta&0&1&2&\ge3\\ \hline
+       \text{upper bound for }k&0&3&15&23
+     \end{array}
+\]
+In particular $3k\le23\beta$.
+\end{lemma}
+\begin{proof}
+Every image is nonzero, since otherwise $x$ is a counted line of
+$\cx$ perpendicular to $A$. If $\rho(x)=\pm\rho(y)$ for two such
+orthogonal signs then $M_*(x\mp y)$ lies in $7(\Z^5\perp O)$ and
+also in $4(\Z^5\perp O)$ by~\eqref{eq:four}. Dividing by 28 gives
+a vector of $\Z^5\perp O$ whose first five coordinates vanish and
+whose norm is
+\[
+            \left(\frac{M_*(x\mp y)}{28}\right)^2
+                  =\frac{(x\mp y)^2}{28}=2 .
+\]
+This is impossible in $O$. Thus the images are distinct up to sign.
+At rank one this leaves at most $(7-1)/2=3$ choices.
+
+A plane has eight projective points with three pairs $\{v,-v\}$
+each. The second moment rules out using exactly 23 pairs. In a completion,
+\[
+                 \sum_x \rho(x)\rho(x)^\top
+                    = R(28I_{28}-A^\top A)R^\top=0\pmod7 ,
+\]
+since $RA^\top=0$. In a plane the 23 images would occupy all but
+one of the $(7^2-1)/2=24$ nonzero pairs $\{v,-v\}$. In any
+basis $u_1,u_2$ of the plane the sum over all pairs is
+\[
+   \frac12\sum_{a,b\in\F_7}(au_1+bu_2)(au_1+bu_2)^\top=0 ,
+\]
+since the square terms have a factor seven and the mixed terms
+have a factor $\sum_{a\in\F_7}a=0$. Removing one nonzero outer
+product makes the sum nonzero, a contradiction.
+
+We can pass from 16 signs to all 23 without increasing the image rank.
+Indeed if $k\ge16$, let $C$ be the span of the $k$ signs together with
+$A$ modulo seven. Apply~\eqref{eq:extension} with $B=\cx$. The
+new code contains at least 21 lines, so contains a full completion
+by Lemma~\ref{lem:seven}. Its image under $M_*$ is exactly that
+of $C$, since $M_*$ kills $\cx$ modulo seven. Thus $\beta\ge3$
+as soon as $k\ge16$, completing the table.
+\end{proof}
+
+\subsection{Completion even allowing losses}
+Suppose a code $E'$ gains 23 rows from $\cx$ at index below $7^3$.
+By Lemma~\ref{lem:loss} the index must be $7^2$, since $O$ has
+minimum three. Then $G=E'/(\cx\cap E')$ is
+a plane over $\F_7$, with at least 23 of the 24 nonzero pairs
+represented by acquired lines, again by Lemma~\ref{lem:loss}.
+If one of the original five rows $f$ is lost, the functional
+\[
+               x\longmapsto 4^{-1}f\cdot x\bmod7
+\]
+on $G$ is well defined and nonzero by self-duality of $E'$.
+For each counted sign $x$ the integer $f\cdot x/4$ represents its
+value. Among the 24 pairs each of the values $\pm1,\pm2,\pm3$
+up to sign occurs seven times, since every value of a nonzero
+functional on a plane over $\F_7$ has seven preimages. The least
+absolute representatives of these pairs have sizes $1,2,3$.
+Omitting a single pair costs at most $3^2$ in the resulting lower
+bound. Bessel's inequality for the counted lines gives
+\[
+           1\ge\sum_x \left(\frac{f\cdot x}{28}\right)^2
+                  \ge\frac{7(1^2+2^2+3^2)-3^2}{49}=\frac{89}{49}>1 .
+\]
+Thus all five rows are retained, contrary to Lemma~\ref{lem:local}.
+The completion threshold at width 28 is $7^3$, with or without
+retention. This argument uses only the small matrix certificate.
+It does not settle the precise gain at index $7^2$.
+
+\subsection{The local data used below}
+For a collection of signs perpendicular to $A$ call the dimension
+of the span of their images under $\rho$ their \emph{image rank}.
+Lemma~\ref{lem:local} allows 15 rows at image rank two. For the
+intermediate gains we need the exact maximum, nine. For paths we
+also need to know which batches survive in a completion of low rank.
+
+\begin{proposition}\label{prop:28}
+At index bounds $1,7,7^2,7^3$ the maximum gains from $\cx$ are
+$0,3,9,23$, respectively, with or without retention.
+There is a positive path to $\widehat C_{28}$ with gains $2,7,14$.
+
+There are eight moves of gain three. For seven of the eight batches
+of three, the least image rank of the added rows in any completion
+of $A$ containing that batch is four. For the last it is five.
+In each case there is a positive path beginning with the given
+batch and completing in that number of moves. These paths and the
+three-move path have deficit one until the final move.
+
+There are 59 greedy paths. They have constant deficit one and
+give 57 different maximal line sets, of sizes $13,14,16,20$,
+with each size occurring.
+\end{proposition}
+\begin{proof}
+\App{local} proves the gain bounds and gives a procedure recovering
+a completion from the residue code alone. \App{paths} gives the
+path certificates, proves the lower bounds through the eight batches,
+enumerates all greedy choices and verifies the odd minima.
+\end{proof}

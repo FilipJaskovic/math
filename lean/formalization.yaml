@@ -141,3 +141,421 @@ formalizations:
       - reference: Dense interpretation of derivations for the one-sort model
         declaration: ChoiceProofs.Logic.plainBelow
         file: FJ/SetTheory/PartitionPrinciple/Logic/Strict.lean
+
+  - title: Hadamard orders and amicable pairs in an iterated logarithm of doublings
+    authors: ["Filip Jaškovič"]
+    paper: ../preprints/Hadamard-orders-and-amicable-pairs-in-an-iterated-logarithm-of-doublings-December-20-2026/hadamard-orders-and-amicable-pairs.pdf
+    project: FJ.Combinatorics.HadamardOrders
+    entry: FJ/Combinatorics/HadamardOrders/Main.lean
+    scope: >-
+      Verifies the packet rules (including the repeatable paired step
+      a -> 4a + 1), triangular support realizations, ordinary, symmetric and
+      amicable matrix transfers, exact length recovery from arithmetic
+      representations, and the binary bound t >= 8 s_2(h) - 4 (h mod 2).
+      Existence of the arithmetic representations, analytic estimates,
+      counting thresholds and lower bounds in Appendices A and B are proved
+      on paper.
+    results:
+      - reference: Soundness of packet derivation rules and all three matrix bounds
+        declaration: Skew.Derives.matrices
+        file: FJ/Combinatorics/HadamardOrders/Theorems.lean
+      - reference: Exact packet transfer to ordinary Hadamard and amicable pairs at 5B + 4
+        declaration: Skew.packet_bound
+        file: FJ/Combinatorics/HadamardOrders/Theorems.lean
+      - reference: Binary bound for amicable pairs at 8 s_2(h) - 4(h mod 2)
+        declaration: Skew.odd_binary
+        file: FJ/Combinatorics/HadamardOrders/Theorems.lean
+      - reference: Doubling bound for amicable pairs at 2(v - 1)
+        declaration: Skew.all_larger
+        file: FJ/Combinatorics/HadamardOrders/Doubling.lean
+      - reference: Signed tournament array transfer at 5B + 4
+        declaration: Skew.tournament_transfer
+        file: FJ/Combinatorics/HadamardOrders/Transfer.lean
+      - reference: Symmetric Hadamard matrix at order 2^(B+3)(2h+1) for every derivation
+        declaration: Skew.Derives.symmetric
+        file: FJ/Combinatorics/HadamardOrders/Symmetric.lean
+      - reference: Triangular support realization of every derivation
+        declaration: Skew.Derives.triangular
+        file: FJ/Combinatorics/HadamardOrders/TriStep.lean
+      - reference: Triangular amicable transfer at min(5B + 4, 4B + 6)
+        declaration: Skew.Derives.amicable
+        file: FJ/Combinatorics/HadamardOrders/TriTransfer.lean
+      - reference: Packet soundness for all seven derivation rules
+        declaration: Skew.Derives.sound
+        file: FJ/Combinatorics/HadamardOrders/Rules.lean
+      - reference: Exact length recovery in three inputs at cost 3u + 4
+        declaration: Skew.Derives.three
+        file: FJ/Combinatorics/HadamardOrders/Recovery.lean
+      - reference: Exact length recovery in two inputs at cost 2u + 5
+        declaration: Skew.Derives.two
+        file: FJ/Combinatorics/HadamardOrders/Recovery.lean
+      - reference: Exact length recovery 8m + a for 1 <= a <= 8
+        declaration: Skew.Derives.exact_length
+        file: FJ/Combinatorics/HadamardOrders/Recovery.lean
+
+  - title: A sharp length bound for binary self-dual codes with long shadows
+    authors: ["Filip Jaškovič"]
+    paper: ../preprints/A-sharp-length-bound-for-binary-self-dual-codes-with-long-shadows-December-22-2026/a-sharp-length-bound-for-binary-self-dual-codes-with-long-shadows.pdf
+    project: FJ.CodingTheory.BinaryShadows
+    entry: FJ/CodingTheory/BinaryShadows/Main.lean
+    scope: >-
+      Lean proves Theorems A and B, including both equality classifications
+      and uniqueness of the farthest coset, and the determinant bound for
+      integral root-frame lattices without additional hypotheses. The shorter
+      Golay code is defined by its Hamming quotient graph. Theorems C and D,
+      the distance estimates and the partial-frame results are proved on paper.
+    results:
+      - reference: Theorem A, shadow inequality for self-orthogonal codes
+        declaration: FJ.BinaryShadows.SelfOrthogonal.shadow_bound
+        file: FJ/CodingTheory/BinaryShadows/Orthogonal.lean
+      - reference: Theorem A, classification of equality after reduction
+        declaration: FJ.BinaryShadows.SelfOrthogonal.shadow_eq
+        file: FJ/CodingTheory/BinaryShadows/Orthogonal.lean
+      - reference: Theorem A, threshold and Golay sums
+        declaration: FJ.BinaryShadows.SelfOrthogonal.sharp_length_iff
+        file: FJ/CodingTheory/BinaryShadows/Orthogonal.lean
+      - reference: Self-dual case, reduced length at most 22k
+        declaration: FJ.BinaryShadows.sharp_length
+        file: FJ/CodingTheory/BinaryShadows/Main.lean
+      - reference: Self-dual case, equality for arbitrary codes
+        declaration: FJ.BinaryShadows.sharp_length_eq
+        file: FJ/CodingTheory/BinaryShadows/Equality.lean
+      - reference: Self-dual case, length of a reduced code
+        declaration: FJ.BinaryShadows.reduced_code
+        file: FJ/CodingTheory/BinaryShadows/Main.lean
+      - reference: Self-dual case, equality for a reduced code
+        declaration: FJ.BinaryShadows.reduced_code_eq
+        file: FJ/CodingTheory/BinaryShadows/Equality.lean
+      - reference: Theorem B, sharp bound on the dual covering radius
+        declaration: FJ.BinaryShadows.SelfOrthogonal.coveringRadius_bound
+        file: FJ/CodingTheory/BinaryShadows/OrthogonalCovering.lean
+      - reference: Theorem B, Golay and length-four repetition blocks
+        declaration: FJ.BinaryShadows.SelfOrthogonal.coveringRadius_eq_iff
+        file: FJ/CodingTheory/BinaryShadows/OrthogonalCovering.lean
+      - reference: Theorem B, uniqueness of the farthest coset
+        declaration: FJ.BinaryShadows.SelfOrthogonal.covering_unique_farthest
+        file: FJ/CodingTheory/BinaryShadows/OrthogonalCovering.lean
+      - reference: The extremal self-dual case, identification of the farthest coset
+        declaration: FJ.BinaryShadows.SelfDual.farthest_iff_shadow
+        file: FJ/CodingTheory/BinaryShadows/Main.lean
+      - reference: Self-dual case, attaining coset leaders
+        declaration: FJ.BinaryShadows.covering_eq_iff
+        file: FJ/CodingTheory/BinaryShadows/Main.lean
+      - reference: Self-dual case, coset leaders before reduction
+        declaration: FJ.BinaryShadows.coset_bound
+        file: FJ/CodingTheory/BinaryShadows/Main.lean
+      - reference: Existence of a minimum shadow word
+        declaration: FJ.BinaryShadows.SelfDual.minimum
+        file: FJ/CodingTheory/BinaryShadows/Main.lean
+      - reference: Information bound for an injective coordinate projection
+        declaration: FJ.BinaryShadows.SelfDual.information
+        file: FJ/CodingTheory/BinaryShadows/Duality.lean
+      - reference: Anticode estimate by projection
+        declaration: FJ.BinaryShadows.anticode
+        file: FJ/CodingTheory/BinaryShadows/Projection.lean
+      - reference: Signed character sum partition estimate
+        declaration: FJ.BinaryShadows.excess_partition
+        file: FJ/CodingTheory/BinaryShadows/CharacterReduction.lean
+      - reference: Signed character sum inequality
+        declaration: FJ.BinaryShadows.excess_bound
+        file: FJ/CodingTheory/BinaryShadows/CharacterReduction.lean
+      - reference: Balanced lower bound for signed systems
+        declaration: FJ.BinaryShadows.excess_cost
+        file: FJ/CodingTheory/BinaryShadows/CharacterReduction.lean
+      - reference: Balanced equality in rank at least twice the negative minimum
+        declaration: FJ.BinaryShadows.excess_cost_eq_iff
+        file: FJ/CodingTheory/BinaryShadows/Characters.lean
+      - reference: The four-dimensional summands at equality
+        declaration: FJ.BinaryShadows.excess_equality
+        file: FJ/CodingTheory/BinaryShadows/Characters.lean
+      - reference: Signed inequality 8r + 2g ≤ |A| + 17E
+        declaration: FJ.BinaryShadows.excess_gram
+        file: FJ/CodingTheory/BinaryShadows/Gram.lean
+      - reference: Character-signed simplex blocks at Gram equality
+        declaration: FJ.BinaryShadows.excess_gram_eq_iff
+        file: FJ/CodingTheory/BinaryShadows/Gram.lean
+      - reference: Anticode estimate with radical codimension
+        declaration: FJ.BinaryShadows.anticode_gram
+        file: FJ/CodingTheory/BinaryShadows/Anticode.lean
+      - reference: Shadow minimum of the explicit length-22 graph
+        declaration: FJ.BinaryShadows.golay22_shadow_min
+        file: FJ/CodingTheory/BinaryShadows/Golay.lean
+      - reference: Graph uniqueness up to coordinate permutation
+        declaration: FJ.BinaryShadows.graph_equiv_golay22
+        file: FJ/CodingTheory/BinaryShadows/Uniqueness.lean
+      - reference: Integral full-frame inequality with determinant term
+        declaration: FJ.BinaryShadows.integral_root_frame_bound
+        file: FJ/CodingTheory/BinaryShadows/RootExtension.lean
+      - reference: Integral full-frame isometry criterion at equality
+        declaration: FJ.BinaryShadows.integral_root_frame_eq
+        file: FJ/CodingTheory/BinaryShadows/RootExtension.lean
+      - reference: Unimodular full-frame length threshold
+        declaration: FJ.BinaryShadows.root_frame_bound
+        file: FJ/CodingTheory/BinaryShadows/Lattices.lean
+      - reference: Unimodular full-frame isometry classification
+        declaration: FJ.BinaryShadows.root_frame_eq
+        file: FJ/CodingTheory/BinaryShadows/Lattices.lean
+
+  - title: A sharp rank bound for integral lattices with long shadows
+    authors: ["Filip Jaškovič"]
+    paper: ../preprints/A-sharp-rank-bound-for-integral-lattices-with-long-shadows-December-22-2026/a-sharp-rank-bound-for-integral-lattices-with-long-shadows.pdf
+    project: FJ.Lattices.LongShadows
+    entry: FJ/Lattices/LongShadows/Main.lean
+    scope: >-
+      Finite two-part estimate, order bound, forward splitting, rank-23 model
+      and distant unimodular transfer without analytic hypotheses. The rank
+      theorem and its equality statement take the congruence and order
+      estimate in Proposition 6.1 as an explicit hypothesis. The theta-series
+      argument is in the paper.
+    results:
+      - reference: Theorem A, rank estimate for every integral lattice given ThetaBound
+        declaration: FJ.Lattices.LongShadows.IntLattice.rank_bound
+        file: FJ/Lattices/LongShadows/Rank.lean
+      - reference: Theorem A, isometry classification given ThetaBound
+        declaration: FJ.Lattices.LongShadows.IntLattice.rank_eq
+        file: FJ/Lattices/LongShadows/Rank.lean
+      - reference: Maximum reduced rank 23k and its witnesses given ThetaBound
+        declaration: FJ.Lattices.LongShadows.IntLattice.maximum_reduced_rank
+        file: FJ/Lattices/LongShadows/Main.lean
+      - reference: Theorem B, finite order inequality
+        declaration: FJ.Lattices.LongShadows.IntLattice.theoremB_ineq
+        file: FJ/Lattices/LongShadows/Projection.lean
+      - reference: Theorem B, unconditional splitting of a sharp class
+        declaration: FJ.Lattices.LongShadows.IntLattice.split_of_sharp
+        file: FJ/Lattices/LongShadows/Rank.lean
+      - reference: Theorem B, both directions given ThetaBound at the model
+        declaration: FJ.Lattices.LongShadows.IntLattice.theoremB
+        file: FJ/Lattices/LongShadows/Rank.lean
+      - reference: Theorem C, joint two-part bound
+        declaration: FJ.Lattices.LongShadows.IntLattice.theoremC
+        file: FJ/Lattices/LongShadows/Projection.lean
+      - reference: Theorem C, additive formulation
+        declaration: FJ.Lattices.LongShadows.IntLattice.theoremC_add
+        file: FJ/Lattices/LongShadows/Projection.lean
+      - reference: Interpolation for the two families of shortest lifts
+        declaration: FJ.Lattices.LongShadows.IntLattice.thm_interpolate
+        file: FJ/Lattices/LongShadows/DescentInterpolation.lean
+      - reference: Choice of a leading list
+        declaration: FJ.Lattices.LongShadows.IntLattice.exists_leadingList
+        file: FJ/Lattices/LongShadows/FacesChoose.lean
+      - reference: Strict inequality when there is no eligible axis
+        declaration: FJ.Lattices.LongShadows.IntLattice.LeadingList.strict_deficit
+        file: FJ/Lattices/LongShadows/Phase.lean
+      - reference: Existence of a pivot at balance
+        declaration: FJ.Lattices.LongShadows.IntLattice.eligiblePivot
+        file: FJ/Lattices/LongShadows/Projection.lean
+      - reference: Recovery of the Hamming blocks from the projection estimates
+        declaration: FJ.Lattices.LongShadows.IntLattice.hammingRecovery
+        file: FJ/Lattices/LongShadows/Blocks.lean
+      - reference: Frame construction from the finite bound and block recovery
+        declaration: FJ.Lattices.LongShadows.IntLattice.frames_of_sharp
+        file: FJ/Lattices/LongShadows/Frames.lean
+      - reference: Identification from the model frame data
+        declaration: FJ.Lattices.LongShadows.IntLattice.Model.unique
+        file: FJ/Lattices/LongShadows/Model.lean
+      - reference: Unimodularity of the shorter Leech model
+        declaration: FJ.Lattices.LongShadows.IntLattice.O23_unimodular
+        file: FJ/Lattices/LongShadows/ModelLattice.lean
+      - reference: Generation by norm-three vectors
+        declaration: FJ.Lattices.LongShadows.IntLattice.O23_generated_three
+        file: FJ/Lattices/LongShadows/ModelLattice.lean
+      - reference: Characteristic minimum of the model
+        declaration: FJ.Lattices.LongShadows.IntLattice.O23_charMin
+        file: FJ/Lattices/LongShadows/ModelLattice.lean
+      - reference: Order at the model given ThetaBound
+        declaration: FJ.Lattices.LongShadows.IntLattice.O23_W_order
+        file: FJ/Lattices/LongShadows/Rank.lean
+      - reference: Distant unimodular transfer at any rational threshold
+        declaration: FJ.Lattices.LongShadows.IntLattice.exists_distant_overlattice_rat
+        file: FJ/Lattices/LongShadows/Transfer.lean
+
+  - title: Completing partial Hadamard matrices via self-dual codes
+    authors: ["Filip Jaškovič"]
+    paper: ../preprints/Completing-partial-Hadamard-matrices-via-self-dual-codes-December-22-2026/completing-partial-hadamard-matrices-via-self-dual-codes.pdf
+    project: FJ.Combinatorics.PartialHadamards
+    entry: FJ/Combinatorics/PartialHadamards/Main.lean
+    scope: >-
+      Partial formalization. Lean proves the unrestricted correspondence
+      between shortest paths and flags for self-dual codes containing the
+      all-ones vector. For odd moduli it also proves extension, the lower
+      endpoint and the row-retention and positive-move criteria for the
+      paper's rows. The width-28 index cost and construction lemmas are
+      unconditional. The upper rank bound and its applications take
+      ThetaBound from the lattice project. The finite profile and path
+      enumerations use separate Python checks.
+    results:
+      - reference: Fixed-code bounds for odd modulus given ThetaBound
+        declaration: FJ.Combinatorics.PartialHadamards.ModCode.IsCode.row_bounds
+        file: FJ/Combinatorics/PartialHadamards/Main.lean
+      - reference: Upper equality for odd modulus given ThetaBound
+        declaration: FJ.Combinatorics.PartialHadamards.ModCode.IsCode.row_eq
+        file: FJ/Combinatorics/PartialHadamards/Main.lean
+      - reference: Fixed-code bounds for admissible codes at all positive moduli given ThetaBound
+        declaration: FJ.Combinatorics.PartialHadamards.ModCode.IsAdmissible.row_bounds
+        file: FJ/Combinatorics/PartialHadamards/Main.lean
+      - reference: Extension of normalized rows at odd modulus
+        declaration: FJ.Combinatorics.PartialHadamards.IsPartialHadamard.exists_extension
+        file: FJ/Combinatorics/PartialHadamards/CodeRows.lean
+      - reference: Equality of the row and code optima at odd modulus
+        declaration: FJ.Combinatorics.PartialHadamards.missing_eq_minMissing
+        file: FJ/Combinatorics/PartialHadamards/CodeOptimaBasic.lean
+      - reference: Unconditional lower bound on the global missing count
+        declaration: FJ.Combinatorics.PartialHadamards.optimum_lower
+        file: FJ/Combinatorics/PartialHadamards/CodeOptimaBasic.lean
+      - reference: Both bounds for the optimum at odd modulus given ThetaBound
+        declaration: FJ.Combinatorics.PartialHadamards.optimum_bounds
+        file: FJ/Combinatorics/PartialHadamards/CodeOptima.lean
+      - reference: Prescribed completion criterion given ThetaBound
+        declaration: FJ.Combinatorics.PartialHadamards.IsPartialHadamard.completable_iff_after_normalizing
+        file: FJ/Combinatorics/PartialHadamards/CodeOptima.lean
+      - reference: Seven missing rows in every compatible odd-modulus code given ThetaBound
+        declaration: FJ.Combinatorics.PartialHadamards.IsPartialHadamard.complete_in_every_extension
+        file: FJ/Combinatorics/PartialHadamards/CodeSeven.lean
+      - reference: Missing lines as the reduced rank
+        declaration: FJ.Combinatorics.PartialHadamards.ModCode.IsCode.lattice_reducedRank
+        file: FJ/Combinatorics/PartialHadamards/SignsRows.lean
+      - reference: Characteristic minimum from the least lift
+        declaration: FJ.Combinatorics.PartialHadamards.ModCode.IsCode.lattice_charMin_add
+        file: FJ/Combinatorics/PartialHadamards/SignsMinimum.lean
+      - reference: Half-row characteristic minimum for every positive modulus
+        declaration: FJ.Combinatorics.PartialHadamards.ModCode.IsAdmissible.lattice_charMin_add
+        file: FJ/Combinatorics/PartialHadamards/Even.lean
+      - reference: Bessel bound for sign rows
+        declaration: FJ.Combinatorics.PartialHadamards.IsPartialHadamard.bessel
+        file: FJ/Combinatorics/PartialHadamards/ProductProjection.lean
+      - reference: Lower bound on missing rows for odd modulus
+        declaration: FJ.Combinatorics.PartialHadamards.ModCode.IsCode.lower_row_bound
+        file: FJ/Combinatorics/PartialHadamards/ProductBound.lean
+      - reference: Characterization of the lower endpoint
+        declaration: FJ.Combinatorics.PartialHadamards.ModCode.IsCode.lower_row_eq_iff
+        file: FJ/Combinatorics/PartialHadamards/ProductBound.lean
+      - reference: Maximality at lower equality for odd modulus
+        declaration: FJ.Combinatorics.PartialHadamards.ModCode.IsCode.maximal_of_lower_row_eq
+        file: FJ/Combinatorics/PartialHadamards/ProductBound.lean
+      - reference: Exclusion of one above the lower endpoint
+        declaration: FJ.Combinatorics.PartialHadamards.ModCode.IsCode.ne_lower_add_one
+        file: FJ/Combinatorics/PartialHadamards/ProductBound.lean
+      - reference: Repeated Walsh examples
+        declaration: FJ.Combinatorics.PartialHadamards.exists_lower_endpoint
+        file: FJ/Combinatorics/PartialHadamards/ProductWalsh.lean
+      - reference: Attainable counts at the minimum width for deficit at least two
+        declaration: FJ.Combinatorics.PartialHadamards.max_deficit_counts
+        file: FJ/Combinatorics/PartialHadamards/ProductExamples.lean
+      - reference: Correspondence of unrestricted shortest paths and prime flags
+        declaration: FJ.Combinatorics.PartialHadamards.ModCode.geodesic_flag_bijection
+        file: FJ/Combinatorics/PartialHadamards/PathsFlags.lean
+      - reference: Prescribed order of the prime indices
+        declaration: FJ.Combinatorics.PartialHadamards.ModCode.ordered_geodesic
+        file: FJ/Combinatorics/PartialHadamards/PathsFlags.lean
+      - reference: Five counted lines at width 28
+        declaration: FJ.Combinatorics.PartialHadamards.Paley.t_C
+        file: FJ/Combinatorics/PartialHadamards/PaleyFrame.lean
+      - reference: Initial deficit one at width 28
+        declaration: FJ.Combinatorics.PartialHadamards.Paley.d_C
+        file: FJ/Combinatorics/PartialHadamards/PaleyFrame.lean
+      - reference: Index of the complete Paley code
+        declaration: FJ.Combinatorics.PartialHadamards.Paley.index
+        file: FJ/Combinatorics/PartialHadamards/PaleyIndex.lean
+      - reference: Rank-one gain bound
+        declaration: FJ.Combinatorics.PartialHadamards.Paley.rank_one
+        file: FJ/Combinatorics/PartialHadamards/PaleyFrame.lean
+      - reference: Lower bound on the index even with row loss
+        declaration: FJ.Combinatorics.PartialHadamards.Paley.completion_cost
+        file: FJ/Combinatorics/PartialHadamards/Paley.lean
+      - reference: Rank-two gain bound conditional on PlaneChecks
+        declaration: FJ.Combinatorics.PartialHadamards.Local.rank_two
+        file: FJ/Combinatorics/PartialHadamards/Local.lean
+      - reference: Initial minimum at width 20
+        declaration: FJ.Combinatorics.PartialHadamards.Twenty.initial_mu
+        file: FJ/Combinatorics/PartialHadamards/TwentyMinimum.lean
+      - reference: Initial deficit at width 20
+        declaration: FJ.Combinatorics.PartialHadamards.Twenty.initial_d
+        file: FJ/Combinatorics/PartialHadamards/TwentyMinimum.lean
+      - reference: Existence of fields of prime power order
+        declaration: FJ.Combinatorics.PartialHadamards.finiteField
+        file: FJ/Combinatorics/PartialHadamards/FiniteField.lean
+      - reference: Counting under the affine incidence hypotheses
+        declaration: FJ.Combinatorics.PartialHadamards.Affine.Params.t_eq
+        file: FJ/Combinatorics/PartialHadamards/AffineCount.lean
+      - reference: Product index formula
+        declaration: FJ.Combinatorics.PartialHadamards.OuterDesign.Valid.index_eq
+        file: FJ/Combinatorics/PartialHadamards/OuterIndex.lean
+      - reference: Separation under the independence hypotheses
+        declaration: FJ.Combinatorics.PartialHadamards.OuterDesign.Valid.separates_of_independent
+        file: FJ/Combinatorics/PartialHadamards/Separation.lean
+
+  - title: Asymptotics of the maximal determinant of a sign matrix in every order
+    authors: ["Filip Jaškovič"]
+    paper: ../preprints/Asymptotics-of-the-maximal-determinant-of-a-sign-matrix-in-every-order-December-20-2026/maximal-sign-determinants.pdf
+    project: FJ.Combinatorics.MaximalDeterminants
+    entry: FJ/Combinatorics/MaximalDeterminants/Main.lean
+    scope: >-
+      Theorem D, the upper bounds, the dyadic affine-plane families and
+      finite results for Theorems B and C. Theorem C takes a grid and
+      explicit size inequalities as inputs. The all-order lower bounds,
+      the full Barba classification and the asymptotic construction of
+      the grids are outside the formalization.
+    results:
+      - reference: Proposition 2.1, the four bounds on the squared maximum
+        declaration: FJ.MaxDet.D2_upper
+        file: FJ/Combinatorics/MaximalDeterminants/Maximum.lean
+      - reference: Proposition 2.1, equality in the class-three Gram bound
+        declaration: FJ.MaxDet.ehlich_eq
+        file: FJ/Combinatorics/MaximalDeterminants/AllOrders.lean
+      - reference: Proposition 2.1, equal-block converse
+        declaration: FJ.MaxDet.equal_attains
+        file: FJ/Combinatorics/MaximalDeterminants/Attainment.lean
+      - reference: Lemma 3.1, the integral span criterion
+        declaration: FJ.MaxDet.additive_iff
+        file: FJ/Combinatorics/MaximalDeterminants/Span.lean
+      - reference: Lemma 3.1, the integer summand bound
+        declaration: FJ.MaxDet.additive_integer
+        file: FJ/Combinatorics/MaximalDeterminants/Span.lean
+      - reference: Lemma 3.2, the bordered determinant
+        declaration: FJ.MaxDet.skew_determinant
+        file: FJ/Combinatorics/MaximalDeterminants/SkewSeed.lean
+      - reference: Lemma 3.3, the affine-plane determinant identity
+        declaration: FJ.MaxDet.AffinePlane.determinant
+        file: FJ/Combinatorics/MaximalDeterminants/AffineBorder.lean
+      - reference: Lemma 3.3, preservation of the number of summands
+        declaration: FJ.MaxDet.AffinePlane.retain_sum
+        file: FJ/Combinatorics/MaximalDeterminants/SplitLift.lean
+      - reference: Proposition 3.4, the dyadic family in class two
+        declaration: FJ.MaxDet.Fixed.family_two
+        file: FJ/Combinatorics/MaximalDeterminants/Dyadic.lean
+      - reference: Proposition 3.4, the dyadic family in class three
+        declaration: FJ.MaxDet.Fixed.family_three
+        file: FJ/Combinatorics/MaximalDeterminants/Dyadic.lean
+      - reference: Section 3.3, the Barba design from a skew core
+        declaration: FJ.MaxDet.Design.design_gram
+        file: FJ/Combinatorics/MaximalDeterminants/BarbaDesign.lean
+      - reference: Lemma 3.5, simultaneous deletion criterion
+        declaration: FJ.MaxDet.Design.deletion_iff
+        file: FJ/Combinatorics/MaximalDeterminants/DeletionCriterion.lean
+      - reference: Theorem B, regularity at equality
+        declaration: FJ.MaxDet.exact_regular
+        file: FJ/Combinatorics/MaximalDeterminants/Extremal.lean
+      - reference: Theorem B, both Gram error bounds
+        declaration: FJ.MaxDet.Barba.Shape.both_costs
+        file: FJ/Combinatorics/MaximalDeterminants/BarbaStability.lean
+      - reference: Theorem B, the quadratic loss approximation with remainder
+        declaration: FJ.MaxDet.Barba.Shape.expansion
+        file: FJ/Combinatorics/MaximalDeterminants/BarbaExpansion.lean
+      - reference: Theorem C, finite separation and perturbation estimates under the grid and size hypotheses
+        declaration: FJ.MaxDet.Recovery.Grid.Valid.theoremC
+        file: FJ/Combinatorics/MaximalDeterminants/BarrierFamily.lean
+      - reference: Theorem D, classification at the four cutoffs
+        declaration: FJ.MaxDet.Band.Shape.theoremD
+        file: FJ/Combinatorics/MaximalDeterminants/LeadingBand.lean
+      - reference: Theorem D, the possible determinant values
+        declaration: FJ.MaxDet.Band.Leading.values
+        file: FJ/Combinatorics/MaximalDeterminants/LeadingBand.lean
+      - reference: Theorem D, the four values at every Hadamard order in range
+        declaration: FJ.MaxDet.Band.attained
+        file: FJ/Combinatorics/MaximalDeterminants/BandAttained.lean
+      - reference: Theorem D, criterion for the fourth value in the displayed order
+        declaration: FJ.MaxDet.Band.fourth_value
+        file: FJ/Combinatorics/MaximalDeterminants/BandExistence.lean
+      - reference: Theorem D, infinitely many Hadamard orders with the extra value
+        declaration: FJ.MaxDet.Band.infinite_fourth
+        file: FJ/Combinatorics/MaximalDeterminants/BandExistence.lean

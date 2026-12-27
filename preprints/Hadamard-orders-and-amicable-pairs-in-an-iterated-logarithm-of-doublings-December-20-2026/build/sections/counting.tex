@@ -1,0 +1,321 @@
+\section{Counting the attainable lengths}\label{counting}
+
+The two thresholds of Theorem~\ref{count} reflect two stages of the
+construction. The recursive law already gives $X^{1-\eps}$ lengths
+at cost $d\ell(X)+O_\eps(1)$. In case~II of
+Section~\ref{recover}, the distribution estimates let us choose
+two inputs at this scale of cost whose insertion gives $4m$ for
+almost every $m$. A bounded-cost insertion then gives exact
+lengths $8m+a$ for $1\le a\le8$.
+We show that almost every length requires twice the first cost,
+up to an additive constant, under the rules of Section~\ref{costsec}.
+
+Kline~\cite[Section~5]{kline} bounds the worst cost of certificates
+covering prescribed classes of primes, with a charge for every child
+and a coverage hypothesis at each large node. We count individual
+lengths without a coverage hypothesis. As in~\cite[vol.~II,
+Theorem~C]{siora} and~\cite[Part I, Section~5]{puniru}, we bound a
+Dirichlet series by allowing free multiplication of generators.
+To locate the second threshold we have to exploit the division of
+the cost between the two inputs of an addition.
+
+\subsection{Enlarging the rules}\label{relax}
+
+We prove the upper bounds on the number reached,
+\eqref{few}, \eqref{fixedcount} and \eqref{densitylow}, even with the
+following relaxations. Drop all pairing requirements, allow finitely
+many fixed seeds at cost one, and retain the product $2ab$ at the
+larger input cost. Allow finitely many fixed functions $f(a)\ge a$
+at cost $u+d$ on input of cost $u$. For each $l\ge1$ fix at most
+$F$ functions of two lists of $l$ inputs, where $F$ is independent
+of $l$. A function of this type has
+\begin{equation}\label{listrule}
+ g_l(\mathbf a,\mathbf b)\ge
+ \max\left(\prod_{i=1}^l a_i,\prod_{i=1}^l b_i\right)
+ \quad\text{at cost }\max(u+v+1,l),
+\end{equation}
+where $u,v$ are the respective maximum costs in the lists. All
+values are positive integers. Include the original seed and rules,
+in particular $2a+b$ at $l=1$ and $4a+1$ for $d=1$.
+Allow further operations on all outputs.
+
+For example, one can add one after any number of products for a
+charge of $d$. One can also allow all the staircase sums
+\[
+  \sum_{i=0}^l\left(\prod_{j\le i} a_j\right)
+              \left(\prod_{j>i} b_j\right)
+\]
+since their two extreme terms suffice for \eqref{listrule}. This
+includes the three rectangles at $l=2$. The bounds apply in particular
+if such a sum is used only at the last step at cost $u+v+2l$.
+We need no packet construction for the additional operations.
+
+Write $\mathcal R_w$ for the enlarged set at cost at most $w$, with
+$d$ understood. We even count
+\[
+    \mathcal U_w=\{m:2^e m\in\mathcal R_{w-e}
+                             \text{ for some integer }0\le e<w\}.
+\]
+Indeed a packet of length $2^e m$ at cost $w-e$ gives order $2^w m$
+by Lemma~\ref{evaluate}. This accounts for taking odd parts, charging
+one unit per excess power of two. In particular
+$\mathcal S^{(d)}_w\subseteq\mathcal R_w\subseteq\mathcal U_w$.
+
+\subsection{A bound at every positive exponent}
+
+The cost of a unary step is $d$, so we measure height in units of
+$d$ by $h(w)=\lceil w/d\rceil$. For $w\ge1$ and $0<s\le1$ put
+\[
+                Z_w(s)=\sum_{m\in\mathcal R_w}m^{-s}.
+\]
+Take $Z_w(s)=0$ when $w\le0$. Expand the last layer
+of products into twos, seeds and outputs of the other rules. Let
+$\mathcal G_w$ consist of these possible generators greater than one,
+and put $G_w(s)=\sum_{g\in\mathcal G_w}g^{-s}$. Counting all
+factorizations over these generators can only overcount a given
+length, even when the generators are composite. We obtain
+\begin{align}
+ \log Z_w(s)&\ll G_w(s)/s,\label{mass}\\
+ G_w(s)&\ll 1+Z_{w-d}(s)+
+ \sum_{\substack{1\le v\le u\\u+v+1\le w}}\ \sum_{l=1}^w
+                  Z_u(s_u)^l Z_v(s_v)^l .\label{generators}
+\end{align}
+Here $s_u,s_v>0$ may depend on the costs and need only satisfy
+$s_u+s_v\le s$. For \eqref{mass} take the product of the geometric
+series of all generators, using
+$-\log(1-g^{-s})\le g^{-s}/(1-2^{-s})$. For \eqref{generators}
+interchange the lists if needed to ensure $v\le u$ and use
+$g_l^{-s}\le\prod_i a_i^{-s_u}b_i^{-s_v}$. The constants may depend
+on the rules. This proves convergence by induction. If each input
+sum is at most $M\ge1$, the right side of \eqref{generators} is
+$O((1+w^3)M^{2w})$.
+
+Write $E_i$ for $i$ iterations of $\exp$, with $E_0(x)=x$. We claim
+that for a fixed $A\ge100$,
+\begin{equation}\label{tower}
+  Z_w(s)\le E_{h(w)}\left(\frac{A(2-1/w)}s\right).
+\end{equation}
+Put $h=h(w)$. For the two lists one has $u\le w-2$ and
+\begin{equation}\label{height}
+       h(v)\le\min(\lfloor h/2\rfloor,h-h(u)),
+\end{equation}
+since $v\le w-u-1\le w-dh(u)$ and $v\le u$. At height one
+only the seeds and two occur as generators. For $w\le64$ use equal
+splits and enlarge $A$ successively. At $h\ge2$ the bound for
+$\log Z_w(s)$ is at most
+\[
+  \frac{C_1(1+w^3)}s E_{h-1}(4A_{\rm old}/s)^{2w}
+        \le E_{h-1}(A_{\rm new}/s)
+\]
+for a sufficiently large $A_{\rm new}$, uniformly in $s\le1$.
+
+For $w>64$ we must keep $A$ fixed. An equal split would double
+the initial argument of the tower at each step. Instead the smaller
+input, which has at most half the height, can afford a much smaller
+exponent. Write $T=A(2-1/w)/s$ and $\eta=A/(w^2s)$. Assign $s/(4w^2)$
+to the input of smaller cost and the remaining exponent to the other.
+Both sums are at most $M=E_{h-1}(T-\eta)$. For the larger input use
+\[
+ \frac{2-1/(w-2)}{1-1/(4w^2)}\le 2-1/w-1/w^2 .
+\]
+For the smaller input the starting argument is at most $8Aw^2/s$,
+but at least $w/4-2$ spare exponentials suffice since $T-\eta\ge A/s$
+and $\exp(x)\ge4x$ for $x\ge100$. For the unary term use
+$2-1/(w-d)\le2-1/w-1/w^2$ directly.
+Differentiation gives
+$E_{h-3}(T)-E_{h-3}(T-\eta)\ge 2^{h-3}\eta>\log(4w)$.
+Hence $E_{h-1}(T)\ge M^{4w}$. This absorbs the factor
+$C_1(1+w^3)/s$ above with $A$ sufficiently large. This proves
+\eqref{tower}.
+
+\subsection{Saving exponentials near one}
+
+The bound \eqref{tower} is useful while $h(w)$ is below $\ell(X)$
+by a suitable constant. At the second threshold $h(w)$ is close
+to $2\ell(X)$. We must save about half the exponentials, even at
+the price of taking $s$ close to one.
+
+The saving comes from a different treatment of small generators.
+Below a cutoff $\exp L$ we replace them all by the primes up to that
+cutoff. At $s\ge1-1/L$ these primes contribute only $O(\log(1+L))$
+to $\log Z_w(s)$. For the larger generators we use a bound already
+proved at a slightly smaller exponent. Each time we repeat this
+argument we save one exponential and raise the minimum height by two.
+For a nearly equal split of the cost, the two input heights are
+already small enough at this minimum height. As the split becomes
+more uneven, we have to use progressively more of the earlier
+savings on the larger input.
+
+Fix $B=10A$. For large $n$ we use the elementary estimate
+\begin{equation}\label{slack}
+ E_i(x+\Delta)\ge E_i(x)^{8n}
+\end{equation}
+whenever $i\ge n/4$, $x\ge100$ and $\Delta\ge1/(8n^3)$.
+Indeed $E'_{i-2}\ge2^{i-2}$ on this range, so the
+difference at level $i-2$ is at least $\log(8n)$.
+
+\begin{lemma}\label{stages}
+There is a fixed large integer $J$ with the following property.
+For every integer $r\ge0$ put
+\[
+ \begin{gathered}
+ j_r=J+2r,\\
+ b_r=B-\frac4{j_r},\qquad c_r=B-\frac4{j_r-1},\\
+ L_r=E_{j_r-r-1}(c_r).
+ \end{gathered}
+\]
+Whenever $h=h(w)\ge j_r$,
+\begin{equation}\label{saved}
+ s_{r,w}=1-\frac{1+1/w}{2L_r},\qquad
+ Z_w(s_{r,w})\le E_{h-r}(b_r-1/w^2).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The index $r$ counts the exponentials saved. At the first height
+$j_r$ of each stage we use the prime cutoff. Above that height the
+ordinary recurrence propagates the saving. We induct on $r$, then
+on $w$. At $r=0$ use \eqref{tower} with
+$s_{0,w}\ge1/2$. Suppose $r\ge1$ and put $j=j_r$.
+The gaps $b_r-c_r$ and $c_r-b_{r-1}$ are both at least $4/j^2$.
+All uses of \eqref{slack} below hold on choosing $J$ sufficiently
+large, independently of $r,w$.
+
+We first bound the list terms with $a=h(u)<j$ at any exponent
+$s\ge1-1/(4L_{r-1})$. Both factors before raising to the $l$th
+power can be bounded by
+\begin{equation}\label{lowchildren}
+ E_{\max(j-r,h-r-1)}(b_{r-1}).
+\end{equation}
+Indeed, if $a<j-r$, take both exponents equal to $1/4$ and apply
+\eqref{tower}. Otherwise $a=j-q$ with $1\le q\le r$. To reduce the larger input
+to height $j-r$, we need precisely $t=a-(j-r)=r-q$ savings.
+This stage is available since $j_t=j-2q\le a$ and $0\le t<r$.
+Use
+\[
+                s_u=1-\frac1{2L_t}
+        \quad\text{and}\quad
+                s_v=\frac1{4L_t}.
+\]
+Their sum is at most $s$ since $L_t\le L_{r-1}$.
+Use stage $t$ on the larger input, by monotonicity in the exponent.
+For the smaller use \eqref{tower}. This gives
+\begin{align*}
+ Z_u(s_u)&\le E_{a-t}(b_t)=E_{j-r}(b_t),\\
+ Z_v(s_v)&\le E_{h(v)}(8A L_t)
+          \le E_{h(v)+j_t-t-1}(b_t)
+          \le E_{h-r-1}(b_t).
+\end{align*}
+The middle inequality in the second line follows from \eqref{slack}
+at $n=j_t$, since $j_t-t-1\ge j_t/2$. The last one uses
+$h(v)\le h-a$ and $j_t-t=a-r$.
+
+\smallskip
+\noindent\emph{Starting height $h=j$.}
+Here all list terms have $a<j$. The unary input has height $j-1$
+and is bounded by the same \eqref{lowchildren} using stage $r-1$.
+Set $p=1/L_{r-1}$, $L=L_r$ and $D=E_{j-r-1}(b_{r-1})$.
+Since \eqref{lowchildren} is $\exp D$ here, \eqref{generators}
+gives $\log G_w(1-p/4)\ll wD$. We have $1/p\le D$ by definition
+and $L\ge D^{8j}$ by \eqref{slack}. With $T=\exp L$ and
+$s=s_{r,w}\ge1-1/L\ge1-p/8$ we get
+\[
+ \sum_{\substack{g\in\mathcal G_w\\g>T}}g^{-s}
+ \le G_w(1-p/4)\exp(-pL/8)\le1
+\]
+since $w\le2j$. Every generator at most $T$ factors over primes
+at most $T$. Use these primes and the remaining large generators
+in the geometric series argument for \eqref{mass}. This time
+\[
+ \log Z_w(s)\ll 1+\sum_{\substack{P\le T\\ P\ {\rm prime}}}P^{-s}
+ \ll 1+\log(1+L).
+\]
+Indeed $P^{-s}\le e^2P^{-1-1/L}$ on this range and the sum of
+$P^{-1-1/L}$ over all primes is at most
+$\log\sum_{n\ge1}n^{-1-1/L}\le\log(1+L)$ by the Euler product.
+Consequently $\log Z_w(s)\le L\le E_{j-r-1}(b_r-1/w^2)$ as required.
+
+\smallskip
+\noindent\emph{Higher heights $h>j$.}
+Write $k=h-r-1$, $x=b_r-1/w^2$ and $M=E_k(x-1/w^3)$.
+The unary input is bounded by $M$ by induction at stage $r$, since
+$s_{r,w-d}\le s_{r,w}$ and $(w-d)^{-2}\ge w^{-2}+w^{-3}$.
+For $a<j$ use \eqref{lowchildren}, which is at most $M$ since
+$j-r\le k$ and $b_{r-1}<x-1/w^3$.
+
+If $a\ge j$, take $s_u=s_{r,u}$ and $s_v=1/(w^2L_r)$. The split
+is admissible since $w-u\ge2$ gives $s_{r,w}-s_{r,u}\ge s_v$.
+Induction bounds the larger input by $M$ as in the unary case.
+For the smaller one we need
+\[
+  Z_v(s_v)\le E_{h(v)}(2Aw^2L_r)\le M.
+\]
+By \eqref{height}, $k-h(v)\ge j-r-1$. Starting at
+$x-1/w^3\ge c_r+2/j^2$, the first $j-r-1$ exponentials give at
+least $L_r^{8j}$ by \eqref{slack}. This suffices for $h\le4j$.
+For $h>4j$ there are still $h-j-h(v)\ge h/4$ exponentials,
+more than enough for the factor $2Aw^2$ since $w\le2h$.
+
+Now \eqref{mass} and \eqref{generators} give
+\[
+  \log Z_w(s_{r,w})\ll (1+w^3)M^{2w}.
+\]
+For large $J$ this bounds the logarithm by $M^{8h}\le E_k(x)$,
+using \eqref{slack} at $n=h$. This completes the induction.
+\end{proof}
+
+\subsection{The two thresholds}
+
+\begin{proof}[Proof of Theorem~\ref{count}]
+For any fixed $B_0\ge1$ there is an integer $Q=Q(B_0)$ such that
+\[
+        E_i(B_0)\le\log X\qquad (0\le i\le\ell(X)-Q).
+\]
+Indeed, put $H_0=2$, $H_{n+1}=2^{H_n}$. Take $H_{Q-2}\ge2B_0+2$
+and use $2\exp(x)+2\le2^{2x+2}$ for $x\ge1$ to get
+$2E_i(B_0)+2\le H_{i+Q-2}$. Now $H_{\ell(X)-1}<X$ for $X>2$.
+
+For $0<s\le1$ the count allowing excess is at most
+\begin{equation}\label{excesscount}
+       |\mathcal U_w\cap[1,X]|\le w(2^wX)^s Z_w(s),
+\end{equation}
+by summing over $e$. For \eqref{few} take $s=\eps/2$ in
+\eqref{tower} and $B_\eps$ large enough to have $Z_w(s)\le\log X$.
+For \eqref{fixedcount}, take $Q=Q(B)$ and fix $r$ large enough
+that $h(w)-r\le\ell(X)-Q$ at $w=d\ell(X)+c$. Eventually $h(w)\ge j_r$,
+so \eqref{saved} gives $Z_w(s_{r,w})\le\log X$.
+This proves \eqref{fixedcount} with $\delta_c=1/(3L_r)$.
+
+For \eqref{densitylow} use the largest available stage of
+Lemma~\ref{stages}. Take $w=2d\ell(X)-C$, where $C$ is large
+enough that $h=h(w)\le2\ell(X)-2Q-J$. Now choose
+$r=\lfloor(h-J)/2\rfloor$. Thus $j_r\le h$ and
+$h-r=\lceil(h+J)/2\rceil\le\ell(X)-Q$. Hence
+\[
+ Z_w(s_{r,w})\le\log X,\qquad
+ L_r\le E_{h-r-1}(B)\le\log\log X .
+\]
+Since $w2^w\log X\le X^{1/(6\log\log X)}$ eventually,
+\eqref{excesscount} proves \eqref{densitylow}.
+
+For \eqref{many} use Proposition~\ref{recursive} with atom loss
+$\epsilon'=\min(\epsilon,\eps/2)$. Only the recursive law is needed.
+Replace $10^{100}$ in \eqref{scale} by a fixed
+$K_0\ge\max(10^{100},100/(\kappa\epsilon'))$ and increase the initial
+cutoffs in Section~\ref{close}. The moment and sieve estimates of
+Section~\ref{dist} are unchanged, since $\epsilon'\le\epsilon$ and $K$ only increased.
+The initial loss is at most $\epsilon'/4$, and
+\[
+     \frac{\epsilon'}4+
+       \frac{12}{\kappa K_0}\sum_{j\ge0}(1+j)^{-2}<\epsilon'.
+\]
+This gives $X^{1-\epsilon'}$ distinct odd lengths for $d=1$.
+For $d=2$ we have $\mathcal S_w^{(1)}\subseteq\mathcal S_{2w-1}^{(2)}$
+by induction. The map $w\mapsto2w-1$ preserves maxima and
+$(2u-1)+(2v-1)+1\le2(u+v+1)-1$. Pairing leaves the length unchanged.
+Doubling $a$ and inserting $2a$ around one gives $4a+1$ at two extra
+units of cost.
+Finally the exact-length construction in Theorem~\ref{ordinarymain}
+uses only the paired rules, giving \eqref{densityhigh} for $d=1$.
+The same simulation gives it for $d=2$.
+\end{proof}

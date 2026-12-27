@@ -1,0 +1,317 @@
+\subsection{Which shortest sequences can lose a row?}
+Take any $k=K+1=(r+1)/2$ directions $\mathcal C$ of the affine plane
+over $\F_r$, and let $\mathcal D$ be the remaining $k$. We use only
+straight lines here. Put $U_*=U_{\mathcal C}$ as in the direct sum
+above. Write $z_P$ for the word of the complete endpoint $E(U_*)$
+indexed by $P$, so its finite part is $-e_P+iDe_P$.
+As $\mathcal C$ varies we get $\binom{r+1}k$ different completions
+from $E_0$. Two share just the two constant lines, since the word
+at $P$ determines all the chosen directions.
+
+\begin{proposition}\label{prop:affineroute}
+For every $\mathcal C$ and every $1\le j\le m-1$ there is a shortest
+path from $E_0$ to $E(U_*)$ with exactly $j$ positive moves. In
+particular, among shortest paths all steps can be positive if and
+only if $m$ is prime.
+
+Some shortest unrestricted sequence to this endpoint loses a row
+if and only if there are disjoint $k$-sets $X,Y$ of finite points
+such that
+\begin{equation}\label{eq:matching}
+           |X\cap L|=|Y\cap L|
+       \quad\text{for every line $L$ in a direction of $\mathcal D$.}
+\end{equation}
+At least $r(r-1)$ choices of $\mathcal C$ admit such a loss. For
+prime $r$ the number is exactly $r(r-1)$. For $r=9$ all $252$
+choices admit a loss.
+\end{proposition}
+
+\begin{proof}[Proof of the criterion]
+By Proposition~\ref{prop:paired} a normalized nonconstant word
+occurs somewhere on a shortest sequence exactly when
+\[
+                        \sum z=0,\qquad u\in U_* .
+\]
+Indeed $v$ is perpendicular to $\One$ and $u$, so the word already
+occurs at $E(\langle\One,u\rangle)$, which lies on such a sequence.
+For an endpoint word $z_P$, the second projection is perpendicular
+to all of $U_*$. Once its first projection enters the growing module
+it stays counted. Thus a loss is possible exactly when the two
+conditions give a word other than the $z_P$.
+
+For a word of sum zero, $u\in U_*$ is equivalent to equal sums of
+$u$ modulo $m$ on the parallel lines of each direction in $\mathcal D$.
+Indeed all $r+1$ spaces $L_f$ together give the full sum-zero
+module on the finite points by orthogonality and size. Apply this
+to $u-\One$. Each required sum of $u$ is $-1/r=r$ in $R$.
+The line calculation in Proposition~\ref{prop:affine}, now with
+$B$ negated, gives one distinguished line in each such direction.
+On it $z$ has one $-1$ and $r-1$ letters $-i$. The other lines
+have integral sums $(0,1)$ for $(A,B)$.
+
+All distinguished lines pass through the point
+\[
+                        O=-\sum_{P\in\mathcal P} A_P P
+                             \quad\text{in }\F_r^2 .
+\]
+Indeed a linear form constant along the lines of an unchosen
+direction takes at $O$ the value on its distinguished line, by
+the sums of $A$ on those lines. If $z(O)=-1$, these lines use $k(r-1)=m-1$
+letters $-i$. Balance forces $z=z_O$. Otherwise $z(O)=-i$.
+The lines now contain $k$ distinct letters $-1$ and $m-k$ letters
+$-i$ in their union. This exhausts the negative letters by balance.
+Put $Y=\{P:z(P)=-1\}$, and let $X$ consist of $O$ and the $k-1$
+finite points carrying $1$. Then~\eqref{eq:matching} follows
+from the same line sums, and with $\alpha=\One_X-\One_Y$ we have
+\begin{equation}\label{eq:extrarow}
+                z=z_O+(1-i)\alpha,\qquad D\alpha=r\alpha .
+\end{equation}
+For the latter equality, the sums of $\alpha$ on the unchosen
+lines vanish. Summing over all $r+1$ lines through each point gives
+$r\alpha$ since the total is zero.
+
+Conversely, from a point of $X$ each unchosen direction reaches
+a point of $Y$. Since there are $k$ of each, every such line has
+precisely one of each color if occupied. Every opposite-color pair
+is joined in an unchosen direction and every same-color pair in
+a chosen one. Thus for \emph{any} $O\in X$ formula~\eqref{eq:extrarow}
+gives an extra word. Its letters are as above, its sum is zero, and
+its first projection differs from that of $z_O$ by $(1-r)\alpha$,
+which belongs to $U_*$ by the vanishing line sums. This proves the
+criterion. We will also use the fact that the extra word is
+nonorthogonal to $z_P$ exactly for $P\in X\cup Y$. Indeed
+\[
+        \sum_j z_j\overline{(z_P)_j}
+          =\nu\mathbf1_{\{P=O\}}+(1-i)(-1-ir)\alpha_P ,
+\]
+where the second coefficient has absolute value $\sqrt{2\nu}<\nu$.
+\end{proof}
+
+\subsection{Prescribing the number of positive moves}
+Choose an intermediate code $E(W)$ so that no shortest sequence
+through it acquires an extra word. We use the first projection to
+exclude such words up to $E(W)$ and orthogonality to exclude them
+afterwards. For the latter, by~\eqref{eq:extrarow} it suffices to
+acquire endpoint words at points meeting every $X\cup Y$
+in~\eqref{eq:matching}.
+
+Take one chosen direction vertical.
+For each of the $k$ unchosen slopes $s$ the multisets of $y-sx$
+on $X$ and $Y$ agree. In the two polynomials
+\[
+          \prod_{(x,y)\in X}(Z-y+sx),\qquad
+          \prod_{(x,y)\in Y}(Z-y+sx)
+\]
+the coefficients of $Z^{k-j}$ therefore agree identically for
+$j<k$, being of degree at most $j$ in $s$. Comparing the leading
+powers of $s$ shows that
+\begin{equation}\label{eq:projectionpoly}
+           \prod_{(x,y)\in X}(Z-x)-
+           \prod_{(x,y)\in Y}(Z-x)
+             \quad\text{is a nonzero constant.}
+\end{equation}
+Indeed no vertical line meets both sets. Their two monic polynomials
+have the same derivative, of degree $k-1$ since $2k=r+1$.
+A root of multiplicity $j$ in either contributes at least $j-1$
+zeros to this derivative, with multiplicity. Thus $X\cup Y$
+meets at least $2k-(k-1)=k+1$ vertical lines.
+
+Taking all $r$ lines of the last class in one batch gives just one
+positive move. For the other counts suppose first that $r\ge5$.
+Any $k-1$ vertical lines meet every $X\cup Y$ in~\eqref{eq:matching},
+since only $k$ vertical lines remain. Select those with nonsquare
+abscissa and write $\mathcal T$ for their union. This choice makes
+the unselected abscissas the roots of $Z^k-Z$, allowing us to
+use~\eqref{eq:projectionpoly}. Put
+$V=U_{\mathcal C\setminus\{\mathrm{vertical}\}}$
+enlarged by the $\ell_L$ of the selected lines.
+We claim that no extra word has $u\in V$.
+
+Indeed put $c_x=\sum_y\alpha_{(x,y)}$ and write $x_O$ for the
+abscissa of $O$. The vertical sums of $u/r$ for $z_O$ are $2r-1$
+at $x_O$ and $-1$ elsewhere. For the extra word subtract $(r+1)c_x$
+by~\eqref{eq:extrarow}. Membership in $V$ requires equal sums
+modulo $m$ on the $k$ unselected lines. Since $2r=(r+1)^2$ in $R$,
+\[
+                 c_x-(r+1)\mathbf1_{\{x=x_O\}}
+\]
+is constant there modulo $m$, hence over the integers since
+$2k+r+1=2r+2<m$. If $x_O$ is unselected, each of the other
+$k-1$ lines must have $c_x\le-k$, impossible since $k\ge3$.
+Thus the $c_x$ on the unselected lines are equal. They cannot
+vanish since occupied lines are monochromatic and there are at
+least $k+1$ of them. Consequently one color uses all $k$ unselected
+abscissas once each. Its polynomial in~\eqref{eq:projectionpoly}
+is $Z^k-Z$, taking the distinct values $-2x$ on nonsquares $x$.
+The other color must therefore use just one abscissa $b$, a
+nonsquare. But $(Z-b)^k$ has nonzero coefficient at $Z^{k-1}$,
+a contradiction.
+
+Let $W$ be generated by $\One$ and the $u$ of all $z_P$ for
+$P\in\mathcal T$. By~\eqref{eq:proj}, $W\subseteq V$.
+Every shortest sequence through $E(W)$ retains all lines. Before
+that vertex all first projections lie in $W\subseteq V$, so the claim
+excludes extra words. Afterwards each
+$z_P$ with $P\in\mathcal T$ is present, since its second projection
+is perpendicular to $U_*$. These words exclude every extra word
+by~\eqref{eq:extrarow}. All endpoint words persist once counted.
+
+The first projections of all $z_P$, together with $\One$, generate
+$U_*$. Indeed summing $u_P-\One$ over a chosen line $L$ gives
+$-2\ell_L$ by the intersection rule. Fix a prime $p\mid m$.
+For each of
+\[
+            M=W/\langle\One\rangle,\qquad M=U_*/W
+\]
+first refine up to $pM$, then adjoin a basis of $M/pM$ chosen
+from the indicated generators. Each basis step counts at least
+one new pair of lines. The two dimensions sum to at least $m-1$,
+since the first basis spans the image of $W$ modulo constants and $p$
+and the second spans the quotient. Together they span the reduction
+of the free rank-$(m-1)$ module $U_*/\langle\One\rangle$
+modulo $p$.
+
+There is also a flag through $W$ giving just two positive moves.
+At the first stage precisely the $z_P$ with $P\in\mathcal T$ are
+to be acquired. Indeed the vertical component of $u_P-\One$ in
+\eqref{eq:proj} belongs to the selected span only for these $P$.
+At the second stage we acquire all the others. At either stage
+choose a functional modulo $p$ on the vertical component by giving
+the line vectors of that stage nonzero values summing to zero,
+and the remaining ones zero. This is possible by opposite pairs
+and a triple if necessary, since both stages use at least two
+vertical lines. Set it to zero on the other components and on
+$\One$. It vanishes on the preceding module and is nonzero on
+every first projection to be acquired in that stage. Refine up to
+its kernel in the current module and take the final prime step.
+
+Any two composition flags through $W$ are connected by changes of
+one intermediate module at a time. Indeed work on either side of
+$W$ separately and induct on the length. Two different penultimate
+modules sum to the top, so their intersection is maximal in both.
+Use induction to pass through the intersection, then exchange the
+penultimate modules. Each change alters the number of positive
+moves by at most one, since retention holds throughout and the
+total gain of the two affected steps is fixed. This supplies every
+intermediate count.
+
+At $r=3$ take rows and columns as chosen classes, which suffices
+by a linear change of coordinates. Batching the last class gives
+one or two positive moves. Let $u_1,u_2,u_3,u_4$ be the first projections
+of the words at $(0,0),(0,1),(0,2),(1,0)$, respectively. Adjoining
+$u_1,u_2,u_3,u_4$ gives counts $2,4,6,8,20$. Replacing the third
+generator by $u_3-u_4$ gives $2,4,6,6,20$. At each stage the counted
+lines belong to the endpoint. To verify this directly try the
+$5^j$ coefficient lists after $j$ additions, setting the constant
+to normalize at infinity. Use the dictionary, test balance and
+check second-projection orthogonality as in \file{affine.py}.
+This proves the path assertion, including necessity by
+Proposition~\ref{prop:paired}.
+
+\subsection{The exceptional directions}
+The sets in~\eqref{eq:matching} and the $k$ points at infinity of
+$\mathcal D$ form a dual $3$-net. For prime $r$ the conic theorem
+of Blokhuis, Korchm\'aros and Mazzocca
+\cite[Theorem~5.1 of the preprint]{bkm} places $X\cup Y$ on a conic,
+since the third component is collinear and the order $k$ is at
+most the characteristic. The characteristic enters as follows.
+
+In this case the two colors have identical sums of every polynomial
+of degree at most $k-1$. Indeed the sums of $(y-sx)^j$ agree
+identically in $s$ for $j<k$ as above, and all the binomial
+coefficients are nonzero in the field. Thus no such polynomial
+vanishes on all but one of the $2k$ points.
+
+If three points are collinear they have one color. To separate a
+point of the other color use this line and pair the remaining
+$2k-4$ points on lines missing the point to be separated. Such a
+pairing is possible unless more than $k-2$ of the remaining points
+are on one line through it. Indeed order them by direction in
+consecutive groups and pair positions $k-2$ apart. The exception
+puts the whole other color on a line, by the matching property.
+By symmetry both colors must then be collinear separately. This
+is impossible. On parallel lines their cross directions are given
+by differences of two $k$-sets in $\F_r$, taking all $r$ values
+since $2k>r$. For intersecting lines the intersection belongs to
+neither set, and ratios take all $r-1$ nonzero values, again more
+than $k$ when $k\ge3$.
+
+Thus no three are collinear. A conic through five points contains
+all the others, since otherwise we can separate an omitted point
+by multiplying its quadratic equation by $k-3$ lines joining
+pairs of the remaining points. For $r=3$ the four points instead
+give a parallelogram by equality of the two vector sums. They
+are an affine image of $\{\pm e_1,\pm e_2\}$, on $x^2+y^2=1$.
+In all cases this is a nonsingular conic with all its points
+affine. Indeed a reducible conic cannot contain five such points,
+and lines through a point on a nonsingular conic give exactly
+$r+1$ projective points, counting the tangent once.
+
+We now count the choices arising from conics for \emph{every} odd
+prime power $r$. Completing the square gives an equation $Q(w)=c$
+after translation, with $Q$ an anisotropic binary quadratic form
+and $c\ne0$. Up to a linear change and scaling, $Q$ is the norm
+from $\F_{r^2}$, by diagonalizing and adjoining a square root of
+a nonsquare. Thus the points are $w_0 t$ with $t^{r+1}=1$.
+The tangent directions are exactly those with
+$Q(w)$ in the square class of $Q(w_0)Q(\eta)$ for a fixed nonzero
+trace-zero $\eta$, since tangents have direction $w_0t\eta$.
+There are $k$ such directions. They must be $\mathcal C$, since
+a line in $\mathcal D$ cannot be tangent.
+
+Conversely these $k$ directions always work. Divide the norm-one
+group into the even and odd powers of a generator. For two distinct
+elements $t,u$ the chord direction of $w_0t,w_0u$ is a tangent
+direction precisely when $tu$ is a square in this group. Indeed
+$(t-u)^{r-1}=-1/(tu)$ and $(v\eta)^{r-1}=-1/v^2$, and the
+$(r-1)$st power determines a direction. Thus the two halves give
+\eqref{eq:matching}. The signed function on the two halves occurs
+also in the Paley graph construction of Goryainov, Kabanov,
+Shalaginov and Valyuzhenich~\cite[Theorem~2 of the preprint]{gksv}.
+
+Up to scaling there are $(r^2-r)/2$ such forms, counted by the
+conjugate pairs of nonrational roots on the projective line.
+Each yields two complementary choices by varying the square class
+of $c$. Distinct forms cannot give the same partition. Otherwise
+their $(r-1)/2$ powers would agree up to sign on every direction,
+hence as polynomials by degree $r-1$, making the forms proportional.
+Hence conics give $r(r-1)$ choices in one orbit of the projective
+linear group on directions. Indeed linear changes of coordinates
+take any such form to any other up to scaling, and multiplication
+by an element of nonsquare norm interchanges the two square classes.
+
+For a fixed choice in this orbit there are at least
+$r^2(r^2-1)/2$ extra normalized words, with equality for prime $r$.
+There are $r^2$ centers and $(r-1)/2$ levels $c$ of the specified
+square class. The $r+1$ choices of $O$ then fix the two colors
+since all cross chords must join different colors. Conversely the
+word determines $O,X,Y$, and the centroid of the $r+1$ points is
+the center. The form up to scale is already fixed by the directions.
+
+\subsection{An exception in characteristic three}
+Over $\F_9=\F_3[\iota]$, $\iota^2=-1$, take
+$\mathcal D=\{\infty,0,1,-1,\iota\}$, with $\infty$ vertical.
+The following table gives one point of each color at each indicated
+abscissa.
+\[
+\begin{array}{c|rrrrr}
+ x&0&1&\iota&1+\iota&-1+\iota\\ \hline
+ y\text{ on }X&0&1+\iota&1&-\iota&\iota\\
+ y\text{ on }Y&1&\iota&-\iota&1+\iota&0
+\end{array}
+\]
+For $s=0,1,-1,\iota$ the two rows give the same five values of
+$y-sx$. Three points of $X$ are on $y=(1+\iota)x$.
+
+The projective images of $\F_3\cup\{\infty\}$ are four-point
+sublines. Each triple lies in just one, since a projectivity is
+determined by the images of three distinct points and such triples
+can be permuted arbitrarily on the original subline. Thus there are
+$\binom{10}3/4=30$ sublines. A five-set contains at most one.
+Each subline can be enlarged in six ways, all equivalent since
+the maps $x\mapsto ax+b$ with $a\in\F_3^\times$ and $b\in\F_3$
+are transitive on the six points outside the original one.
+This gives an orbit of $180$ choices, distinct from the $72$
+arising from conics. Together they exhaust the $\binom{10}5$
+possibilities, proving Proposition~\ref{prop:affineroute} and the
+paired-coordinate assertion of Theorem~\ref{thm:starts}.

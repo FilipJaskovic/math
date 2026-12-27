@@ -1,0 +1,28 @@
+\section{The four asymptotic formulas}\label{sec:parameters}
+
+\begin{proof}[Proof of \cref{thm:main}]
+Since $\cH_j(v/(v-j))=C_j+O(1/v)$, \cref{prop:upper} gives all four
+upper bounds. For $j=0$ the lower bound follows from \cref{thm:ordinary}.
+
+For $j=1,2,3$ take $t,\beta,\Delta,S,J$ as in \eqref{eq:choices} and
+apply \cref{prop:border} to \eqref{eq:seed}, with border size $D$ and
+interior of order $m$. The initial value $\log\det(\cC\cC\T)-(D-j)$
+equals $\log C_3$ for $j=3$. For $j=1,2$ it is
+$\log C_j+O(D^2/m)$ by \eqref{eq:tensorbarba},
+with $D^2/m=t^{-2\beta+o(1)}$ and $\beta>\Delta$. Thus
+\[
+       \log\frac{D_v^2}{(v-j)^v}
+                 \ge\log C_j-t^{-2\Delta+o(1)} .
+\]
+Since $v=t^{2S}$ and $\cL=\log v$, we have
+\[
+ \left(\frac14-\frac{\Delta}{S}\right)\cL
+   = \frac{13\cL}{4(4\cdot2^J-3)}
+   \le \big(13/16+o(1)\big)\frac{\cL}{\mathsf h(v)^{\sigma_j}}.
+\]
+Here $2^J\ge\mathsf h(v)^{\sigma_j}$. The factor $t^{o(1)}$
+contributes $o(\log t)$ to the logarithm of the error bound.
+Since $\log t=o(\cL/\mathsf h(v)^{\sigma_j})$ and $13/16<1$,
+the error in the log determinant is at most $v^{-1/4+\mathsf h(v)^{-\sigma_j}}$ for all sufficiently large $v$.
+Exponentiating completes the proof.
+\end{proof}

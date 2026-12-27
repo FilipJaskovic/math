@@ -1,0 +1,318 @@
+\section{The perpendicular to a partial frame}\label{app:frames}
+
+For the perpendicular $N$ in Lemma~\ref{lem:complements} we need two kinds of
+information. The discriminant controls the defect of the code on the root span, while a
+bound on representatives modulo $2N$ controls the cost of extending a characteristic
+covector. We glue roots first to $N$ and then to $\sqrt2\,N^*$. On the first side the
+added roots form a maximal orthogonal set. On the second side we will have to put them in
+different components. The same second moment of the roots constrains both constructions.
+
+\subsection{Two root identities}
+Let $B$ be reduced and unimodular of rank $j$. Denote its roots by $\mathcal R$ and put
+$\mathcal X=\{x\in B:x\text{ characteristic}, \ x^2=j-16\}$. Write $vv^{\mathsf T}$ for
+the operator $y\mapsto(v\cdot y)v$. For $8\le j<24$ we use
+\begin{align}
+  \Delta&=|\mathcal R|-2j(23-j)=2^{24-j}|\mathcal X|,\label{eq:smallroot}\\
+  8\sum_{v\in\mathcal R} vv^{\mathsf T}
+    &=(\Delta+32(23-j))I
+                 -2^{24-j}\sum_{x\in\mathcal X}xx^{\mathsf T}.
+                    \label{eq:smallmoment}
+\end{align}
+The first identity is Elkies's formula~\cite[(10)]{elkies}. For the use of harmonic theta
+series to study these shells see Pache~\cite{pache}. The scalar count alone would allow
+the roots to concentrate on a small subspace. Testing the same two shells against
+trace-free quadratics gives the operator identity that controls their span.
+
+Write $Q=\exp(\pi\mathrm i\tau)$ in the upper half-plane and set
+\[
+  \theta_2=\sum_{l\in\Z}Q^{(l+1/2)^2},\qquad
+  \theta_3=\sum_{l\in\Z}Q^{l^2},\qquad
+  \theta_4=\sum_{l\in\Z}(-1)^lQ^{l^2}.
+\]
+For $P=1$ or a trace-free homogeneous quadratic, of degree $a=0,2$, put
+$\Theta_P=\sum_{v\in B}P(v)Q^{v^2}$ and let $\Theta'_P$ use the translate $B+w/2$, with
+$w$ characteristic. Such a $w$ exists since the pairing modulo two is nondegenerate. Put
+$k=j/2+a$. For $S\tau=-1/\tau$ and $T\tau=\tau+1$, $\Theta_P$ has period two and
+satisfies
+\[
+ \begin{aligned}
+ \Theta_P(S\tau)&=(-\mathrm i\tau)^{j/2}\tau^a\Theta_P(\tau),\\
+ \Theta_P(TS\tau)&=(-\mathrm i\tau)^{j/2}\tau^a\Theta'_P(\tau).
+ \end{aligned}
+\]
+Indeed periodize the Gaussian $P(v)\exp(-\pi\mathrm i v^2/\tau)$ over $B$ and expand in
+Fourier series, using frequencies in $B^*=B$. For the second transformation first
+multiply by $\exp(\pi\mathrm i v\cdot w)$, shifting the frequencies by $w/2$. The
+transform at $y$, with kernel $\exp(-2\pi\mathrm i v\cdot y)$, is $(-\mathrm
+i\tau)^{j/2}\tau^aP(y)Q^{y^2}$ by the Gaussian integral and differentiation, since the
+trace term vanishes. The series converge locally normally, and the square root is
+positive at $\tau=\mathrm i$.
+
+In one dimension $S$ exchanges $\theta_2,\theta_4$ and preserves $\theta_3$ up to the
+common factor $(-\mathrm i\tau)^{1/2}$. Translation $T$ exchanges $\theta_3,\theta_4$ and
+multiplies $\theta_2$ by $\exp(\pi\mathrm i/4)$. All three are nonzero. Indeed $\sum_l
+Q^{l^2}\exp(2\pi\mathrm i l z)$ has multipliers $1,\exp(-\pi\mathrm i\tau-2\pi\mathrm i
+z)$ under $1,\tau$. Integrating the logarithmic derivative around a period parallelogram
+avoiding zeros gives $2\pi\mathrm i$, and pairing $l$ with $-l-1$ places the only zero at
+$(1+\tau)/2$ modulo periods. The three constants are the values at $\tau/2,0,1/2$ up to
+nonzero factors.
+
+For any rank, $\Theta_1/\theta_3^j$ is invariant under $S,T^2$. After $TS$ it is
+therefore invariant under $T$, since $TST=ST^{-1}S$ as fractional linear maps. The
+transformed quotient is $\Theta'_1/\theta_2^j$. All characteristic norms are congruent
+modulo eight by expanding $(w+2v)^2$. Thus translation by one multiplies this quotient by
+$\exp(\pi\mathrm i(w^2-j)/4)$, proving $w^2\equiv j\bmod8$.
+
+To compare the root and characteristic shells we need only the first few coefficients at
+the two cusps. Suppose a holomorphic $F$ transforms under $S,T^2$ as $\Theta_P$, with
+orders at least $b,c$ in $Q$ for $F(\tau)$ and $(-\mathrm i\tau)^{-k}F(TS\tau)$
+respectively. Then
+\[
+                      2b+c>k/2\quad\Longrightarrow\quad F=0.
+\]
+Indeed put $M(\tau)=(\Im\tau)^{k/2}|F(\tau)|$. The product $M(\tau)M(T\tau)M(TS\tau)$ is
+invariant under $S,T$ by the same relations. Divide it by
+$(\Im\tau)^{3k/2}|\theta_2\theta_3\theta_4|^{2k}$. The powers of $\Im\tau$ cancel,
+leaving locally the modulus of a holomorphic function. The two factors at $\tau,T\tau$
+supply order at least $2b$ and the one at $TS\tau$ supplies $c$, against order $k/2$ from
+$\theta_2^{2k}$. Thus the quotient tends to zero at infinity. Every orbit meets
+$|\Re\tau|\le1/2$, $|\tau|\ge1$, by maximizing imaginary part and then translating. A
+maximum of the imaginary part exists because $|c\tau+d|$ for coprime integers $c,d$ has a
+positive minimum. The quotient therefore attains its maximum in the upper half-plane. The
+maximum modulus principle proves the test.
+
+Set $\delta=(\theta_2\theta_4)^4/16=Q-8Q^2+\cdots$ and $\phi=\theta_4^4-\theta_2^4$. Each
+power of $\delta$ allows one more coefficient to be matched at infinity. The factor
+$\phi$ gives the extra weight two and the sign under $S$ in the quadratic case. We match
+the constant and unit terms, and for $j\ge16$ also the root terms. This gives
+\begin{align}
+   \Theta_1&=\theta_3^j-2j\theta_3^{j-8}\delta
+                    +\Delta\theta_3^{j-16}\delta^2,\label{eq:unweighted}\\
+   \Theta_P&=\Big(\sum_{v\in\mathcal R}P(v)\Big)
+                      \theta_3^{j-16}\delta^2\phi\quad(a=2).\label{eq:weighted}
+\end{align}
+For $j<16$ omit the terms with $\delta^2$, so the second right side is zero. Indeed all
+displayed terms have the required transformations, and at $TS$, after removing their
+weight factors, $\theta_3,\delta,\phi$ become respectively
+$\theta_2,-(\theta_3\theta_4)^4/16,\theta_3^4+\theta_4^4$. For $j<16$ the first
+difference has $b\ge2$, $c\ge0$, and the second has $b\ge2$, $c\ge(j-8)/4$ by the
+characteristic congruence. For $16\le j<24$ both differences have $b\ge3$,
+$c\ge(j-16)/4$. The test proves the identities.
+
+For $j<16$ the absent $\delta^2$ terms give $\Delta=0$ and zero quadratic root sum, while
+$\mathcal X$ is empty. For $16\le j<24$ only the terms with $\delta^2$ contribute at
+order $(j-16)/4$ after $TS$. The leading coefficient of the transformed
+$\theta_3^{j-16}\delta^2$ is $2^{j-16}/16^2=2^{j-24}$, giving~\eqref{eq:smallroot}. The
+transformed $\phi$ has constant term two. On the lattice side the quadratic
+transformation includes the sign $\tau^2/(-\mathrm i\tau)^2=-1$ and $P(x/2)=P(x)/4$.
+Consequently
+\[
+            \sum_{x\in\mathcal X}P(x)
+                =-8\cdot2^{j-24}\sum_{v\in\mathcal R}P(v).
+\]
+Testing all trace-free quadratics shows that the two moment sums
+in~\eqref{eq:smallmoment}, with their indicated coefficients and moved to the same side,
+add to a scalar operator. Its trace is $16|\mathcal R|+(j-16)\Delta$, giving the stated
+scalar.
+
+\subsection{Ranks and components}
+For $8\le j\le21$ the roots span at least $j-1$ dimensions. Indeed
+compress~\eqref{eq:smallmoment} to the perpendicular of the roots. There the moment of
+the projected $\mathcal X$ is a positive multiple of the identity, so the projections
+span the perpendicular. But they span at most a line. For nonopposite distinct
+$x,y\in\mathcal X$ the vectors $(x\pm y)/2$ are nonzero in $B$ and their norms sum to
+$j-16\le5$. At least one is a root, so the projections of $x$ and $y$ agree up to sign.
+
+We give the elementary root facts used below. On an irreducible component of rank $r$ the
+operator $\sum_{v\in\mathcal R}vv^{\mathsf T}$ is $2hI$, where $h$ is the number of roots
+in the component divided by $r$. Indeed the operator commutes with every root reflection,
+so each root is an eigenvector. Nonorthogonal roots have the same eigenvalue, and taking
+the trace determines it. Also every maximal orthogonal set has size at least half the
+root rank. To see this, reflections act transitively on the roots of a component, since
+two nonorthogonal root lines are interchanged by a root reflection in their span.
+Induction on the perpendicular to the first chosen root shows that maximal orthogonal
+sets have the same size, summing over components. A set of at least half the rank is
+provided by one color of the simple-root forest described next.
+
+For reference the connected diagrams and their $h$ are
+\[
+\begin{array}{c|ccccc}
+ &A_r&D_r\ (r\ge4)&E_6&E_7&E_8\\ \hline
+ h&r+1&2r-2&12&18&30.
+\end{array}
+\]
+Here is a derivation. Use a generic linear functional to choose positive roots, and take
+those not expressible as a sum of two positive roots. They generate by induction and have
+pairwise products zero or $-1$, since a positive product gives a root difference. They
+are independent since splitting a dependence by sign would give two equal positive
+combinations with nonpositive product. Join pairs of product $-1$. The graph has no cycle
+by positivity of the squared norm of the sum around a cycle. A vertex of degree four or
+two trivalent vertices are also impossible. Use coefficient two on the vertex or the path
+between the vertices, and one on four adjacent branches, giving square zero. A path gives
+$A_r$. For three arms of lengths $a\le b\le c$, eliminating the paths from the Gram
+matrix gives
+\[
+     \frac1{a+1}+\frac1{b+1}+\frac1{c+1}>1.
+\]
+Indeed the path determinant is its length plus one by the tridiagonal recurrence. This
+leaves $(1,1,c)$ or $(1,2,c)$ with $2\le c\le4$, the $D$ and $E$ diagrams respectively.
+
+The path and fork are realized by successive coordinate differences, in the fork case
+adjoining $e_{r-1}+e_r$. Their lattices are the sum-zero integer lattice and the even-sum
+lattice, giving the first two counts. For the other three use the $E_8$ model in
+Proposition~\ref{prop:frame}. Its roots are the 112 signed pairs and the 128 half-sign
+vectors with an even number of minus signs. Imposing $x_1=x_2$ leaves $62+64$ roots, and
+imposing $x_1=x_2=x_3$ leaves $40+32$. In each section the unaffected coordinates carry a
+connected $D$ system and the half-sign vectors join it to the remaining directions. These
+systems are connected of ranks eight, seven and six, so the counts identify the three
+remaining diagrams. The diagram determines the count since every norm-two vector of the
+generated lattice is a root. The determinants for $E_7,E_8$ are two and one by the same
+arm elimination. Thus the $E_7$ section is generated by its roots, since its determinant
+as a root perpendicular is also two.
+
+We need upper bounds on the number of root components when $j\le19$. Blichfeldt's
+estimate excludes positive ranks below eight. Using the scalar $2h$ on each component
+gives the following bounds.
+\[
+\begin{array}{c|cccccccc}
+ j &8&12&14&15&16&17&18&19\\ \hline
+ \text{maximum allowed}&1&1&2&1&2&2&3&3
+\end{array}
+\]
+No other positive $j\le19$ occurs. In fact if $\mathcal X$ is empty the roots span and
+every component has $h=2(23-j)$ by \eqref{eq:smallmoment}. For $j=16$ the extra
+possibility $\mathcal X=\{0\}$ gives $h=30$. Rank 17 admits no characteristic unit. In
+ranks 18 and 19 a nonempty $\mathcal X$ is one opposite pair, since the two half-sums
+above would otherwise have total norm less than four. Substitution gives respectively
+$h=18$ on the 17-dimensional perpendicular with $h=2$ on the line, and $h=12$ on the
+18-dimensional perpendicular with no roots on the line. The table now follows by adding
+the allowed component ranks at each fixed $h$. For instance, for $j=14$ we need $h=18$.
+The possible components of rank at most 14 are $D_{10}$ and $E_7$, and only $7+7$ gives
+the required rank. At ranks $8,12,14$ the root systems must be $E_8,D_{12},E_7\perp E_7$
+respectively.
+
+\subsection{Gluing on the two sides}
+As in Proposition~\ref{prop:frame}, put $P=\sqrt2\,N^*$, $p=m-q$. Then $P$ is integral
+with determinant $2^p$, $2P^*\subseteq P$, and the minima of $P,P^*$ are at least two and
+$3/2$, respectively. Both $N$ and $P$ have a binary discriminant pairing, twice the
+ordinary pairing modulo two on the dual modulo the lattice. It is nondegenerate, and
+alternating exactly when all dual norms are integers.
+
+We use two ways of adjoining a lattice with a prescribed discriminant pairing of
+dimension $a$. For a nonalternating pairing take $a$ root lines. Indeed such a pairing
+has an orthonormal basis. Split off unit vectors and replace a unit $e$ and an
+alternating pair $u,v$ by $e+u,e+v,e+u+v$. For an alternating pairing with $a>0$ take
+Construction~A on $P_{a+2}$, whose discriminant is the even-weight space modulo $\one$.
+Here $a$ is even. In dimension zero add nothing. In each case glue along an isometry of
+pairings. Integrality follows because twice each pairing is integral and the matched
+pairings cancel modulo one. The index is $2^a$, giving unimodularity. Both sections are
+primitive and are each other's full perpendicular, since the glue is a graph.
+
+First apply this construction to $N$. The added $d=q$ or $q+2$ root lines form a maximal
+orthogonal set since $N$ has no roots. The new lattice is reduced, since a mixed vector
+has nonzero components and the minimum of $N^*=P/\sqrt2$ is at least one. If $m+d\le21$
+then the roots have rank at least $m+d-1$, so $2d\ge m+d-1$. Thus
+\begin{equation}\label{eq:firstglue}
+            m+d\le21\quad\Longrightarrow\quad m\le d+1.
+\end{equation}
+
+Now apply the construction to $P$. The glued lattice $B$ has rank $j=m+p$ or $m+p+2$, and
+is reduced by the minimum of $P^*$. In fact $j\le19$. Otherwise if $j=m+p$ then
+$q=2m-j\le2m-20\le6$ and $d\le q+2\le2m-18$, contradicting \eqref{eq:firstglue} since
+$m\le13$. If $j=m+p+2$ then $p>0$ is even and $q\le2m-18$. For $m\le12$ we have
+$d\le2m-16\le8$, again impossible. For $m=13$ we have $q$ odd, so $d=q\le7$, also
+impossible.
+
+If $p>0$ and the pairing of $P$ is alternating, $P^*$ has integral norms and hence
+minimum at least two. There are no mixed roots of $B$. For $p=2$ the added four lines and
+their half-sum give a $D_4$ component, since the eight frame roots and sixteen half-signs
+are connected of rank four. But $h=6$ does not occur in the table calculation above. For
+$p\ge4$ the added code has no word of weight four, so the added lines give $p+2$ isolated
+components, also impossible.
+
+In the remaining case $j=m+p$. The $p$ added roots lie in distinct components, since no
+root can pair nontrivially with two of them. Indeed a mixed root meeting two
+added lines would use norm at least one on the lines and at least $3/2$ on the other side. In a connected component two
+orthogonal roots always have a root meeting both. Take a shortest path between their
+lines in the graph of nonorthogonality. Orient successive roots to have product $-1$.
+There are no chords, so the sum of the internal roots is a root meeting both endpoints.
+Since $p=j-m\ge j-13$, the component bound leaves precisely the candidates
+\[
+              (j,p)=(8,1),(8,0),(12,1),(12,0),(14,2),(14,1).
+\]
+Here the pairs are ordered by the rank $m$ of the perpendicular. To identify $B$ at rank
+twelve, the $D_{12}$ root lattice must have index two. Its dual classes have
+representatives zero, a unit and two half-integer vectors differing by a unit. Either
+half-integer choice gives the same lattice up to signs, namely
+\[
+           D_{12}^+=D_{12}\cup\big((1/2)^{12}+D_{12}\big).
+\]
+At rank fourteen write $M=E_7$ as a root perpendicular in $E_8$. The nonzero class of
+$M^*/M$ has square $1/2$ modulo one. Thus the only integral extension of index two is the
+union of $M\perp M$ with pairs of elements of $M^*\setminus M$. In all cases $P$ is the
+exact perpendicular in $B$ to the added roots, at most one in each component.
+
+\subsection{Short representatives modulo twice the lattice}
+To obtain a bound in each characteristic class of $N$ we shall project a short
+representative from $B$. We claim that every class of $B/2B$ has a representative of norm
+at most $j/2$ in these three models.
+
+\smallskip\noindent\emph{Rank eight.}
+The $D_8$ model gives 240 roots and 2160 vectors of norm four. For the latter the integer
+cases give $16+16\binom84$ and the half-integer case gives $8\cdot128$. Roots occupy 120
+classes, since only opposites can coincide. A norm-four class has at most sixteen
+norm-four representatives, since two nonopposites are orthogonal by applying the minimum
+to both their half-sum and half-difference. Norms modulo four separate the two shells and
+neither meets the zero class. Thus $1+120+2160/16=256$ already accounts for all classes.
+
+\smallskip\noindent\emph{Rank twelve.}
+An integer vector can have its parity support complemented using the all-ones vector in
+$2B$. Thus at most six positions need be odd. If the support is nonempty, use signs on
+the ones to get the right sum modulo four, which suffices for congruence modulo
+$2D_{12}$. For empty support use at most one entry of magnitude two. For a half-integer
+vector reduce each entry to magnitude $1/2$ by even shifts. If necessary adjust one entry
+to magnitude $3/2$ to obtain the required sum modulo four. This costs norm at most five.
+
+\smallskip\noindent\emph{Rank fourteen.}
+Write $M=E_8\cap a^\perp$ for a root $a$. The dual $M^*$ is the projection of $E_8$. In
+each factor the two lifts of a class modulo $2M^*$ to classes modulo $2M$ differ by the
+nonzero element $r$ of $2M^*/2M$. For points outside $M$ these lifts are opposites. Lift
+such a point to $E_8$ and reduce modulo $2E_8$ to norm at most four. Its pairing with $a$
+is still odd, so projection gives norm at most $7/2$ in the given class modulo $2M^*$.
+Negation gives the other lift.
+
+For points of $M$ the zero class modulo $2M^*$ has representatives of norms zero and six
+for the two lifts, since projecting a root meeting $a$ gives norm $3/2$ in $M^*\setminus
+M$. Each other class in $M/2M^*$ contains a root $b$. Indeed the 126 roots give 63
+distinct opposite pairs modulo $2M^*$, since for two nonopposite roots in one class both
+their sum and difference would have norm at least six. There are $2^7/2=64$ classes. The
+other lift modulo $2M$ has a representative of norm four. Take a root of $E_8$ meeting
+$a$ and $b$ by the path argument above. Project it to $y\in M^*\setminus M$ and choose
+the sign with $b\cdot y=-1$. Then $(b+2y)^2=4$. The two components cannot be changed
+independently modulo $2B$, but we can add $(r,r)$. For a component in $M$ the two bounds
+are either $0,6$ or $2,4$. Averaging over the simultaneous change gives a total bound of
+six. Two components outside $M$ cost at most seven together.
+
+\subsection{Characteristic covectors of the perpendicular}
+Write a characteristic covector of $N=\sqrt2\,P^*$ as $\sqrt2\,y$. Its defining
+congruence is
+\[
+                 2y\cdot z\equiv2z^2\bmod2
+                            \qquad(z\in P^*).
+\]
+Taking $z\in P$ gives $y\in P^*$. Thus $y\bmod P$ represents the diagonal functional of
+the binary discriminant form. In the basis matched to the $p$ root lines it has every bit
+one. A lift to $B$ therefore has odd pairing with every added root. Reduce modulo $2B$ to
+norm at most $j/2$. The pairings are still odd, so projection back to $P^*$ removes at
+least $p/2$ from the norm. This changes $y$ by an element of $2P^*$ and hence $\sqrt2\,y$
+by an element of $2N$, as required. Scaling gives $M_N\le j-p=m$.
+
+Finally $\one\in C$ precisely when $C^\perp$ is even, equivalently when $K^*$ has
+integral norms, or when $N^*=P/\sqrt2$ has integral norms. Thus it remains to test
+whether $P$ is even. In rank eight $B$ itself is even. In $D_{12}^+$ the all-halves
+vector has norm three and is perpendicular to $e_1-e_2$, which we may take as the added
+root if one is present. In rank fourteen take in each factor a projection of norm $3/2$
+perpendicular to the chosen root if one is prescribed. In the $E_8$ coordinates take
+$a=e_1-e_2$, $b=e_3-e_4$ and project $e_1+e_5$. These choices suffice by transitivity of
+the root reflections in $E_8$ and then in its $E_7$ section. The two projections give a
+vector of norm three in $P$. This finishes the proof of Lemma~\ref{lem:complements}.

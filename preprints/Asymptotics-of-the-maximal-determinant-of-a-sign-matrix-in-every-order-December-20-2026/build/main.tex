@@ -1,0 +1,152 @@
+\documentclass[11pt,reqno,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\ifdefined\pdfglyphtounicode
+  \InputIfFileExists{glyphtounicode-cmex.tex}{}{}
+\fi
+\usepackage{amssymb,mathtools,booktabs,enumitem,microtype,needspace}
+% Expand text only. Mathematical glyphs retain their natural widths.
+\DeclareMicrotypeSet[expansion]{papertext}{encoding=T1,family=cmr}
+\UseMicrotypeSet[expansion]{papertext}
+\usepackage{xcolor}
+\definecolor{linkblue}{RGB}{8,166,241}
+\usepackage[colorlinks,allcolors=linkblue,linktoc=page,
+  bookmarksnumbered,bookmarksdepth=3,unicode]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\setlength{\textwidth}{426pt}
+\setlength{\textheight}{710pt}
+\calclayout
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\setlength{\emergencystretch}{1.2em}
+\allowdisplaybreaks[1]
+\setlist{leftmargin=*,topsep=4pt,itemsep=3pt,parsep=0pt}
+\setlist[itemize]{beginpenalty=10000,midpenalty=10000}
+\setlist[enumerate]{label=\textup{(\arabic*)},ref=\arabic*}
+\setcounter{tocdepth}{1}
+\makeatletter
+\renewcommand{\tocsection}[3]{%
+  \indentlabel{\makebox[2.2em][r]{\@ifnotempty{#2}{#2.}\quad}}#3}
+\makeatother
+\renewcommand{\bibliofont}{\small}
+\urlstyle{same}
+
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\crefname{mainthm}{Theorem}{Theorems}
+\Crefname{mainthm}{Theorem}{Theorems}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\AddToHook{env/lemma/begin}{\crefalias{theorem}{lemma}}
+\AddToHook{env/proposition/begin}{\crefalias{theorem}{proposition}}
+\AddToHook{env/theorem/before}{\Needspace*{6\baselineskip}}
+\AddToHook{env/lemma/before}{\Needspace*{8\baselineskip}}
+\AddToHook{env/proposition/before}{\Needspace*{7\baselineskip}}
+\AddToHook{cmd/section/before}{\Needspace*{8\baselineskip}}
+\AddToHook{cmd/subsection/before}{\Needspace*{6\baselineskip}}
+\newcommand{\proofstep}[1]{%
+  \par\needspace{3\baselineskip}\smallskip\noindent\textit{#1.}\enspace\ignorespaces}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\mbox{doi:\nolinkurl{#1}}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{arXiv:\nolinkurl{#1}}}}
+
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\F}{\mathrm F}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\wh}{\widehat}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\fn}[1]{\lVert #1\rVert_{\F}}
+\newcommand{\on}[1]{\lVert #1\rVert_{\op}}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\vph}{\varphi}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\dist}{dist}
+
+\title[Asymptotics of maximal sign determinants]
+  {Asymptotics of the maximal determinant\\ of a sign matrix in every order}
+\author{Filip Jaškovič}
+\date{26 December 2026}
+\subjclass[2020]{Primary 05B20, 15A15. Secondary 11N13, 15B34}
+\keywords{Maximal determinant, sign matrix, Hadamard matrix, Barba bound, stability}
+\thanks{\textit{Verification scripts and further information.}\enspace
+  \href{https://github.com/FilipJaskovic/math}{\texttt{github.com/FilipJaskovic/math}}}
+\hypersetup{
+  pdftitle={Asymptotics of the maximal determinant of a sign matrix in every order},
+  pdfauthor={Filip Jaškovič},
+  pdfsubject={Asymptotic maximal determinants in the four residue classes modulo four},
+  pdfkeywords={maximal determinant, sign matrix, Hadamard matrix, Barba bound, stability},
+  pdflang={en},pdfdisplaydoctitle=true
+}
+
+\begin{document}
+\input{sections/abstract}
+\pdfbookmark[1]{Abstract}{front}
+\maketitle
+
+\input{sections/introduction}
+\input{sections/conventions}
+\begingroup
+  \small
+  \setlength{\baselineskip}{11.5pt}
+  \Needspace*{24\baselineskip}
+  \pdfbookmark[1]{Contents}{contents}
+  \tableofcontents
+\endgroup
+\input{sections/upper}
+\input{sections/seeds}
+\input{sections/lengths}
+\input{sections/ordinary}
+\input{sections/background}
+\input{sections/lift}
+\input{sections/truncation}
+\input{sections/cyclic}
+\input{sections/short}
+\input{sections/multipliers}
+\input{sections/enlargement}
+\input{sections/border}
+\input{sections/parameters}
+\input{sections/stability}
+\input{sections/rigidity}
+\input{sections/hadamard-gap}
+\appendix
+\input{sections/sums}
+\input{sections/zero-free}
+
+\section*{Acknowledgment}
+OpenAI Codex was used to develop the mathematical arguments, check the
+calculations and prepare the manuscript.
+
+% Retain the bracketed reference labels of amsart.
+{\bibliographystyle{amsplain}}
+\begingroup
+\raggedright
+\interlinepenalty=10000
+\bibliography{references}
+\endgroup
+\end{document}

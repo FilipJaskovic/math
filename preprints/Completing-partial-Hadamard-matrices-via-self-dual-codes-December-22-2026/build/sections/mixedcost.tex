@@ -1,0 +1,189 @@
+\subsection{The first nonlocal row with all positions available}
+We now allow every position, without restricting its last index.
+The factorization of Lemma~\ref{lem:factor} need no longer hold.
+For a sign perpendicular to the start, call its order modulo the
+starting lattice its \emph{cost}. This is the least index of a
+retained change acquiring the sign, and divides every such index
+by Proposition~\ref{prop:short} and Lemma~\ref{lem:lattice}.
+The first nonlocal row can distinguish different cores even when
+the entire positive path calculation is identical.
+
+\begin{proposition}\label{prop:nonlocal}
+Let $a=1$, $s\ge1$ and $D$ be full. At level one take $X_1=I_h$
+and $Y_1$ a bordered skew core as in~\eqref{eq:base}. At higher
+levels take any earlier steps and finish with the row variant.
+At width $20$ every nonlocal row costs a multiple of $95$, and
+this is attained.
+
+At width $28$ use either the Paley core $Q$ or the core $G$
+of~\eqref{eq:seedcore} throughout the last step, meaning in the
+bordered matrix itself at level one. The least nonlocal costs are
+respectively $21$ and $63$. Every nonlocal cost is divisible by
+this minimum. With $Q$ the number of lines of cost $21$ is
+\[
+ 64\,020\cdot
+ \begin{cases}
+  9828 &s=1,\\
+  7371\,N_{s-1} &s\ge2.
+ \end{cases}
+\]
+Each gives a different nearest code gaining just that line.
+With $G$ a change of index $63$ can also gain just one nonlocal
+line.
+\end{proposition}
+
+Every cost divides $m$ and is a multiple of $p$ by
+Proposition~\ref{prop:necessary}. All half-differences have
+denominators dividing both the cost and $b$, by the parity of the
+integral local components after clearing the cost and by~\eqref{eq:half}.
+Thus a nonlocal line needs a factor of $19$ or $3$ respectively.
+In the first case use the sign $x$ of \App{switch} with the original
+two-line choices at all positions. It is perpendicular to the start.
+Its components have denominator $19$ and multiplying by $19$
+gives constant parity in each position, so multiplying by $95$
+puts them in the required lattices. The construction there works
+also for any bordered core at level one, using the first two
+finite symbols.
+
+\subsection{Seven nonzero coordinates}
+At width $28$ we have accounted for a factor $7$ in the cost and at
+least one factor $3$. To decide whether a second factor $3$ is forced,
+consider a nonlocal line whose half-differences are all cleared by
+three. We use only this denominator condition for the next
+reduction. By~\eqref{eq:evenweight} and Lemma~\ref{lem:two}
+there are two columns and $r\mid3$ in~\eqref{eq:scale}.
+For $r=1$ the vector $w$ is admissible and $3w$ integral, forcing
+an axis by the denominator argument above. Hence $r=3$. The
+vector $c=3w$ has $c^2=7$, and the local components are
+\[
+        (c/3)\otimes f,\qquad f=(3,-\delta_0,\ldots,-\delta_{26}) .
+\]
+Here $f$ is perpendicular to the five rows. The vectors
+$X_s^\top c$ and $Y_s^\top c/3$ are ternary with complementary
+supports.
+
+At level one $c$ is therefore ternary of weight seven in the
+kernel of $Y_1^\top$ modulo three. Conversely every such $c$
+works. Indeed $Y_1^\top c$ vanishes modulo three and is odd off
+the support of $c$. Its square $27\cdot7=9\cdot21$ forces precisely
+the required entries.
+
+At later levels write $X,Y$ for the preceding matrices, with
+$YY^\top=uI$, $XX^\top=(u/27)I$. For each last slot $i$ the
+slice $c_i$ has $Y^\top c_i$ ternary, so $u c_i^2\le28u/27$.
+Thus exactly seven slices are nonzero and each is a signed axis.
+Write $R=\sum c_i$. At an occupied slot $j$ the corresponding
+block of $Y_s^\top c$ is
+\[
+                   X^\top R+Y^\top V_j ,
+\]
+where $V_j$ is a signed sum of the six other axes, with signs
+given by column $j$ of their respective cores. This block vanishes
+on the $u$ entries of $\supp(Y^\top c_j)$
+and has magnitude three on the remaining $u/27$ by complementarity.
+Thus its square is $9u/27$. Using $R^2\le49$ and the triangle
+inequality gives $\sqrt{27 V_j^2}\le 3+7$. If nonzero, $V_j$ has even square and
+so has square two. Then $Y^\top V_j$ has at least $u/2$ nonzero
+entries, since each has magnitude at most two. Yet the block itself
+is supported on the row of $X$ complementary
+to $Y^\top c_j$, and $X^\top R$ uses at most the seven corresponding
+rows of $X$, including this row. Their difference is supported on
+at most $7u/27$ entries. Thus $V_j=0$ at every occupied slot.
+Reducing modulo two shows that all seven axes are on the same
+coordinate, since each is congruent to $R$.
+
+Thus $c$ is supported over one old position. Its seven entries
+give a ternary vector $z$ of weight seven in the kernel modulo
+three of the transposed core at that position. Indeed, on the
+old $Y$ support one sees this transform directly. Conversely
+for any such $z$ the sum of its entries is zero modulo three by
+the core Gram identity. It is odd. The squared length of the
+core transform is $27\cdot7-(\sum z_i)^2$. Its twenty entries
+off the support are odd multiples of three, so $|\sum z_i|=3$
+and the transform vanishes on the support and has magnitude
+three elsewhere. This gives both ternary conditions, including
+the old $X$ support.
+
+\finite For $G$ the bordered matrix has rank fourteen modulo
+three by \Sec{bases}. Its kernel is isotropic, so has no word
+of weight seven. A kernel word of the core would give one of the
+bordered matrix by adjoining a zero. For $Q$ the two counts up
+to sign are $9828$ and $7371$. To check them, enumerate the $3^8$
+words of the column space in either case. For each of weight $j$
+in length $l$ add the coefficient of $t^7$ in
+$(1+2t)^{l-j}(1-t)^j$, then divide by $2\cdot3^8$.
+This counts the kernel by summing ternary characters.
+For $f$, choose the twelve positive finite symbols, with sum
+$-2$ in each of the four nonconstant rows on the chosen symbols.
+Counting by the four partial sums and the subset size gives
+$64\,020$ possibilities. See \file{costs.py}.
+
+Each resulting line costs $21$ since $21$ times its components
+belong to the local lattices. To see the gain, let $x$ be that
+sign and $y$ any acquired sign in its nearest code. Then $y-Ax$
+is in the old lattice for some integer $A$. Since $y$ is new,
+$A$ is nonzero modulo $21$. At each of the seven positions supporting
+$x$ its component has order $21$, so $y$ cannot vanish there.
+Indeed the denominator forces a factor of three and $f^2=36$
+forces seven by isotropy. If $3\mid A$, a nonzero
+integral component of constant parity and sum zero has ordinary
+square at least eight, too much in seven positions. Otherwise
+each finite entry has magnitude at least $1/3$. In any component
+where one finite entry exceeds this minimum in magnitude, the
+constant parity of the integral shift gives either all magnitudes
+at least $2/3$, or one at least $5/3$. In either case the square
+exceeds four. If all finite magnitudes are $1/3$, their signs are
+fixed by the residues modulo $\Z$. The sum-zero condition then
+fixes the infinity entry of magnitude one. Since the total ordinary square
+is $28$, all seven attain four, with the sign fixed by $A$ modulo
+three. Thus $y=\pm x$.
+
+\subsection{A sign of cost 63}
+For $G$, number the finite indices of its last block from zero.
+Let $z$ agree with its row zero on $3,4,5,7,12,23$ and vanish
+elsewhere. It has sum zero. The vector $g=Gz/3$ is integral,
+with $g_0=2$, two further entries of magnitude two and six of
+magnitude one, by direct substitution. Place it in one old
+position, with center $i$ at slot zero. At level one instead
+adjoin a zero at infinity. As in \App{switch},
+\[
+         R=e_i-2g/9
+\]
+gives $Y_s^\top R$ by switching signs in $Y_s^\top e_i$, since
+$G^\top Gz=27z$.
+
+Use the sixth Paley row $f$ from \Sec{paley}, counting the
+constant row first. With infinity numbered zero and the remaining
+coordinates numbered $1,\ldots,27$, put $v=e_8-e_2$.
+It is the restriction of $f$ to these two coordinates, which
+agree in all five old rows. Thus
+\[
+                 x=e_i\otimes f-(2/9)g\otimes v
+\]
+is an available sign by~\eqref{eq:phi}, using the switched
+transform on just these two symbols. Multiplication by $63$
+puts it in the starting lattice. Its cost is therefore $63$.
+
+We verify that the nearest code gains only this line. Any
+acquired sign $y$ satisfies $y-Ax\in L(E_D)$ for $1\le A\le31$
+after orientation. On finite symbols outside $\{2,8\}$ its
+half-differences are integral. The proof of Lemma~\ref{lem:split}
+puts all their variation on at most one axis. Some $S_B$ in
+\eqref{eq:mean} avoids both special symbols and another contains
+both. Thus on every other axis the common value is zero and
+the two special entries are opposite, with entry zero at infinity.
+Consequently the exceptional axis exists and contributes signs
+on all $26$ ordinary coordinates outside the pair, by~\eqref{eq:phi}.
+This leaves total square two. We use that small remainder to bound
+the scalar $A$ in the cyclic quotient.
+
+At the six positions with $|g_j|=1$, except possibly the
+exceptional axis, the component is $\beta_j v$ with
+$\beta_j\equiv-2Ag_j/9\bmod14$, since the integral difference
+has constant parity and $v^2=2$ excludes $v$ from $\cx$.
+Hence $5(2A/9)^2\le1$ and $A\le2$. Now the same centered bound
+applies at $|g_j|=2$ off the center and the exceptional axis.
+The sum of $g_j^2$ off those two positions is at least ten, so
+$10(2A/9)^2\le1$, forcing $A=1$. Distinct lines would give the
+root $y-x$ in the reduction of the old lattice. This is impossible
+by \Sec{products}, proving Proposition~\ref{prop:nonlocal}.

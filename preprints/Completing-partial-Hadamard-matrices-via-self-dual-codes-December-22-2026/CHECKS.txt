@@ -1,0 +1,255 @@
+checks/affine.py
+Width 20, paired path [2, 4, 6, 8, 20]
+Width 20, paired path [2, 4, 6, 6, 20]
+Field 3 normalized matchings per direction set [(2, 6)]
+Field 5 normalized matchings per direction set [(3, 20)]
+Field 7 normalized matchings per direction set [(0, 28), (4, 42)]
+Field 9 normalized matchings per direction set [(5, 72), (10, 180)]
+Field 11 normalized matchings per direction set [(0, 814), (6, 110)]
+checks/angles.py
+47 cuts, 18667 vertices, 37 on the sphere
+34 attained patterns. Inconsistent moments at denominators 20 24 35
+counts through dimensions 1 to 10 [1, 1, 1, 2, 2, 3, 4, 7, 12, 34]
+checks/block.py
+q 19 constant tests by absolute sum [] scale trials [8, 0] signs in span 18 change sets 11
+q 27 constant tests by absolute sum [(2, 4), (4, 6), (8, 2)] scale trials [80, 0] signs in span 22 change sets 17
+checks/certificates.py
+Ten witnesses, four sets of nine. Next batch sizes [[], [6], [2], [2, 2, 2, 2, 2, 6, 6, 14]]
+Recovered counts 5 7 14 28, final index 343.
+Printed 23 by 28 block, systematic generator and recovered endpoint agree.
+Both rank witnesses, 33 printed steps and 58 shortest-lift certificates agree.
+Both design tables, five words and the complementary Gram determinants agree.
+checks/classes.py
+Order 20. All 15876 candidates, six intermediate subspaces and all 27 first transversals.
+r = 3 modulus 5 steps 4 rows 20
+r = 5 modulus 13 steps 12 rows 52
+r = 7 modulus 25 steps 48 rows 100
+r = 9 modulus 41 steps 40 rows 164
+r = 11 modulus 61 steps 60 rows 244
+r = 13 modulus 85 steps 168 rows 340
+r = 17 modulus 145 steps 288 rows 580
+r = 19 modulus 181 steps 180 rows 724
+checks/columns.py
+Width 28, (column shift, first entry, square) and counts [((0, -6, 112), 12), ((0, -4, 112), 1), ((0, 0, 0), 1), ((0, 4, 112), 1), ((0, 6, 112), 12), ((2, 0, 0), 1)]
+checks/continuations.py
+133051 sign lines. Projective multiplicities 129841 single, 1593 double, 8 triple
+Triple 1 candidates 2491 line bound 12
+Triple 2 candidates 2478 line bound 11
+Triple 3 candidates 2519 line bound 14
+Triple 4 candidates 2526 line bound 11
+Triple 5 candidates 2515 line bound 12
+Triple 6 candidates 2520 line bound 12
+Triple 7 candidates 2512 line bound 12
+Triple 8 candidates 2470 line bound 11
+Last triple, 514840 bucket pairs, 4 distinct large pools, 183 orthogonal witness pairs, maximum 12
+checks/costs.py
+Cost 21, ternary counts 9828 7371 local labels 64020
+Lines at level one 629188560 per preceding position at later levels 471891420
+Cost 63, six-symbol switch verified
+checks/deficits.py
+Eight common witnesses of norm 35. None of 5920 candidates permits norm 21.
+checks/direct.py
+Width 20 direct basis changes. 324 endpoints occur once and 36 occur three times.
+Width 100 over Z/25. Both index-five steps agree on codes and sum-zero lattices.
+checks/families.py
+order 12 K 3 balanced signs by proper order [(1, 4)]
+order 16 K 3 balanced signs by proper order [(1, 4), (2, 2)]
+order 20 K 7 balanced signs by proper order [(1, 12)]
+order 24 K 3 balanced signs by proper order [(1, 4), (3, 2)]
+order 28 K 11 balanced signs by proper order [(1, 20)]
+order 32 K 11 balanced signs by proper order [(1, 20), (4, 1138)]
+order 36 K 15 balanced signs by proper order [(1, 28), (3, 12)]
+Signs and records 1246 1246
+Signed order 32 sample, signs and distinct records 1186 1184
+Alternating matrix fibers 216380
+checks/five_rows.py
+Ten witnesses, four sets of nine. Next batch sizes [[], [6], [2], [2, 2, 2, 2, 2, 6, 6, 14]]
+Recovered counts 5 7 14 28, final index 343.
+Order 5292, 98 positions, 3038 initial rows. Local image ranks 0 1 2 3 after scaling by 189. All 13999986 pairs orthogonal.
+checks/flags.py
+All 92378 normalized balanced signs. First batches up to 6 if retaining, 4 if losing.
+Width 20: 27 completions disjoint outside the two initial lines
+Width 20, planes of weight at least 18 [(18, 360), (20, 81)]
+Retained completions by profile [((0, 0, 0, 6, 6, 6), 36), ((0, 2, 2, 4, 4, 6), 324)]
+Shortest paths by first gain [(0, 432), (2, 648), (4, 648), (6, 432)]
+Width 28: projective weights 37 zeros, 17 ones, 3 twos
+Two positions: all 29016 flags agree with the timing formula
+checks/gains.py
+Gains 3, 9, 23 attained at ranks 1, 2, 3
+133051 sign lines. Projective multiplicities 129841 single, 1593 double, 8 triple
+Two repeated points, 45979 eligible pair choices, maximum 9
+One triple, 17983 nonempty continuations, maximum 8
+checks/geometry.py
+O has 4600 minimal vectors of norm 3 and 94208 shortest characteristic vectors of norm 15
+Ternary ranks of Q, S and the indicated Y_2 minor are 8, 8 and 64
+All 48 nonzero functionals and the outer-product identity on the plane
+Of the 64, 56, 70 preliminary norm-343 candidates, none has zero syndrome
+checks/greedy.py
+59 paths, 57 terminal sets, counts [(13, 2), (14, 27), (16, 29), (20, 1)]
+All 21 eleven-row stages exclude norm 21 in a further 1800 candidate tests
+Uniform terminal tests [((13, 'remaining'), 2), ((14, 'empty'), 6), ((14, 'moment'), 1), ((14, 'one sign'), 12), ((14, 'parity'), 4), ((14, 'remaining'), 3), ((16, 'empty'), 28), ((20, 'empty'), 1)]
+checks/indices.py
+Modulus, half-rank, singular groups, self-dual groups, graph fibers 2 3 171 30 16
+Modulus, half-rank, singular groups, self-dual groups, graph fibers 3 3 731 80 28
+Modulus, half-rank, singular groups, self-dual groups, graph fibers 4 2 178 22 15
+Sylvester index exponents at orders 8 to 256 [3, 11, 35, 89, 224, 517]
+checks/initial.py
+Moment prefixes at 5 [1, 153, 121, 11, 11, 11]
+Moment prefixes at 7 [1, 69, 43, 1, 1, 1, 1, 1]
+Multiplicities with a class of three [2, 7, 8, 6, 20, 34]
+Multiplicities with a label seven [1, 0, 216]
+checks/lift.py
+Order 380. Starting ranks 190 modulo 5 and 19. Counts 20 to 380 in 40 moves.
+Initial n=756. Modulo 27 pivot counts [378, 0, 0] size 3^1134 and modulo 7 rank 378
+Order 756 one line to 756 in 251 positive moves, all 285390 pairs orthogonal.
+Order 2268 one line to 2268 in 755 positive moves, all 2570778 pairs orthogonal.
+checks/maximum.py
+m=4: oriented candidates 3003 row counts 1 2 4 8
+m=6: binary and ternary ranks 9 and 5, balanced hits 7 of 293930
+Walsh subgroup orders: 784 subsets at eight moduli
+checks/mixed.py
+Width 20412 and 38 active groups. All row products verified. Order 63.
+Partitions by number of parts, including the constant choice: [1, 10452, 47125, 16263]
+checks/odd.py
+Order 36 skew Hadamard matrix verified
+Odd m, missing 1 witnesses [1]
+Odd m, missing 2 witnesses [1]
+Odd m, missing 3 witnesses [1]
+Odd m, missing 4 witnesses [1]
+Odd m, missing 5 witnesses [1]
+Odd m, missing 6 witnesses [1, 2]
+Odd m, missing 7 witnesses [1, 2]
+Odd m, missing 8 witnesses [1, 2, 8]
+Odd m, missing 9 witnesses [1, 2, 6, 8, 72]
+Odd m, missing 10 witnesses [1, 2, 3, 4, 6, 8, 10, 12, 48, 72, 1440]
+checks/orbit.py
+Width 28: orbit sizes 3674160 and 8748, endpoint stabilizer 3
+Disjoint outside the initial set: 420 and 324 completions
+checks/outer.py
+Both local widths pass at all five listed multipliers.
+Complementary words and permutation minors for a = 2^k+1, 1 <= k <= 6.
+Order 20. Outer rank 10 and projected core rank 9 modulo 19.
+checks/paths.py
+Three moves, counts 5 7 14 28, common odd witness of norm 35 through move two
+133051 sign lines. Projective multiplicities 129841 single, 1593 double, 8 triple
+Path 1 counts 5 8 11 14 28
+Path 2 counts 5 8 10 13 28
+Path 3 counts 5 8 10 13 28
+Path 4 counts 5 8 11 16 28
+Path 5 counts 5 8 10 14 28
+Path 6 counts 5 8 10 13 28
+Path 7 counts 5 8 10 14 28
+Path 8 counts 5 8 9 10 11 28
+checks/primes.py
+index 3 order 132 shared 3 gain 129 deficit 14
+index 3 order 1452 shared 3 gain 1449 deficit 161
+index 5 order 380 shared 1 gain 379 deficit 45
+index 5 order 7220 shared 1 gain 7219 deficit 866
+index 7 order 756 shared 1 gain 755 deficit 92
+index 7 order 20412 shared 1 gain 20411 deficit 2499
+checks/projection.py
+From the printed R alone, 4 old balanced lines and 133051 candidates.
+Eight rank-three exclusions, 59 greedy paths and 57 maximal sets.
+All 2470 least-mask tests and 76870 pairs exclude rank four for the eighth triple.
+checks/ranks.py
+q 19 a 1 joint ranks (20, 20) two bases of size 10 at [19]
+q 19 a 3 joint ranks (60, 60) two bases of size 30 at [3, 19]
+q 19 a 5 joint ranks (100, 100) two bases of size 50 at [5, 19]
+q 19 a 7 joint ranks (140, 140) two bases of size 70 at [7, 19]
+q 19 a 9 joint ranks (180, 180) two bases of size 90 at [3, 19]
+q 19 core difference rank 18 level two ranks (190, 200, 370)
+q 27 a 1 joint ranks (28, 28) two bases of size 14 at [3]
+q 27 a 3 joint ranks (56, 70) two bases of size 42 at [3]
+q 27 a 5 joint ranks (140, 140) two bases of size 70 at [3, 5]
+q 27 a 7 joint ranks (196, 196) two bases of size 98 at [3, 7]
+q 27 a 9 joint ranks (182, 196) two bases of size 126 at [3]
+q 27 core difference rank 26 level two ranks (378, 392, 742)
+Small recursion assignments 4114 fourth level (46, 50, 82)
+checks/recount.py
+Systematic coordinates. All 20058300 lines, four with zero image.
+19611 multiple classes, 19743 eligible pairs.
+9385709 matches, 9339730 with losses, 64781 after screening.
+Pool maxima by loss [9, 8, 9, 7]
+checks/repeated.py
+Index 5 scaled distances [39, 78, 83]
+Index 7 scaled distances [55, 110, 165]
+Multiplicity solutions with at least three types: [(1, (3, 6, 4, 1), (7, 12, 7, 1))]
+All 125 triples tested. Every solution has square at least five.
+checks/search28.py
+Nine moves, no backtracking. Counts 1 2 4 5 7 8 9 10 14 28
+Both starts have completions with only the initial lines in common.
+checks/spaces.py
+133051 sign lines. Projective multiplicities 129841 single, 1593 double, 8 triple
+Width 28, rank 2 maximum 9 nonorthogonal pairs at each maximum [0, 0, 0, 0, 28]
+Width 28, positive shortest paths by gains [((1, 1, 21), 28), ((1, 2, 20), 19), ((1, 3, 19), 44), ((1, 4, 18), 33), ((1, 5, 17), 4), ((1, 8, 14), 3), ((2, 1, 20), 4), ((2, 2, 19), 8), ((2, 3, 18), 6), ((2, 4, 17), 1), ((2, 7, 14), 3)]
+Width 28, rank 3 maximum 23 nonorthogonal pairs at each maximum [0, 205]
+checks/steps.py
+nine missing, step quotients 1, 2, 3, 4, 6 and all distance sets verified
+order 20, nine missing, step frequencies [(1, 12)]
+order 20, missing 10 failures 58 successes 8
+order 20, missing 11 failures 112 successes 108
+42 additional successful ten-row tests at widths 12 through 36
+checks/switch.py
+Index 19, occupied mask 0x5c1d7 off-center costs times 361 [68, 272, 612, 1088, 1396, 928, 596, 400, 340]
+Projected characteristic candidates [((9, 1, 0), 8), ((11, 1, 0), 64), ((11, 3, 0), 24)]
+checks/systems.py
+prime pair 11 7 tested 454110 survived 0
+prime pair 11 5 tested 75257 survived 0
+prime pair 7 5 tested 12448 survived 0
+prime pair 5 5 tested 2940 survived 14
+candidate group orders and multiplicities [(1, 1), (2, 4), (3, 7), (4, 25), (5, 5), (6, 38), (7, 6), (8, 83), (9, 27), (10, 22), (11, 4), (12, 69), (14, 7), (15, 6), (16, 97), (18, 20), (24, 13), (25, 4), (27, 7), (32, 29), (64, 3), (81, 1)]
+distinct (line, completion) pairs 63
+minimal Gram denominators (1,) for counts [1]
+minimal Gram denominators (2,) for counts [24, 30, 120]
+minimal Gram denominators (2, 3) for counts [4, 6]
+minimal Gram denominators (2, 3, 5, 7, 11) for counts [2]
+minimal Gram denominators (2, 5, 9) for counts [12]
+minimal Gram denominators (3,) for counts [72, 1440]
+minimal Gram denominators (3, 4) for counts [8, 48]
+minimal Gram denominators (4,) for counts [5, 14, 22, 32, 36, 46, 80, 104, 240, 480, 864]
+minimal Gram denominators (4, 5) for counts [10]
+minimal Gram denominators (4, 6) for counts [16]
+minimal Gram denominators (4, 6, 9, 10) for counts [3]
+minimal Gram denominators (6,) for counts [60]
+dimension 0 new counts [1] odd m bound [1]
+dimension 1 new counts [] odd m bound [1]
+dimension 2 new counts [] odd m bound [1]
+dimension 3 new counts [] odd m bound [1]
+dimension 4 new counts [2] odd m bound [1]
+dimension 5 new counts [] odd m bound [1]
+dimension 6 new counts [6] odd m bound [1, 2]
+dimension 7 new counts [3, 30] odd m bound [1, 2]
+dimension 8 new counts [4, 8, 10, 24, 48, 480] odd m bound [1, 2, 8]
+dimension 9 new counts [12, 22, 72] odd m bound [1, 2, 6, 8, 72]
+dimension 10 new counts [5, 14, 16, 32, 36, 46, 60, 80, 104, 120, 240, 864, 1440] odd m bound [1, 2, 3, 4, 6, 8, 10, 12, 48, 72, 1440]
+checks/tensors.py
+133051 sign lines. Projective multiplicities 129841 single, 1593 double, 8 triple
+28 incompatible pairs of triples. Remaining tensor cases [(9, 6, 0, 0, 70), (10, 3, 3, 3, 92), (10, 4, 3, 2, 76), (10, 5, 2, 2, 79), (10, 6, 1, 0, 77), (10, 6, 2, 0, 84), (10, 7, 0, 0, 135)]
+Prime 3 intersections 4569 maximal types by size [(18, 9), (20, 8), (21, 7), (22, 7), (24, 7), (32, 6)]
+Prime 5 intersections 4417 maximal types by size [(18, 9), (20, 8), (24, 7), (32, 6)]
+Prime 7 intersections 4417 maximal types by size [(18, 9), (20, 8), (24, 7), (32, 6)]
+Prime 11 intersections 4417 maximal types by size [(18, 9), (20, 8), (24, 7), (32, 6)]
+Numerical cutoffs at widths 28 and 20 (14, 18) (11, 19)
+checks/terminal.py
+Paley image over F3 [(0, 1), (15, 1512), (18, 2184), (21, 2808), (27, 56)] dual weight-seven lines 9828
+Additional sign lines at order 756 [(10, 9828), (17, 50307858432), (32, 6715288476), (38, 109687500), (55, 9828)]
+Twelve orthogonal additions, both ranks 12, exactly 24 words of weight seven.
+checks/twenty.py
+All 92378 normalized balanced signs. First batches up to 6 if retaining, 4 if losing.
+27 best first moves, each with 16 positive continuations. 432 paths, 360 full row sets.
+checks/unrestricted.py
+20058300 balanced lines, 4 old balanced lines, 19611 repeated points, 19743 pairs
+9339730 eligible choices with loss, 64781 after the eleven-class test
+264754 queried points, maximum pool sizes for losses 1 through 4 (9, 8, 9, 7)
+checks/verify.py
+28 characteristic columns, 784 ordered Gram entries
+Length 28, dimension 14 counted sign lines 5 odd witness 35
+Order 756 recursion and all four block pairings
+checks/witnesses.py
+first at 1 missing [1]
+first at 4 missing [2]
+first at 6 missing [6]
+first at 7 missing [3, 30]
+first at 8 missing [4, 8, 10, 24, 48, 480]
+first at 9 missing [12, 22, 72]
+first at 10 missing [5, 14, 16, 32, 36, 46, 60, 80, 104, 120, 240, 864, 1440]

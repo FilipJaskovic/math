@@ -1,8 +1,23 @@
 # Lean formalizations
 
 The [formalization catalogue](formalization.yaml) links each paper to its Lean
-project, entry point, and theorem declarations. Each project lives in
-`FJ/<Subject>/<Problem>/`. Its README describes which claims the code proves.
+project, entry point, and theorem declarations. The README in each project
+directory lists the formalized statements and their hypotheses.
+
+Coverage refers to the main results of each paper.
+
+- **Main results verified** means Lean proves those results without additional hypotheses.
+- **Conditional** means the Lean proof assumes a result proved in the paper. For the lattice rank bound this is the theta-series estimate of Proposition 6.1.
+- **Partial** means Lean proves selected parts of the argument or individual theorems.
+
+| Project | Paper | Entry point |
+| --- | --- | --- |
+| [BinaryShadows](FJ/CodingTheory/BinaryShadows/) (Theorems A and B verified) | A sharp length bound for binary self-dual codes with long shadows | `FJ.CodingTheory.BinaryShadows.Main` |
+| [HadamardOrders](FJ/Combinatorics/HadamardOrders/) (partial) | Hadamard orders and amicable pairs in an iterated logarithm of doublings | `FJ.Combinatorics.HadamardOrders.Main` |
+| [MaximalDeterminants](FJ/Combinatorics/MaximalDeterminants/) (partial) | Asymptotics of the maximal determinant of a sign matrix in every order | `FJ.Combinatorics.MaximalDeterminants.Main` |
+| [LongShadows](FJ/Lattices/LongShadows/) (conditional) | A sharp rank bound for integral lattices with long shadows | `FJ.Lattices.LongShadows.Main` |
+| [PartialHadamards](FJ/Combinatorics/PartialHadamards/) (partial) | Completing partial Hadamard matrices via self-dual codes | `FJ.Combinatorics.PartialHadamards.Main` |
+| [PartitionPrinciple](FJ/SetTheory/PartitionPrinciple/) (main results verified) | The Partition Principle does not imply uniqueness of cardinal sums | `FJ.SetTheory.PartitionPrinciple.Main` |
 
 ## Build
 
@@ -15,9 +30,14 @@ To build the whole library, run
 (cd lean && lake build)
 ```
 
-To build only the [Partition Principle proof](FJ/SetTheory/PartitionPrinciple/), run
+To build a single project, run one of
 
 ```sh
+(cd lean && lake build FJ.CodingTheory.BinaryShadows.Main)
+(cd lean && lake build FJ.Combinatorics.HadamardOrders.Main)
+(cd lean && lake build FJ.Combinatorics.MaximalDeterminants.Main)
+(cd lean && lake build FJ.Lattices.LongShadows.Main)
+(cd lean && lake build FJ.Combinatorics.PartialHadamards.Main)
 (cd lean && lake build FJ.SetTheory.PartitionPrinciple.Main)
 ```
 
@@ -33,6 +53,11 @@ It rejects unsafe and partial declarations except for the compiler's partial
 same module.
 
 ```sh
+./lean/check.sh --replay FJ.CodingTheory.BinaryShadows
+./lean/check.sh --replay FJ.Combinatorics.HadamardOrders
+./lean/check.sh --replay FJ.Combinatorics.MaximalDeterminants
+./lean/check.sh --replay FJ.Lattices.LongShadows
+./lean/check.sh --replay FJ.Combinatorics.PartialHadamards
 ./lean/check.sh --replay FJ.SetTheory.PartitionPrinciple
 ```
 
@@ -43,8 +68,10 @@ source coverage and axiom audit.
 
 ## Check the statements with Comparator
 
-The [Partition Principle challenges](ComparatorChallenges/PartitionPrinciple/)
-specify the models and first-order theories in a separate library. They
+Only the Partition Principle project currently has Comparator challenges.
+Pass its project name when using `--comparator`. The
+[challenge files](ComparatorChallenges/PartitionPrinciple/) specify the
+models and first-order theories in a separate library. They
 state the theorems in full and use `sorry` as a placeholder for each proof.
 The solution library imports none of the challenge files.
 Follow the [tool setup](ComparatorChallenges/PartitionPrinciple/README.md#running-the-checks),
@@ -88,9 +115,8 @@ To run all three checks on one clean build, use
 2. Add a `Main.lean` that imports every module in the project, directly or
    transitively. Describe the scope of the proof in the project's README.
 3. Register the paper and its declarations in [formalization.yaml](formalization.yaml).
-   Link the project from the [preprint catalogue](../CONTENTS.md).
-4. Add standalone statements and at least one JSON configuration under
-   `lean/ComparatorChallenges/<Problem>/`. The repository-wide Comparator
-   check looks up each project by problem name.
-5. Run `./lean/check.sh --replay --comparator FJ.<Subject>.<Problem>` with
-   the new project name.
+   Link the project from the [manuscript catalogue](../CONTENTS.md).
+4. Run `./lean/check.sh --replay FJ.<Subject>.<Problem>` with the new project name.
+5. To support Comparator, add standalone statements and at least one JSON
+   configuration under `lean/ComparatorChallenges/<Problem>/`. Include
+   `--comparator` before the project name when checking those statements.

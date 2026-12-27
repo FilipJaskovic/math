@@ -1,0 +1,215 @@
+\section{The two smallest gaps}\label{sec:gap}
+
+Throughout this section $C$ is reduced and $w$ is the minimum weight in a coset of
+$C^\perp$. Write
+\[
+                     \Lambda=7n-22w-3q.
+\]
+The gap $\Lambda$ adds on direct sums. A coordinate identically zero on $C$ is
+\emph{inactive}. It contributes a free bit to the dual, so deleting $u$ such coordinates
+preserves every coset minimum, including the shadow minimum, and lowers $q$ by $u$ and
+$\Lambda$ by $4u$. We can therefore study the first positive gaps on the active positions
+alone.
+
+\subsection{Odd lengths}
+\begin{proposition}\label{prop:odd}
+If $C$ has $u$ inactive positions, then
+\[
+        22R(C^\perp)+3q+4u+12\big((n-u)\bmod 2\big)\le7n .
+\]
+At equality the active part is a sum of the blocks in Theorem~\ref{thm:radius}, with one
+additional Golay block of length 22 shortened at one position if the active length is
+odd. The farthest coset is unique. It is the shadow exactly when no repetition block of
+length four occurs.
+\end{proposition}
+
+\begin{proof}
+Delete the inactive coordinates. Only odd $n$ remains to be considered. The code
+\[
+               C'=(C,0)+\spn{\one_{n+1}}
+\]
+is self-orthogonal of defect $q-1$. It is reduced, since a word of weight $n-1$ in $C$
+would force the omitted coordinate to be inactive by orthogonality and evenness. The dual
+of $C'$ appends a parity bit to $C^\perp$. If $x$ is a leader of weight $w$, then $(x,1)$
+is a leader modulo $(C')^\perp$. Its coset projects to words of weight at least $w$, and
+all its weights have parity $w+1$. The gain of one in the minimum lowers the gap by
+$22-7-3=12$. Apply Theorem~\ref{thm:radius} at length $n+1$.
+
+At equality shorten $C'$ at the last coordinate. It cannot lie in a repetition block, as
+this would leave three inactive positions. Thus it lies in a Golay block. Conversely a
+minimum Golay shadow word through the chosen position punctures to a shadow word of
+weight six for the shortened code. Its dual is the puncturing of $G^\perp$, so the coset
+minimum decreases by at most one. This shortened code has full support, as otherwise
+$G^\perp$ would have a word of weight one or two. At equality two farthest leaders lift
+with last bit one to the unique farthest coset for $C'$. Their difference therefore
+projects into $C^\perp$. This proves uniqueness, and direct sums give the shadow
+assertion.
+\end{proof}
+
+\subsection{The exceptional blocks}
+For reduced codes of full support the first two positive gaps are six and eight.
+Repeated columns give an infinite family at six. Distinct columns force self-duality
+whenever $\Lambda\le8$. Write $P_j$ for the repetition code of length $j$, and $G^{[3]}$ for $G$ with
+one coordinate replaced by three copies of itself. For $p\ge2$ let
+\[
+ J_p=\{(a_i,a_i,a_i+b,a_i+b)_{i=1}^p:
+                   a_1,\ldots,a_p,b\in\F\}.
+\]
+The two self-dual graphs $X_{20},X_{42}$ will be constructed in
+Appendix~\ref{app:models}. They have respective minimum distances four and six, and
+shadow minima six and thirteen. Here $C$ is still reduced and $w$ is the minimum
+weight in an arbitrary coset of $C^\perp$.
+
+\begin{mainthm}\label{thm:gap}
+Suppose $C$ has full support and $\Lambda\le8$. Then $w=R(C^\perp)$ and $C$ is a sum of
+any number of copies of $G$ and $P_4$, together with the extra summand indicated below.
+Every entry occurs.
+\[
+\begin{array}{c|c|c}
+\Lambda&\text{extra summand}&\text{number of farthest cosets}\\ \hline
+0&\text{none}&1\\
+6&J_p&3\ (p=2),\quad 2\ (p\ge3)\\
+8&P_6,\ G^{[3]},\ X_{20}\ \text{or}\ X_{42}&1
+\end{array}
+\]
+A farthest coset is the shadow precisely when all summands belong to
+$\{G,P_6,X_{20},X_{42}\}$.
+\end{mainthm}
+
+In particular the first positive gap for a self-dual code is eight. For $k\ge1$ a reduced
+self-dual code of length $22k-2$ with $s(C)\ge(n-8k)/2$ is equivalent to
+\[
+          G^{\oplus(k-1)}\oplus X_{20}
+   \quad\text{or, for }k\ge2,\quad
+          G^{\oplus(k-2)}\oplus X_{42}.
+\]
+Indeed $\Lambda\le8$ and $7n\equiv8\bmod22$. The same conclusion holds with $R(C)$ in
+place of $s(C)$. These two classes are distinguished by minimum distance. At length 42
+the code of minimum six is the unique $s$-extremal code of this length and minimum weight
+in the classification of Bachoc and Gaborit~\cite[Corollary~5.3]{bachoc}.
+
+For a full-support code of positive defect the shadow therefore satisfies
+\begin{equation}\label{eq:shgap}
+          7n-22s(C)-3q\ge8 ,
+\end{equation}
+with equality only for $P_6$ and a sum of Golay blocks. In particular equality forces
+$q=4$.
+
+\subsection{Removing repeated columns}
+For a full-support code a generator matrix has distinct columns precisely when $C^\perp$
+has minimum distance at least three, with the empty case understood. This condition
+excludes both short words in $D$ and certain columns of $D$ lying in the image of its
+Gram matrix. These exclusions give the following result in
+Appendices~\ref{app:proj}--\ref{app:models}.
+
+\begin{proposition}\label{prop:proj}
+If $C$ has full support, the columns are distinct and $\Lambda\le8$, then $C$ is
+self-dual. It is a sum of Golay blocks and at most one of $X_{20},X_{42}$. The coset is
+the shadow, and each of the two extra blocks contributes eight to $\Lambda$.
+\end{proposition}
+
+\begin{proof}[Proof of Theorem~\ref{thm:gap} from Proposition~\ref{prop:proj}]
+An increase of one in $w$ would lower $\Lambda$ by 22, contradicting
+Theorem~\ref{thm:radius}. Hence $w=R(C^\perp)$. Proposition~\ref{prop:odd} excludes odd
+length. Induct on the length, using Proposition~\ref{prop:proj} if the columns are
+distinct. Identify a coset with its syndrome in $C^*$, the functional on $C$ given by the
+dot product. Its minimum is the least number of columns summing to that syndrome.
+
+\smallskip\noindent\emph{Deleting two equal columns.}
+This preserves dimension since $C$ has no word of weight two. It also preserves
+self-orthogonality. Identify the two syndrome spaces using the same generators. If the
+punctured code $C_0$ is reduced, the minimum of our syndrome is still at least $w$ since
+we have fewer columns, whereas $7n-3q$ decreases by eight. Thus $\Lambda=8$ and this
+syndrome $y$ attains equality for $C_0$ in Theorem~\ref{thm:radius}. Write $z\ne0$ for
+the deleted column. In $C_0$ the minimum for $y+z$ must be at least $w-1$, or one deleted
+column would improve $w$. Each block on which $z$ is nonzero lowers the minimum by at
+least one, by uniqueness. Thus $z$ lies in one block and lowers its minimum by exactly
+one. On $P_4$ this gives $P_6$. On $G$ the coset calculation in Section~\ref{sec:lift}
+says $z$ is an existing column, giving $G^{[3]}$. Conversely the extra copies preserve
+all syndrome distances in both cases. The new half-weight functional is the old one plus
+$z$. Thus $P_6$ has its shadow farthest and $G^{[3]}$ does not.
+
+\smallskip\noindent\emph{When pairs appear.}
+Suppose the punctured code splits off $j-1\ge1$ repetition pairs, leaving a reduced code
+$C_0$ of full support. Each pair word lifts to a word using both deleted positions, since
+$C$ was reduced. Use these lifts as the first $j-1$ generators, followed by lifts from
+$C_0$ vanishing on all the split pairs. The $j$ pairs of columns, including the deleted
+pair, now have labels
+\[
+       (e_i,0)\quad(1\le i<j),\qquad(\one,z),\quad z\in C_0^*.
+\]
+All other columns are from $C_0$ with zero first component. If $d(y)$ is the syndrome
+distance in $C_0$, the distance at $(a,y)$ is therefore
+\begin{equation}\label{eq:twins}
+       \min\{\wt(a)+d(y),\ j-\wt(a)+d(y+z)\}.
+\end{equation}
+Indeed these are the two choices for the last pair, and no shortest expression uses both
+copies of a column.
+
+Write $w_0=\max d$ and $\Lambda_0$ for the corresponding gap. By~\eqref{eq:twins} we have
+$w\le w_0+\lfloor j/2\rfloor$. Adding $2j$ positions and $j-1$ generators increases the
+defect by two, hence
+\[
+          \Lambda\ge\Lambda_0+3j-6+11(j\bmod2).
+\]
+Only $j=2,4$ are possible. Equality is necessary since a smaller distance would cost
+another 22. In~\eqref{eq:twins} both alternatives must therefore reach $w_0+j/2$. Thus
+$\wt(a)=j/2$ and both $y,y+z$ are farthest. At $j=4$ we need $\Lambda_0\le2$, so
+$\Lambda_0=0$ by induction and $z=0$ by uniqueness. This splits off the even sums of four
+pairs, which form $J_2$ since the parity of the first two pair values equals that of the
+other two. For $j=2$ and $z=0$ we simply split off $P_4$.
+
+\smallskip\noindent\emph{Extending the family.}
+In $J_p$ the columns are the pairs of labels $e_i,e_i+e$, each repeated twice, where $e$
+is the last basis vector. To obtain $(a,b)$ with $a\ne0$ we need one label for each
+nonzero $a_i$, and either last bit is then possible. The distance is $\wt(a)$. The
+distance at $e$ is two. Thus the farthest syndromes are $(\one,0),(\one,1)$, with $e$ as
+a third when $p=2$. Since $q=2p-2$, this gives gap six. The shadow syndrome is
+$(p\bmod2)e$, which is never farthest.
+
+If $j=2$ and $z\ne0$, induction shows that $z$ is supported on just such a $J_p$ and is
+the difference of two of its farthest syndromes. For $p\ge3$ this gives $z=e$. For $p=2$
+we can arrange the same by permuting the four pairs. Indeed the three farthest syndromes
+are the three ways to divide the four pairs into two classes of two, since complementary
+label sums agree. Their three differences are the same three syndromes.
+Equation~\eqref{eq:twins} now adds the two labels $e_{p+1},e_{p+1}+e$, each twice, giving
+$J_{p+1}$. This proves the classification and all converses.
+\end{proof}
+
+\subsection{Adjoining the all-ones word}
+If $n$ is even and $\one$ is absent, adjoining it separates the shadow by parity. The two
+parts cannot both be close to the bound. Here inactive positions are allowed.
+
+\begin{corollary}\label{cor:adjoin}
+Suppose $n$ is even, $C$ is reduced, $\one\notin C$ and $q\ge8$. Then
+\[
+           7n-22s(C)-3q\ge18,
+\]
+with lower bound $20$ if $q\equiv2\bmod4$.
+\end{corollary}
+
+\begin{proof}
+Put $B=C+\spn{\one}$ and let $b$ count its repetition pairs. The reduction $D$ of $B$ has
+full support, contains $\one$ and has defect $q-2\ge6$. Thus its shadow gap is at least
+ten, by Theorem~\ref{thm:gap} and parity. The shadow of $C$ consists of two cosets modulo
+$B^\perp$, of opposite parity since they prescribe opposite values on $\one$. One is
+$S(B)$, odd on every pair. The other is even on every pair, since each pair word belongs
+to $B\setminus C$. The larger of the two minima is at least $w+1$, where $w=s(C)$.
+
+Suppose first that the smaller coset is $S(B)$. Write $v$ for the other minimum and
+$\lambda=7(n-2b)-22v-3(q-2)$ for its gap on $D$. Then
+\[
+           \Lambda=22(v-w)-6+14b+\lambda.
+\]
+If $b>0$ or $\lambda>0$, this is at least 22 by Theorem~\ref{thm:gap}. Otherwise $D$ has
+at least three $P_4$ blocks, so $v-w\ge3$.
+
+If the smaller coset is the other one, it contributes zero on every pair. Thus $w\le
+R(D^\perp)$, whereas $w+1\le b+s(D)$. Applying the radius bound to the first inequality
+and the shadow gap of ten to the second gives
+\[
+                \Lambda\ge\max\{14b-6,26-8b\}\ge18.
+\]
+The last step separates $b\le1$ from $b\ge2$. Here $w\not\equiv n/2\bmod2$, so
+$\Lambda\equiv q+2\bmod4$. This proves the last assertion.
+\end{proof}

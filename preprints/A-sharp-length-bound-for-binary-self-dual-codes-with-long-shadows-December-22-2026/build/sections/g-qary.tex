@@ -1,0 +1,523 @@
+\section{Minimum support over every finite field}\label{app:qary}
+
+For affine equations the support counts the directions in which the numbers of
+prescriptions are unequal. Prescribing one evaluation again reduces the rank, but a
+direction can now carry several prescribed values. The mass in a pivot direction will
+determine how many parts of the bound can be charged to this one restriction. We find the
+two least support sizes at fixed rank and negative minimum $E$. Even for homogeneous
+equations they can differ from the two least lengths of the corresponding linear codes.
+Appendix~\ref{app:twolaw} gives all sizes at $E=2$.
+
+\subsection{A restriction to one prescribed value}
+Here $q$ denotes the field size. Let $V$ have dimension $r$ over $\mathbb F_q$. Choose a
+representative $v$ of each one-dimensional subspace, called a direction. Let $a_v(z)$
+count the prescriptions $x(v)=z$. A constant table contributes zero after centering, so
+by subtracting the smallest count in each direction we may assume that $a_v:\mathbb
+F_q\to\Z_{\ge0}$ has minimum zero. Put $m_v=\sum_z a_v(z)$ and, for $x\in V^*$, put
+\[
+           S(x)=\sum_v(q a_v(x(v))-m_v),\qquad E=-\min_x S(x).
+\]
+Assume the active directions $A=\{v:m_v>0\}$ span $V$. A change of representative gives
+$a_{\lambda v}(z)=a_v(z/\lambda)$. Write $[d]_q=(q^d-1)/(q-1)$ as in
+Section~\ref{sec:parameters}. A table is \emph{homogeneous} if its mass is concentrated
+at zero.
+
+\begin{theorem}\label{thm:qary}
+For $r>0$ one has $E>0$. Write $r=sE+b$ with $0\le b<E$. Then
+\[
+                |A|\ge F_q(r,E):=(E-b)[s]_q+b[s+1]_q .
+\]
+This is best possible for every $r,E\ge1$.
+\end{theorem}
+
+\begin{proof}
+The summands have mean zero and distinct summands are orthogonal, since evaluations at
+two nonproportional vectors are independent. A nonzero summand therefore gives $E>0$.
+
+For a pivot $v\in A$ impose $x(v)=z$ with $a_v(z)=0$. The pivot contributes $-m_v$. Group
+the remaining directions by their images in $V/\langle v\rangle$. Choosing a complement
+to $v$, represent the lifts of each direction by $y+cv$ with $y$ in the complement. Their
+combined table as a function of $t=x(y)$ is
+\[
+                        \sum_{c\in\mathbb F_q}a_{y+cv}(t+cz).
+\]
+Subtract its minimum to normalize it. Let $H(v,z)$ be the preimage in $V$ of the span of
+the new active directions. The restricted sum has mean $-m_v$.
+
+Choose $v,z$ maximizing $\dim H(v,z)$, put $H=H(v,z)$, $e=m_v$, and let
+$d=1+\operatorname{codim}_V H$. We claim that for $w\in A\setminus H$, and every $y$ with
+$a_w(y)=0$, one has, writing $J=H(w,y)$,
+\[
+           J+\langle v\rangle=H+\langle w\rangle,\qquad
+                   v\notin J,\qquad m_w=e .
+\]
+Indeed restrict to the common slice $x(v)=z$, $x(w)=y$. The mean and the set of nonzero
+centered tables there are independent of the order of restriction. This follows from
+orthogonality of the spaces of centered functions in the distinct directions of
+$V/\langle v,w\rangle$.
+
+Restricting first at $v$ gives directions in $H/\langle v\rangle$. They remain distinct
+and nonzero modulo $\langle v,w\rangle$ because $w\notin H$. Hence none of their tables
+becomes constant or combines with another. Their span lifts to $H+\langle w\rangle$, and
+the mean remains $-e$. Reversing the order, the span lifts into $J+\langle v\rangle$. The
+former space has dimension $\dim H+1$, the largest possible for the latter. This gives
+equality and excludes $v\in J$. The reverse restriction therefore preserves the mean
+$-m_w$ as well, proving the claim.
+
+Consider a projective line through $v$ and $w$. Suppose there are $l$ active points other
+than $v$ on it. Each is outside $H$, of mass $e$. After fixing $x(v)=z$ their combined
+table is constant, as the image of $w$ is inactive. A single active table cannot be
+constant, and a constant table has total mass divisible by $q$. Hence $l\ge2$ and $q\mid
+le$. The same conclusion holds on a line through $w,w'\in A\setminus H$ whose images give
+distinct directions modulo $H$. Indeed $w'\notin J$ by the claim, so use $w$ as the
+pivot. The plane spanned by $w,w'$ meets $H$ only at zero, so its projective line
+projects injectively.
+
+Set $h=\max(2,q/\gcd(q,e))$. The occupied directions in $V/H$ span a space of dimension
+$d-1$, and every line through two of them contains at least $h+1$ occupied points. Thus
+there are at least $1+h+\cdots+h^{d-2}$ of them, with zero understood for $d=1$. To see
+this, add independent occupied points one at a time. Joining the new point to each old
+point supplies at least $h$ points per old point besides the common vertex, counting the
+old point itself. Every occupied direction lifts to at least $h$ directions by the line
+count through $v$. The pivot and the positions outside $H$ are all lost. Hence the number
+of active directions drops by at least
+\[
+      \sum_{j=0}^{d-1}h^j\ \ge\
+                 \sum_{j=0}^{d-1}q^{\lfloor j/e\rfloor},
+\]
+since $h^{e-1}\ge2^{e-1}\ge e$ and $he\ge q$ give $h^e\ge q$. The last sum is the cost
+$\sum [d_i]_q$ of dividing $d$ as evenly as possible into $e$ nonnegative parts. Indeed
+the increments of $[d_i]_q$ are $1,q,q^2,\ldots$, each used $e$ times before passing to
+the next.
+
+The remaining problem on the new span has rank $r-d$. Write $-E'$ for its minimum, taking
+$E'=0$ in rank zero. Since all functionals on this span extend, the restricted minimum is
+$-e-E'$. Hence $E'\le E-e$, with no requirement that this slice contain a global
+minimizer. By induction on rank divide $r-d$ into $E'$ parts at cost at most the new
+support size. Append the $e$ parts for $d$ and $E-e-E'$ zeros. We have divided $r$ into
+$E$ parts of total cost at most $|A|$. The increments of $[j]_q$ are strictly increasing,
+so balancing the parts proves the bound.
+
+For $r\ge E$ use the complete sets of directions on independent summands of the balanced
+dimensions, with $a_v$ the indicator of zero. A nonzero functional on a summand of
+dimension $i$ gives $q[i-1]_q-[i]_q=-1$. For $r<E$ use a basis with arbitrary positive
+masses adding to $E$, all placed at zero.
+\end{proof}
+
+The inequality $E'\le E-e$ can be strict even for a maximizing pivot. Over $\mathbb F_3$
+take the three indicator tables on $X=0$, $Y\ne0$ and $X+Y\ne1$, giving total mass five.
+All three conditions fail at $(1,0)$, so $E=5$. On $X=2$ at least one of the last two
+holds and sometimes just one. Thus $E'=4-3=1$ and the remaining rank is one, the largest
+possible.
+
+\begin{proposition}\label{prop:qaryeq}
+Suppose $q>2$. For $r\ge E>0$ equality holds precisely for complete sets of directions on
+$E$ independent summands of dimensions differing by at most one, with all active tables
+of the form $a_v=\one_{\{x_0(v)\}}$ for a common $x_0\in V^*$. For $0<r<E$ equality
+means that the active directions form a basis.
+\end{proposition}
+
+\begin{proof}
+At equality with $r\ge E$ the parts are balanced and positive. In particular $E'=E-e$.
+Each chosen maximizing pivot has mass one. Indeed $d=1$ allows only one positive part and
+for $d\ge2$ the comparison at $j=1$ would be strict if $e>1$. Every active direction
+after restriction comes from just one direction in $H$ other than the pivot, and these
+and the pivot exhaust the active directions in $H$. Thus their masses are unchanged.
+Outside $H$ all active masses are one as proved above. By induction the original tables
+are point indicators, say at $b_v$.
+
+First let $r\ge2E$. Then $d\ge2$. The support outside $H$ is the full set of directions
+outside $\langle v\rangle$ in a $d$-space $U$. Indeed lift a basis of $V/H$ to active
+vectors and adjoin $v$. All lines joining two lifts of independent images are full since
+$h=q$. This gives all directions in the span of the chosen lifts by induction. Joining to
+$v$ gives all of $U$, and the count outside $H$ is tight.
+
+Choose $w\in A\setminus H$ and $J$ as in the proof of the theorem. Every active $u\in H$
+other than $v$ belongs to $J$. Otherwise $w$ is itself a maximizing pivot and the line
+through $w,u$ is full. The direction of $w+u$ is then active outside $H$, forcing $u\in
+U\cap H=\langle v\rangle$. Thus $U$ splits off, with complement $H\cap J\simeq H/\langle
+v\rangle$. Repeating on this complement gives the asserted decomposition. Each summand
+contributes exactly one to $E$ by additivity and positivity. On such a summand the
+centered sum plus one is a nonnegative function of mean one. Its conditional expectation
+given $x(v)$ is $q\one_{\{b_v\}}(x(v))$, since the other evaluations are uniform. It
+therefore vanishes wherever even one prescription fails. Choose a point of positive mass
+in each summand and combine them.
+
+For $E\le r<2E$ a step can have $d=1$, so the preceding splitting need not be available.
+There are $E+q(r-E)$ active directions. At least $r-E$ prescriptions $x(v)=b_v$ must hold
+at every $x$, since $S(x)\ge-E$. Translate to put $b_v=0$ on an active basis. Choose
+independent uniform nonzero values on it. Each of the $(q-1)(r-E)$ other prescriptions
+holds with probability at most $1/(q-1)$ by conditioning on all but one variable. Thus
+every probability is exactly $1/(q-1)$ and the number satisfied is constant. Each
+remaining prescription involves exactly two variables, with right side zero. Indeed two
+independent uniform nonzero variables have sum zero with probability $1/(q-1)$ and every
+other value with smaller probability. Adding another such variable makes the inequality
+strict everywhere since $q>2$. For the exact count at zero see
+also~\cite[Proposition~4.4]{jlpt}.
+
+Condition now on any two variables. All equations using at most one of them have constant
+conditional probability, so those on this pair must occur in every nonzero ratio or none,
+since there is at most one equation per ratio. Each such pair thus contributes one
+satisfied equation when all basis values are nonzero. Setting a single variable to zero
+gains one basis equation and loses one satisfied equation per incident pair. The lower
+bound $r-E$ on the number satisfied permits at most one such pair. The pairs are
+therefore disjoint, giving the required summands and common translation. The converse
+follows by translating the examples of the theorem. For $r<E$ the bound is just $r$.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\begin{corollary}\label{cor:qarycode}
+For a full-support linear code of dimension $r>0$ and length $N$ over $\mathbb F_q$ with
+maximum weight $B$, put $E=qB-(q-1)N$. At fixed $r,E$ the least length is
+\[
+                        \max\{E,F_q(r,E)\}.
+\]
+For $q>2$ and $r\ge E$ equality holds precisely for direct sums of $E$ simplex codes of
+balanced dimensions, up to monomial equivalence. For $r<E$ equality means that some word
+has full weight.
+\end{corollary}
+
+\begin{proof}
+Put the multiplicities of the generator directions at zero. Then $S(x)=(q-1)N-q\wt(xG)$
+for the generator matrix $G$. Use $N\ge |A|$ and $N\ge E$, the latter since $B\le N$. For
+$r\ge E$ equality forces multiplicity one in every active direction. Apply
+Proposition~\ref{prop:qaryeq} for $q>2$ and Proposition~\ref{prop:balanced} for $q=2$.
+The examples in Theorem~\ref{thm:qary} attain the stated length throughout.
+\end{proof}
+
+\subsection{A comparison with weighted minihypers}
+For $q\ge4$ and $E<\sqrt q+1$, an earlier decomposition theorem for weighted minihypers
+already implies the minimum length and its equality cases. We spell out the translation.
+A hyperplane of least column weight has weight $m=N-B$, so $E=N-qm$. Remove copies of the
+complete projective space while possible, each removal decreasing $E$ by one. For the
+remaining parameters assume $r\ge2$. If a direction is missing, average $S$ over nonzero
+functionals vanishing there. Each column vanishes on a fraction $[r-2]_q/[r-1]_q$ of
+them, so the average is $-N/[r-1]_q$. Hence $N\le E[r-1]_q<[r]_q$, as required to expand
+$N$ using only proper subspaces.
+
+For a nonempty remainder take the greedy expansion $N=\sum_{i=1}^{r-1}\epsilon_i[i]_q$,
+with digits at most $q-1$ except that the last nonzero digit chosen may equal $q$. By De
+Beule, Metsch and Storme~\cite[Lemma~2.1]{dbms} one has $m\le\sum_i\epsilon_i[i-1]_q$.
+Hence
+\[
+            E=\sum_i\epsilon_i+
+                   q\left(\sum_i\epsilon_i[i-1]_q-m\right).
+\]
+Since $E<q$ the parenthesis vanishes. The digits now sum to $E$, so in particular each is
+at most $q-1$. Their Theorem~4.4 gives the multiset as a sum of $E$ complete sets of
+directions of subspaces. See also their Corollary~4.5 and Result~1.2 for the unweighted
+result of Hamada, Helleseth and Maekawa. Rank one and the case of a projective line
+follow directly by subtracting the minimum multiplicity. Restoring the removed copies,
+the dimensions must sum to at least $r$, and balancing gives the stated minimum for $r\ge
+E$. Equality requires independent balanced summands. For $r<E$ use $N\ge E$ as before.
+
+\Needspace{14\baselineskip}
+\subsection{The lines through a pivot}
+For the rest of this appendix assume $q>2$. To find the next support size we need to know
+the loss when a restriction fails to split. The following is the counterpart of
+Lemma~\ref{lem:split}.
+
+\begin{lemma}\label{lem:qarysplit}
+Use a maximizing pivot as in Theorem~\ref{thm:qary}, with $d\ge2$. If $e=1$ or all tables
+are homogeneous, then in the line counts one can take $h=q$. More precisely there are a
+decomposition $V=U\oplus H_0$ with $\dim U=d$, $H=\langle v\rangle\oplus H_0$, and a
+subspace $T\le H_0$ such that the active directions outside $H_0$ are exactly those of
+$U+T$ outside $T$, all with mass $e$.
+
+For $T=0$ the support splits into the directions of $U$ and the support on $H_0$.
+Otherwise, writing $A'$ for the restricted support,
+\[
+                 |A|-|A'|\ge [d+1]_q-2 .
+\]
+At equality in this last bound with $e=1$, some restricted table has mass $q-1$.
+\end{lemma}
+
+\begin{proof}
+For $e=1$ the line count already gives $h=q$. In the homogeneous case the possible lifts
+of a direction represented by $y$ are $y+c v$, $c\in\mathbb F_q$. After fixing
+$x(v)=z\ne0$, their masses are placed at the distinct values $-cz$. Thus a nonempty fiber
+giving a constant table must be full. This argument also applies after switching pivots.
+
+Lift a basis of $V/H$ to active vectors and let $U$ be their span together with $v$. As
+in Proposition~\ref{prop:qaryeq} all its directions are active. Fix a lift $w$ in this
+basis. For a zero of its table take $J$ as in Theorem~\ref{thm:qary} and put $H_0=H\cap
+J$. Then $H=\langle v\rangle\oplus H_0$ and $J=\langle w\rangle\oplus H_0$. Call a
+nonzero vector active when its direction is active. Put
+\[
+                        T=\{t\in H_0:w+t\text{ is active}\}.
+\]
+For $t\in H_0$, the line rule through $v$ gives
+\[
+       w+t\text{ active}\iff w+t+cv\text{ active}
+                     \iff t+cv\text{ active}\qquad(c\ne0),
+\]
+where the second equivalence uses the pivot $w$, since $t+cv\notin J$. Consequently $T$
+contains zero and is closed under scaling. For $t,s\in T$ use $w+t$ as a maximizing pivot
+and let $J_t$ be its corresponding space for a zero of its table. Since $v\notin J_t$, at
+most one $s+cv$ lies in $J_t$. As $q>2$ we can choose $c\ne0$ with $s+cv\notin J_t$. This
+vector is active by the equivalences above. The line rule gives $w+t+s+cv$ active, so
+$t+s\in T$.
+
+For $u\in U$ whose image modulo $H$ is independent of that of $w$, add $u-w$ to $w+t$, or
+$w-u$ to $u+t$. The lines are full by the second line count, so $u+t$ is active exactly
+for $t\in T$. If $u=\lambda w+\mu v$, $\lambda\ne0$, use scalar closure and the displayed
+equivalences instead. This proves the support description. The masses follow by comparing
+pivots with $v$ or $w$.
+
+If $0\ne t\in T$, all $[d+1]_q-1$ directions in $U+\langle t\rangle$ other than $\langle
+t\rangle$ occur. Since $(U+\langle t\rangle)\cap H=\langle v,t\rangle$, only the image of
+$t$ can remain after restriction. This proves the bound. Equality requires that $t$ was
+absent and its image survives. For $e=1$ the $q-1$ directions of $t+cv$ with $c\ne0$
+contribute $q-1$ unit masses to this image. Their table has minimum zero since its mass
+is less than $q$.
+\end{proof}
+
+\subsection{The next support in high rank}
+Write $r=sE+b$, $0\le b<E$, and $p=E-b$ as in Appendix~\ref{app:isolation}.
+\begin{theorem}\label{thm:qarynext}
+Suppose $q>2$, $E\ge2$ and $s\ge2$. The first positive excess of $|A|$ over $F_q(r,E)$
+for homogeneous tables is
+\[
+             \begin{cases}
+               (q-1)q^{s-1}&p\ge2,\\
+               q^s-1&p=1.
+             \end{cases}
+\]
+The same holds for arbitrary tables except over $\mathbb F_4$, where the first positive
+excess is $[s]_4$ for every $p$.
+\end{theorem}
+
+\begin{proof}
+Follow the restrictions in Theorem~\ref{thm:qary}. An unbalanced final list costs at
+least $(q-1)q^{s-1}$ extra. If $p=1$ it costs at least $q^s$ extra. Indeed the last
+balancing move saves the difference between the two marginal costs. For two resulting
+parts $i\le j$ this is $q^j-q^{i-1}$, and for $p=1$ we have $j\ge s+1$.
+
+Suppose then that the list is balanced. At each step $d\ge se$, and there is no padding.
+Consider first a pivot of mass one. By Lemma~\ref{lem:qarysplit} either the support
+splits and the loss is exactly $[d]_q$, or the loss is at least $[d]_q+q^d-2$. In the
+latter case the total excess is at least $q^d-1$. Indeed if there is no further excess,
+the restricted instance attains equality, so all its active masses are one. This excludes
+the borderline loss by the same lemma.
+
+Now let $e\ge2$. For homogeneous tables take $h=q$ and for general tables
+$h=\max(2,q/\gcd(q,e))$ as before. The excess at the step is at least
+\[
+  \sum_{j=0}^{d-1}\bigl(h^j-q^{\lfloor j/e\rfloor}\bigr)
+             \ \ge\ [se]_h-e[s]_q .
+\]
+This is at least $q^s$ unless $(q,e,h)=(4,2,2)$, when the right side is $[s]_4$. To see
+this, increasing $s$ by one multiplies the right side by at least $q$, since $h^e\ge q$
+and $[e]_h\ge e$. At $s=2$, $e=2$, either $h=q$ or $q=2h$ with $h\ge4$, apart from the
+exception. In both cases $1+h+h^2+h^3\ge q^2+2(q+1)$. For $e\ge3$ use $q\le eh$ and
+\[
+       [2e]_h\ge h^2(4^{e-1}-1)
+           \ge h^2(3e^2/2+e/4)\ge q^2+e(q+1).
+\]
+The middle inequality follows by induction from $e=3$.
+
+These bounds suffice for arbitrary tables. For a homogeneous initial system use just the
+first step with excess. Earlier steps split, and we can choose complements containing the
+remaining support. No surviving table is then shifted. Thus the system is homogeneous at
+the first step with excess, so we may use $h=q$ there even if the restriction
+subsequently creates inhomogeneous tables.
+
+For $p\ge2$ replace $s,s$ by $s-1,s+1$. For $p=1$ use $E$ spaces of dimension $s+1$, two
+meeting in a single direction and otherwise independent. Count the common direction
+twice in the tables. The minimum is the sum of the individual minima, by choosing forms vanishing on
+the intersection but nonzero on each space. These examples have the claimed homogeneous
+supports.
+
+The exceptional lower bound over $\mathbb F_4$ comes from $h=2$ and $e=2$. To attain it,
+replace two balanced parts $s,s$ or $s,s+1$ by their sum $d$. In $\mathbb F_4^d$ take all
+nonzero binary vectors as representatives. They give distinct directions, since their
+only possible nonzero binary scalar ratio is one. On each put the indicator of the kernel
+of $\operatorname{Tr}_{4/2}$. The summand is $2(-1)^{\operatorname{Tr}_{4/2}(x(v))}$.
+These traces run through all binary linear forms as $x$ varies, by surjectivity of the
+trace on each basis coordinate. Thus the negative minimum is two. The support $2^d-1$
+exceeds the original cost by $[s]_4$ in either case.
+\end{proof}
+
+\subsection{The next support in lower rank}
+For $2\le r<E$ the first larger support has size $r+1$. Take a basis and one further
+direction with positive multiplicities summing to $E$, all placed at zero. One may use
+the sum of the first two basis vectors, since a functional can be nonzero on all these
+vectors for $q>2$. The remaining range has two exceptions for affine equations.
+
+\begin{theorem}\label{thm:qarylow}
+Let $q>2$ and $2\le E\le r<2E$. For homogeneous tables the first positive excess in
+support is $q-1$. For arbitrary tables the same holds except when $q=4$, or when $q=3$
+and $r\le2E-2$. In either exception the first positive excess is one.
+\end{theorem}
+
+\begin{proof}
+Put $j=|A|-F_q(r,E)$ and let $m$ count tables with more than one positive entry.
+Homogeneous tables have $m=0$, but a restriction may create tables of this kind. We prove
+that $j\ge q-1$ whenever $j>0$ outside the exceptional parameter ranges. In the
+exceptional ranges we prove $j+m\ge q-1$ whenever $j>0$. This recovers the homogeneous
+bound there as well.
+
+Suppose otherwise and take a counterexample of least rank. As $j<q-1$, even the last
+balancing move is unaffordable, so all parts in the proof of Theorem~\ref{thm:qary} are
+ones and twos. In particular $e\le d\le 2e$ at every step and $E'=E-e$. Restriction
+increases $m$ by at most the support loss beyond the pivot. Indeed creating a table of
+this kind from single-entry tables requires merging at least two directions.
+
+\emph{The pivot mass.}
+For $e\ge3$ the excess at the first step is at least $[e]_h-e\ge q-1$. For the last
+inequality use $q\le eh$ and $[e]_h\ge eh+e-1$ for $e\ge3$, $h\ge2$ except at
+$(e,h)=(3,2)$, when $q=3$.
+
+If $e=2$, every line through $v$ and an active point outside $H$ is full. Indeed, a
+shorter line would require even $q$ and $q/2+1$ active points, all of mass two. After
+restriction at $v$ the combined table from the others is constant of mass $q$. Thus each
+has two unit entries. The same holds for $v$ by interchanging pivots. When $q=4$ the
+three such tables contradict $j+m<3$.
+
+For $q\ge8$, write two of the directions as $v,w$. The four pairs of their prescribed
+values must yield prescribed values on every third active direction of the line. Indeed
+by the joint restriction argument each such direction is a maximizing pivot at every
+unprescribed value. The other tables then sum to the constant one, so two of their
+prescriptions cannot hold together. For $v+cw$ to take only two values on the four pairs,
+$c$ times the difference of the two values on $w$ must equal the difference on $v$, since
+the characteristic is two. This allows only one third direction, whereas the short line
+has $q/2+1$ active points. Hence all these lines are full. There are at least $d-1$
+independent images in $V/H$, so the loss is at least $1+q(d-1)$, exceeding the cost
+$2+q(d-2)$ by $q-1$.
+
+It follows that $e=1$. If $d=2$, Lemma~\ref{lem:qarysplit} forces a splitting, since
+otherwise the excess is at least $q^2-2$. This removes one part of size two with no
+excess, leaving $j$ and the number $2E-r$ of singleton parts unchanged, with no increase
+in $m$. The remaining system contradicts minimality. If $E-1=1$ the bound already
+requires every direction, so a positive excess is impossible.
+
+\emph{A single rank drop.}
+We have $d=1$. Translate so that the pivot table is supported at zero. At the chosen
+$x(v)=z\ne0$ the restricted problem has rank $r-1$ and parameter $E-1$. The excess cannot
+increase. In fact each direction lost beyond the pivot lowers $j$ by one, paying for any
+increase in $m$. For $q=3$ the number of singleton parts can only decrease, so a bound on
+$j$ alone will still suffice if required. A positive remaining excess would therefore
+give a smaller counterexample. At the boundary $r-1=2(E-1)$ it contradicts
+Theorem~\ref{thm:qarynext}, and at $E-1=1$ every direction is required. Thus the
+restriction attains equality.
+
+In each surviving fiber the total mass is one modulo $q$, since normalization subtracts a
+multiple of $q$ and the new tables are point indicators. Such a fiber cannot become
+constant at any other $z$. Consequently every nonzero choice of $z$ leaves rank $r-1$ and
+is maximizing. Applying the same argument to each of them gives equality for every such
+restriction.
+
+A fiber with $l\ge2$ active lifts must occur. Otherwise every nonempty fiber survives and
+the excess $j>0$ would be unchanged. This fiber loses at least $l-1$ directions, so $l\le
+j+1\le q-1$. We bound its size by comparing its variance on the nonzero slices with that
+on the one uncontrolled slice $z=0$.
+
+Represent the lifts by $y+cv$ and write $f_c$ for their tables with the means subtracted.
+Let $V_0=(q-1)/q^2$, the least variance of a nonconstant integer table on $q$ points.
+Indeed $q^2$ times the variance is the sum of the squared differences over unordered
+pairs. At least $q-1$ pairs have unequal values, with equality in the variance bound only
+for a point indicator or its complement after normalization. For independent uniform
+$t,z\in\mathbb F_q$ the variables $t+cz$ are pairwise independent. With $\|\cdot\|_2$
+taken for the uniform distribution on $t$,
+\[
+ l V_0\le D:=\sum_c\|f_c\|_2^2
+       =\frac1q\sum_z\left\|\sum_c f_c(t+cz)\right\|_2^2
+       \le\frac{lD+(q-1)V_0}{q}.
+\]
+The identity uses pairwise independence. At $z=0$ Cauchy--Schwarz gives the bound $lD$,
+and at every other $z$ the combined table is constant or normalizes to a point indicator.
+Thus $l(q-l)\le q-1$. Since $2\le l\le q-1$, factoring as $(l-1)(q-1-l)\le0$ forces
+$l=q-1$ and equality throughout.
+
+Equality at $z=0$ makes all tables in this fiber identical. Equality for $z\ne0$ means
+that the fiber survives every such restriction. Thus its mass is one modulo $q$. Each
+table has variance $V_0$, and $q-1$ copies of a point indicator have the wrong mass
+modulo $q$. The tables are therefore complements of the same point indicator. This fiber
+accounts for all $q-2$ units of excess. Every other nonempty fiber consists of a single
+unit table. In particular $m\ge q-1$, impossible in either exceptional range under the
+assumption $j+m<q-1$.
+
+Write $t_0$ for the common zero and $c_0$ for the absent offset. For $z\ne0$ the
+resulting prescription is $x(y)=t_0-c_0z$, the only value missed by all $q-1$ shifted
+zeros. All the other prescriptions too depend affinely on $z$, and the directions in the
+quotient are fixed. By Proposition~\ref{prop:qaryeq} they are simultaneously soluble for
+every $z\ne0$, hence also at $z=0$ by affine interpolation between two nonzero values. At
+zero this gives a choice of $x$ for which all $q-1$ exceptional tables vanish together.
+
+Start from this solution at zero. In the summand containing the direction of $y$ keep its
+value $t_0$, adding a nonzero functional vanishing on $y$ if this summand is a plane. In
+each other summand add any nonzero functional. The pivot contributes $q-1$, the
+exceptional fiber $-(q-1)^2$, the other $E-2$ summands $-1$ each. If the summand of $y$
+is a plane its other $q$ directions contribute $-q$ in total. Even omitting this last
+gain the sum is at most $-(q-1)(q-2)-(E-2)$, below $-E$ for $q\ge4$. For $q=3$ we are
+outside the exceptional range, so $r=2E-1$. All the remaining summands are planes and the
+extra $-q$ gives the contradiction.
+
+\emph{Examples.}
+To gain $q-1$ directions, enlarge one singleton to a plane through a direction of another
+summand, keeping the shared point twice. The quaternary example in
+Theorem~\ref{thm:qarynext} also works for $s=1$. For $q=3$ and two singleton parts, on
+their two axes use the tables $\one_{\{0\}}$ and $\one_{\{z\ne0\}}$, and on their sum use
+$\one_{\{z\ne0\}}$. The total mass is five. A zero value on the first axis satisfies its
+own condition. A nonzero value there forces at least one of the other conditions, and
+exactly one when the second value is zero. Thus the negative minimum is $5-3=2$.
+\end{proof}
+
+\Needspace{14\baselineskip}
+\subsection{The next length over a larger field}
+
+\begin{corollary}\label{cor:qarylength}
+Fix $q>2$ and $r,E\ge2$. The first positive difference between the length of a
+full-support linear code and the minimum in Corollary~\ref{cor:qarycode} is
+\[
+         \begin{cases}
+            q &r<2E,\\
+            (q-1)q^{s-1}&r\ge2E,\ p\ge2,\\
+            q^s&r\ge2E,\ p=1 .
+         \end{cases}
+\]
+For projective codes, meaning that all generator directions are distinct, one needs $E\le
+q^{r-1}$. In this range the same minimum and gap hold with the following exceptions for
+the gap.
+\begin{itemize}
+\item For $E>q^{r-1}-q+1$ or $(r,E)=(3,2)$ only the minimum occurs.
+\item For $E=2$, $r=2s+1\ge5$, the gap is $(q^2-1)q^{s-1}$.
+\end{itemize}
+\end{corollary}
+
+\begin{proof}
+Every length is $E$ modulo $q$. For $r\ge2E$ apply the homogeneous case of
+Theorem~\ref{thm:qarynext}, since equality in support forces multiplicity one by
+Proposition~\ref{prop:qaryeq}. At $p=1$ the support gap $q^s-1$ thus rounds up to a
+length gap of $q^s$. The same constructions give the stated lengths. For $r\le E$ start
+with a basis with total multiplicity $E$ and replace one copy of a basis point by all the
+points of a two-space through it and another basis point. A functional nonzero on every
+basis vector attains all block maxima. For $E<r<2E$ enlarge one singleton to a two-space
+sharing one direction with an existing two-space. Again the length increases by $q$.
+
+Now assume projectivity. Then $E\le B\le q^{r-1}$ by counting directions outside a
+hyperplane. Increasing the minimum length $E$ for $r\le E$ by $q$ requires $B=E+q-1$,
+giving the first threshold. For $r\le E$ realize length $E$ by spanning points off a
+hyperplane. If allowed by the threshold, take $E+q-1$ such points including the affine
+part of a projective line, and add its point at infinity. This set can span, since the
+affine line spans two dimensions and there are at least $r-2$ further places. Every
+hyperplane contains at least one of the chosen points, and the original hyperplane
+contains just one. Hence the parameter is still $E$.
+
+For $r>E$ the minimum is already projective. If $E=2$, Corollary~\ref{prop:twoflats}
+leaves just two independent spaces. Balancing their dimensions gives both assertions in
+odd rank. For $E\ge3$ and $p=1$ in high rank, identify one relation between three of the
+$E$ spaces of dimension $s+1$, using a nonzero component in each. More precisely,
+quotient their direct sum by the line of this relation. The images are pairwise disjoint
+off zero. A functional nonzero on each summand and killing the three components gives the
+claimed maximum weight.
+
+The same quotient works for $E\ge3$, $E<r<2E$ after increasing a singleton to a plane.
+Take the relation through this plane, another plane and a third summand. Choose a nonzero
+functional on every summand, prescribing the value on the first plane's component last so
+that the relation is killed. This is possible even for a prescribed value of zero. For
+$s\ge2$ and $p\ge2$ no quotient is needed.
+\end{proof}
+
+At $r=1$ we have $N=E$. At $E=1$ the support bound forces all $[r]_q$ directions, and
+hence $N=[r]_q$ by Proposition~\ref{prop:qaryeq}.
