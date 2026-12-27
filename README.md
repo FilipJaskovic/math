@@ -4,7 +4,7 @@ This repository contains mathematical manuscripts and Lean formalizations on pro
 
 My involvement was largely limited to selecting the problems and steering the models when necessary. By steering, I mean things like suggesting approaches, pointing out when a model is on the wrong track, or asking it to explore specific ideas further, etc.
 
-[**Manuscript catalogue**](CONTENTS.md) · [Lean library](lean/) · [Release history](history.md)
+[**Release history**](history.md) · [Manuscript catalogue](CONTENTS.md) · [Lean library](lean/)
 
 ## Selected work
 
