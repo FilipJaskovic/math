@@ -61,6 +61,16 @@ For a reduced self-orthogonal code $C$, the covering radius satisfies $22R(C^\pe
 
 ## Set theory
 
+### [Three extendible cardinals and the HOD conjecture](preprints/Three-extendible-cardinals-and-the-HOD-conjecture-December-29-2026/three-extendible-cardinals-and-the-hod-conjecture.pdf)
+
+Filip Jaškovič · 29 December 2026
+
+[PDF](preprints/Three-extendible-cardinals-and-the-HOD-conjecture-December-29-2026/three-extendible-cardinals-and-the-hod-conjecture.pdf) · [LaTeX](preprints/Three-extendible-cardinals-and-the-HOD-conjecture-December-29-2026/build/main.tex) · [BibTeX citation](preprints/Three-extendible-cardinals-and-the-HOD-conjecture-December-29-2026/README.md#citation) · [Audit](preprints/Three-extendible-cardinals-and-the-HOD-conjecture-December-29-2026/AUDIT.md)
+
+From two extendible cardinals, the [Berkeley Inner Model Theory Group’s construction](https://math.berkeley.edu/~goldberg/Papers/CanonicalModel.pdf) and a transfer argument give a transitive set model of ZFC with a supercompact cardinal in which the HOD hypothesis fails. Three suffice for such a model with an extendible cardinal.
+
+The proof uses the club filter at a single regular cardinal. A countable set of ordinals chosen before Woodin’s forcing witnesses the failure of HOD covering in the resulting rank. The argument avoids the class iteration and the computation of successors of singular cardinals in the proof of Berkeley’s Theorem 3.11.
+
 ### [The Partition Principle does not imply uniqueness of cardinal sums](preprints/The-Partition-Principle-does-not-imply-uniqueness-of-cardinal-sums-December-12-2026/partition-principle-and-cardinal-sums.pdf)
 
 Filip Jaškovič · 12 December 2026

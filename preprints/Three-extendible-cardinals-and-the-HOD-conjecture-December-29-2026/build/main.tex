@@ -1,0 +1,599 @@
+\documentclass[12pt,reqno,a4paper]{amsart}
+
+\usepackage{amssymb,amscd,booktabs,enumitem,microtype,needspace}
+\usepackage{xcolor}
+\definecolor{linkblue}{RGB}{8,166,241}
+\definecolor{externalblue}{RGB}{0,0,255}
+\usepackage[colorlinks,linkcolor=linkblue,citecolor=externalblue,
+  urlcolor=externalblue,filecolor=externalblue,bookmarksnumbered,unicode]{hyperref}
+
+\setlength{\textwidth}{407pt}
+\setlength{\textheight}{646pt}
+\calclayout
+\raggedbottom
+\AtBeginDocument{%
+  \addtolength{\abovedisplayskip}{2.5pt minus 1.25pt}%
+  \addtolength{\belowdisplayskip}{2.5pt minus 1.25pt}%
+  \addtolength{\abovedisplayshortskip}{2.5pt minus 1.25pt}%
+  \addtolength{\belowdisplayshortskip}{2.5pt minus 1.25pt}%
+}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\setlist{leftmargin=*,topsep=4pt,itemsep=3pt,parsep=0pt}
+
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ZF}{\mathsf{ZF}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\HH}{\mathsf{HH}}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\res}{\mathbin{\upharpoonright}}
+\DeclareMathOperator{\HOD}{HOD}
+\DeclareMathOperator{\cf}{cf}
+\DeclareMathOperator{\dom}{dom}
+\DeclareMathOperator{\ran}{ran}
+\DeclareMathOperator{\rank}{rank}
+
+% Use one line of the AMS title margin for the second line of the title.
+\AddToHook{cmd/@settitle/before}{\global\advance\topskip by -14pt\relax}
+\title[Three extendible cardinals and the HOD conjecture]{Three extendible cardinals\\
+  and the HOD conjecture}
+\author{Filip Jaškovič}
+\date{29 December 2026}
+\subjclass[2020]{Primary 03E45, 03E55. Secondary 03E35}
+\keywords{HOD hypothesis, extendible cardinals, supercompactness}
+\hypersetup{
+  pdftitle={Three extendible cardinals and the HOD conjecture},
+  pdfauthor={Filip Jaškovič},
+  pdfsubject={Inner models and large cardinals},
+  pdfkeywords={HOD hypothesis, extendible cardinals, supercompactness, approximation and cover}
+}
+
+\begin{document}
+\begin{abstract}
+Assuming three extendible cardinals, we obtain a transitive set model
+of $\ZFC$ in which there is an extendible cardinal and the HOD hypothesis
+fails. Two extendible cardinals suffice for the corresponding result
+with a supercompact cardinal.
+
+We use the canonical inner model constructed by the Berkeley Inner Model
+Theory Group. A covering argument at a single regular cardinal allows us
+to replace the class iteration in their refutation of Woodin's HOD
+conjecture by Woodin's set forcing.
+
+The key observation is that one can choose, before forcing, a countably
+infinite set of ordinals $x$ such that in the resulting rank model every
+set in HOD of HOD-cardinality below the preserved supercompact cardinal
+meets $x$ in only finitely many points.
+\end{abstract}
+\maketitle
+\vspace{-\baselineskip}
+
+\section{The club filter}\label{sec:club}
+
+In their refutation of the HOD conjecture the Berkeley Inner Model Theory
+Group \cite[Theorem~3.11]{B} assumes a proper class of extendible cardinals.
+They compute successors of singular limits of extendibles in their model
+$N$, force over $N$ by a class iteration and take a rank of the extension.
+We use the club filter at one regular cardinal. The rank supplied by
+Woodin's set forcing then suffices.
+
+Work in $V\models\ZFC$. Fix a regular uncountable cardinal $\rho$ and put
+\[
+                 S=\{\xi<\rho\mid\cf^V(\xi)=\omega\}.
+\]
+Let $K$ be an inner model of $\ZFC$. If $\xi\in S$ is regular in $K$,
+then $a\cap\xi$ is bounded in $\xi$ for every $a\in K$ of $K$-cardinality
+less than $\xi$. A strictly increasing cofinal $\omega$-sequence in $\xi$
+therefore meets each such $a$ only finitely often. This obstruction
+to covering occurs in Woodin's proof of the HOD dichotomy
+\cite[proof of Theorem~3.39, pp.~25--26]{W17}. See also Goldberg
+\cite[proof of Theorem~2.2]{T} and Goldberg and Sargsyan
+\cite[proof of Proposition~3.12 and footnote~3]{GS}.
+
+We seek a club of ordinals regular in all the models of $\HOD$ in
+Section~\ref{sec:forcing}. Suppose that for each $A\in K\cap\Pow(\rho)$
+some club $D\subseteq\rho$ in $V$ satisfies
+\begin{equation*}\tag{*}\label{eq:decision}
+                 D\cap S\subseteq A\text{ or }D\cap S\cap A=\varnothing.
+\end{equation*}
+Neither $D$ nor the trace of the $\omega$-club filter is assumed to belong to $K$.
+
+\begin{lemma}\label{lem:club}
+Assume \eqref{eq:decision}. Then $\rho$ is strongly inaccessible in $K$,
+and there is a club $C\subseteq\rho$ in $V$ consisting of strongly
+inaccessible cardinals of $K$.
+\end{lemma}
+
+\Needspace{7\baselineskip}
+\begin{proof}
+Suppose $\cf^K(\xi)<\xi$ for stationarily many $\xi\in S$. By Fodor's
+lemma there is a $b<\rho$ such that
+\[
+             T=\{\xi<\rho\mid b<\xi,\ \cf^K(\xi)=b\}
+\]
+meets $S$ stationarily. Since $T\in K$, we can choose in $K$ a sequence
+$\langle c_\xi\mid\xi\in T\rangle$ of increasing cofinal maps
+$c_\xi:b\to\xi$. For each $i<b$, pressing down $\xi\mapsto c_\xi(i)$ on
+$T\cap S$ in $V$ gives a $\gamma_i$ such that
+\[
+ A_i=\{\xi\in T\mid c_\xi(i)=\gamma_i\}
+\]
+meets $S$ stationarily. Now $A_i\in K$, so by \eqref{eq:decision} there is
+a club $D_i$ with $D_i\cap S\subseteq A_i$. Any two distinct points of
+$S\cap\bigcap_{i<b}D_i$ would have the same cofinal map.
+
+Fix a club $D\subseteq\rho$ such that every $\xi\in D\cap S$ is regular
+in $K$. By Goldberg's argument \cite[Theorem~2.11]{G} every limit point
+of $D$ is regular in $K$. Indeed, if $\xi$ were a limit point of $D$ with
+$b=\cf^K(\xi)<\xi$, then $\cf^V(\xi)>\omega$. Take in $K$ an increasing
+cofinal map $f:b\to\xi$. In $V$ form a strictly increasing $\omega$-sequence
+above $b$, alternating between $D\cap\xi$ and $\ran(f)$. Its supremum
+$\gamma$ is below $\xi$ and belongs to $D\cap S$. But
+$\ran(f)\cap\gamma$ is in $K$ and is cofinal in $\gamma$ of order type
+at most $b<\gamma$.
+
+Suppose $K$ has an injection $f:\rho\to\Pow(\alpha)^K$ for some $\alpha<\rho$.
+For each $i<\alpha$ apply \eqref{eq:decision} to the set
+\[
+                        \{\xi<\rho\mid i\in f(\xi)\}.
+\]
+Then $f$ would be constant on the intersection of $S$ with the resulting
+$\alpha$ clubs. Thus $\rho$, regular in $K$ by downward absoluteness, is
+a strong limit there. Intersect the club of $K$-regulars with the club
+of closure points above $\omega$ of $\alpha\mapsto(2^{|\alpha|})^K$.
+Every point of this intersection is a strong limit in $K$.
+\end{proof}
+
+\section{Covering in homogeneous extensions}\label{sec:forcing}
+
+Let $N$ be a transitive inner model of $\ZF$. Suppose that
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item\label{it:seq} every function $\omega\to\rho$ in $V$ belongs to $N$, and
+\item\label{it:club} each subset of $P_{\omega_1}(\rho)$ in $N$ contains or
+is disjoint from a club in $P_{\omega_1}(\rho)$ computed in $V$.
+\end{enumerate}
+By \ref{it:seq}, $P_{\omega_1}(\rho)$ is the same in $N$ and in $V$.
+
+\begin{theorem}\label{thm:uniform}
+There is a club $C\subseteq\rho$ in $V$ with the following property.
+Let $\Q\in N$ be any set forcing which is ordinal definable and weakly
+homogeneous in $N$, let $G\subseteq\Q$ be $V$-generic, and let
+$\theta>\rho$ be any ordinal such that
+\[
+                 W=V_\theta^{N[G]}\models\ZFC.
+\]
+Put $H=\HOD^W$. Every $\xi\in C$ is strongly inaccessible in $H$. For
+each $\xi\in C\cap S$, every strictly increasing cofinal map $s:\omega\to\xi$
+in $V$ belongs to $W$ and satisfies
+\begin{equation}\label{eq:finite}
+  |\ran(s)\cap a|<\omega\text{ for every }a\in H\text{ with }|a|^H<\xi.
+\end{equation}
+In particular, for every uncountable cardinal $\kappa<\rho$ of $W$, some
+countable subset of $\rho$ in $W$ has no cover in $H$ of $H$-cardinality
+less than $\kappa$.
+\end{theorem}
+
+\Needspace{7\baselineskip}
+\begin{proof}
+In $V$ put $K=\HOD^N$. As in the proof of \cite[Proposition~3.12]{B},
+project the club filter by $x\mapsto\sup x$. Given $A\in K\cap\Pow(\rho)$,
+apply \ref{it:club} to the set
+\[
+              \{x\in P_{\omega_1}(\rho)\mid\sup x\in A\},
+\]
+which belongs to $N$. Let $E$ be the deciding club. In $V$ choose
+$d_u\in E$ for each finite $u\subseteq\rho$, recursively on $|u|$, so that
+\[
+                     u\cup\bigcup_{v\subsetneq u}d_v\subseteq d_u.
+\]
+There is a club $D\subseteq\rho$ of ordinals $\xi$ such that
+$d_u\subseteq\xi$ for every finite $u\subseteq\xi$. For $\xi\in D\cap S$
+let $u_n$ consist of the first $n$ terms of a cofinal $\omega$-sequence
+in $\xi$. Then $\bigcup_{n<\omega}d_{u_n}$ belongs to $E$ and has
+supremum $\xi$. Thus $D$ witnesses \eqref{eq:decision} for $A$.
+Fix the club $C$ given by Lemma~\ref{lem:club}.
+
+\medskip
+Take $\Q,G,\theta$ as in the theorem. Every finitary relation on ordinals
+in $H$ belongs to $K$. Let $R\subseteq\eta^m$ be such a relation,
+where $\eta<\theta$ and $m<\omega$. Let $\varphi(u,p)$ define membership
+in $R$ over $W$ from a finite tuple $p$ of ordinals. For $u\in\eta^m$,
+\[
+  u\in R\Longleftrightarrow
+  {\Vdash_{\Q}^{N}}\bigl(V_{\check\theta}\models\varphi(\check u,\check p)\bigr).
+\]
+Indeed, $G$ is $N$-generic and every automorphism of $\Q$ fixes the check
+names. By weak homogeneity no two conditions can force opposite answers
+\cite[Theorem~8]{U}. Since the order is ordinal definable in $N$, the
+right-hand side defines $R$ in $N$ from ordinals. Its elements are finite
+tuples of ordinals, so $R\in K$. Compare \cite[\S2]{WDR} for the whole
+extension.
+
+A cofinal map in $H$ from a smaller ordinal into $\xi\in C$ would
+therefore belong to $K$. If $f:\xi\to\Pow(\alpha)^H$ were an injection
+in $H$ for some $\alpha<\xi$, then
+\[
+                 \{(\nu,i)\in\xi\times\alpha\mid i\in f(\nu)\}\in K.
+\]
+Its sections would give an injection of $\xi$ into $\Pow(\alpha)^K$
+in $K$. Thus $\xi$ is strongly inaccessible in $H$.
+
+\medskip
+For $\xi\in C\cap S$ the map $s$ belongs to $N$ by \ref{it:seq} and has
+rank below $\rho$, so $s\in W$. As in Section~\ref{sec:club}, regularity in $H$ gives
+\eqref{eq:finite}. For any fixed $\kappa<\rho$ we may choose both
+$\xi\in C\cap S$ above $\kappa$ and such an $s$ in $V$, before fixing
+$\Q$, $G$ or $\theta$. Then $\ran(s)$ witnesses the last assertion
+whenever $\kappa$ is an uncountable cardinal in $W$.
+\end{proof}
+
+In fact, for every infinite $x\subseteq\ran(s)$ in $W$,
+\[
+           \min\{|a|^H\mid a\in H,\ x\subseteq a\}=\xi,
+\]
+since $\xi$ itself covers $x$. Neither the regularity of $\rho$ in $W$
+nor the membership of $C$ or $S$ in $H$ is required.
+
+\Needspace{12\baselineskip}
+\section{The Berkeley model}\label{sec:berkeley}
+
+The HOD hypothesis $\HH$ asserts that arbitrarily large regular uncountable
+cardinals $\lambda$ are not $\omega$-strongly measurable in $\HOD$
+\cite[Definition~3.42]{W17}. At each such $\lambda$, for every nonzero
+$\HOD$-cardinal $\eta$ with $(2^\eta)^{\HOD}<\lambda$, there is a sequence
+in $\HOD$ partitioning
+\[
+                   E^\lambda_\omega=\{\xi<\lambda\mid\cf(\xi)=\omega\}
+\]
+into $\eta$ stationary sets \cite[Definition~7.9]{W}. Cofinality and
+stationarity are computed in the universe asserting $\HH$.
+
+In $\ZF$ we use Woodin's definition \cite[Definition~6.4]{ABL}. A cardinal
+$s$ is supercompact if for each $\alpha>s$ there are $\beta>\alpha$,
+a transitive set $D$ and an elementary embedding
+\[
+                  j:V_\beta\longrightarrow D
+\]
+with critical point $s$ such that $j(s)>\alpha$ and $ {}^{V_\alpha}D\subseteq D$.
+Every extendible cardinal is supercompact in this sense \cite[p.~35]{ABL}.
+
+\begin{corollary}\label{cor:local}
+Suppose $N$ and $\rho$ satisfy \ref{it:seq} and \ref{it:club},
+$\kappa<\rho<\delta$, and $\kappa$ and $\delta$ are supercompact in $N$.
+There is a set forcing $\Q\in N$ such that for every $V$-generic
+$G\subseteq\Q$,
+\[
+ V_\delta^{N[G]}\models
+       \ZFC+\text{“$\kappa$ is supercompact”}+\neg\HH.
+\]
+If $\kappa$ is extendible in $N$, then $\kappa$ is extendible in
+$V_\delta^{N[G]}$ for every such $G$.
+\end{corollary}
+
+\begin{proof}
+Take Woodin's forcing at $\delta$ in $N$ \cite[Theorem~6.6(i)--(iii)]{ABL}.
+It is homogeneous and definable without parameters over $V_\delta^N$,
+hence ordinal definable in $N$ from $\delta$. Since $G$ is $N$-generic,
+$W=V_\delta^{N[G]}$ satisfies $\ZFC$ and $\kappa$ remains supercompact
+in $W$, and extendible if it was extendible in $N$.
+
+Suppose $W\models\HH$. Since $\kappa$ is strongly compact in $W$,
+Goldberg's theorem \cite[Theorem~2.2]{T} gives $\kappa$-cover for $H=\HOD^W$
+at every ordinal (see also \cite[proof of Proposition~2.3, Case~2]{G}). In particular every countable subset of
+$\rho$ in $W$ is contained in some $a\in H$ with $|a|^W<\kappa$.
+Then $|a|^H<\kappa$, since an injection from $\kappa$ into $a$ in $H$
+would persist in $W$. This contradicts Theorem~\ref{thm:uniform}.
+\end{proof}
+
+When $\kappa$ is extendible, Woodin's dichotomy \cite[Theorem~10.1]{W}
+under $\HH$ makes $H$ a weak extender model for the supercompactness of
+$\kappa$ in $W$, which already gives $\kappa$-cover
+\cite[Definition~8.2(1) and Theorem~8.30]{W}.
+
+Assume there is a proper class of supercompact cardinals and fix
+extendibles $\varepsilon<\kappa<\delta$. Take $N$ as in
+\cite[Definition~2.2]{B} and put $\rho=(\kappa^+)^V$. By
+\cite[Proposition~2.4 and Theorem~2.8]{B}, $N$ and $\rho$ satisfy
+\ref{it:seq} and \ref{it:club}. By \cite[Theorem~3.7]{B}, $N$ has
+$\varepsilon$-cover and $\varepsilon$-approximation in the sense of
+\cite[Definition~3.4]{B}, with size measured by surjections from ranks.
+Since $\varepsilon$ is inaccessible, the transfer theorem
+\cite[Theorem~3.9]{B} applies to both $\kappa$ and $\delta$. Thus both
+are extendible in $N$, and Corollary~\ref{cor:local} gives
+\[
+ V_\delta^{N[G]}\models
+       \ZFC+\text{“$\kappa$ is extendible”}+\neg\HH.
+\]
+This argument uses neither Theorem~3.10 nor Proposition~3.13 of \cite{B}.
+
+\Needspace{9\baselineskip}
+It follows that $V$ itself contains a transitive set model of
+\[
+      \ZFC+\text{``there is an extendible cardinal''}+\neg\HH.
+\]
+In $V[G]$ take a countable elementary submodel of $W$. The existence of
+a real coding a well-founded model of the displayed theory is $\Sigma^1_2$.
+Indeed, with a satisfaction relation included in the code, the truth
+clauses and the axioms of the theory can be checked arithmetically, and
+well-foundedness is $\Pi^1_1$. By Shoenfield absoluteness there is such
+a code in $V$. Its transitive collapse gives the assertion.
+
+Aguilera, Bagaria and Lücke \cite[Definition~1.3]{ABL} formulate the
+HOD conjecture as the provability of $\HH$ from an extendible cardinal. Since every extendible cardinal is
+supercompact \cite[Lemma~7.13]{W}, the same model also witnesses failure
+of the implication from a supercompact cardinal to $\HH$ discussed in
+\cite[p.~249]{W}.
+
+\section{The number of extendible cardinals}\label{sec:bounds}
+
+\begin{theorem}\label{thm:bounds}\leavevmode
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item\label{it:sc} If there are two extendible cardinals, there is a
+transitive set model of
+\[
+           \ZFC+\text{“there is a supercompact cardinal”}+\neg\HH.
+\]
+\item\label{it:ext} If there are three extendible cardinals, there is a
+transitive set model of
+\[
+           \ZFC+\text{“there is an extendible cardinal”}+\neg\HH.
+\]
+\end{enumerate}
+In the presence of a proper class of supercompact cardinals, one extendible
+cardinal suffices in \ref{it:sc} and two suffice in \ref{it:ext}.
+\end{theorem}
+
+The Berkeley group states a general downward absoluteness result for
+its model \cite[Theorem~3.10]{B}. To transfer supercompactness we use
+norm approximation alone. We adapt the arguments of Hamkins
+\cite[Main Theorem~3, Lemma~15 and Corollary~26]{H} and Usuba
+\cite[Lemmas~7--8]{U}. See also \cite[Theorem~8.26]{W}.
+
+For an inner model $T$ of $\ZF$ write $T_a=T\cap V_a$. The norm
+$\|x\|^T$ of $x\in T$ is the least $\gamma$ for which there is in $T$
+a surjection from $T_\gamma$ onto $x$. We say that $T$ has the
+$\varepsilon$-norm approximation property if every set $A\subseteq T$
+belongs to $T$ provided that $A\cap\sigma\in T$ for each $\sigma\in T$
+with $\|\sigma\|^T<\varepsilon$ \cite[Definition~7]{U}. For
+$A\subseteq T_a$ it suffices to take $\sigma\subseteq T_a$, by intersecting
+each test set with $T_a$ \cite[Note~2]{U}.
+
+\begin{lemma}\label{lem:transfer}
+Suppose $\varepsilon$ is strongly inaccessible and $N$ is an inner model
+of $\ZF$, definable with set parameters, with the $\varepsilon$-norm
+approximation property in $V$. If $s>\varepsilon$ is supercompact in $V$,
+then $s$ is supercompact in $N$.
+\end{lemma}
+
+\Needspace{10\baselineskip}
+\begin{proof}
+Fix $\alpha>s$ and a cardinal $\lambda>\alpha$ with $\lambda\geq|V_\alpha|$.
+By supercompactness, choose an ultrapower embedding $j:V\to M$ with
+critical point $s$ such that
+\[
+    j(s)>\lambda\text{ and }{}^\lambda M\subseteq M.
+\]
+Let $R=j(N)$, defined in $M$ by replacing the parameters in the definition
+of $N$ by their images under $j$. By elementarity $R$ has $\varepsilon$-norm approximation in $M$.
+Since $j$ fixes $V_s$ pointwise, $R_s=N_s$. We claim that
+\begin{equation}\label{eq:comparison}
+                         R=N\cap M.
+\end{equation}
+The inclusion $R\subseteq N$ will put restrictions of $j$ in $N$.
+The reverse inclusion $N\cap M\subseteq R$ will give the required
+closure of the target.
+
+\medskip
+Fix a limit ordinal $a>\varepsilon$. For $T=N,R$ put
+\[
+       F_T=\{\sigma\in T\mid \sigma\subseteq T_a,\
+                          \|\sigma\|^T<\varepsilon\}.
+\]
+Each member of $F_T$ has size less than $\varepsilon$ in $V$, since
+$|V_\gamma|<\varepsilon$ for $\gamma<\varepsilon$. Take $b$ sufficiently
+large of cofinality greater than $\varepsilon$. Since
+$\varepsilon^{<\varepsilon}=\varepsilon$, we can choose $X\prec V_b$
+of size $\varepsilon$ containing $N_a,R_a,F_N,F_R$ as elements and satisfying
+\[
+    \varepsilon+1\subseteq X\text{ and }{}^{<\varepsilon}X\subseteq X.
+\]
+We may include any prescribed finite list of parameters in $X$.
+
+Let $Y_T=X\cap T_a$. Since $Y_R$ is a subset of $M$ of size at most
+$\varepsilon$, we have $Y_R\in M$ by closure. We show that
+\[
+                       Y_N\in N\text{ and }Y_R\in R
+\]
+by approximation in $V$ and $M$, respectively. Fix $\sigma\in F_T$. Since
+$|\sigma|<\varepsilon$, closure gives $d=\sigma\cap X\in X$. As $\sigma$
+witnesses $\exists\tau\in F_T\,(d\subseteq\tau)$, elementarity gives such a
+$\tau\in F_T\cap X$. Since $|\tau|<\varepsilon$ and $\varepsilon\subseteq X$,
+we have $\tau\subseteq X$. Hence
+\[
+                     Y_T\cap\sigma=\tau\cap\sigma\in T.
+\]
+This proves $Y_T\in T$ using only norm approximation.
+
+Let $\pi$ collapse $X$. Since $T_a\in X$, we have $Y_T\prec T_a$.
+By transitivity of $T_a$, if $y\in Y_T$ then $y\cap X\subseteq Y_T$.
+Thus the collapse map of $Y_T$ is
+$\pi_T=\pi\res Y_T$, and $\pi_T\in T$. The collapse of $X$ has rank
+below $\varepsilon^+\leq s$ since $|X|=\varepsilon$.
+
+\medskip
+\noindent\textit{The comparison $R=N\cap M$.}\enspace
+We prove \eqref{eq:comparison} by induction on rank. For $A\in R$ put
+$(U,T)=(R,N)$, and for $A\in N\cap M$ put $(U,T)=(N,R)$. We must show
+$A\in T$. By induction $A\subseteq T$. Fix a limit $a>\max\{\varepsilon,\rank(A)\}$.
+For each $\sigma\in F_T$ choose $X$ as above with $A,\sigma\in X$.
+Since $A\in Y_U$, we have $\pi(A)=\pi_U(A)\in U_s=T_s$.
+Moreover $A\cap X\subseteq Y_T$, so
+\[
+                 \pi_T^{-1}[\pi(A)]=A\cap X\in T.
+\]
+As $\sigma\subseteq X$, this gives $A\cap\sigma\in T$. Approximation
+yields $A\in T$. In the direction $T=R$ we have $A\in M$, as required
+to apply approximation in $M$.
+
+\Needspace{6\baselineskip}
+\medskip
+\noindent\textit{The restricted embedding.}\enspace
+Fix a regular cardinal $\beta>\lambda$ in $V$. We show by approximation
+that $N$ contains the elementary embedding
+\[
+             j\res N_\beta:N_\beta\longrightarrow R_{j(\beta)}.
+\]
+By \eqref{eq:comparison}, $R_{j(\beta)}\in N$. Given
+$\sigma\in N$ of $N$-norm less than $\varepsilon$, put
+\[
+                u=\dom\bigl(\sigma\cap(N_\beta\times R_{j(\beta)})\bigr).
+\]
+In $N$, restriction and projection preserve the bound on the norm. Take in
+$N$ a surjection $f:N_\gamma\to u$ for some $\gamma<\varepsilon$.
+Since $j(f)\in R\subseteq N$
+and $j$ fixes $N_\gamma$ pointwise,
+\[
+           j\res u=\{(f(z),j(f)(z))\mid z\in N_\gamma\}\in N.
+\]
+Intersecting with $\sigma$ gives the required approximation to the graph.
+
+\medskip
+\noindent\textit{Closure of the target.}\enspace
+It remains to show that
+\[
+                   N\models {}^{N_\alpha}(R_{j(\beta)})\subseteq R_{j(\beta)}.
+\]
+Since $\lambda\geq|V_\alpha|$, rank induction using closure of $M$ gives
+$V_\alpha\subseteq M$.
+If $g:N_\alpha\to R_{j(\beta)}$ belongs to $N$, its graph consists of at
+most $\lambda$ elements of $M$. Hence $M$ contains an enumeration of
+the graph of length at most $\lambda$, so $g\in M$ and therefore $g\in R$
+by \eqref{eq:comparison}. In $M$ the ordinal $j(\beta)>\lambda$ is
+regular. The ranks of the pairs in the graph are therefore bounded below
+$j(\beta)$, whence $g\in R_{j(\beta)}$.
+\end{proof}
+
+\bigskip
+\begin{proof}[Proof of Theorem~\ref{thm:bounds}]
+Assume there is a proper class of supercompact cardinals and let
+$\varepsilon$ be extendible. The Berkeley model $N$ is definable
+\cite[Definition~2.2]{B} and has $\varepsilon$-norm approximation
+\cite[Theorem~3.7]{B}. Let $\kappa>\varepsilon$ be supercompact, taking
+$\kappa$ extendible for \ref{it:ext}. Choose a supercompact $\delta>\kappa$
+and put $\rho=(\kappa^+)^V$. By \cite[Proposition~2.4 and Theorem~2.8]{B}
+we have \ref{it:seq} and \ref{it:club}.
+
+By Lemma~\ref{lem:transfer} both
+$\kappa$ and $\delta$ are supercompact in $N$. In case \ref{it:ext},
+$\kappa$ is also extendible in $N$ by \cite[Theorems~3.7 and~3.9]{B}.
+Corollary~\ref{cor:local} and the absoluteness argument of
+Section~\ref{sec:berkeley} give the respective conclusions.
+
+\medskip
+For the finite hypotheses let $\Gamma$ be a further extendible cardinal
+above the one or two extendibles just used. By \cite[Lemma~7.13(2)]{W}, supercompact cardinals are unbounded in $\Gamma$.
+They remain supercompact in $V_\Gamma$ since the normal fine measures
+witnessing supercompactness at each length below $\Gamma$ belong to
+$V_\Gamma$.
+
+\Needspace{12\baselineskip}
+Each extendible $\nu<\Gamma$ remains extendible in $V_\Gamma$.
+Fix $\nu<\eta<\Gamma$ and an elementary embedding
+\[
+                         k:V_\eta\longrightarrow V_\zeta
+\]
+with critical point $\nu$ and $k(\nu)>\eta$. Take $a>\Gamma+\omega$
+with $k,V_\zeta\in V_a$. Let $i:V_a\to V_b$ be elementary with critical
+point $\Gamma$ and $i(\Gamma)>a$. Then $V_{i(\Gamma)}$ contains $k$
+and its target, so it satisfies the required instance of extendibility
+at $\nu,\eta$. Since
+\[
+              i\res V_\Gamma:V_\Gamma\longrightarrow V_{i(\Gamma)}
+\]
+is elementary and fixes $\nu$ and $\eta$, this instance holds in $V_\Gamma$.
+
+Apply the preceding argument in $V_\Gamma$. The transitive set model
+obtained there is also a transitive set model of the same theory in $V$.
+\end{proof}
+
+\section*{Acknowledgment}
+OpenAI Codex was used to develop and check the mathematical arguments
+and prepare the manuscript.
+
+\Needspace{24\baselineskip}
+\begin{thebibliography}{10}
+\bibitem{ABL}
+J.~P.~Aguilera, J.~Bagaria, and P.~Lücke,
+\emph{\href{https://arxiv.org/abs/2411.11568v4}{Large cardinals, structural
+reflection, and the HOD conjecture}}, arXiv:2411.11568v4, 2025.
+
+\bibitem{B}
+Berkeley Inner Model Theory Group,
+\emph{\href{https://math.berkeley.edu/~goldberg/Papers/CanonicalModel.pdf}
+{A canonical model of set theory}}, preprint, 27 December 2026.
+
+\bibitem{G}
+G.~Goldberg,
+\emph{\href{https://doi.org/10.1142/S0219061322500106}
+{Strongly compact cardinals and ordinal definability}},
+J. Math. Log. \textbf{24} (2024), no.~1, 2250010.
+Numbering as in the \href{https://math.berkeley.edu/~goldberg/Papers/StronglyCompactCardinalsAndOrdinalDefinability.pdf}
+{version of 10 August 2021}.
+
+\bibitem{T}
+G.~Goldberg,
+\emph{\href{https://math.berkeley.edu/~goldberg/Slides/VIMT.pdf}
+{On the HOD conjecture and its failure}}, tutorial notes, 3 July 2024.
+
+\bibitem{GS}
+G.~Goldberg and G.~Sargsyan,
+\emph{\href{https://arxiv.org/abs/2610.19088v1}
+{Measures in Nairian models, I}}, arXiv:2610.19088v1, 2026.
+
+\bibitem{H}
+J.~D. Hamkins,
+\emph{\href{https://doi.org/10.4064/fm180-3-4}
+{Extensions with the approximation and cover properties have no new large
+cardinals}}, Fund. Math. \textbf{180} (2003), no.~3, 257--277.
+Numbering as in \href{https://arxiv.org/abs/math/0307229v2}{arXiv:math/0307229v2}.
+
+\bibitem{U}
+T.~Usuba,
+\emph{\href{https://doi.org/10.1007/978-981-16-4173-2_8}
+{Choiceless Löwenheim--Skolem property and uniform definability of grounds}},
+in Advances in Mathematical Logic, Springer Proc. Math. Stat., vol.~369,
+Springer, 2021, pp.~161--179.
+Numbering as in \href{https://arxiv.org/abs/1904.00895v4}{arXiv:1904.00895v4}.
+
+\bibitem{W17}
+W.~H. Woodin,
+\emph{\href{https://doi.org/10.1017/bsl.2016.34}
+{In search of Ultimate-$L$. The 19th Midrasha Mathematicae lectures}},
+Bull. Symbolic Logic \textbf{23} (2017), no.~1, 1--109.
+
+\bibitem{W}
+W.~H. Woodin,
+\emph{\href{https://doi.org/10.1007/s11537-026-2541-4}
+{The $\mathsf{AD}^+$ duality program, the HOD conjecture, and the
+Ultimate-$L$ conjecture}}, Japan. J. Math. \textbf{21} (2026), 165--254.
+
+\bibitem{WDR}
+W.~H. Woodin, J.~Davis, and D.~Rodríguez,
+\emph{\href{https://arxiv.org/abs/1605.00613v1}
+{The HOD dichotomy}}, arXiv:1605.00613v1, 2016.
+\end{thebibliography}
+
+\end{document}

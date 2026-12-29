@@ -1,5 +1,19 @@
 # Release history
 
+## December 29, 2026
+
+**Woodin’s HOD conjecture**
+
+The Berkeley Inner Model Theory Group has [disproved Woodin’s HOD conjecture](https://math.berkeley.edu/~goldberg/Papers/CanonicalModel.pdf#page=18) assuming a proper class of extendible cardinals.
+
+I’ve been working on the conjecture myself for some time now, trying to prove it with Astra. One of the questions I had asked was whether we could find even a single small set in HOD that met a given sequence of ordinals infinitely often.
+
+In the Berkeley model, two arguments we had developed separately allowed us to construct a sequence for which this is impossible. This gave us another way to finish their proof using Woodin’s set forcing in place of the class iteration.
+
+A further argument shows that three extendible cardinals suffice to obtain a transitive set model of ZFC with an extendible cardinal in which the HOD hypothesis fails. Two suffice for the corresponding result with a supercompact cardinal.
+
+- [Three extendible cardinals and the HOD conjecture](preprints/Three-extendible-cardinals-and-the-HOD-conjecture-December-29-2026/three-extendible-cardinals-and-the-hod-conjecture.pdf)
+
 ## December 27, 2026
 
 **New Results Added**
